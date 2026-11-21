@@ -1309,12 +1309,17 @@ namespace Konclude {
 
 
 
+					// the deterministically same individuals are merged into the node of their representative, which can additionally
+					// be merged non-deterministically into the extraction node, i.e., the deterministic merging and expansion has to be
+					// checked for the representative's node and not for the extraction node (which has non-deterministic mergings)
+					CIndividualProcessNode* detSameIndiNode = getMergedIntoIndividualNode(indiNode, true, calcAlgContext);
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* detSameIndiBackSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)detSameIndiNode->getIndividualBackendCacheSynchronisationData(false);
 					// the expansion of all neighbours of the newly merged individuals (e.g., required by critical role characteristics
 					// such as irreflexivity) also covers the neighbours of the inferring expansion, otherwise the cache cannot install
 					// the deterministically same individuals and leaves their representative incompletely handled
-					if (extIndiBackSyncData && !extIndiBackSyncData->hasNonDeterministicallyMergedIndividuals() && extIndiBackSyncData->hasNewlyMergedIndividuals() && (extIndiBackSyncData->hasNewlyMergedInferringNeighbourExpansion() || extIndiBackSyncData->hasNewlyMergedAllNeighbourExpansion())) {
+					if (detSameIndiBackSyncData && !detSameIndiBackSyncData->hasNonDeterministicallyMergedIndividuals() && detSameIndiBackSyncData->hasNewlyMergedIndividuals() && (detSameIndiBackSyncData->hasNewlyMergedInferringNeighbourExpansion() || detSameIndiBackSyncData->hasNewlyMergedAllNeighbourExpansion())) {
 						CBackendRepresentativeMemoryLabelCacheItem* detSameIndiSetLabel = indiAssData->getDeterministicConceptSetLabelCacheEntry();
-						visitMergedIndividualNodesAssociationData(extractionIndiNode, indiAssData, detSameIndiSetLabel, true, maxDetBranchTag, [&](cint64 mergedIndiId, CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedIndiAssData, bool deterministicallyMerged)->bool {
+						visitMergedIndividualNodesAssociationData(detSameIndiNode, indiAssData, detSameIndiSetLabel, true, nonMergeConsideredMaxDetBranchTag, [&](cint64 mergedIndiId, CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedIndiAssData, bool deterministicallyMerged)->bool {
 
 							if (!mergedIndiAssData->hasDeterministicSameIndividualMerging()) {
 
