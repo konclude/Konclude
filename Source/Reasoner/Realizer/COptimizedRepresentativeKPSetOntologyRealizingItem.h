@@ -336,6 +336,7 @@ namespace Konclude {
 
 					COptimizedKPSetIndividualItem* getIndividualInstantiatedItem(cint64 indiId, bool directCreate = true, CIndividual* individual = nullptr);
 					bool hasIndividualInstantiatedItem(cint64 indiId);
+					COptimizedKPSetIndividualItem* getSameIndividualsInstantiatedItem(cint64 indiId);
 
 
 					QList<COptimizedKPSetConceptInstancesItem*>* getProcessingPossibleConceptInstancesItemList();

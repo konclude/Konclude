@@ -1876,6 +1876,41 @@ namespace Konclude {
 			}
 
 
+			COptimizedKPSetIndividualItem* COptimizedRepresentativeKPSetOntologyRealizingItem::getSameIndividualsInstantiatedItem(cint64 indiId) {
+				// the individuals that the representative cache deterministically merges share one item (as for the items that are initialized
+				// from the cache), otherwise an individual created on demand gets an own item and its same individuals are visited twice
+				COptimizedKPSetIndividualItem* item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(indiId, false, nullptr);
+				if (item) {
+					return item;
+				}
+				CIndividualVector* indiVec = mOntology->getABox()->getIndividualVector(false);
+				CBackendRepresentativeMemoryLabelCacheItem* sameIndiSetLabel = mBackendAssocCacheReader ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiId, CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+				if (!sameIndiSetLabel) {
+					return mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(indiId, true, indiVec->getData(indiId));
+				}
+				// the item of a same individual is taken if there is one, otherwise the smallest id names the item (as for the cache initialization)
+				cint64 itemIndiId = indiId;
+				mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+					if (!item) {
+						item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(sameIndiId, false, nullptr);
+					}
+					itemIndiId = qMin(itemIndiId, sameIndiId);
+					return true;
+				});
+				if (!item) {
+					item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(itemIndiId, true, indiVec->getData(itemIndiId));
+				}
+				mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+					if (!mIndividualInstantiatedItemHash->hasIndividualInstantiatedItem(sameIndiId)) {
+						item->addKnownSameIndividual(CIndividualReference(indiVec->getData(sameIndiId), sameIndiId));
+						mIndividualInstantiatedItemHash->updateIndividualInstantiatedItem(sameIndiId, item);
+					}
+					return true;
+				});
+				return item;
+			}
+
+
 			QList<COptimizedKPSetConceptInstancesItem*>* COptimizedRepresentativeKPSetOntologyRealizingItem::getProcessingPossibleConceptInstancesItemList() {
 				return &mProcessingConceptInstancesItemList;
 			}

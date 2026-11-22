@@ -1305,7 +1305,7 @@ namespace Konclude {
 
 												CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
 
-												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getIndividualInstantiatedItem(indiId, true, indiVec->getData(indiId));
+												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(indiId);
 												COptimizedKPSetRoleNeighbourInstancesHash* roleNeighbourInstanceHash = individualItem->getKnownPossibleRoleNeighboursInstancesHash();
 												COptimizedKPSetRoleNeighbourInstancesHashData& roleNeighbourInstanceHashData = (*roleNeighbourInstanceHash)[roleInstItem];
 
@@ -1321,7 +1321,7 @@ namespace Konclude {
 														neighbourRoleArray->at(data->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourIndiId)->bool {
 
 															COptimizedKPSetRoleInstancesHash* roleNeighbourSuccessorHash = roleNeighbourInstanceHashData.getRoleSuccessorInstancesHash(true);
-															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getIndividualInstantiatedItem(neighbourIndiId, true, indiVec->getData(neighbourIndiId));
+															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(neighbourIndiId);
 															if (precIndiItem->getIndividualId() == neighbourIndiId) {
 																COptimizedKPSetRoleInstancesHashData& roleNeighbourSuccessorHashData = (*roleNeighbourSuccessorHash)[neighbourIndiId];
 
@@ -1465,7 +1465,7 @@ namespace Konclude {
 							QSet<COptimizedKPSetIndividualItem*> singleIndividualSet;
 							for (QHash<cint64, QList<CIndividualReference> >::const_iterator it = individualPossibleSameIndividualListHash[i].constBegin(), itEnd = individualPossibleSameIndividualListHash[i].constEnd(); it != itEnd; ++it) {
 								cint64 individualId = it.key();
-								COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getIndividualInstantiatedItem(individualId, true);
+								COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(individualId);
 								if (!singleIndividualSet.contains(individualItem)) {
 									singleIndividualSet.insert(individualItem);
 									const QList<CIndividualReference> possibleSameIndividualList = it.value();
@@ -1484,7 +1484,11 @@ namespace Konclude {
 				reqConfPreCompItem->addPossibleSameIndividualsItem(individualItem);
 				for (QList<CIndividualReference>::const_iterator it = possibleSameIndividualList.constBegin(), itEnd = possibleSameIndividualList.constEnd(); it != itEnd; ++it) {
 					CIndividualReference possSameIndividual(*it);
-					COptimizedKPSetIndividualItem* possSameIndividualItem = reqConfPreCompItem->getIndividualInstantiatedItem(possSameIndividual.getIndividualID(),true);
+					COptimizedKPSetIndividualItem* possSameIndividualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(possSameIndividual.getIndividualID());
+					// several possibly same individuals can be deterministically same and, therefore, share an item, which is tested once
+					if (possSameIndividualItem == individualItem || individualItem->hasPossibleSameIndividualItem(possSameIndividualItem)) {
+						continue;
+					}
 					individualItem->addPossibleSameIndividualItem(possSameIndividualItem);
 					possSameIndividualItem->addPossibleSameIndividualItem(individualItem);
 					incOpenPossibleSameIndividualsCount(reqConfPreCompItem);
