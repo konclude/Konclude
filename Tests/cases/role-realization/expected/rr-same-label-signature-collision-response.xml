@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for rr-same-label-signature-collision-request.xml (Openllet 2.6.5, confirmed by HermiT 1.4.5); set order and namespace prefixes are ignored by the comparator. --><KB kb="http://konclude.test/role-realization/rr-same-label-signature-collision"/>
+ <OK/>
+ <SetOfIndividualSynsets>
+  <IndividualSynset>
+   <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a2"/>
+   <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a3"/>
+  </IndividualSynset>
+ </SetOfIndividualSynsets>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a2"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a3"/>
+ </IndividualSynonyms>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#x1"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#x2"/>
+ </IndividualSynonyms>
+ <OK/>
+</ResponseMessage>

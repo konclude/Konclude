@@ -501,24 +501,29 @@ namespace Konclude {
 						if (prevTempRefLabels) {
 							for (CBackendRepresentativeMemoryCacheTemporaryLabelWriteDataLinker* prevTempRefLabelIt = prevTempRefLabels; prevTempRefLabelIt; prevTempRefLabelIt = prevTempRefLabelIt->getNext()) {
 								if (prevTempRefLabelIt->getCacheValueCount() == indiCount) {
+									// the reused label must contain the individual itself and only individuals that are merged into its node, for the
+									// deterministic label only deterministically merged ones (the signature is a sum and does not identify the set,
+									// e.g., {1,6} and {3,4} have the same signature)
 									bool compatibleLabels = true;
+									bool containsIndividual = false;
 									for (CBackendRepresentativeMemoryLabelValueLinker* labelValueLinkerIt = prevTempRefLabelIt->getCacheValueLinker(); labelValueLinkerIt && compatibleLabels; labelValueLinkerIt = labelValueLinkerIt->getNext()) {
 										CCacheValue cacheValue = labelValueLinkerIt->getCacheValue();
 										cint64 mergedIndiId = cacheValue.getTag();
-
-										if (indiId != mergedIndiId) {
-											if (indiMergingHash->hasMergedIndividual(mergedIndiId)) {
-												if (!deterministic) {
-													CIndividualMergingHashData data = indiMergingHash->value(mergedIndiId);
-													if (!data.getDependencyTrackPoint() || data.getDependencyTrackPoint()->getBranchingTag() > maxDetBranchTag) {
-														compatibleLabels = false;
-													}
+										if (indiId == mergedIndiId) {
+											containsIndividual = true;
+										} else if (indiMergingHash->hasMergedIndividual(mergedIndiId)) {
+											if (deterministic) {
+												CIndividualMergingHashData data = indiMergingHash->value(mergedIndiId);
+												if (!data.getDependencyTrackPoint() || data.getDependencyTrackPoint()->getBranchingTag() > maxDetBranchTag) {
+													compatibleLabels = false;
 												}
-											} else {
-												compatibleLabels = false;
 											}
+										} else {
+											compatibleLabels = false;
 										}
-
+									}
+									if (indiId >= 0 && !containsIndividual) {
+										compatibleLabels = false;
 									}
 									if (compatibleLabels) {
 										++mStatReusedHashedSignatureLabels;
@@ -625,25 +630,30 @@ namespace Konclude {
 						if (prevTempRefLabels) {
 							for (CBackendRepresentativeMemoryCacheTemporaryLabelWriteDataLinker* prevTempRefLabelIt = prevTempRefLabels; prevTempRefLabelIt; prevTempRefLabelIt = prevTempRefLabelIt->getNext()) {
 								if (prevTempRefLabelIt->getCacheValueCount() == indiCount) {
+									// as for the same individuals: the reused label must contain the individual itself and only its distinct individuals,
+									// for the deterministic label only deterministically derived ones (the signature is a sum and does not identify the set)
 									bool compatibleLabels = true;
+									bool containsIndividual = false;
 									for (CBackendRepresentativeMemoryLabelValueLinker* labelValueLinkerIt = prevTempRefLabelIt->getCacheValueLinker(); labelValueLinkerIt && compatibleLabels; labelValueLinkerIt = labelValueLinkerIt->getNext()) {
 										CCacheValue cacheValue = labelValueLinkerIt->getCacheValue();
 										cint64 distinctIndiId = cacheValue.getTag();
-
-										if (distinctIndiId >= 0 && indiId != distinctIndiId) {
+										if (indiId == distinctIndiId) {
+											containsIndividual = true;
+										} else if (distinctIndiId >= 0) {
 											if (indiDistinctHash->contains(-distinctIndiId)) {
-												if (!deterministic) {
+												if (deterministic) {
 													CDistinctEdge* distinctEdge = indiDistinctHash->value(-distinctIndiId);
 													if (!distinctEdge->getDependencyTrackPoint() || distinctEdge->getDependencyTrackPoint()->getBranchingTag() > maxDetBranchTag) {
 														compatibleLabels = false;
 													}
 												}
-											}
-											else {
+											} else {
 												compatibleLabels = false;
 											}
 										}
-
+									}
+									if (indiId >= 0 && !containsIndividual) {
+										compatibleLabels = false;
 									}
 									if (compatibleLabels) {
 										++mStatReusedHashedSignatureLabels;
