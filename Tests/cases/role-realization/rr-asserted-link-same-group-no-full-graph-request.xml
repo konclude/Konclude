@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-asserted-link-same-group-no-full-graph. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"><OntologyIRI IRI="file:rr-asserted-link-same-group-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106039#g"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106039#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106039#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106039#x1"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106039#g"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106039#x2"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-asserted-link-same-group-no-full-graph"/>
+</RequestMessage>

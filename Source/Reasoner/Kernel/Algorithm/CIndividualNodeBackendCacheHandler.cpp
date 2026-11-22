@@ -771,12 +771,19 @@ namespace Konclude {
 						CPROCESSSET<TRoleInversionPair>* combinedExistentialNonDetRoleInstantiatedSet, CSortedNegLinker<CRole *>*& combinedExistentialNonDetRoleInstantiatedLinker, CPROCESSSET<TRoleInversionPair>* combinedDataDetRoleInstantiatedSet, CSortedNegLinker<CRole *>*& combinedDataDetRoleInstantiatedLinker,
 						CPROCESSSET<TRoleInversionPair>* combinedDataNonDetRoleInstantiatedSet, CSortedNegLinker<CRole *>*& combinedDataNonDetRoleInstantiatedLinker, CRole* role, CCalculationAlgorithmContext* calcAlgContext, bool &collected, CIndividualProcessNode* indiNode, CIndividualProcessNode* connIndiNode,
 						cint64 connIndiMergedNominalId, bool connIndiNominalDeterministicallyMerged, CBackendRepresentativeMemoryCacheRoleAssertionLinker* &roleAssertionLinker, CPROCESSSET<cint64>** existentialIndirectlyConnectedNominalIndividualSet, CPROCESSHASH<CRole*, cint64>* roleUsedCardHash, 
-						CBackendRepresentativeMemoryLabelCacheItem* prevNeighbourRoleSetLabelRef) {
+						CBackendRepresentativeMemoryLabelCacheItem* prevNeighbourRoleSetLabelRef, CIndividualProcessNode* writtenIndiNode) {
 
 					bool deterministicallyDerived = connIndiNominalDeterministicallyMerged;
 					CDependencyTrackPoint* lindDepTrackPoint = link->getDependencyTrackPoint();
 					if (!lindDepTrackPoint || lindDepTrackPoint->getBranchingTag() > maxDetBranchTag) {
 						deterministicallyDerived = false;
+					}
+					// the link or the neighbour's membership in the node can depend on a choice although the link to the neighbour individual holds in
+					// every model (e.g., a choice merged the nodes and the links were moved): the link is deterministic if a role assertion of an
+					// individual that is deterministically same as the written individual names the neighbour individual or an individual that
+					// is deterministically same as the neighbour individual
+					if (!deterministicallyDerived && isNominalNeighbour && connIndiMergedNominalId >= 0 && writtenIndiNode && hasDeterministicRoleAssertionToNeighbour(writtenIndiNode, connIndiMergedNominalId, role, inversed, calcAlgContext)) {
+						deterministicallyDerived = true;
 					}
 
 
@@ -934,6 +941,90 @@ namespace Konclude {
 						}
 					}
 				}
+
+				bool CIndividualNodeBackendCacheHandler::isRoleAssertionImplyingLink(CRole* assertionRole, bool assertionInversed, CRole* role, bool inversed) {
+					// an assertion s(a,b) (inversed: s(b,a)) implies the link a -role-> b (inversed: b -role-> a) if role is a super role of s in the
+					// corresponding direction (a negated super role is a super role of the inverse)
+					if (assertionRole == role && assertionInversed == inversed) {
+						return true;
+					}
+					for (CSortedNegLinker<CRole*>* superRoleIt = assertionRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+						if (superRoleIt->getData() == role && (superRoleIt->isNegated() != assertionInversed) == inversed) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
+				bool CIndividualNodeBackendCacheHandler::hasDeterministicRoleAssertionToNeighbour(CIndividualProcessNode* writtenIndiNode, cint64 neighbourIndiId, CRole* role, bool inversed, CCalculationAlgorithmContext* calcAlgContext) {
+					// the individuals that are deterministically same as the written individual are the individual of the node it is deterministically
+					// merged into and the individuals deterministically merged into that node
+					CIndividualProcessNode* detSameIndiNode = getMergedIntoIndividualNode(writtenIndiNode, true, calcAlgContext);
+					CIndividual* detSameNodeIndi = detSameIndiNode->getNominalIndividual();
+					if (!detSameNodeIndi) {
+						return false;
+					}
+					CIndividualVector* indiVec = calcAlgContext->getProcessingDataBox()->getOntology()->getABox()->getIndividualVector(false);
+					cint64 maxDetBranchTag = calcAlgContext->getProcessingDataBox()->getMaximumDeterministicBranchTag();
+					// the assertion can name the neighbour individual or an individual that is deterministically same as it (the cache lists the
+					// links of every individual of a group and the realizer reads them at the group's representative)
+					CIndividualProcessNode* neighbourDetSameIndiNode = nullptr;
+					CIndividualProcessNode* neighbourIndiNode = calcAlgContext->getProcessingDataBox()->getIndividualProcessNodeVector()->getData(-neighbourIndiId);
+					if (neighbourIndiNode) {
+						neighbourDetSameIndiNode = getMergedIntoIndividualNode(neighbourIndiNode, true, calcAlgContext);
+					}
+					auto isNeighbourDeterministicallySame = [&](CIndividual* indi)->bool {
+						if (!indi) {
+							return false;
+						}
+						cint64 indiId = indi->getIndividualID();
+						if (indiId == neighbourIndiId) {
+							return true;
+						}
+						if (neighbourDetSameIndiNode && neighbourDetSameIndiNode->getNominalIndividual()) {
+							if (neighbourDetSameIndiNode->getNominalIndividual()->getIndividualID() == indiId) {
+								return true;
+							}
+							CIndividualMergingHash* neighbourMergingHash = neighbourDetSameIndiNode->getIndividualMergingHash(false);
+							if (neighbourMergingHash && neighbourMergingHash->hasMergedIndividual(indiId)) {
+								CDependencyTrackPoint* neighbourMergeDepTrackPoint = neighbourMergingHash->value(indiId).getDependencyTrackPoint();
+								return neighbourMergeDepTrackPoint && neighbourMergeDepTrackPoint->getBranchingTag() <= maxDetBranchTag;
+							}
+						}
+						return false;
+					};
+					auto hasAssertion = [&](CIndividual* indi)->bool {
+						if (!indi) {
+							return false;
+						}
+						for (CRoleAssertionLinker* roleAssLinkerIt = indi->getAssertionRoleLinker(); roleAssLinkerIt; roleAssLinkerIt = roleAssLinkerIt->getNext()) {
+							if (isNeighbourDeterministicallySame(roleAssLinkerIt->getIndividual()) && isRoleAssertionImplyingLink(roleAssLinkerIt->getRole(), false, role, inversed)) {
+								return true;
+							}
+						}
+						for (CReverseRoleAssertionLinker* revRoleAssLinkerIt = indi->getReverseAssertionRoleLinker(); revRoleAssLinkerIt; revRoleAssLinkerIt = revRoleAssLinkerIt->getNext()) {
+							if (isNeighbourDeterministicallySame(revRoleAssLinkerIt->getIndividual()) && isRoleAssertionImplyingLink(revRoleAssLinkerIt->getRole(), true, role, inversed)) {
+								return true;
+							}
+						}
+						return false;
+					};
+					if (hasAssertion(detSameNodeIndi)) {
+						return true;
+					}
+					CIndividualMergingHash* mergingHash = detSameIndiNode->getIndividualMergingHash(false);
+					if (mergingHash && indiVec) {
+						for (CIndividualMergingHash::const_iterator it = mergingHash->constBegin(), itEnd = mergingHash->constEnd(); it != itEnd; ++it) {
+							CDependencyTrackPoint* mergeDepTrackPoint = it.value().getDependencyTrackPoint();
+							if (it.key() != detSameNodeIndi->getIndividualID() && mergeDepTrackPoint && mergeDepTrackPoint->getBranchingTag() <= maxDetBranchTag && hasAssertion(indiVec->getData(it.key()))) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
 
 				CBackendRepresentativeMemoryCacheIndividualAssociationData* CIndividualNodeBackendCacheHandler::getIndividualAssociationDataFromIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContext* calcAlgContext) {
 					CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = nullptr;
@@ -1186,7 +1277,7 @@ namespace Konclude {
 
 									if (role != topRole) {
 										collectRoleSuccessorData(link, false, maxDetBranchTag, isNominalNeighbour, isDataNeighbour, combinedNeighbourDetRoleInstantiatedSet, combinedNeighbourDetRoleInstantiatedLinker, combinedNeighbourNonDetRoleInstantiatedSet, combinedNeighbourNonDetRoleInstantiatedLinker, combinedExistentialDetRoleInstantiatedSet,
-											combinedExistentialDetRoleInstantiatedLinker, combinedExistentialNonDetRoleInstantiatedSet, combinedExistentialNonDetRoleInstantiatedLinker, combinedDataDetRoleInstantiatedSet, combinedDataDetRoleInstantiatedLinker, combinedDataNonDetRoleInstantiatedSet, combinedDataNonDetRoleInstantiatedLinker, role, calcAlgContext, collected, extractionIndiNode, connIndiNode, connIndiMergedNominalId, connIndiDetMerged, roleAssertionLinker, existentialIndirectlyConnectedNominalIndividualSet, roleUsedCardHash, prevNeighbourRoleSetLabelRef);
+											combinedExistentialDetRoleInstantiatedLinker, combinedExistentialNonDetRoleInstantiatedSet, combinedExistentialNonDetRoleInstantiatedLinker, combinedDataDetRoleInstantiatedSet, combinedDataDetRoleInstantiatedLinker, combinedDataNonDetRoleInstantiatedSet, combinedDataNonDetRoleInstantiatedLinker, role, calcAlgContext, collected, extractionIndiNode, connIndiNode, connIndiMergedNominalId, connIndiDetMerged, roleAssertionLinker, existentialIndirectlyConnectedNominalIndividualSet, roleUsedCardHash, prevNeighbourRoleSetLabelRef, indiNode);
 									}
 								}
 
@@ -1197,7 +1288,7 @@ namespace Konclude {
 
 									if (role != topRole) {
 										collectRoleSuccessorData(link, true, maxDetBranchTag, isNominalNeighbour, isDataNeighbour, combinedNeighbourDetRoleInstantiatedSet, combinedNeighbourDetRoleInstantiatedLinker, combinedNeighbourNonDetRoleInstantiatedSet, combinedNeighbourNonDetRoleInstantiatedLinker, combinedExistentialDetRoleInstantiatedSet,
-											combinedExistentialDetRoleInstantiatedLinker, combinedExistentialNonDetRoleInstantiatedSet, combinedExistentialNonDetRoleInstantiatedLinker, combinedDataDetRoleInstantiatedSet, combinedDataDetRoleInstantiatedLinker, combinedDataNonDetRoleInstantiatedSet, combinedDataNonDetRoleInstantiatedLinker, role, calcAlgContext, collected, extractionIndiNode, connIndiNode, connIndiMergedNominalId, connIndiDetMerged, roleAssertionLinker, existentialIndirectlyConnectedNominalIndividualSet, roleUsedCardHash, prevNeighbourRoleSetLabelRef);
+											combinedExistentialDetRoleInstantiatedLinker, combinedExistentialNonDetRoleInstantiatedSet, combinedExistentialNonDetRoleInstantiatedLinker, combinedDataDetRoleInstantiatedSet, combinedDataDetRoleInstantiatedLinker, combinedDataNonDetRoleInstantiatedSet, combinedDataNonDetRoleInstantiatedLinker, role, calcAlgContext, collected, extractionIndiNode, connIndiNode, connIndiMergedNominalId, connIndiDetMerged, roleAssertionLinker, existentialIndirectlyConnectedNominalIndividualSet, roleUsedCardHash, prevNeighbourRoleSetLabelRef, indiNode);
 									}
 								}
 

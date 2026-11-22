@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-asserted-link-choice-merged-neighbour-no-full-graph. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><OntologyIRI IRI="file:rr-asserted-link-choice-merged-neighbour-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106287#r2"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106287#x1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106287#r2"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106287#x3"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106287#p"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106287#x5"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106287#p"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106287#x6"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106287#r2"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106287#x5"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-asserted-link-choice-merged-neighbour-no-full-graph"/>
+</RequestMessage>
