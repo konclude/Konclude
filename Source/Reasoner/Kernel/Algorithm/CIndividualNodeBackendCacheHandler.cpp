@@ -1317,11 +1317,13 @@ namespace Konclude {
 					// the expansion of all neighbours of the newly merged individuals (e.g., required by critical role characteristics
 					// such as irreflexivity) also covers the neighbours of the inferring expansion, otherwise the cache cannot install
 					// the deterministically same individuals and leaves their representative incompletely handled
-					if (detSameIndiBackSyncData && !detSameIndiBackSyncData->hasNonDeterministicallyMergedIndividuals() && detSameIndiBackSyncData->hasNewlyMergedIndividuals() && (detSameIndiBackSyncData->hasNewlyMergedInferringNeighbourExpansion() || detSameIndiBackSyncData->hasNewlyMergedAllNeighbourExpansion())) {
+					// individuals that are merged by a choice into the representative's node are skipped (their data remains their own),
+					// i.e., the completion is requested for the deterministically merged ones also if there are non-deterministic mergings
+					if (detSameIndiBackSyncData && detSameIndiBackSyncData->hasNewlyMergedIndividuals() && (detSameIndiBackSyncData->hasNewlyMergedInferringNeighbourExpansion() || detSameIndiBackSyncData->hasNewlyMergedAllNeighbourExpansion())) {
 						CBackendRepresentativeMemoryLabelCacheItem* detSameIndiSetLabel = indiAssData->getDeterministicConceptSetLabelCacheEntry();
 						visitMergedIndividualNodesAssociationData(detSameIndiNode, indiAssData, detSameIndiSetLabel, true, nonMergeConsideredMaxDetBranchTag, [&](cint64 mergedIndiId, CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedIndiAssData, bool deterministicallyMerged)->bool {
 
-							if (!mergedIndiAssData->hasDeterministicSameIndividualMerging()) {
+							if (deterministicallyMerged && !mergedIndiAssData->hasDeterministicSameIndividualMerging()) {
 
 								CBackendRepresentativeMemoryCacheIndividualNeighbourRoleSetHash* neighbourRoleSetHash = indiAssData->getNeighbourRoleSetHash();
 
