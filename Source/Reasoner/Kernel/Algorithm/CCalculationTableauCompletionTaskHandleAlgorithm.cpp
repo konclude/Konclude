@@ -21152,6 +21152,12 @@ namespace Konclude {
 
 
 				CIndividualProcessNode* CCalculationTableauCompletionTaskHandleAlgorithm::getMergedIndividualNodes(CIndividualProcessNode*& preferedMergeIntoIndividualNode, CIndividualProcessNode*& individual2, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// both can be the same node, e.g., the node of an individual that is already merged into the other node (the node's own individual
+					// is not in its merging hash) or a nominal node with its own nominal concept: merging a node into itself would mark it as merged
+					// and prune it, i.e., none of its pending concepts would be processed anymore
+					if (preferedMergeIntoIndividualNode->getIndividualNodeID() == individual2->getIndividualNodeID()) {
+						return preferedMergeIntoIndividualNode;
+					}
 
 
 					CIndividualProcessNode* mergedIndividual = nullptr;
@@ -23308,7 +23314,10 @@ namespace Konclude {
 									backendSyncData = locBackendSyncData;
 								}
 
-								if (!nondeterministically && !mBackendCacheHandler->hasIndividualIdsInAssociatedIndividualSetLabel(assocData, detSameIndiSetLabel, mergedIndiId) || nondeterministically && !mBackendCacheHandler->hasIndividualIdsInAssociatedIndividualSetLabel(assocData, nondetSameIndiSetLabel, mergedIndiId)) {
+								// an individual merged by a choice is relevant also if the cache lists it as possibly same individual: the cache represents the
+								// links of such a merge only as non-deterministic links, which the expansion does not create, i.e., the links that the merged
+								// individual has in every model (e.g., its role assertions) are only available from its own cache data
+								if (!nondeterministically && !mBackendCacheHandler->hasIndividualIdsInAssociatedIndividualSetLabel(assocData, detSameIndiSetLabel, mergedIndiId) || nondeterministically) {
 									CDependencyTrackPoint* backSyncDepTrackPoint = mergingData.getDependencyTrackPoint();
 
 									CIndividualProcessNode* backendSyncDataIndiNode = getUpToDateIndividual(-mergedIndiId, calcAlgContext);

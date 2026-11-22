@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-role-test-side-choice-merged-no-full-graph. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"><OntologyIRI IRI="file:rr-role-test-side-choice-merged-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#x2"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-0"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"><OntologyIRI IRI="file:rr-role-test-side-choice-merged-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#x2"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-1"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"><OntologyIRI IRI="file:rr-role-test-side-choice-merged-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#x2"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-2"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"><OntologyIRI IRI="file:rr-role-test-side-choice-merged-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#x2"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-3"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"><OntologyIRI IRI="file:rr-role-test-side-choice-merged-no-full-graph.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a1"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#x2"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106120#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106120#a0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-side-choice-merged-no-full-graph-4"/>
+</RequestMessage>
