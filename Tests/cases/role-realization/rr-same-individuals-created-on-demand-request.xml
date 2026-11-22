@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-same-individuals-created-on-demand. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"><OntologyIRI IRI="file:rr-same-individuals-created-on-demand.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a0"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#x2"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a1"/></GetSameIndividuals>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand"/>
+</RequestMessage>

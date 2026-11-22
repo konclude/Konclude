@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The consistency check does not construct a completion graph for all
+  individuals of a small ABox; the representative cache is filled by the
+  recomputation of the insufficiently handled individuals instead (as for
+  large ABoxes).
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Precomputation.ConditionalFullCompletionGraphConstruction'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

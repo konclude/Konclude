@@ -2973,6 +2973,20 @@ namespace Konclude {
 								continueVisiting &= visitor->visitIndividual(individual, this);
 							}
 						}
+						// items that are created on demand (e.g., for possible role neighbours or possibly same individuals) are not initialized
+						// with the deterministically same individuals, which are, however, available from the completed representative cache
+						if (continueVisiting && mBackendAssocCacheReader) {
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssocCacheReader->getIndividualAssociationData(indiId);
+							CBackendRepresentativeMemoryLabelCacheItem* sameIndiSetLabel = indiAssData ? indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+							if (sameIndiSetLabel) {
+								mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+									if (sameIndiId != indiId && sameIndiId != individualItem->getIndividualId() && !individualSet->contains(CIndividualReference(sameIndiId))) {
+										continueVisiting &= visitor->visitIndividual(sameIndiId, this);
+									}
+									return continueVisiting;
+								});
+							}
+						}
 						return true;
 					} else {
 
