@@ -2859,6 +2859,16 @@ namespace Konclude {
 						CIndividualReference individual(*it);
 						continueVisiting = visitor->visitIndividual(individual, this);
 					}
+					// as for visitSameIndividuals: an item created on demand does not know the deterministically same individuals of the cache
+					CBackendRepresentativeMemoryLabelCacheItem* cachedSameIndiLabelItem = continueVisiting ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(individualItem->getIndividualId(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+					if (cachedSameIndiLabelItem) {
+						mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, cachedSameIndiLabelItem, [&](cint64 sameIndiId)->bool {
+							if (!individualSet->contains(CIndividualReference(sameIndiId))) {
+								continueVisiting = visitor->visitIndividual(sameIndiId, this);
+							}
+							return continueVisiting;
+						});
+					}
 				} else {
 					CBackendRepresentativeMemoryLabelCacheItem* sameIndilabelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);
 					if (sameIndilabelItem) {
@@ -3840,6 +3850,16 @@ namespace Konclude {
 					for (QSet<CIndividualReference>::const_iterator it = individualSet->constBegin(), itEnd = individualSet->constEnd(); it != itEnd && continueVisiting; ++it) {
 						CIndividualReference indiRef(*it);
 						continueVisiting = visitor->visitIndividual(indiRef, this);
+					}
+					// as for visitSameIndividuals: an item created on demand does not know the deterministically same individuals of the cache
+					CBackendRepresentativeMemoryLabelCacheItem* cachedSameIndiLabelItem = continueVisiting ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(individualItem->getIndividualId(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+					if (cachedSameIndiLabelItem) {
+						mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, cachedSameIndiLabelItem, [&](cint64 sameIndiId)->bool {
+							if (!individualSet->contains(CIndividualReference(sameIndiId))) {
+								continueVisiting = visitor->visitIndividual(sameIndiId, this);
+							}
+							return continueVisiting;
+						});
 					}
 				} else {
 					CBackendRepresentativeMemoryLabelCacheItem* sameIndilabelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);
