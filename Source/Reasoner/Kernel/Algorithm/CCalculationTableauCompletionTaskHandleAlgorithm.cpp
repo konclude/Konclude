@@ -24145,7 +24145,12 @@ namespace Konclude {
 					// node (e.g., a nominal merged into a test node), and then the connection depends on that merge
 					if (locNominalIndi->getNominalIndividual() && -repNeighbourIndiId != locNominalIndi->getIndividualNodeID() && locNominalIndi->getIndividualMergingHash(false)) {
 						nominalConDepTrackPoint = locNominalIndi->getIndividualMergingHash(false)->value(repNeighbourIndiId).getDependencyTrackPoint();
-						if (repNeighbourIndiId != locNominalIndi->getNominalIndividual()->getIndividualID() && (!nominalConDepTrackPoint || hasNondeterministicDependency(nominalConDepTrackPoint, calcAlgContext))) {
+						// the node's individual is expanded as a neighbour as well, unless it is represented by the same individual in the cache (it then
+						// resolves to this node again, i.e., the expansion would not add anything and would call itself without end)
+						cint64 nominalNodeIndiId = locNominalIndi->getNominalIndividual()->getIndividualID();
+						CBackendRepresentativeMemoryCacheIndividualAssociationData* nominalNodeIndiAssData = mBackendCacheHandler->getIndividualAssociationData(nominalNodeIndiId, calcAlgContext);
+						bool nominalNodeIndiSameRepresented = nominalNodeIndiAssData && nominalNodeIndiAssData->getRepresentativeSameIndividualId() == repNeighbourIndiId;
+						if (repNeighbourIndiId != nominalNodeIndiId && !nominalNodeIndiSameRepresented && (!nominalConDepTrackPoint || hasNondeterministicDependency(nominalConDepTrackPoint, calcAlgContext))) {
 							CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData tmpNeighbourExpData;
 							expanded |= expandIndividualNeighbourNodeFromBackendCache(indiNode, assocData, locNominalIndi->getNominalIndividual()->getIndividualID(), tmpNeighbourExpData, forceExpansion, forceProcessing, nullptr, baseDepTrackPoint, calcAlgContext);
 						}
