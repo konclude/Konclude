@@ -4544,6 +4544,10 @@ namespace Konclude {
 							} else {
 								updateCalculatedNonRoleInstance(indiItemPair, instancesItem, reqConfPreCompItem);
 							}
+						} else if (isIndividualPairInstance) {
+							// the items were merged with same individuals while the test was running, the merged items do not take over the
+							// role instance data of the items, hence, the entailed instance is added for the items the individuals are merged into
+							addKPSetDirectSuperInstances(reqConfPreCompItem, instancesItem, false, getMergingResolvedIndividualItem(indiItem1), getMergingResolvedIndividualItem(indiItem2), true);
 						}
 
 						if (!instancesItem->hasTestingPossibleInstances() && !instancesItem->hasPossibleInstances()) {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-role-test-result-after-same-merge. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"><OntologyIRI IRI="file:rr-role-test-result-after-same-merge.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106342#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a2"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106342#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a3"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106342#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#x1"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106342#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-role-test-result-after-same-merge"/>
+</RequestMessage>
