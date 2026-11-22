@@ -321,7 +321,9 @@ namespace Konclude {
 
 
 
-					if (!workTestCreated && totallyPreCompItem->isOccurrenceStatisticsStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning()) {
+					// the step requires the individual precomputation step: the individual step can be running without a running computation (e.g., while
+					// the incompletely handled individuals are retrieved from the cache), the requirements are then not yet satisfied and must not fail the step
+					if (!workTestCreated && totallyPreCompItem->isOccurrenceStatisticsStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning() && (!totallyPreCompItem->isIndividualStepRequired() || totallyPreCompItem->isIndividualStepFinished())) {
 						if (!totallyPreCompItem->isOccurrenceStatisticsStepFinished()) {
 							if (totallyPreCompItem->areOccurrenceStatisticsStepProcessingRequirementSatisfied()) {
 
@@ -418,7 +420,9 @@ namespace Konclude {
 
 
 
-					if (!workTestCreated && totallyPreCompItem->isCycleStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning()) {
+					// the step requires the individual precomputation step: the individual step can be running without a running computation (e.g., while
+					// the incompletely handled individuals are retrieved from the cache), the requirements are then not yet satisfied and must not fail the step
+					if (!workTestCreated && totallyPreCompItem->isCycleStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning() && (!totallyPreCompItem->isIndividualStepRequired() || totallyPreCompItem->isIndividualStepFinished())) {
 						if (!totallyPreCompItem->isCycleStepFinished()) {
 							if (totallyPreCompItem->areCycleStepProcessingRequirementSatisfied()) {
 								if (!totallyPreCompItem->hasConceptCyclePrecomputationChecked()) {

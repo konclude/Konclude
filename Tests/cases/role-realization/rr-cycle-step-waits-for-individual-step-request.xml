@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-cycle-step-waits-for-individual-step. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-0"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-1"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-2"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-3"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-4"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-5"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-6"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-7"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-8"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"><OntologyIRI IRI="file:rr-cycle-step-waits-for-individual-step.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetSameIndividuals>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106201#u"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106201#x1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-cycle-step-waits-for-individual-step-9"/>
+</RequestMessage>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  One calculation worker: the precomputation steps and the tasks run in a
+  fixed order, which makes ordering defects between the precomputation steps
+  reproducible.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.ProcessorCount'>
+		<Literal>1</Literal>
+	</Set>
+</RequestMessage>
