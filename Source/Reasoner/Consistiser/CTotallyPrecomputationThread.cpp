@@ -2616,7 +2616,9 @@ namespace Konclude {
 						if (precomputationProcessingCoordinationHash) {
 							precomputationProcessingCoordinationHash->decHashComputationCount();
 							precomputationProcessingCoordinationHash->incHashProcessedCount();
-							CBackendIndividualRetrievalComputationUpdateCoordinationHashData* data = (*precomputationProcessingCoordinationHash)[indiRef.getIndividualID()];
+							// the individual can stem from an older coordination hash and be missing in the current one, an inserting lookup would add a
+							// null entry that the release of the hash dereferences (and modify a hash the cache may iterate concurrently)
+							CBackendIndividualRetrievalComputationUpdateCoordinationHashData* data = precomputationProcessingCoordinationHash->value(indiRef.getIndividualID(), nullptr);
 							if (data) {
 								data->setProcessed(true);
 							}
