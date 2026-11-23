@@ -21152,12 +21152,9 @@ namespace Konclude {
 
 
 				CIndividualProcessNode* CCalculationTableauCompletionTaskHandleAlgorithm::getMergedIndividualNodes(CIndividualProcessNode*& preferedMergeIntoIndividualNode, CIndividualProcessNode*& individual2, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext) {
-					// both can be the same node, e.g., the node of an individual that is already merged into the other node (the node's own individual
-					// is not in its merging hash) or a nominal node with its own nominal concept: merging a node into itself would mark it as merged
-					// and prune it, i.e., none of its pending concepts would be processed anymore
-					if (preferedMergeIntoIndividualNode->getIndividualNodeID() == individual2->getIndividualNodeID()) {
-						return preferedMergeIntoIndividualNode;
-					}
+					// merging a node into itself would mark it as merged and prune it, i.e., none of its pending concepts would be processed anymore,
+					// the callers have to ensure that the nodes are different
+					KONCLUDE_ASSERT_X(preferedMergeIntoIndividualNode->getIndividualNodeID() != individual2->getIndividualNodeID(), "getMergedIndividualNodes", "merging a node into itself");
 
 
 					CIndividualProcessNode* mergedIndividual = nullptr;
@@ -24346,6 +24343,12 @@ namespace Konclude {
 										if (!mergedHash || !mergedHash->contains(sameIndiId)) {
 
 											CIndividualProcessNode* locMergingSameIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(sameIndiId, calcAlgContext);
+											// the same individual can already be represented by the node it is merged into: the node's own individual is not in the node's
+											// merging hash, and the initialization of the same individual's node can merge it into that node
+											locMergingIntoIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(mergingIntoId, calcAlgContext);
+											if (locMergingSameIndiNode->getIndividualNodeID() == locMergingIntoIndiNode->getIndividualNodeID()) {
+												return true;
+											}
 
 											mergedHash = locMergingIntoIndiNode->getIndividualMergingHash(false);
 											if (!mergedHash || !mergedHash->contains(sameIndiId)) {
@@ -25421,6 +25424,12 @@ namespace Konclude {
 									if (!mergedHash || !mergedHash->contains(sameIndiId)) {
 
 										CIndividualProcessNode* locMergingSameIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(sameIndiId, calcAlgContext);
+										// the same individual can already be represented by the node it is merged into: the node's own individual is not in the node's
+										// merging hash, and the initialization of the same individual's node can merge it into that node
+										locMergingIntoIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(mergingIntoId, calcAlgContext);
+										if (locMergingSameIndiNode->getIndividualNodeID() == locMergingIntoIndiNode->getIndividualNodeID()) {
+											return true;
+										}
 
 										mergedHash = locMergingIntoIndiNode->getIndividualMergingHash(false);
 										if (!mergedHash || !mergedHash->contains(sameIndiId)) {
