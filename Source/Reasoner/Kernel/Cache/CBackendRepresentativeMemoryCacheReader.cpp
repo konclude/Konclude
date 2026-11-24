@@ -913,8 +913,7 @@ namespace Konclude {
 							if (labelLinker) {
 
 								const CCacheValue& cacheValue = labelLinker->getCacheValue();
-								CConcept* concept = (CConcept*)cacheValue.getIdentification();
-								bool deterministicFlag = cacheValue.getCacheValueIdentifier() == CCacheValue::CACHEVALTAGANDNEGATEDCONCEPT || cacheValue.getCacheValueIdentifier() == CCacheValue::CACHEVALTAGANDCONCEPT;
+								deterministicFlag = cacheValue.getCacheValueIdentifier() == CCacheValue::CACHEVALTAGANDNEGATEDCONCEPT || cacheValue.getCacheValueIdentifier() == CCacheValue::CACHEVALTAGANDCONCEPT;
 
 								return true;
 							}
