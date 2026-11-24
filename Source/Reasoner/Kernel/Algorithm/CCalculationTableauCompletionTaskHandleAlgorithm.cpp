@@ -26984,8 +26984,10 @@ namespace Konclude {
 							CConceptDescriptor* conDesLinker = conSet->getAddingSortedConceptDescriptionLinker();
 							CConceptDescriptor* conDesIt = conDesLinker;
 
+							// only the concept that was just added from the cached label can be skipped, any other concept at the front of the label
+							// (e.g., one the node already had, if the added concept was not new) has to be compared with the cached label
 							if (addedConcept && conDesIt != lastTestedConDes) {
-								if (conDesIt->getConcept() == addedConcept || conDesIt->isNegated() == addedConceptNegation) {
+								if (conDesIt->getConcept() == addedConcept && conDesIt->isNegated() == addedConceptNegation) {
 									conDesIt = conDesIt->getNext();
 								}
 							}
