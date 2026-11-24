@@ -59,4 +59,12 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:owllink-pigeonhole-repeated-requests"/><Literal>true</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:owllink-pigeonhole-repeated-requests"/><Literal>false</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:owllink-pigeonhole-repeated-requests"/><Literal>true</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><Literal>IsClassSatisfiable for two cyclic existential definitions without concept saturation (no-saturation.xml): C subclass of some r.C is satisfiable (an r-loop), E subclass of some r.E and all r.not E is unsatisfiable. The precomputation marked the concepts to saturate by traversing the operands of concepts without saturation item and did not remember the traversed ones, so the cyclic definitions were traversed endlessly and the request never finished.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><Literal>no-saturation-cyclic-existential-request.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><Literal>true</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:owllink-no-saturation-cyclic-existential"/><NamedIndividual IRI="../../configs/no-saturation.xml"/></ObjectPropertyAssertion>
+
 </Ontology>

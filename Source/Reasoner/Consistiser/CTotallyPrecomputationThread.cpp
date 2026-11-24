@@ -1648,6 +1648,9 @@ namespace Konclude {
 				cint64 markedConcepts = 0;
 				QList<CSaturationConceptDataItem*> itemList;
 				QList<TConceptNegPair> conNegPairList;
+				// concepts without saturation item (e.g., all of them without concept saturation) are traversed by their operands, the
+				// traversed ones are remembered, otherwise a cyclic definition (e.g., C subclass of some r.C) is traversed endlessly
+				QSet<TConceptNegPair> traversedConNegPairSet;
 
 				if (startMarkingItem && !startMarkingItem->isItemProcessingMarked()) {
 					++markedConcepts;
@@ -1691,6 +1694,10 @@ namespace Konclude {
 
 					while (!conNegPairList.isEmpty()) {
 						TConceptNegPair nextConNegPair(conNegPairList.takeFirst());
+						if (traversedConNegPairSet.contains(nextConNegPair)) {
+							continue;
+						}
+						traversedConNegPairSet.insert(nextConNegPair);
 						CConcept* nextConcept = nextConNegPair.first;
 						bool nextNegation = nextConNegPair.second;
 						cint64 nOpCode = nextConcept->getOperatorCode();
