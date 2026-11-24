@@ -26990,6 +26990,7 @@ namespace Konclude {
 								}
 							}
 							CConcept* nominalConcept = indi->getNominalIndividual()->getIndividualNominalConcept();
+							CConceptDescriptor* lastPassedConDes = nullptr;
 							while (conDesIt != lastTestedConDes && backendSynched && conDesIt) {
 								if (conDesIt->getConcept() != nominalConcept || conDesIt->isNegated()) {
 									bool nondeterministic = hasNondeterministicDependency(conDesIt->getDependencyTrackPoint(), calcAlgContext);
@@ -26998,9 +26999,15 @@ namespace Konclude {
 									}
 								}
 								if (backendSynched) {
-									backendSyncData->setLastSynchedConceptDescriptor(conDesIt);
+									lastPassedConDes = conDesIt;
 								}
 								conDesIt = conDesIt->getNext();
+							}
+							// the last synched descriptor states that it and all older concepts are in the cached label (the neighbour expansion only
+							// tests the newer ones), it can only be moved if all concepts tested here are in the cached label, otherwise an older concept
+							// that is not in the cached label would be taken as synchronised
+							if (backendSynched && lastPassedConDes) {
+								backendSyncData->setLastSynchedConceptDescriptor(lastPassedConDes);
 							}
 							backendSyncData->setLastSynchronizationTestedConceptDescriptor(conDesLinker);
 						} else {
