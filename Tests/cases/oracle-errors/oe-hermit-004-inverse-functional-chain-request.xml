@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Oracle error oe-hermit-004-inverse-functional-chain: the same individuals of every member of the equality class. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"/>
+  <LoadOntologies kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"><OntologyIRI IRI="file:oe-hermit-004-inverse-functional-chain.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a0"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a1"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#x2"/></GetSameIndividuals>
+  <ReleaseKB kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"/>
+</RequestMessage>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for oe-hermit-004-inverse-functional-chain-request.xml (Konclude, confirmed by Openllet and Pellet); set order and namespace prefixes are ignored by the comparator. --><KB kb="http://konclude.test/oracle-errors/oe-hermit-004-inverse-functional-chain"/>
+ <OK/>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a0"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a1"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#x2"/>
+ </IndividualSynonyms>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a0"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a1"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#x2"/>
+ </IndividualSynonyms>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a0"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#a1"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106498#x2"/>
+ </IndividualSynonyms>
+ <OK/>
+</ResponseMessage>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-seed-106221.owl.xml: Konclude, confirmed by FaCT++. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x4"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x5"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106221#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106221#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x4"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106221#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x4"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106221#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106221#x5"/></ClassAssertion>
+</Ontology>
