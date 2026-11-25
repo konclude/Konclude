@@ -258,9 +258,11 @@ namespace Konclude {
 					QSet<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionSet;
 					QList<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionList;
 
-					for (CBOXSET<CRole*>::const_iterator roleIt = activeRoleSet->constBegin(), roleItEnd = activeRoleSet->constEnd(); roleIt != roleItEnd; ++roleIt) {
-						CRole* role(*roleIt);
-						if (!role->isDataRole() && role->isComplexRole()) {
+					// all roles of the role vector, not only the active named ones: a chain with an inverse super property
+					// (e.g. r o s [= inverse(t)) is attached to the role of the inverse property expression
+					for (cint64 roleIdx = 0; roleIdx < roleVector->getItemCount(); ++roleIdx) {
+						CRole* role = roleVector->getData(roleIdx);
+						if (role && !role->isDataRole() && role->isComplexRole()) {
 							for (CXLinker<CRoleChain*>* chainLinkerIt = role->getRoleChainSuperSharingLinker(); chainLinkerIt; chainLinkerIt = chainLinkerIt->getNext()) {
 								CRoleChain* roleChain = chainLinkerIt->getData();
 								CRole* firstRole = roleChain->getRoleChainLinker()->getData();
