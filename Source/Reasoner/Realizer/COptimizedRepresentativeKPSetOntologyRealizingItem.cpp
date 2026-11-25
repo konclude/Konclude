@@ -258,11 +258,19 @@ namespace Konclude {
 					QSet<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionSet;
 					QList<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionList;
 
-					// all roles of the role vector, not only the active named ones: a chain with an inverse super property
-					// (e.g. r o s [= inverse(t)) is attached to the role of the inverse property expression
-					for (cint64 roleIdx = 0; roleIdx < roleVector->getItemCount(); ++roleIdx) {
-						CRole* role = roleVector->getData(roleIdx);
-						if (role && !role->isDataRole() && role->isComplexRole()) {
+					// the active roles and their inverse roles: a chain with an inverse super property (e.g. r o s [= inverse(t))
+					// is attached to the inverse role of t, which is no entity and therefore not in the active role set
+					QList<CRole*> starterCollectionRoleList;
+					for (CBOXSET<CRole*>::const_iterator roleIt = activeRoleSet->constBegin(), roleItEnd = activeRoleSet->constEnd(); roleIt != roleItEnd; ++roleIt) {
+						CRole* activeRole(*roleIt);
+						starterCollectionRoleList.append(activeRole);
+						CRole* inverseActiveRole = activeRole->getInverseRole();
+						if (inverseActiveRole && inverseActiveRole != activeRole && !activeRoleSet->contains(inverseActiveRole)) {
+							starterCollectionRoleList.append(inverseActiveRole);
+						}
+					}
+					for (CRole* role : starterCollectionRoleList) {
+						if (!role->isDataRole() && role->isComplexRole()) {
 							for (CXLinker<CRoleChain*>* chainLinkerIt = role->getRoleChainSuperSharingLinker(); chainLinkerIt; chainLinkerIt = chainLinkerIt->getNext()) {
 								CRoleChain* roleChain = chainLinkerIt->getData();
 								CRole* firstRole = roleChain->getRoleChainLinker()->getData();
