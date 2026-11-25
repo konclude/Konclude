@@ -374,8 +374,8 @@ namespace Konclude {
 
 									QList<CRole*> nextSubRolesCandidateList(complexRoleStarterCandExpansionHash.values(role));
 									for (CRole* nextSubRole : nextSubRolesCandidateList) {
-										if (!subRolesCandidateSet.contains(role)) {
-											subRolesCandidateSet.insert(role);
+										if (!subRolesCandidateSet.contains(nextSubRole)) {
+											subRolesCandidateSet.insert(nextSubRole);
 											subRolesCandidateList.append(nextSubRole);
 										}
 									}
@@ -411,8 +411,8 @@ namespace Konclude {
 
 									QList<CRole*> nextSubRolesCandidateList(complexRoleStarterCandExpansionHash.values(role));
 									for (CRole* nextSubRole : nextSubRolesCandidateList) {
-										if (!subRolesCandidateSet.contains(role)) {
-											subRolesCandidateSet.insert(role);
+										if (!subRolesCandidateSet.contains(nextSubRole)) {
+											subRolesCandidateSet.insert(nextSubRole);
 											subRolesCandidateList.append(nextSubRole);
 										}
 									}
