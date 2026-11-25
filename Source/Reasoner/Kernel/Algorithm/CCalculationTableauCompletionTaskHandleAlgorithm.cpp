@@ -21535,6 +21535,8 @@ namespace Konclude {
 						CIndividual* nominalIndividual = individual->getNominalIndividual();
 						if (!mergeIntoIndividualNode->isNominalIndividualNode()) {
 							mergeIntoIndividualNode->setIndividualType(CIndividualProcessNode::NOMINALINDIVIDUALTYPE);
+							// a nominal is no blocker, the nodes blocked by this node have to be tested again
+							reactivateBlockedIndividuals(mergeIntoIndividualNode, calcAlgContext);
 						}
 						// a node can already be of the nominal type without representing an individual (e.g., a new empty node created for merging a
 						// nominal), it then represents the merged nominal individual since its merging hash and backend data are taken over below
