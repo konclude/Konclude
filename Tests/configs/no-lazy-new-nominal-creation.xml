@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The NN-rule creates all new nominals for an at-most restriction of a nominal
+  at once instead of lazily when a merge needs them. Used by tests that cover
+  the merges into these new nominals.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.LazyNewMergingNominalCreation'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>
