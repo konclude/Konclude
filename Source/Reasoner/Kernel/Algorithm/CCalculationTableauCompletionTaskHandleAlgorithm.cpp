@@ -22804,6 +22804,10 @@ namespace Konclude {
 											localicedIndi->setNominalIndividualRepresentativeBackendDataLoaded(true);
 											initializeIndividualNodeWithBackendCache(localicedIndi, calcAlgContext);
 											expansionBlocked = tryEstablishExpansionBlockingWithBackendCacheSynchronisation(localicedIndi,calcAlgContext);
+										} else {
+											// the concept assertions are otherwise taken from the cached concept set label, without it (e.g., the cache loading is
+											// deactivated) they have to be added from the individual, as its role and data assertions
+											localicedIndi->setAssertionConceptLinker(individual->getAssertionConceptLinker());
 										}
 
 										if (!expansionBlocked) {
