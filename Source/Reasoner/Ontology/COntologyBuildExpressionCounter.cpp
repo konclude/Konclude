@@ -274,7 +274,11 @@ namespace Konclude {
 							if (hasBuildExpressions(CBuildExpression::BETFUNCTIONALPROPERTYOF)) {
 								mConsistencyProblematicExpressions = true;
 							}
-							if (hasBuildExpressions(CBuildExpression::BETFUNCTIONALPROPERTYOF)) {
+							if (hasBuildExpressions(CBuildExpression::BETINVERSEFUNCTIONALPROPERTY)) {
+								mConsistencyProblematicExpressions = true;
+							}
+							// a nominal bounds the number of elements, e.g. at least 2 r.{b}
+							if (hasBuildExpressions(CBuildExpression::BETOBJECTONEOF)) {
 								mConsistencyProblematicExpressions = true;
 							}
 						}
@@ -288,11 +292,11 @@ namespace Konclude {
 					if (getRefferedBottomClassCount() > 0) {
 						mConsistencyProblematicExpressions = true;
 					}
-					if (getRefferedBottomClassCount() > 0) {
-						mRefferedBottomObjectPropertyCount = true;
+					if (getRefferedBottomObjectPropertyCount() > 0) {
+						mConsistencyProblematicExpressions = true;
 					}
-					if (getRefferedBottomClassCount() > 0) {
-						mRefferedBottomDataPropertyCount = true;
+					if (getRefferedBottomDataPropertyCount() > 0) {
+						mConsistencyProblematicExpressions = true;
 					}
 
 

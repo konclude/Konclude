@@ -243,7 +243,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomobjectproperty-001"/><Literal>ontologies/new-feature-bottomobjectproperty-001.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomobjectproperty-001"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomobjectproperty-001"/><Literal>New-Feature-BottomObjectProperty-001</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomobjectproperty-001"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-dataqcr-001"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-dataqcr-001"/><Literal>Demonstrates a qualified minimum cardinality data property restriction based on example in the Structural Specification and Functional-Style Syntax document.</Literal></DataPropertyAssertion>
