@@ -258,15 +258,25 @@ namespace Konclude {
 					QSet<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionSet;
 					QList<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionList;
 
-					// the active roles and their inverse roles: a chain with an inverse super property (e.g. r o s [= inverse(t))
-					// is attached to the inverse role of t, which is no entity and therefore not in the active role set
+					// the active roles, their inverse roles and their (inverse) equivalent roles: a chain with an inverse super property
+					// (e.g. r o s [= inverse(t)) is attached to the role of the expression inverse(t), which is no entity and therefore
+					// not in the active role set; it is the inverse role of t, or, if t is symmetric (its inverse role is t itself), an
+					// inverse-equivalent role of t
 					QList<CRole*> starterCollectionRoleList;
+					QSet<CRole*> starterCollectionRoleSet;
 					for (CBOXSET<CRole*>::const_iterator roleIt = activeRoleSet->constBegin(), roleItEnd = activeRoleSet->constEnd(); roleIt != roleItEnd; ++roleIt) {
 						CRole* activeRole(*roleIt);
-						starterCollectionRoleList.append(activeRole);
-						CRole* inverseActiveRole = activeRole->getInverseRole();
-						if (inverseActiveRole && inverseActiveRole != activeRole && !activeRoleSet->contains(inverseActiveRole)) {
-							starterCollectionRoleList.append(inverseActiveRole);
+						QList<CRole*> relatedRoleList;
+						relatedRoleList.append(activeRole);
+						relatedRoleList.append(activeRole->getInverseRole());
+						for (CSortedNegLinker<CRole*>* invEqRoleIt = activeRole->getInverseEquivalentRoleList(); invEqRoleIt; invEqRoleIt = invEqRoleIt->getNext()) {
+							relatedRoleList.append(invEqRoleIt->getData());
+						}
+						for (CRole* relatedRole : relatedRoleList) {
+							if (relatedRole && !starterCollectionRoleSet.contains(relatedRole)) {
+								starterCollectionRoleSet.insert(relatedRole);
+								starterCollectionRoleList.append(relatedRole);
+							}
 						}
 					}
 					for (CRole* role : starterCollectionRoleList) {
