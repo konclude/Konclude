@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/rolechain/nested-starter">
+  <Prefix name="" IRI="http://konclude.test/rolechain/nested-starter#"/>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r2"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x0"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x3"/></Declaration>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":s"/><ObjectProperty abbreviatedIRI=":s"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r1"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r1"/><ObjectProperty abbreviatedIRI=":r2"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r2"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r2"/><ObjectProperty abbreviatedIRI=":r3"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r3"/></SubObjectPropertyOf>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":a"/><NamedIndividual abbreviatedIRI=":x0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":x0"/><NamedIndividual abbreviatedIRI=":x1"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":r2"/><NamedIndividual abbreviatedIRI=":x1"/><NamedIndividual abbreviatedIRI=":x2"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":r3"/><NamedIndividual abbreviatedIRI=":x2"/><NamedIndividual abbreviatedIRI=":x3"/></ObjectPropertyAssertion>
+</Ontology>

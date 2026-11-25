@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-transitive-sub-of-inverse. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-transitive-sub-of-inverse"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-transitive-sub-of-inverse"><OntologyIRI IRI="file:rc-transitive-sub-of-inverse.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-transitive-sub-of-inverse"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/200348#r4"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/200348#x7"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-transitive-sub-of-inverse"/>
+</RequestMessage>

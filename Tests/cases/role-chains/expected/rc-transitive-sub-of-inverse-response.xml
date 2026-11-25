@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for rc-transitive-sub-of-inverse-request.xml (Openllet 2.6.5, confirmed by HermiT 1.4.5); set order and namespace prefixes are ignored by the comparator. --><KB kb="http://konclude.test/role-chains/rc-transitive-sub-of-inverse"/>
+ <OK/>
+ <SetOfIndividualSynsets>
+  <IndividualSynset>
+   <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/200348#x8"/>
+  </IndividualSynset>
+  <IndividualSynset>
+   <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/200348#x9"/>
+  </IndividualSynset>
+ </SetOfIndividualSynsets>
+ <OK/>
+</ResponseMessage>

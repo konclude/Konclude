@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/trivial">
+  <Prefix name="" IRI="http://konclude.test/trivial#"/>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="http://www.w3.org/2002/07/owl#bottomObjectProperty"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></ObjectSomeValuesFrom><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+</Ontology>

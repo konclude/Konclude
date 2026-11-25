@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-anonymous-nominal-transitive. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-anonymous-nominal-transitive"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-anonymous-nominal-transitive"><OntologyIRI IRI="file:rc-anonymous-nominal-transitive.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-anonymous-nominal-transitive"><owl:ObjectProperty IRI="http://konclude.test/rolechain/anon-nominal#r"/><owl:NamedIndividual IRI="http://konclude.test/rolechain/anon-nominal#a"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-anonymous-nominal-transitive"/>
+</RequestMessage>

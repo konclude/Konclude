@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-plain-super-chain-control. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-plain-super-chain-control"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-plain-super-chain-control"><OntologyIRI IRI="file:rc-plain-super-chain-control.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-plain-super-chain-control"><owl:ObjectProperty IRI="http://konclude.test/rolechain/inv-super#t"/><owl:NamedIndividual IRI="http://konclude.test/rolechain/inv-super#a"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-plain-super-chain-control"/>
+</RequestMessage>

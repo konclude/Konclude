@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for rc-inverse-super-chain-request.xml (Openllet 2.6.5, confirmed by HermiT 1.4.5); set order and namespace prefixes are ignored by the comparator. --><KB kb="http://konclude.test/role-chains/rc-inverse-super-chain"/>
+ <OK/>
+ <SetOfIndividualSynsets>
+  <IndividualSynset>
+   <owl:NamedIndividual IRI="http://konclude.test/rolechain/inv-super#a"/>
+  </IndividualSynset>
+ </SetOfIndividualSynsets>
+ <SetOfIndividualSynsets>
+  <IndividualSynset>
+   <owl:NamedIndividual IRI="http://konclude.test/rolechain/inv-super#c"/>
+  </IndividualSynset>
+ </SetOfIndividualSynsets>
+ <OK/>
+</ResponseMessage>
