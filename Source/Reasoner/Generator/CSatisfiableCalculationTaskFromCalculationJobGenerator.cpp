@@ -276,7 +276,7 @@ namespace Konclude {
 							if (!confCompletionGraphCaching) {
 
 								if (clearIndiProcessingQueue) {
-									for (CSatisfiableCalculationConstruct* satCalcConstructIt = satCalcJob->getSatisfiableCalculationConstructs(); satCalcConstructIt && !clearIndiProcessingQueue; satCalcConstructIt = satCalcConstructIt->getNextConstruct()) {
+									for (CSatisfiableCalculationConstruct* satCalcConstructIt = satCalcJob->getSatisfiableCalculationConstructs(); satCalcConstructIt && clearIndiProcessingQueue; satCalcConstructIt = satCalcConstructIt->getNextConstruct()) {
 										CIndividual* individual = satCalcConstructIt->getIndividual();
 										if (individual) {
 											clearIndiProcessingQueue = false;
