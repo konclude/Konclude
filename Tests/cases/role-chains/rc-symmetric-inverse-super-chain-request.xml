@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-symmetric-inverse-super-chain. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-symmetric-inverse-super-chain"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-symmetric-inverse-super-chain"><OntologyIRI IRI="file:rc-symmetric-inverse-super-chain.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-symmetric-inverse-super-chain"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/201720#r3"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/201720#x3"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-symmetric-inverse-super-chain"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/201720#r3"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/201720#x5"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-symmetric-inverse-super-chain"/>
+</RequestMessage>
