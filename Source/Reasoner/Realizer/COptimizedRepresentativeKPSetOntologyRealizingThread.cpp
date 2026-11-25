@@ -1416,7 +1416,7 @@ namespace Konclude {
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 						}
 					}
@@ -2867,7 +2867,11 @@ namespace Konclude {
 
 
 				bool directCollectable = true;
-				if (roleInstancesItem->hasOnlyTransitiveComplexRoleCandidates() && roleInstancesItem->hasOnlyDeterministicComplexRoleStarterCandidatesUsage()) {
+				// the transitive links between individuals do not show paths through anonymous elements; such a path can only end
+				// at a named individual through a nominal, e.g. a : some r.(some r.{b}) with r transitive
+				CConcreteOntology* realizationOntology = reqConfPreCompItem->getOntology();
+				bool existentialNominalPathsPossible = realizationOntology->getStructureSummary()->hasNominalOccurrence() && (!roleInstancesItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(false)->isEmpty() || !roleInstancesItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(true)->isEmpty());
+				if (!existentialNominalPathsPossible && roleInstancesItem->hasOnlyTransitiveComplexRoleCandidates() && roleInstancesItem->hasOnlyDeterministicComplexRoleStarterCandidatesUsage()) {
 					for (TRoleItemInversionPair subRoleItemInversePair : *roleInstancesItem->getOnlyTransitiveComplexSubRoleItems()) {
 						COptimizedKPSetRoleInstancesItem* subRoleInstancesItem = subRoleItemInversePair.first;
 						bool subRoleItemInversed = subRoleItemInversePair.second ^ inversed;
