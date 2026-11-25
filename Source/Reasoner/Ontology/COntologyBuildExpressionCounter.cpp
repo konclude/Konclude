@@ -271,7 +271,9 @@ namespace Konclude {
 							mConsistencyProblematicExpressions = true;
 						}
 						if (getMaximumMinObjectCardinality() > 1) {
-							if (hasBuildExpressions(CBuildExpression::BETFUNCTIONALPROPERTYOF)) {
+							// functional object properties are counted as BETFUNCTIONALOBJECTPROPERTY, functional data properties as
+							// BETFUNCTIONALPROPERTYOF
+							if (hasBuildExpressions(CBuildExpression::BETFUNCTIONALOBJECTPROPERTY) || hasBuildExpressions(CBuildExpression::BETFUNCTIONALPROPERTYOF)) {
 								mConsistencyProblematicExpressions = true;
 							}
 							if (hasBuildExpressions(CBuildExpression::BETINVERSEFUNCTIONALPROPERTY)) {
