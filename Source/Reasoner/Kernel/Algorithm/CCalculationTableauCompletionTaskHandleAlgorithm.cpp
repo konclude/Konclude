@@ -19950,8 +19950,10 @@ namespace Konclude {
 					cint64 ancDepth = indi->getIndividualAncestorDepth();
 					while (succIt.hasNext()) {
 						CIndividualLinkEdge* succLink = succIt.nextLink(true);
-						if (succLink->getCreatorIndividual()->getIndividualNodeID() == indi->getIndividualNodeID()) {
-							CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);
+						CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);
+						// the iterator returns one link per neighbour, which is not necessarily the one created by this node (e.g., a value restriction
+						// of the successor back to this nominal), hence the successor is also recognised by its ancestor
+						if (succLink->getCreatorIndividual()->getIndividualNodeID() == indi->getIndividualNodeID() || succIndi->isIndividualAncestor(indi)) {
 							cint64 succAncDepth = succIndi->getIndividualAncestorDepth();
 							if (succAncDepth > ancDepth) {
 								if (succIndi->isBlockableIndividual() && !succIndi->hasPurgedBlockedProcessingRestrictionFlags()) {
