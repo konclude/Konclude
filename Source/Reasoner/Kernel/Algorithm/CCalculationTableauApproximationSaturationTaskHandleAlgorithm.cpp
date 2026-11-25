@@ -6635,6 +6635,13 @@ namespace Konclude {
 							}
 						}
 						addCriticalConceptDescriptor(conDes,CCriticalSaturationConceptTypeQueues::CCT_ATMOST,processIndi,mCalcAlgContext);
+						// a Self loop over the restricted role is a further successor, possibly the one that has to be merged with the
+						// node itself, which the saturation cannot represent
+						CRoleBackwardSaturationPropagationHash* selfBackPropHash = processIndi->getRoleBackwardPropagationHash(false);
+						if (selfBackPropHash && selfBackPropHash->getRoleBackwardPropagationDataHash()->value(role).mSelfConnected) {
+							updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT,mCalcAlgContext);
+							setInsufficientNodeOccured(mCalcAlgContext);
+						}
 						if (hasDirectCardinalityClash(processIndi,conDes,mCalcAlgContext)) {
 							// the label requires more distinct successors than the at-most restriction allows
 							updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,mCalcAlgContext);
@@ -7467,6 +7474,11 @@ namespace Konclude {
 					CRoleBackwardSaturationPropagationHash* backPropHash = nullptr;
 					CReapplyConceptSaturationLabelSet* conSet = nullptr;
 					CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList();
+					if (!conNegation && hasSuperRoleAtmostRestriction(processIndi,role)) {
+						// the loop is a further successor for an at-most restriction of the node (see applyATMOSTRule)
+						updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT,mCalcAlgContext);
+						setInsufficientNodeOccured(mCalcAlgContext);
+					}
 					while (superRoleIt) {
 						CRole* superRole = superRoleIt->getData();
 						CSortedNegLinker<CConcept*>* domainConLinker = superRole->getDomainRangeConceptList(superRoleIt->isNegated());
@@ -7506,6 +7518,25 @@ namespace Konclude {
 					}
 				}
 
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasSuperRoleAtmostRestriction(CIndividualSaturationProcessNode* processIndi, CRole* role) {
+					CReapplyConceptSaturationLabelSet* conSet = processIndi->getReapplyConceptSaturationLabelSet(false);
+					if (conSet) {
+						for (CConceptSaturationDescriptor* conDesIt = conSet->getConceptSaturationDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNextConceptDesciptor()) {
+							CConcept* concept = conDesIt->getConcept();
+							cint64 opCode = concept->getOperatorCode();
+							if (!conDesIt->isNegated() && opCode == CCATMOST || conDesIt->isNegated() && opCode == CCATLEAST) {
+								for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+									if (superRoleIt->getData() == concept->getRole()) {
+										return true;
+									}
+								}
+							}
+						}
+					}
+					return false;
+				}
 
 
 				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::setDelayedNominalProcessingOccured(CCalculationAlgorithmContextBase* calcAlgContext) {
