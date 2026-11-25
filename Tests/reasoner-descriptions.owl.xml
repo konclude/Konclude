@@ -31,7 +31,7 @@
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>0.5.0</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0, used for the legacy cross-check of the EL family tests.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0 (ORE 2015 wrapper, functional syntax), used for the legacy cross-check of the EL family tests and as an additional oracle for OWL 2 EL ontologies of the role-chain fuzz campaign (only when it logs no ignored axiom).</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>FaCT++</Literal></DataPropertyAssertion>
