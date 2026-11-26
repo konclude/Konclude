@@ -82,13 +82,15 @@ namespace Konclude {
 				CBackwardSaturationPropagationReapplyDescriptor* CRoleBackwardSaturationPropagationHash::addSelfConnectedBackwardPropagationLink(CRole* role, CBackwardSaturationPropagationLink* link) {
 					mSelfConnected = true;
 					CRoleBackwardSaturationPropagationHashData& backPropData = mRoleBackPropDataHash[role];
+					// flagged before the check below: the loop may already be registered as a plain link (e.g. an existential
+					// whose successor is the node itself), and a copy of this hash re-creates the loop only for flagged roles
+					backPropData.mSelfConnected = true;
 					if (backPropData.mLinkLinker) {
 						if (backPropData.mLinkLinker->getSourceIndividual() == link->getSourceIndividual()) {
 							return nullptr;
 						}
 					}
 					backPropData.mLinkLinker = link->append(backPropData.mLinkLinker);
-					backPropData.mSelfConnected = true;
 					return backPropData.mReapplyLinker;
 				}
 
