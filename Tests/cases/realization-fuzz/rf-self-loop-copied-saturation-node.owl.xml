@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/201231">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/201231#"/>
+  <Declaration><Class abbreviatedIRI=":C0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C3"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s0"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r2"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x0"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":R0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":R1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":R2"/></Declaration>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":s0"/><ObjectProperty abbreviatedIRI=":r1"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":s1"/><ObjectProperty abbreviatedIRI=":r2"/></SubObjectPropertyOf>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI=":r2"/><Class abbreviatedIRI=":C0"/></ObjectPropertyDomain>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1"/><Class abbreviatedIRI=":C0"/></ObjectSomeValuesFrom><Class abbreviatedIRI=":C0"/></SubClassOf>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r2"/><Class abbreviatedIRI=":C0"/></ObjectSomeValuesFrom><Class abbreviatedIRI=":C2"/></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C0"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s0"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s1"/><Class abbreviatedIRI=":C3"/></ObjectSomeValuesFrom></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r3"/><Class abbreviatedIRI=":C1"/></ObjectSomeValuesFrom></ObjectSomeValuesFrom></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C0"/><ObjectHasSelf><ObjectProperty abbreviatedIRI=":s0"/></ObjectHasSelf></SubClassOf>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s0"/><NamedIndividual abbreviatedIRI=":a0"/><NamedIndividual abbreviatedIRI=":x0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s1"/><NamedIndividual abbreviatedIRI=":x0"/><NamedIndividual abbreviatedIRI=":x1"/></ObjectPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":C0"/><NamedIndividual abbreviatedIRI=":x1"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":C2"/><NamedIndividual abbreviatedIRI=":x3"/></ClassAssertion>
+  <EquivalentClasses><Class abbreviatedIRI=":R0"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1"/><Class abbreviatedIRI=":C0"/></ObjectSomeValuesFrom></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":R1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1"/><Class abbreviatedIRI=":C2"/></ObjectSomeValuesFrom></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":T2"/><ObjectIntersectionOf><Class abbreviatedIRI=":C0"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r2"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":a0"/></ObjectOneOf></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+</Ontology>
