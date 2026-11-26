@@ -27260,6 +27260,11 @@ namespace Konclude {
 					CMemoryAllocationManager* taskMemMan = nullptr;
 					taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 					STATINC(INSERTCONCEPTREAPPLICATIONSCOUNT,calcAlgContext);
+					if (processIndi->hasBlockedIndividualsLinker()) {
+						// the blocking tests read the ALL and at-most restrictions of a blocker from its role reapply queues, which are
+						// filled only when the concepts are processed, possibly after the blocking was established
+						reactivateBlockedIndividuals(processIndi,calcAlgContext);
+					}
 					CReapplyQueue* reapplyQueue = processIndi->getRoleReapplyQueue(role,true);
 					CReapplyConceptDescriptor* reapplyConDes = CObjectAllocator<CReapplyConceptDescriptor>::allocateAndConstruct(taskMemMan);
 					reapplyConDes->initReapllyDescriptor(conceptDescriptor,dependencyTrackPoint,isStaticDes);
@@ -27281,6 +27286,11 @@ namespace Konclude {
 					CMemoryAllocationManager* taskMemMan = nullptr;
 					taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 					STATINC(INSERTCONCEPTREAPPLICATIONSCOUNT,calcAlgContext);
+					if (processIndi->hasBlockedIndividualsLinker()) {
+						// the blocking tests read the ALL and at-most restrictions of a blocker from its role reapply queues, which are
+						// filled only when the concepts are processed, possibly after the blocking was established
+						reactivateBlockedIndividuals(processIndi,calcAlgContext);
+					}
 					CReapplyQueue* reapplyQueue = processIndi->getRoleReapplyQueue(role,true);
 					CReapplyConceptDescriptor* reapplyConDes = CObjectAllocator<CReapplyConceptDescriptor>::allocateAndConstruct(taskMemMan);
 					reapplyConDes->initReapllyDescriptor(conceptDescriptor,dependencyTrackPoint,procRest);
