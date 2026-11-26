@@ -3109,6 +3109,29 @@ namespace Konclude {
 			}
 
 
+			bool COptimizedRepresentativeKPSetOntologyRealizingItem::visitSameIndividualsGroupRoleInstance(const CRealizationIndividualInstanceItemReference& indiInstItemRef, QSet<cint64>* visitedIndividualIds, CRoleRealizationInstanceVisitor* visitor) {
+				CRealizationIndividualInstanceItemReference visitIndiRef(indiInstItemRef);
+				if (isSameIndividualsMerged(indiInstItemRef)) {
+					// the same individuals of the neighbour are represented by another individual, which is visited instead; it need
+					// not be a neighbour itself, hence skipping the neighbour can lose the whole group
+					COptimizedKPSetIndividualItem* indiItem = (COptimizedKPSetIndividualItem*)indiInstItemRef.getRealizationInstanceItem();
+					if (!indiItem) {
+						// merged only in the cache, the representative is not known here
+						return true;
+					}
+					while (indiItem->isItemSameIndividualMerged() && indiItem->getItemSameIndividualMerged()) {
+						indiItem = indiItem->getItemSameIndividualMerged();
+					}
+					visitIndiRef = CRealizationIndividualInstanceItemReference(indiItem->getIndividualReference(), indiItem);
+				}
+				if (visitedIndividualIds->contains(visitIndiRef.getIndividualID())) {
+					return true;
+				}
+				visitedIndividualIds->insert(visitIndiRef.getIndividualID());
+				return visitor->visitRoleInstance(visitIndiRef, this);
+			}
+
+
 
 
 
@@ -3217,6 +3240,7 @@ namespace Konclude {
 				COptimizedKPSetRoleInstancesItem* roleInstItem = roleRedirectionItem->getRedirectedItem();
 				bool roleItemInversed = roleRedirectionItem->isInversed() ^ source;
 				bool continueVisiting = true;
+				QSet<cint64> visitedIndividualIds;
 				if (roleInstItem == mTopRoleInstancesItem) {
 					return visitAllIndividuals([&](const CRealizationIndividualInstanceItemReference& indiInstItemRef)->bool {
 						continueVisiting = visitor->visitRoleInstance(indiInstItemRef, this);
@@ -3239,11 +3263,9 @@ namespace Konclude {
 						for (COptimizedKPSetRoleInstancesHash::const_iterator it = neighbourHash->constBegin(), itEnd = neighbourHash->constEnd(); it != itEnd && continueVisiting; ++it) {
 							const COptimizedKPSetRoleInstancesHashData& neighbourData = it.value();
 							COptimizedKPSetIndividualItem* neighbourItem = neighbourData.mNeighbourIndividualItem;
-							if (!neighbourItem->isItemSameIndividualMerged()) {
-								COptimizedKPSetRoleInstancesData* roleInstData = neighbourData.mInstanceItemData;
-								if (roleInstData && roleInstData->mKnownInstance) {
-									continueVisiting = visitor->visitRoleInstance(CRealizationIndividualInstanceItemReference(neighbourItem->getIndividualReference(), neighbourItem), this);
-								}
+							COptimizedKPSetRoleInstancesData* roleInstData = neighbourData.mInstanceItemData;
+							if (roleInstData && roleInstData->mKnownInstance) {
+								continueVisiting = visitSameIndividualsGroupRoleInstance(CRealizationIndividualInstanceItemReference(neighbourItem->getIndividualReference(), neighbourItem), &visitedIndividualIds, visitor);
 							}
 						}
 					}
@@ -3260,11 +3282,8 @@ namespace Konclude {
 
 						for (auto it = singleNeighLabelDataHash->constBegin(), itEnd = singleNeighLabelDataHash->constEnd(); it != itEnd && continueVisiting; ++it) {
 							roleSetNeighbourArray->at(it.value()->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourId)->bool {
-								// check same individual merged
 								CRealizationIndividualInstanceItemReference neighbourIndiItemRef = getInstanceItemReference(neighbourId, false);
-								if (!isSameIndividualsMerged(neighbourIndiItemRef)) {
-									continueVisiting = visitor->visitRoleInstance(neighbourIndiItemRef, this);
-								}
+								continueVisiting = visitSameIndividualsGroupRoleInstance(neighbourIndiItemRef, &visitedIndividualIds, visitor);
 								return continueVisiting;
 							});
 						}
@@ -3286,9 +3305,7 @@ namespace Konclude {
 								COptimizedKPSetRoleInstancesData* instanceData = destIndiInstanceDat.mInstanceItemData;
 								if (instanceData && instanceData->mKnownInstance) {
 									CRealizationIndividualInstanceItemReference destIndiRef = getInstanceItemReference(destIndiId, false);
-									if (!isSameIndividualsMerged(destIndiRef)) {
-										continueVisiting = visitor->visitRoleInstance(destIndiRef, this);
-									}
+									continueVisiting = visitSameIndividualsGroupRoleInstance(destIndiRef, &visitedIndividualIds, visitor);
 								}
 							}
 						}

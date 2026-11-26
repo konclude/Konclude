@@ -457,6 +457,7 @@ namespace Konclude {
 					bool visitAllIndividuals(function<bool(const CRealizationIndividualInstanceItemReference& indiInstItemRef)> visitFunc, bool visitSameIndividualMerged);
 
 					bool isSameIndividualsMerged(const CRealizationIndividualInstanceItemReference& indiInstItemRef);
+					bool visitSameIndividualsGroupRoleInstance(const CRealizationIndividualInstanceItemReference& indiInstItemRef, QSet<cint64>* visitedIndividualIds, CRoleRealizationInstanceVisitor* visitor);
 
 
 					virtual bool getPreferredRolePropagationDirection(CRole* role, bool& inversedPreferred);
