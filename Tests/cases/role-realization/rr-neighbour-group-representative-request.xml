@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-neighbour-group-representative. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-0"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-0"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-0"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-0"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-1"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-1"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-1"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-1"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-2"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-2"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-2"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-2"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-3"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-3"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-3"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-3"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-4"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-4"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-4"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-4"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-5"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-5"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-5"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-5"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-5"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-6"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-6"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-6"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-6"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-6"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-7"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-7"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-7"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-7"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-7"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-8"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-8"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-8"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-8"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-8"/>
+  <CreateKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-9"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-neighbour-group-representative-9"><OntologyIRI IRI="file:rr-neighbour-group-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-neighbour-group-representative-9"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-neighbour-group-representative-9"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106150#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106150#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-neighbour-group-representative-9"/>
+</RequestMessage>
