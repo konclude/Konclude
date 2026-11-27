@@ -30,7 +30,7 @@ namespace Konclude {
 			namespace Cache {
 
 
-				CReuseCompletionGraphCacheEntry::CReuseCompletionGraphCacheEntry(CReuseCompletionGraphCacheContext* context) : mContext(context),mIncompatibleValues(context),mEntailedValues(context) {
+				CReuseCompletionGraphCacheEntry::CReuseCompletionGraphCacheEntry(CReuseCompletionGraphCacheContext* context) : mContext(context),mIncompatibleValues(context),mEntailedValues(context),mMinimalValues(context) {
 					mJobInstance = nullptr;
 					mEntryID = 0;
 				}

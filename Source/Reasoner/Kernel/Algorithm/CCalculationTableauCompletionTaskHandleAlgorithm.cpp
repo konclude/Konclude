@@ -5151,7 +5151,7 @@ namespace Konclude {
 								CReusingIndividualNodeConceptExpansionData* locReusingData = processIndi->getReusingIndividualNodeConceptExpansionData(true);
 								if (!locReusingData) {
 									CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
-									locReusingData = CObjectAllocator<CReusingIndividualNodeConceptExpansionData>::allocateAndConstruct(taskMemMan);
+									locReusingData = CObjectParameterizingAllocator< CReusingIndividualNodeConceptExpansionData, CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan, calcAlgContext->getUsedProcessContext());
 									locReusingData->initBlockingExpansionData(reusingData);
 									reusingData = locReusingData;
 									processIndi->setReusingIndividualNodeConceptExpansionData(locReusingData);
@@ -5197,7 +5197,7 @@ namespace Konclude {
 								CReusingIndividualNodeConceptExpansionData* locReusingData = processIndi->getReusingIndividualNodeConceptExpansionData(true);
 								if (!locReusingData) {
 									CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
-									locReusingData = CObjectAllocator<CReusingIndividualNodeConceptExpansionData>::allocateAndConstruct(taskMemMan);
+									locReusingData = CObjectParameterizingAllocator< CReusingIndividualNodeConceptExpansionData, CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan, calcAlgContext->getUsedProcessContext());
 									locReusingData->initBlockingExpansionData(reusingData);
 									reusingData = locReusingData;
 									processIndi->setReusingIndividualNodeConceptExpansionData(locReusingData);
@@ -5230,7 +5230,7 @@ namespace Konclude {
 								CReusingIndividualNodeConceptExpansionData* locReusingData = processIndi->getReusingIndividualNodeConceptExpansionData(true);
 								if (!locReusingData) {
 									CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
-									locReusingData = CObjectAllocator<CReusingIndividualNodeConceptExpansionData>::allocateAndConstruct(taskMemMan);
+									locReusingData = CObjectParameterizingAllocator< CReusingIndividualNodeConceptExpansionData, CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan, calcAlgContext->getUsedProcessContext());
 									locReusingData->initBlockingExpansionData(reusingData);
 									reusingData = locReusingData;
 									processIndi->setReusingIndividualNodeConceptExpansionData(locReusingData);
@@ -5266,7 +5266,7 @@ namespace Konclude {
 								CReusingIndividualNodeConceptExpansionData* locReusingData = processIndi->getReusingIndividualNodeConceptExpansionData(true);
 								if (!locReusingData) {
 									CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
-									locReusingData = CObjectAllocator<CReusingIndividualNodeConceptExpansionData>::allocateAndConstruct(taskMemMan);
+									locReusingData = CObjectParameterizingAllocator< CReusingIndividualNodeConceptExpansionData, CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan, calcAlgContext->getUsedProcessContext());
 									locReusingData->initBlockingExpansionData(reusingData);
 									reusingData = locReusingData;
 									processIndi->setReusingIndividualNodeConceptExpansionData(locReusingData);
@@ -5333,7 +5333,7 @@ namespace Konclude {
 							if (!locReusingData) {
 								CMemoryAllocationManager* taskMemMan = newCalcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 								CReusingIndividualNodeConceptExpansionData* reusingData = newLocIndiNode->getReusingIndividualNodeConceptExpansionData(false);
-								locReusingData = CObjectAllocator<CReusingIndividualNodeConceptExpansionData>::allocateAndConstruct(taskMemMan);
+								locReusingData = CObjectParameterizingAllocator< CReusingIndividualNodeConceptExpansionData, CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan, calcAlgContext->getUsedProcessContext());
 								locReusingData->initBlockingExpansionData(reusingData);
 								newLocIndiNode->setReusingIndividualNodeConceptExpansionData(locReusingData);
 							}

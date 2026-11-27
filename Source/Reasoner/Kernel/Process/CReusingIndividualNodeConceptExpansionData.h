@@ -64,7 +64,7 @@ namespace Konclude {
 					// public methods
 					public:
 						//! Constructor
-						CReusingIndividualNodeConceptExpansionData();
+						CReusingIndividualNodeConceptExpansionData(CProcessContext* context);
 
 						CReusingIndividualNodeConceptExpansionData* initReusingExpansionData(CReusingIndividualNodeConceptExpansionData* prevData);
 

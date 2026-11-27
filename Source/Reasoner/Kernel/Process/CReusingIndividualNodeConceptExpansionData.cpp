@@ -30,7 +30,11 @@ namespace Konclude {
 			namespace Process {
 
 
-				CReusingIndividualNodeConceptExpansionData::CReusingIndividualNodeConceptExpansionData() {
+				// The two sets are written by addReusingFailedSignatureAndIndividual and live in the memory pools of
+				// the task that owns this data, so they have to allocate from the context of that task; without it
+				// every inserted node is allocated with malloc and never released.
+				CReusingIndividualNodeConceptExpansionData::CReusingIndividualNodeConceptExpansionData(CProcessContext* context)
+						: mReusedIndiviudals(context),mReusedConceptSetSignatures(context) {
 				}
 
 
