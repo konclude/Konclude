@@ -206,6 +206,31 @@ jobs:
           if-no-files-found: ignore
 
 
+      # Unit tests of the self-contained parts of Konclude (Tests/unit), e.g. the memory management
+      # contract of the memory managed containers: a container created with a context must allocate
+      # every node from the memory manager of that context, also after it has been copied. A leak of
+      # that kind does not change any answer, which is why the conformance tests cannot see it.
+      - name: Build and run the unit tests
+        if: ${{ !startsWith(matrix.config.os, 'windows') }}
+        run: |
+          cd Tests/unit
+          qmake unit-tests.pro
+          make -j "$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+          ./Release/KoncludeUnitTests
+
+      - name: Build and run the unit tests Windows
+        if: startsWith(matrix.config.os, 'windows')
+        run: |
+          . .github/scripts/jom.ps1
+          Install-Jom
+          cd Tests/unit
+          qmake unit-tests.pro "CONFIG+=no_batch"
+          Invoke-Make
+          & .\Release\KoncludeUnitTests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+
+
   # Konclude.pro enables the Redland integration (KONCLUDE_REDLAND_INTEGRATION): Turtle and the
   # other RDF serialisations are parsed by raptor2 and the SPARQL queries are answered through
   # rasqal, whereas the sources of that integration are empty in the KoncludeWithoutRedland.pro
