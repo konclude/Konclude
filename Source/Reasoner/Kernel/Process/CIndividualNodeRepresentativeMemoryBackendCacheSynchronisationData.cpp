@@ -79,27 +79,32 @@ namespace Konclude {
 						mBackendConceptSetInitializationQueued = synchData->mBackendConceptSetInitializationQueued;
 						mBackendConceptSetInitializationRequired = synchData->mBackendConceptSetInitializationRequired;
 						mBackendConceptSetInitializationDelayingRegistered = synchData->mBackendConceptSetInitializationDelayingRegistered;
+						// The copied containers have to allocate from the memory manager of this synchronisation data,
+						// i.e., from the context of the task that creates the copy, because the memory of a task is
+						// released by returning its memory pools and not by destroying its containers. Without passing
+						// the context, the containers get no memory manager and every node inserted afterwards is
+						// allocated with malloc and never released.
 						if (synchData->mRoleNeighbourExpansionDataHash) {
-							getRoleNeighbourExpansionDataHash()->init(synchData->mRoleNeighbourExpansionDataHash);
+							getRoleNeighbourExpansionDataHash()->init(synchData->mRoleNeighbourExpansionDataHash, mContext);
 						}
 						if (synchData->mNeighbourExpansionDataHash) {
-							getNeighbourExpansionDataHash()->init(synchData->mNeighbourExpansionDataHash);
+							getNeighbourExpansionDataHash()->init(synchData->mNeighbourExpansionDataHash, mContext);
 						}
 						if (synchData->mNeighbourLabelExpansionDataHashArray) {
 							cint64 arraySize = mAssociationData->getRoleSetNeighbourArray()->getIndexData()->getArraySize();
 							for (cint64 i = 0; i < arraySize; ++i) {
 								CPROCESSHASH< CBackendRepresentativeMemoryLabelCacheItem*, CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationLabelNeighbourExpansionData >* hash = synchData->mNeighbourLabelExpansionDataHashArray[i];
-								getNeighbourLabelExpansionDataHash(i, true)->init(hash);
+								getNeighbourLabelExpansionDataHash(i, true)->init(hash, mContext);
 							}
 						}
 						if (synchData->mIntegratedMergedIndividualIdSet) {
-							getIntegratedMergedIndividualIdSet()->init(synchData->mIntegratedMergedIndividualIdSet);
+							getIntegratedMergedIndividualIdSet()->init(synchData->mIntegratedMergedIndividualIdSet, mContext);
 						}
 						if (synchData->mRemainingIndirectCompatibilityMergedIndividualCheckingSet) {
-							getRemainingIndirectCompatibilityMergedIndividualCheckingSet()->init(synchData->mRemainingIndirectCompatibilityMergedIndividualCheckingSet);
+							getRemainingIndirectCompatibilityMergedIndividualCheckingSet()->init(synchData->mRemainingIndirectCompatibilityMergedIndividualCheckingSet, mContext);
 						}
 						if (synchData->mRoleRepNeighbourCountHash) {
-							getRoleRepresentativeNeighbourCountHash(true)->init(synchData->mRoleRepNeighbourCountHash);
+							getRoleRepresentativeNeighbourCountHash(true)->init(synchData->mRoleRepNeighbourCountHash, mContext);
 						}
 						mMergedIndividualsAllNeighbourExpanded = synchData->mMergedIndividualsAllNeighbourExpanded;
 						mAllNeighbourExpansion = synchData->mAllNeighbourExpansion;

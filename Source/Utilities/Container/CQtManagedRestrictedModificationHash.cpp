@@ -203,9 +203,15 @@ namespace Konclude {
 				return *this;
 			}
 
+			// A container that has been created with a context must keep the memory manager of this context when
+			// it is copied or reset without an explicit context. Otherwise its nodes would be allocated with malloc
+			// instead of the memory pools of the context and would outlive the task that owns the container.
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationHash<Key, T>* CQtManagedRestrictedModificationHash<Key, T>::init(const CQtManagedRestrictedModificationHash<Key, T>& other, CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				if (d != other.d) {
 					if (d->refHash == this)
 						freeData(d);
@@ -223,6 +229,9 @@ namespace Konclude {
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationHash<Key, T>* CQtManagedRestrictedModificationHash<Key, T>::init(CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				if (d->refHash == this)
 					freeData(d);
 				mContext = context;					
@@ -234,6 +243,9 @@ namespace Konclude {
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationHash<Key, T>* CQtManagedRestrictedModificationHash<Key, T>::init(CQtManagedRestrictedModificationHash<Key, T>* other, CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				if (other) {
 					if (d != other->d) {
 						if (d->refHash ==  this)

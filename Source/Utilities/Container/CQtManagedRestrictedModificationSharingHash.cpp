@@ -44,9 +44,12 @@ namespace Konclude {
 
 			template <class Key, class T>
 			CQtManagedRestrictedModificationSharingHash<Key, T>* CQtManagedRestrictedModificationSharingHash<Key, T>::init(CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				mContext = context;
 				mMemMan = CContext::getMemoryAllocationManager(mContext);
-				mCurrentHash->init(mContext);
+				mCurrentHash->init(context);
 				mSharingHash = nullptr;
 				mSharingDuplicatedCount = 0;
 				return this;
@@ -54,6 +57,9 @@ namespace Konclude {
 
 			template <class Key, class T>
 			CQtManagedRestrictedModificationSharingHash<Key, T>* CQtManagedRestrictedModificationSharingHash<Key, T>::init(const CQtManagedRestrictedModificationSharingHash<Key, T> &other, CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				mContext = context;
 				mMemMan = CContext::getMemoryAllocationManager(mContext);
 				initSharing(other);
@@ -62,6 +68,9 @@ namespace Konclude {
 
 			template <class Key, class T>
 			CQtManagedRestrictedModificationSharingHash<Key, T>* CQtManagedRestrictedModificationSharingHash<Key, T>::init(CQtManagedRestrictedModificationSharingHash<Key, T> *other, CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				mContext = context;
 				mMemMan = CContext::getMemoryAllocationManager(mContext);
 				if (other) {
