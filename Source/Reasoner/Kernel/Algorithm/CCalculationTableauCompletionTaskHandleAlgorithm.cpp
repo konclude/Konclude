@@ -17165,7 +17165,7 @@ namespace Konclude {
 
 
 								// set new task priority
-								double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskBranching(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),processIndi,conDes,branchingOperandConcept,branchNumber,disjBranchStats);
+								double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskBranching(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),processIndi,conDes,branchingOperandConcept,branchingOperandConcept->isNegated() ^ negate,branchNumber,disjBranchStats);
 								newSatCalcTask->setTaskPriority(newTaskPriority);
 
 								++branchNumber;

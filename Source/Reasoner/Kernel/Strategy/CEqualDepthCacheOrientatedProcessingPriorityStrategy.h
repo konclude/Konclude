@@ -64,7 +64,7 @@ namespace Konclude {
 						//! Destructor
 						virtual ~CEqualDepthCacheOrientatedProcessingPriorityStrategy();
 
-						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CIndividualProcessNode* indiProcessNode, CConceptDescriptor* branchingConcept, CSortedNegLinker<CConcept*>* branchedConcept, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats);
+						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CIndividualProcessNode* indiProcessNode, CConceptDescriptor* branchingConcept, CSortedNegLinker<CConcept*>* branchedConcept, bool branchedConceptNegated, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats);
 
 
 					// protected methods
