@@ -287,6 +287,8 @@ namespace Konclude {
 						bool hasLastProcessingIndividualNodeAndConceptDescriptor();
 						bool isReapplicationLastConceptDesciptorOnLastIndividualNodeRequired();
 						CProcessingDataBox* setReapplicationLastConceptDesciptorOnLastIndividualNodeRequired(bool requiresReapplication);
+						bool isSchedulingLastIndividualNodeForReapplicationRequired();
+						CProcessingDataBox* setSchedulingLastIndividualNodeForReapplicationRequired(bool requiresScheduling);
 
 						CIndividualProcessNodeLinker* getIndividualProcessNodeLinker();
 						CIndividualProcessNodeLinker* takeIndividualProcessNodeLinker();
@@ -756,6 +758,7 @@ namespace Konclude {
 						CIndividualProcessNode* mLastProcessingIndiNode;
 						CConceptProcessDescriptor* mLastProcessingConDes;
 						bool mLastConDesIndiReapplication;
+						bool mLastConDesIndiScheduling;
 
 
 						CXLinker<CIndividualProcessNode*>* mSortedNominalNonDetProcessingNodeLinker;

@@ -1058,7 +1058,9 @@ namespace Konclude {
 								CConceptProcessDescriptor* lastProcessingConDes = nullptr;
 								if (processingDataBox->getLastProcessingIndividualNodeAndConceptDescriptor(lastProcessingIndiNode,lastProcessingConDes)) {
 									addCopiedConceptToProcessingQueue(lastProcessingConDes,lastProcessingIndiNode,calcAlgContext);
-									addIndividualToProcessingQueue(lastProcessingIndiNode,calcAlgContext);
+									if (processingDataBox->isSchedulingLastIndividualNodeForReapplicationRequired()) {
+										addIndividualToProcessingQueue(lastProcessingIndiNode,calcAlgContext);
+									}
 								}
 								processingDataBox->setReapplicationLastConceptDesciptorOnLastIndividualNodeRequired(false);
 							}
