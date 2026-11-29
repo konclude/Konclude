@@ -412,6 +412,7 @@ namespace Konclude {
 
 
 
+						CDisjunctionBranchingStatistics* getDisjunctionBranchingStatistics(CConceptDescriptor* disjunctionConDes);
 						bool analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext);
 
 

@@ -30,6 +30,8 @@
 
 // Other includes
 #include "Reasoner/Kernel/Task/CSatisfiableCalculationTask.h"
+#include "Reasoner/Ontology/CConceptProcessData.h"
+#include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
 
 
 // Logger includes
@@ -90,6 +92,7 @@ namespace Konclude {
 						double mDisjDelProcessPriOffset;
 
 						bool mVariableBindingsPreparationDelaying;
+						bool mLearnedDisjunctionOrdering;
 
 				};
 

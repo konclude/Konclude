@@ -262,6 +262,23 @@ namespace Konclude {
 					return getTaskType();
 				}
 
+
+				CSatisfiableCalculationTask::TASKPURPOSE CSatisfiableCalculationTask::getTaskPurpose() {
+					if (mClassMessAdapter || mClassRoleMarkedMessageAdapter) {
+						return TPCLASSIFICATION;
+					}
+					if (mRealMessAdapter || mPossAssCollAdapter || mSatisfiablePossibleInstancesMergingAdapter) {
+						return TPREALIZATION;
+					}
+					if (mAnswererSubsumptionMessageAdapter || mAnswererBindingPropagationAdapter || mAnswererInstancePropagationMessageAdapter || mAnswererMaterializationAdapter) {
+						return TPANSWERING;
+					}
+					if (mConsAdapter) {
+						return TPCONSISTENCY;
+					}
+					return TPOTHER;
+				}
+
 				CSatisfiableCalculationTask* CSatisfiableCalculationTask::setRealizationMarkedCandidatesMessageAdapter(CSatisfiableTaskRealizationMarkedCandidatesMessageAdapter* realMessObserver) {
 					mRealMessAdapter = realMessObserver;
 					return this;

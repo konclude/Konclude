@@ -169,6 +169,11 @@ namespace Konclude {
 						cint64 getCalculationTaskType();
 
 
+						//! What the task (and every branch task, which inherits the adapters) is computed for, derived from its adapters
+						enum TASKPURPOSE { TPCONSISTENCY = 0, TPCLASSIFICATION = 1, TPREALIZATION = 2, TPANSWERING = 3, TPOTHER = 4 };
+						TASKPURPOSE getTaskPurpose();
+
+
 						static const cint64 CALCULATIONTABLEAUCOMPLETIONTASK = 0;
 						static const cint64 CALCULATIONTABLEAUAPPROXIMATEDSATURATIONTASK = 1;
 

@@ -53,6 +53,8 @@ namespace Konclude {
 					mConfAnywhereBlockingCandidateHashSearchChecked = false;
 					mConfSemanticBranchingChecked = false;
 					mConfAtomicSemanticBranchingChecked = false;
+					mConfLearnedDisjunctionOrderingChecked = false;
+					mConfLearnedCachedModelPreferenceReliabilityChecked = false;
 					mConfBranchTriggeringChecked = false;
 					mConfStrictIndiNodeProcessingChecked = false;
 					mConfIDIndiPriorizationChecked = false;
@@ -337,6 +339,22 @@ namespace Konclude {
 						mConfAtomicSemanticBranchingChecked = true;
 					}
 					return mConfAtomicSemanticBranchingActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isLearnedDisjunctionOrderingActivated() {
+					if (!mConfLearnedDisjunctionOrderingChecked) {
+						mConfLearnedDisjunctionOrderingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.LearnedDisjunctionOrdering",true);
+						mConfLearnedDisjunctionOrderingChecked = true;
+					}
+					return mConfLearnedDisjunctionOrderingActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isLearnedCachedModelPreferenceReliabilityActivated() {
+					if (!mConfLearnedCachedModelPreferenceReliabilityChecked) {
+						mConfLearnedCachedModelPreferenceReliabilityActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.LearnedCachedModelPreferenceReliability",true);
+						mConfLearnedCachedModelPreferenceReliabilityChecked = true;
+					}
+					return mConfLearnedCachedModelPreferenceReliabilityActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isBranchTriggeringActivated() {

@@ -185,6 +185,7 @@ namespace Konclude {
 
 
 					mVariableBindingsPreparationDelaying = false;
+					mLearnedDisjunctionOrdering = false;
 
 
 				}
@@ -197,6 +198,7 @@ namespace Konclude {
 				void CConcreteConceptProcessingOperatorPriorityStrategy::readCalculationConfig(CSatisfiableCalculationTask* satCalcTask) {
 					mVariableBindingsPreparationDelaying = false;
 					CCalculationConfigurationExtension *config = satCalcTask->getCalculationConfiguration();
+					mLearnedDisjunctionOrdering = config && config->isLearnedDisjunctionOrderingActivated();
 
 					CSatisfiableTaskAnswererBindingPropagationAdapter* answererMessageAdapter = satCalcTask->getSatisfiableAnswererBindingPropagationAdapter();
 					if (answererMessageAdapter) {
@@ -215,7 +217,17 @@ namespace Konclude {
 				}
 
 				double CConcreteConceptProcessingOperatorPriorityStrategy::getPriorityOffsetForDisjunctionDelayedProcessing(CConceptDescriptor *conceptDescriptor, CIndividualProcessNode *individual) {
-					return mDisjDelProcessPriOffset;
+					// all disjunctions wait for the deterministic rules (13 - 11.5 = 1.5, at-most has 3); among them, the ones whose
+					// alternatives tended to clash are branched first (fail first), by at most 0.4 so that they stay below the at-most rule
+					double learnedOffset = 0.;
+					if (mLearnedDisjunctionOrdering) {
+						CConceptProcessData* conProData = (CConceptProcessData*)conceptDescriptor->getConcept()->getConceptData();
+						CDisjunctionBranchingStatistics* disjunctionStats = conProData ? (CDisjunctionBranchingStatistics*)conProData->getBranchingStatistics() : nullptr;
+						if (disjunctionStats) {
+							learnedOffset = disjunctionStats->getBranchingDifficultyPriorityOffset();
+						}
+					}
+					return mDisjDelProcessPriOffset + learnedOffset;
 				}
 
 

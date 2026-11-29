@@ -29,6 +29,8 @@
 
 // Other includes
 #include "Reasoner/Kernel/Task/CConsistenceTaskData.h"
+#include "Reasoner/Ontology/CConceptProcessData.h"
+#include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
 
 
 // Logger includes
@@ -64,7 +66,8 @@ namespace Konclude {
 						//! Destructor
 						virtual ~CEqualDepthCacheOrientatedProcessingPriorityStrategy();
 
-						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CIndividualProcessNode* indiProcessNode, CConceptDescriptor* branchingConcept, CSortedNegLinker<CConcept*>* branchedConcept, bool branchedConceptNegated, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats);
+						virtual bool isBranchedConceptContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* indiProcessNode, CConcept* branchedConcept, bool branchedConceptNegated);
+						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CConceptDescriptor* branchingConcept, bool cachedModelContainsDisjunct, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats);
 
 
 					// protected methods

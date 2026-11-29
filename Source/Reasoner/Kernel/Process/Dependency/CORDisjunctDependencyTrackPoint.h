@@ -76,6 +76,10 @@ namespace Konclude {
 							CORDisjunctDependencyTrackPoint* setDisjunctConceptLinker(CSortedNegLinker<CConcept*>* disjunctConLinker);
 							CORDisjunctDependencyTrackPoint* setDisjunctBranchingStatistics(CDisjunctBranchingStatistics* disjunctBranchStats);
 
+							//! Whether the disjunct of this branch got the cached model bonus, i.e., whether it counts as a hit or a miss of the cached model preference
+							bool isCachedModelPreferred();
+							CORDisjunctDependencyTrackPoint* setCachedModelPreferred(bool cachedModelPreferred);
+
 
 						// protected methods
 						protected:
@@ -84,6 +88,7 @@ namespace Konclude {
 						protected:
 							CSortedNegLinker<CConcept*>* mDisjunctConceptLinker;
 							CDisjunctBranchingStatistics* mDisjunctBranchStats;
+							bool mCachedModelPreferred;
 
 						// private methods
 						private:

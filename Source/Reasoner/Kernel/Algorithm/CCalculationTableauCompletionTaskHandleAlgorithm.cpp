@@ -4539,6 +4539,18 @@ namespace Konclude {
 
 
 
+				CDisjunctionBranchingStatistics* CCalculationTableauCompletionTaskHandleAlgorithm::getDisjunctionBranchingStatistics(CConceptDescriptor* disjunctionConDes) {
+					if (!disjunctionConDes) {
+						return nullptr;
+					}
+					CConceptProcessData* conProData = (CConceptProcessData*)disjunctionConDes->getConcept()->getConceptData();
+					if (!conProData) {
+						return nullptr;
+					}
+					return (CDisjunctionBranchingStatistics*)conProData->getBranchingStatistics();
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext) {
 					CBranchTreeNode* branchTreeNode = calcAlgContext->getBranchTreeNode();
 					while (mConfBranchingStatisticsAnalysing && branchTreeNode) {
@@ -4553,6 +4565,13 @@ namespace Konclude {
 									if (disjunctBranchStats) {
 										disjunctBranchStats->incExpandedCount();
 										disjunctBranchStats->incSatisfiableOccurrenceCount();
+									}
+									CDisjunctionBranchingStatistics* disjunctionBranchStats = getDisjunctionBranchingStatistics(dependencyNode->getConceptDescriptor());
+									if (disjunctionBranchStats) {
+										disjunctionBranchStats->incSatisfiableOccurrenceCount();
+										if (orDepTrackPoint->isCachedModelPreferred()) {
+											disjunctionBranchStats->incCachedModelPreferenceHitCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
+										}
 									}
 								}
 							}
@@ -7346,6 +7365,12 @@ namespace Konclude {
 								disjunctBranchStats->incExpandedCount();
 								disjunctBranchStats->incClashInvolvedCount();
 							}
+							if (orDisjunctDepTrackPoint->isCachedModelPreferred()) {
+								CDisjunctionBranchingStatistics* disjunctionBranchStats = getDisjunctionBranchingStatistics(nonDetDependencyNode->getConceptDescriptor());
+								if (disjunctionBranchStats) {
+									disjunctionBranchStats->incCachedModelPreferenceMissCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
+								}
+							}
 						}
 					}
 
@@ -7358,6 +7383,16 @@ namespace Konclude {
 
 					// test whether all branches has clash descriptors
 					bool otherOpenedTrackPoints = nonDetDependencyNode->hasOtherOpenedDependencyTrackingPoints(nonDetDepTrackPoint);
+					if (mConfBranchingStatisticsAnalysing && nonDetDependencyNode->getDependencyType() == CDependencyNode::DNTORDEPENDENCY) {
+						CDisjunctionBranchingStatistics* disjunctionBranchStats = getDisjunctionBranchingStatistics(nonDetDependencyNode->getConceptDescriptor());
+						if (disjunctionBranchStats) {
+							if (otherOpenedTrackPoints) {
+								disjunctionBranchStats->incClashPartiallyInvolvedCount();
+							} else {
+								disjunctionBranchStats->incClashFullyInvolvedCount();
+							}
+						}
+					}
 					if (!otherOpenedTrackPoints) {
 
 						++mRelevantNonDeterministicDecisionCount;
@@ -17037,6 +17072,13 @@ namespace Konclude {
 
 
 							CSatisfiableCalculationTask* newTaskList = createDependendBranchingTaskList(notPosAndNegContainedOperandCount,calcAlgContext);
+							if (mConfBranchingStatisticsAnalysing) {
+								CDisjunctionBranchingStatistics* disjunctionBranchStats = getDisjunctionBranchingStatistics(conDes);
+								if (disjunctionBranchStats) {
+									disjunctionBranchStats->incExpandedCount();
+								}
+							}
+							CTaskProcessingPriorityStrategy* taskPriorityStrategy = calcAlgContext->getUsedTaskPriorityStrategy();
 							CTaskProcessorContext* processorContext = calcAlgContext->getUsedTaskProcessorContext();
 
 							// semantic branching
@@ -17109,7 +17151,11 @@ namespace Konclude {
 
 
 								// set new task priority
-								double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskBranching(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),processIndi,conDes,branchingOperandConcept,branchingOperandConcept->isNegated() ^ negate,branchNumber,disjBranchStats);
+								bool cachedModelContainsDisjunct = taskPriorityStrategy->isBranchedConceptContainedInCachedModel(newSatCalcTask,processIndi,branchingOperandConcept->getData(),branchingOperandConcept->isNegated() ^ negate);
+								if (newDependencyTrackPoint) {
+									newDependencyTrackPoint->setCachedModelPreferred(cachedModelContainsDisjunct);
+								}
+								double newTaskPriority = taskPriorityStrategy->getPriorityForTaskBranching(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),conDes,cachedModelContainsDisjunct,branchNumber,disjBranchStats);
 								newSatCalcTask->setTaskPriority(newTaskPriority);
 
 								++branchNumber;
