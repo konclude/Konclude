@@ -35,6 +35,11 @@ namespace Konclude {
 				CTaskProcessingPriorityStrategy::~CTaskProcessingPriorityStrategy() {
 				}
 
+
+				bool CTaskProcessingPriorityStrategy::isBranchedConceptContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* indiProcessNode, CConcept* branchedConcept, bool branchedConceptNegated) {
+					return false;
+				}
+
 			}; // end namespace Strategy
 
 		}; // end namespace Kernel

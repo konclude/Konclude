@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   reasoner-descriptions.owl.xml - the independent reasoners that confirmed test
-  expectations. A test links to one of these individuals with
+  expectations or, in the oracle-errors suite, gave a different (wrong) answer. A test links to one of these individuals with
   kt:verifiedResultByReasonerOnVersion (or its divergence counterpart) instead
   of a string literal, so the name and version are stated once.
   The file is not a control ontology (it is not *.kt.owl.xml) and no reasoning
@@ -16,6 +16,7 @@
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/></Declaration>
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></Declaration>
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></Declaration>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>HermiT</Literal></DataPropertyAssertion>
@@ -30,7 +31,7 @@
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>0.5.0</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0, used for the legacy cross-check of the EL family tests.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0 (ORE 2015 wrapper, functional syntax), used for the legacy cross-check of the EL family tests and as an additional oracle for OWL 2 EL ontologies of the role-chain fuzz campaign (only when it logs no ignored axiom).</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>FaCT++</Literal></DataPropertyAssertion>
@@ -41,4 +42,9 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>Openllet</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>2.6.5</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>Openllet 2.6.5 (openllet-owlapi, OWL API 5); the reference of the realization fuzz tests together with FaCT++ 1.6.3, because HermiT 1.4.5 derives wrong types in some realizations.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>2.4.0</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet 2.4.0 (pellet-owlapi-ignazio1977, OWL API 4.5.29); the fifth opinion of the reasoner comparison for disagreements between the oracles (it shares its code base with Openllet).</Literal></DataPropertyAssertion>
 </Ontology>

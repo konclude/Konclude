@@ -258,8 +258,28 @@ namespace Konclude {
 					QSet<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionSet;
 					QList<QPair<CRole*, CRole*>> complexRoleInverseStarterCandExpansionList;
 
+					// the active roles, their inverse roles and their (inverse) equivalent roles: a chain with an inverse super property
+					// (e.g. r o s [= inverse(t)) is attached to the role of the expression inverse(t), which is no entity and therefore
+					// not in the active role set; it is the inverse role of t, or, if t is symmetric (its inverse role is t itself), an
+					// inverse-equivalent role of t
+					QList<CRole*> starterCollectionRoleList;
+					QSet<CRole*> starterCollectionRoleSet;
 					for (CBOXSET<CRole*>::const_iterator roleIt = activeRoleSet->constBegin(), roleItEnd = activeRoleSet->constEnd(); roleIt != roleItEnd; ++roleIt) {
-						CRole* role(*roleIt);
+						CRole* activeRole(*roleIt);
+						QList<CRole*> relatedRoleList;
+						relatedRoleList.append(activeRole);
+						relatedRoleList.append(activeRole->getInverseRole());
+						for (CSortedNegLinker<CRole*>* invEqRoleIt = activeRole->getInverseEquivalentRoleList(); invEqRoleIt; invEqRoleIt = invEqRoleIt->getNext()) {
+							relatedRoleList.append(invEqRoleIt->getData());
+						}
+						for (CRole* relatedRole : relatedRoleList) {
+							if (relatedRole && !starterCollectionRoleSet.contains(relatedRole)) {
+								starterCollectionRoleSet.insert(relatedRole);
+								starterCollectionRoleList.append(relatedRole);
+							}
+						}
+					}
+					for (CRole* role : starterCollectionRoleList) {
 						if (!role->isDataRole() && role->isComplexRole()) {
 							for (CXLinker<CRoleChain*>* chainLinkerIt = role->getRoleChainSuperSharingLinker(); chainLinkerIt; chainLinkerIt = chainLinkerIt->getNext()) {
 								CRoleChain* roleChain = chainLinkerIt->getData();
@@ -372,8 +392,8 @@ namespace Konclude {
 
 									QList<CRole*> nextSubRolesCandidateList(complexRoleStarterCandExpansionHash.values(role));
 									for (CRole* nextSubRole : nextSubRolesCandidateList) {
-										if (!subRolesCandidateSet.contains(role)) {
-											subRolesCandidateSet.insert(role);
+										if (!subRolesCandidateSet.contains(nextSubRole)) {
+											subRolesCandidateSet.insert(nextSubRole);
 											subRolesCandidateList.append(nextSubRole);
 										}
 									}
@@ -409,8 +429,8 @@ namespace Konclude {
 
 									QList<CRole*> nextSubRolesCandidateList(complexRoleStarterCandExpansionHash.values(role));
 									for (CRole* nextSubRole : nextSubRolesCandidateList) {
-										if (!subRolesCandidateSet.contains(role)) {
-											subRolesCandidateSet.insert(role);
+										if (!subRolesCandidateSet.contains(nextSubRole)) {
+											subRolesCandidateSet.insert(nextSubRole);
 											subRolesCandidateList.append(nextSubRole);
 										}
 									}
@@ -1876,6 +1896,41 @@ namespace Konclude {
 			}
 
 
+			COptimizedKPSetIndividualItem* COptimizedRepresentativeKPSetOntologyRealizingItem::getSameIndividualsInstantiatedItem(cint64 indiId) {
+				// the individuals that the representative cache deterministically merges share one item (as for the items that are initialized
+				// from the cache), otherwise an individual created on demand gets an own item and its same individuals are visited twice
+				COptimizedKPSetIndividualItem* item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(indiId, false, nullptr);
+				if (item) {
+					return item;
+				}
+				CIndividualVector* indiVec = mOntology->getABox()->getIndividualVector(false);
+				CBackendRepresentativeMemoryLabelCacheItem* sameIndiSetLabel = mBackendAssocCacheReader ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiId, CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+				if (!sameIndiSetLabel) {
+					return mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(indiId, true, indiVec->getData(indiId));
+				}
+				// the item of a same individual is taken if there is one, otherwise the smallest id names the item (as for the cache initialization)
+				cint64 itemIndiId = indiId;
+				mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+					if (!item) {
+						item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(sameIndiId, false, nullptr);
+					}
+					itemIndiId = qMin(itemIndiId, sameIndiId);
+					return true;
+				});
+				if (!item) {
+					item = mIndividualInstantiatedItemHash->getIndividualInstantiatedItem(itemIndiId, true, indiVec->getData(itemIndiId));
+				}
+				mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+					if (!mIndividualInstantiatedItemHash->hasIndividualInstantiatedItem(sameIndiId)) {
+						item->addKnownSameIndividual(CIndividualReference(indiVec->getData(sameIndiId), sameIndiId));
+						mIndividualInstantiatedItemHash->updateIndividualInstantiatedItem(sameIndiId, item);
+					}
+					return true;
+				});
+				return item;
+			}
+
+
 			QList<COptimizedKPSetConceptInstancesItem*>* COptimizedRepresentativeKPSetOntologyRealizingItem::getProcessingPossibleConceptInstancesItemList() {
 				return &mProcessingConceptInstancesItemList;
 			}
@@ -2859,6 +2914,16 @@ namespace Konclude {
 						CIndividualReference individual(*it);
 						continueVisiting = visitor->visitIndividual(individual, this);
 					}
+					// as for visitSameIndividuals: an item created on demand does not know the deterministically same individuals of the cache
+					CBackendRepresentativeMemoryLabelCacheItem* cachedSameIndiLabelItem = continueVisiting ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(individualItem->getIndividualId(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+					if (cachedSameIndiLabelItem) {
+						mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, cachedSameIndiLabelItem, [&](cint64 sameIndiId)->bool {
+							if (!individualSet->contains(CIndividualReference(sameIndiId))) {
+								continueVisiting = visitor->visitIndividual(sameIndiId, this);
+							}
+							return continueVisiting;
+						});
+					}
 				} else {
 					CBackendRepresentativeMemoryLabelCacheItem* sameIndilabelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);
 					if (sameIndilabelItem) {
@@ -2973,6 +3038,20 @@ namespace Konclude {
 								continueVisiting &= visitor->visitIndividual(individual, this);
 							}
 						}
+						// items that are created on demand (e.g., for possible role neighbours or possibly same individuals) are not initialized
+						// with the deterministically same individuals, which are, however, available from the completed representative cache
+						if (continueVisiting && mBackendAssocCacheReader) {
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssocCacheReader->getIndividualAssociationData(indiId);
+							CBackendRepresentativeMemoryLabelCacheItem* sameIndiSetLabel = indiAssData ? indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+							if (sameIndiSetLabel) {
+								mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, sameIndiSetLabel, [&](cint64 sameIndiId)->bool {
+									if (sameIndiId != indiId && sameIndiId != individualItem->getIndividualId() && !individualSet->contains(CIndividualReference(sameIndiId))) {
+										continueVisiting &= visitor->visitIndividual(sameIndiId, this);
+									}
+									return continueVisiting;
+								});
+							}
+						}
 						return true;
 					} else {
 
@@ -3027,6 +3106,29 @@ namespace Konclude {
 						return false;
 					}
 				}
+			}
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingItem::visitSameIndividualsGroupRoleInstance(const CRealizationIndividualInstanceItemReference& indiInstItemRef, QSet<cint64>* visitedIndividualIds, CRoleRealizationInstanceVisitor* visitor) {
+				CRealizationIndividualInstanceItemReference visitIndiRef(indiInstItemRef);
+				if (isSameIndividualsMerged(indiInstItemRef)) {
+					// the same individuals of the neighbour are represented by another individual, which is visited instead; it need
+					// not be a neighbour itself, hence skipping the neighbour can lose the whole group
+					COptimizedKPSetIndividualItem* indiItem = (COptimizedKPSetIndividualItem*)indiInstItemRef.getRealizationInstanceItem();
+					if (!indiItem) {
+						// merged only in the cache, the representative is not known here
+						return true;
+					}
+					while (indiItem->isItemSameIndividualMerged() && indiItem->getItemSameIndividualMerged()) {
+						indiItem = indiItem->getItemSameIndividualMerged();
+					}
+					visitIndiRef = CRealizationIndividualInstanceItemReference(indiItem->getIndividualReference(), indiItem);
+				}
+				if (visitedIndividualIds->contains(visitIndiRef.getIndividualID())) {
+					return true;
+				}
+				visitedIndividualIds->insert(visitIndiRef.getIndividualID());
+				return visitor->visitRoleInstance(visitIndiRef, this);
 			}
 
 
@@ -3138,6 +3240,7 @@ namespace Konclude {
 				COptimizedKPSetRoleInstancesItem* roleInstItem = roleRedirectionItem->getRedirectedItem();
 				bool roleItemInversed = roleRedirectionItem->isInversed() ^ source;
 				bool continueVisiting = true;
+				QSet<cint64> visitedIndividualIds;
 				if (roleInstItem == mTopRoleInstancesItem) {
 					return visitAllIndividuals([&](const CRealizationIndividualInstanceItemReference& indiInstItemRef)->bool {
 						continueVisiting = visitor->visitRoleInstance(indiInstItemRef, this);
@@ -3160,11 +3263,9 @@ namespace Konclude {
 						for (COptimizedKPSetRoleInstancesHash::const_iterator it = neighbourHash->constBegin(), itEnd = neighbourHash->constEnd(); it != itEnd && continueVisiting; ++it) {
 							const COptimizedKPSetRoleInstancesHashData& neighbourData = it.value();
 							COptimizedKPSetIndividualItem* neighbourItem = neighbourData.mNeighbourIndividualItem;
-							if (!neighbourItem->isItemSameIndividualMerged()) {
-								COptimizedKPSetRoleInstancesData* roleInstData = neighbourData.mInstanceItemData;
-								if (roleInstData && roleInstData->mKnownInstance) {
-									continueVisiting = visitor->visitRoleInstance(CRealizationIndividualInstanceItemReference(neighbourItem->getIndividualReference(), neighbourItem), this);
-								}
+							COptimizedKPSetRoleInstancesData* roleInstData = neighbourData.mInstanceItemData;
+							if (roleInstData && roleInstData->mKnownInstance) {
+								continueVisiting = visitSameIndividualsGroupRoleInstance(CRealizationIndividualInstanceItemReference(neighbourItem->getIndividualReference(), neighbourItem), &visitedIndividualIds, visitor);
 							}
 						}
 					}
@@ -3181,11 +3282,8 @@ namespace Konclude {
 
 						for (auto it = singleNeighLabelDataHash->constBegin(), itEnd = singleNeighLabelDataHash->constEnd(); it != itEnd && continueVisiting; ++it) {
 							roleSetNeighbourArray->at(it.value()->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourId)->bool {
-								// check same individual merged
 								CRealizationIndividualInstanceItemReference neighbourIndiItemRef = getInstanceItemReference(neighbourId, false);
-								if (!isSameIndividualsMerged(neighbourIndiItemRef)) {
-									continueVisiting = visitor->visitRoleInstance(neighbourIndiItemRef, this);
-								}
+								continueVisiting = visitSameIndividualsGroupRoleInstance(neighbourIndiItemRef, &visitedIndividualIds, visitor);
 								return continueVisiting;
 							});
 						}
@@ -3207,9 +3305,7 @@ namespace Konclude {
 								COptimizedKPSetRoleInstancesData* instanceData = destIndiInstanceDat.mInstanceItemData;
 								if (instanceData && instanceData->mKnownInstance) {
 									CRealizationIndividualInstanceItemReference destIndiRef = getInstanceItemReference(destIndiId, false);
-									if (!isSameIndividualsMerged(destIndiRef)) {
-										continueVisiting = visitor->visitRoleInstance(destIndiRef, this);
-									}
+									continueVisiting = visitSameIndividualsGroupRoleInstance(destIndiRef, &visitedIndividualIds, visitor);
 								}
 							}
 						}
@@ -3826,6 +3922,16 @@ namespace Konclude {
 					for (QSet<CIndividualReference>::const_iterator it = individualSet->constBegin(), itEnd = individualSet->constEnd(); it != itEnd && continueVisiting; ++it) {
 						CIndividualReference indiRef(*it);
 						continueVisiting = visitor->visitIndividual(indiRef, this);
+					}
+					// as for visitSameIndividuals: an item created on demand does not know the deterministically same individuals of the cache
+					CBackendRepresentativeMemoryLabelCacheItem* cachedSameIndiLabelItem = continueVisiting ? mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(individualItem->getIndividualId(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL) : nullptr;
+					if (cachedSameIndiLabelItem) {
+						mBackendAssocCacheReader->visitIndividualIdsOfAssociatedIndividualSetLabel(nullptr, cachedSameIndiLabelItem, [&](cint64 sameIndiId)->bool {
+							if (!individualSet->contains(CIndividualReference(sameIndiId))) {
+								continueVisiting = visitor->visitIndividual(sameIndiId, this);
+							}
+							return continueVisiting;
+						});
 					}
 				} else {
 					CBackendRepresentativeMemoryLabelCacheItem* sameIndilabelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);

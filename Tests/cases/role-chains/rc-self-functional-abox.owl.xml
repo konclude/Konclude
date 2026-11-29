@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/functional">
+  <Prefix name="" IRI="http://konclude.test/self/functional#"/>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":y"/></Declaration>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":s"/></FunctionalObjectProperty>
+  <ClassAssertion><ObjectHasSelf><ObjectProperty abbreviatedIRI=":s"/></ObjectHasSelf><NamedIndividual abbreviatedIRI=":y"/></ClassAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":y"/><NamedIndividual abbreviatedIRI=":x"/></ObjectPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":A"/><NamedIndividual abbreviatedIRI=":y"/></ClassAssertion>
+  <ClassAssertion><ObjectComplementOf><Class abbreviatedIRI=":A"/></ObjectComplementOf><NamedIndividual abbreviatedIRI=":x"/></ClassAssertion>
+</Ontology>

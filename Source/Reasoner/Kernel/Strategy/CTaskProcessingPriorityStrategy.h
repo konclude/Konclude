@@ -69,7 +69,9 @@ namespace Konclude {
 						//! Destructor
 						virtual ~CTaskProcessingPriorityStrategy();
 
-						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CIndividualProcessNode* indiProcessNode, CConceptDescriptor* branchingConcept, CSortedNegLinker<CConcept*>* branchedConcept, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats) = 0;
+						//! Whether the cached consistency model contains the disjunct that the branch adds (with the polarity it is added in) on the node
+						virtual bool isBranchedConceptContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* indiProcessNode, CConcept* branchedConcept, bool branchedConceptNegated);
+						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CConceptDescriptor* branchingConcept, bool cachedModelContainsDisjunct, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats) = 0;
 						virtual double getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated) = 0;
 						virtual double getPriorityForTaskMerging(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask) = 0;
 						virtual double getPriorityForTaskReusing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool reusingAlternative) = 0;

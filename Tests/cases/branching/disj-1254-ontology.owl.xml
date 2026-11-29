@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Randomly generated disjunction-heavy ontology (seed 1254): classification guard of the learned branching heuristics, see the description of the test in branching.kt.owl.xml.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/disjfuzz" ontologyIRI="http://konclude.test/disjfuzz/1254">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><Class IRI="#A0"/></Declaration>
+  <Declaration><Class IRI="#A1"/></Declaration>
+  <Declaration><Class IRI="#A2"/></Declaration>
+  <Declaration><Class IRI="#A3"/></Declaration>
+  <Declaration><Class IRI="#A4"/></Declaration>
+  <Declaration><Class IRI="#A5"/></Declaration>
+  <Declaration><Class IRI="#A6"/></Declaration>
+  <Declaration><Class IRI="#A7"/></Declaration>
+  <Declaration><Class IRI="#A8"/></Declaration>
+  <Declaration><Class IRI="#A9"/></Declaration>
+  <Declaration><Class IRI="#A10"/></Declaration>
+  <Declaration><Class IRI="#A11"/></Declaration>
+  <Declaration><Class IRI="#A12"/></Declaration>
+  <Declaration><Class IRI="#A13"/></Declaration>
+  <Declaration><Class IRI="#A14"/></Declaration>
+  <Declaration><Class IRI="#A15"/></Declaration>
+  <Declaration><ObjectProperty IRI="#r0"/></Declaration>
+  <Declaration><NamedIndividual IRI="#a0"/></Declaration>
+  <Declaration><NamedIndividual IRI="#a1"/></Declaration>
+  <Declaration><NamedIndividual IRI="#a2"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectUnionOf><Class IRI="#A14"/><Class IRI="#A2"/><Class IRI="#A11"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectUnionOf><Class IRI="#A14"/><Class IRI="#A9"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A9"/><ObjectUnionOf><Class IRI="#A15"/><Class IRI="#A7"/><Class IRI="#A4"/></ObjectUnionOf></SubClassOf>
+  <EquivalentClasses><Class IRI="#A3"/><ObjectUnionOf><Class IRI="#A4"/><Class IRI="#A12"/></ObjectUnionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A9"/><ObjectIntersectionOf><Class IRI="#A11"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A7"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A0"/><ObjectUnionOf><Class IRI="#A11"/><Class IRI="#A6"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A10"/><ObjectUnionOf><Class IRI="#A3"/><Class IRI="#A14"/><Class IRI="#A9"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A10"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A8"/><Class IRI="#A1"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A2"/><ObjectUnionOf><Class IRI="#A8"/><Class IRI="#A12"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A12"/><ObjectUnionOf><Class IRI="#A1"/><Class IRI="#A5"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A4"/><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r0"/><Class IRI="#A13"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#A7"/><ObjectUnionOf><Class IRI="#A4"/><Class IRI="#A2"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A6"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A6"/></ObjectSomeValuesFrom></SubClassOf>
+  <EquivalentClasses><Class IRI="#A6"/><ObjectIntersectionOf><Class IRI="#A12"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A11"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A3"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A0"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A14"/></ObjectSomeValuesFrom><Class IRI="#A1"/></SubClassOf>
+  <SubClassOf><Class IRI="#A9"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A5"/><Class IRI="#A2"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A9"/><ObjectUnionOf><Class IRI="#A1"/><Class IRI="#A10"/><Class IRI="#A11"/></ObjectUnionOf></SubClassOf>
+  <EquivalentClasses><Class IRI="#A0"/><ObjectIntersectionOf><Class IRI="#A9"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A12"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A14"/><ObjectIntersectionOf><Class IRI="#A15"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A3"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A9"/><ObjectUnionOf><Class IRI="#A7"/><Class IRI="#A11"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A15"/><ObjectUnionOf><Class IRI="#A10"/><Class IRI="#A3"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A14"/><ObjectUnionOf><Class IRI="#A9"/><Class IRI="#A5"/><Class IRI="#A6"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A10"/><ObjectUnionOf><Class IRI="#A15"/><Class IRI="#A10"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A4"/><ObjectUnionOf><Class IRI="#A1"/><Class IRI="#A9"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A9"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A0"/><Class IRI="#A9"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A6"/></ObjectSomeValuesFrom></SubClassOf>
+  <EquivalentClasses><Class IRI="#A15"/><ObjectUnionOf><Class IRI="#A14"/><Class IRI="#A6"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A11"/><ObjectUnionOf><Class IRI="#A5"/><Class IRI="#A3"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A8"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A10"/><Class IRI="#A12"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A14"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A0"/><Class IRI="#A8"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A0"/><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r0"/><Class IRI="#A3"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#A6"/><ObjectUnionOf><Class IRI="#A0"/><Class IRI="#A4"/></ObjectUnionOf></SubClassOf>
+  <EquivalentClasses><Class IRI="#A6"/><ObjectIntersectionOf><Class IRI="#A6"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A13"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A2"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A4"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A8"/><ObjectUnionOf><Class IRI="#A15"/><Class IRI="#A2"/><Class IRI="#A13"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A7"/><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r0"/><Class IRI="#A8"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#A7"/><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#r0"/><Class IRI="#A4"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#A1"/><ObjectUnionOf><Class IRI="#A9"/><Class IRI="#A2"/><Class IRI="#A6"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A10"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A9"/><Class IRI="#A13"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A11"/><ObjectUnionOf><Class IRI="#A10"/><Class IRI="#A15"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A7"/><ObjectUnionOf><Class IRI="#A15"/><Class IRI="#A10"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A11"/><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r0"/><Class IRI="#A0"/></ObjectMaxCardinality></SubClassOf>
+  <ClassAssertion><Class IRI="#A10"/><NamedIndividual IRI="#a0"/></ClassAssertion>
+  <ObjectPropertyAssertion><ObjectProperty IRI="#r0"/><NamedIndividual IRI="#a0"/><NamedIndividual IRI="#a1"/></ObjectPropertyAssertion>
+  <ClassAssertion><Class IRI="#A14"/><NamedIndividual IRI="#a1"/></ClassAssertion>
+  <SubClassOf><Class IRI="#A14"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><ObjectOneOf><NamedIndividual IRI="#a1"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+  <ClassAssertion><Class IRI="#A14"/><NamedIndividual IRI="#a2"/></ClassAssertion>
+</Ontology>

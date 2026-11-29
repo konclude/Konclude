@@ -321,7 +321,9 @@ namespace Konclude {
 
 
 
-					if (!workTestCreated && totallyPreCompItem->isOccurrenceStatisticsStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning()) {
+					// the step requires the individual precomputation step: the individual step can be running without a running computation (e.g., while
+					// the incompletely handled individuals are retrieved from the cache), the requirements are then not yet satisfied and must not fail the step
+					if (!workTestCreated && totallyPreCompItem->isOccurrenceStatisticsStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning() && (!totallyPreCompItem->isIndividualStepRequired() || totallyPreCompItem->isIndividualStepFinished())) {
 						if (!totallyPreCompItem->isOccurrenceStatisticsStepFinished()) {
 							if (totallyPreCompItem->areOccurrenceStatisticsStepProcessingRequirementSatisfied()) {
 
@@ -418,7 +420,9 @@ namespace Konclude {
 
 
 
-					if (!workTestCreated && totallyPreCompItem->isCycleStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning()) {
+					// the step requires the individual precomputation step: the individual step can be running without a running computation (e.g., while
+					// the incompletely handled individuals are retrieved from the cache), the requirements are then not yet satisfied and must not fail the step
+					if (!workTestCreated && totallyPreCompItem->isCycleStepRequired() && totallyPreCompItem->isConsistenceStepFinished() && !totallyPreCompItem->isSaturationStepRunning() && !totallyPreCompItem->isIndividualComputationRunning() && !totallyPreCompItem->isSaturationComputationRunning() && (!totallyPreCompItem->isIndividualStepRequired() || totallyPreCompItem->isIndividualStepFinished())) {
 						if (!totallyPreCompItem->isCycleStepFinished()) {
 							if (totallyPreCompItem->areCycleStepProcessingRequirementSatisfied()) {
 								if (!totallyPreCompItem->hasConceptCyclePrecomputationChecked()) {
@@ -1644,6 +1648,9 @@ namespace Konclude {
 				cint64 markedConcepts = 0;
 				QList<CSaturationConceptDataItem*> itemList;
 				QList<TConceptNegPair> conNegPairList;
+				// concepts without saturation item (e.g., all of them without concept saturation) are traversed by their operands, the
+				// traversed ones are remembered, otherwise a cyclic definition (e.g., C subclass of some r.C) is traversed endlessly
+				QSet<TConceptNegPair> traversedConNegPairSet;
 
 				if (startMarkingItem && !startMarkingItem->isItemProcessingMarked()) {
 					++markedConcepts;
@@ -1687,6 +1694,10 @@ namespace Konclude {
 
 					while (!conNegPairList.isEmpty()) {
 						TConceptNegPair nextConNegPair(conNegPairList.takeFirst());
+						if (traversedConNegPairSet.contains(nextConNegPair)) {
+							continue;
+						}
+						traversedConNegPairSet.insert(nextConNegPair);
 						CConcept* nextConcept = nextConNegPair.first;
 						bool nextNegation = nextConNegPair.second;
 						cint64 nOpCode = nextConcept->getOperatorCode();
@@ -2612,7 +2623,9 @@ namespace Konclude {
 						if (precomputationProcessingCoordinationHash) {
 							precomputationProcessingCoordinationHash->decHashComputationCount();
 							precomputationProcessingCoordinationHash->incHashProcessedCount();
-							CBackendIndividualRetrievalComputationUpdateCoordinationHashData* data = (*precomputationProcessingCoordinationHash)[indiRef.getIndividualID()];
+							// the individual can stem from an older coordination hash and be missing in the current one, an inserting lookup would add a
+							// null entry that the release of the hash dereferences (and modify a hash the cache may iterate concurrently)
+							CBackendIndividualRetrievalComputationUpdateCoordinationHashData* data = precomputationProcessingCoordinationHash->value(indiRef.getIndividualID(), nullptr);
 							if (data) {
 								data->setProcessed(true);
 							}

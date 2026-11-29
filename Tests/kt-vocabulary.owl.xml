@@ -54,6 +54,8 @@
   <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/></Declaration>
   <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/></Declaration>
   <Declaration><ObjectProperty abbreviatedIRI="kt:onChannel"/></Declaration>
+  <!-- on a test: a bound on a processing statistic of its reasoning task (a kt:StatisticBound individual) -->
+  <Declaration><ObjectProperty abbreviatedIRI="kt:hasStatisticBound"/></Declaration>
   <Declaration><ObjectProperty abbreviatedIRI="kt:expectedEntailment"/></Declaration>
   <Declaration><ObjectProperty abbreviatedIRI="kt:knownFailure"/></Declaration>
   <!-- on an issue: the tests affected by the issue (same issue can affect many tests) -->
@@ -98,6 +100,13 @@
   <Declaration><DataProperty abbreviatedIRI="kt:timeoutSeconds"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:repeatCount"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:flaky"/></Declaration>
+  <!-- on a kt:StatisticBound: the statistic (a CountedProcessStatistic name of the OWLlink response statistics, e.g. task-creation-count) and its inclusive bounds -->
+  <Declaration><Class abbreviatedIRI="kt:StatisticBound"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticName"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticMaximum"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticMinimum"/></Declaration>
+  <!-- on a test result: a checked statistic bound with the observed value -->
+  <Declaration><DataProperty abbreviatedIRI="kt:observedStatistic"/></Declaration>
   <!-- on a reasoner individual (reasoner-descriptions.owl.xml) -->
   <Declaration><DataProperty abbreviatedIRI="kt:reasonerName"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:reasonerDescription"/></Declaration>

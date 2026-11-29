@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-same-individuals-nondeterministic-merge. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-same-individuals-nondeterministic-merge"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-same-individuals-nondeterministic-merge"><OntologyIRI IRI="file:rr-same-individuals-nondeterministic-merge.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-same-individuals-nondeterministic-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106504#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106504#x0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-same-individuals-nondeterministic-merge"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106504#hi"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106504#x2"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-same-individuals-nondeterministic-merge"/>
+</RequestMessage>

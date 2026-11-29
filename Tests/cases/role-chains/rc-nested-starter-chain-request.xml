@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-nested-starter-chain. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-nested-starter-chain"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-nested-starter-chain"><OntologyIRI IRI="file:rc-nested-starter-chain.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-nested-starter-chain"><owl:ObjectProperty IRI="http://konclude.test/rolechain/nested-starter#r3"/><owl:NamedIndividual IRI="http://konclude.test/rolechain/nested-starter#a"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-nested-starter-chain"><owl:ObjectProperty IRI="http://konclude.test/rolechain/nested-starter#r2"/><owl:NamedIndividual IRI="http://konclude.test/rolechain/nested-starter#a"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-nested-starter-chain"><owl:ObjectProperty IRI="http://konclude.test/rolechain/nested-starter#r1"/><owl:NamedIndividual IRI="http://konclude.test/rolechain/nested-starter#a"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-nested-starter-chain"/>
+</RequestMessage>

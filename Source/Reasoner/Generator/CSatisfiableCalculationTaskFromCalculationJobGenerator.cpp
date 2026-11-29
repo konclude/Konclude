@@ -276,7 +276,7 @@ namespace Konclude {
 							if (!confCompletionGraphCaching) {
 
 								if (clearIndiProcessingQueue) {
-									for (CSatisfiableCalculationConstruct* satCalcConstructIt = satCalcJob->getSatisfiableCalculationConstructs(); satCalcConstructIt && !clearIndiProcessingQueue; satCalcConstructIt = satCalcConstructIt->getNextConstruct()) {
+									for (CSatisfiableCalculationConstruct* satCalcConstructIt = satCalcJob->getSatisfiableCalculationConstructs(); satCalcConstructIt && clearIndiProcessingQueue; satCalcConstructIt = satCalcConstructIt->getNextConstruct()) {
 										CIndividual* individual = satCalcConstructIt->getIndividual();
 										if (individual) {
 											clearIndiProcessingQueue = false;
@@ -327,6 +327,9 @@ namespace Konclude {
 					}
 					dataBox->setConstructedIndividualNode(nullptr);
 					dataBox->setReapplicationLastConceptDesciptorOnLastIndividualNodeRequired(lastConDesReapplication);
+					// the node of the reapplied concept has to be scheduled again only if the processing queues of the stored graph
+					// are kept; cleared queues drop the open work of all nodes, which the completion graph caching covers
+					dataBox->setSchedulingLastIndividualNodeForReapplicationRequired(lastConDesReapplication && !clearIndiProcessingQueue);
 
 					if (satCalcTask->getSatisfiableTaskIncrementalConsistencyTestingAdapter()) {
 						CConcreteOntology* prevOntology = satCalcTask->getSatisfiableTaskIncrementalConsistencyTestingAdapter()->getPreviousConsistentOntology();

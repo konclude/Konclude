@@ -194,6 +194,9 @@ namespace Konclude {
 
 			template <typename T>
 			CQtManagedRestrictedModificationList<T>* CQtManagedRestrictedModificationList<T>::init(CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				clear();
 				mContext = context;
 				mMemMan = CContext::getMemoryAllocationManager(mContext);
@@ -202,6 +205,9 @@ namespace Konclude {
 
 			template <typename T>
 			CQtManagedRestrictedModificationList<T>* CQtManagedRestrictedModificationList<T>::init(const CQtManagedRestrictedModificationList<T> &other, CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				if (d != other.d) {
 					if (d->refList == this)
 						free(d);
@@ -218,17 +224,18 @@ namespace Konclude {
 
 			template <typename T>
 			CQtManagedRestrictedModificationList<T>* CQtManagedRestrictedModificationList<T>::init(const CQtManagedRestrictedModificationList<T> *other, CContext* context) {
-				if (!other) {
+				if (!context) {
+					context = mContext;
+				}
+				if (other) {
 					if (d != other->d) {
 						if (d->refList == this)
 							free(d);
 						mContext = context;
 						mMemMan = CContext::getMemoryAllocationManager(mContext);
-						if (other) {
-							d = other->d;
-							if (!d->sharable)
-								detach_helper();
-						}
+						d = other->d;
+						if (!d->sharable)
+							detach_helper();
 					}
 				} else {
 					if (d->refList == this)

@@ -31,7 +31,7 @@ namespace Konclude {
 
 
 				CIndividualConceptBatchProcessingQueue::CIndividualConceptBatchProcessingQueue(CProcessContext* processContext) 
-						: mProcessContext(processContext),mConceptIndiQueueMap(processContext),mBindCountIndiQueueMap(processContext) {
+						: mProcessContext(processContext),mConceptIndiQueueMap(processContext),mBindCountIndiQueueMap(processContext),mBindCountIndiQueuedHash(processContext) {
 
 				}
 

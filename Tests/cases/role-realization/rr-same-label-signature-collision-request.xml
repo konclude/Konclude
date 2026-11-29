@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-same-label-signature-collision. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-same-label-signature-collision"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-same-label-signature-collision"><OntologyIRI IRI="file:rr-same-label-signature-collision.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-same-label-signature-collision"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106342#f"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a0"/></GetObjectPropertyTargets>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-same-label-signature-collision"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#a3"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/role-realization/rr-same-label-signature-collision"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106342#x1"/></GetSameIndividuals>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-same-label-signature-collision"/>
+</RequestMessage>

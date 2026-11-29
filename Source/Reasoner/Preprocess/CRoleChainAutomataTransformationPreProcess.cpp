@@ -1014,26 +1014,24 @@ namespace Konclude {
 			}
 
 
-			QHash<CRole*,bool> CRoleChainAutomataTransformationPreProcess::getRelevantRecursiveTraversalCriticalRoles(QHash<CRole*,bool>* criticalRoleNegationHash) {
+			QHash<CRole*,cint64> CRoleChainAutomataTransformationPreProcess::getRelevantRecursiveTraversalCriticalRoles(QHash<CRole*,cint64>* criticalRoleNegationHash) {
 				// return the most general roles
-				QHash<CRole*,bool> criticalGeneralRoleNegationHash;
-				for (QHash<CRole*,bool>::const_iterator it = criticalRoleNegationHash->constBegin(), itEnd = criticalRoleNegationHash->constEnd(); it != itEnd; ++it) {
+				QHash<CRole*,cint64> criticalGeneralRoleNegationHash;
+				for (QHash<CRole*,cint64>::const_iterator it = criticalRoleNegationHash->constBegin(), itEnd = criticalRoleNegationHash->constEnd(); it != itEnd; ++it) {
 					CRole* role = it.key();
-					bool roleInversed = it.value();
+					cint64 roleDirections = it.value();
 					bool hasCriticalSuperRole = false;
-					QHash<CRole*,bool>::const_iterator it2 = it;
+					QHash<CRole*,cint64>::const_iterator it2 = it;
 					for (++it2; it2 != itEnd && !hasCriticalSuperRole; ++it2) {
 						CRole* role2 = it2.key();
-						bool role2Inversed = it2.value();
 						if (role != role2) {
 							if (hasInversedOrNonInversedSuperRole(role,role2)) {
 								hasCriticalSuperRole = true;
 							}
 						}
 					}
-					for (QHash<CRole*,bool>::const_iterator it2 = criticalGeneralRoleNegationHash.constBegin(), it2End = criticalGeneralRoleNegationHash.constEnd(); it2 != it2End && !hasCriticalSuperRole; ++it2) {
+					for (QHash<CRole*,cint64>::const_iterator it2 = criticalGeneralRoleNegationHash.constBegin(), it2End = criticalGeneralRoleNegationHash.constEnd(); it2 != it2End && !hasCriticalSuperRole; ++it2) {
 						CRole* role2 = it2.key();
-						bool role2Inversed = it2.value();
 						if (role != role2) {
 							if (hasInversedOrNonInversedSuperRole(role,role2)) {
 								hasCriticalSuperRole = true;
@@ -1041,18 +1039,19 @@ namespace Konclude {
 						}
 					}
 					if (!hasCriticalSuperRole) {
-						criticalGeneralRoleNegationHash.insert(role,roleInversed);
+						criticalGeneralRoleNegationHash.insert(role,roleDirections);
 					}
 				}
 				return criticalGeneralRoleNegationHash;
 			}
 
 
-			bool CRoleChainAutomataTransformationPreProcess::collectRecursiveTraversalCriticalRoles(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,bool>* criticalRoleNegationHash) {
+			bool CRoleChainAutomataTransformationPreProcess::collectRecursiveTraversalCriticalRoles(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,cint64>* criticalRoleNegationHash) {
 				if (isChainDataRecursiveTraversalCritical(role,chainData)) {
 					CRole* chainSuperRole = chainData.mRole;
 					bool negatedSuperRole = chainData.mInverse;
-					criticalRoleNegationHash->insert(chainSuperRole,negatedSuperRole);
+					// a role can be a critical sub-role in both directions (e.g. r and inverse(r) below a symmetric role), keep both
+					(*criticalRoleNegationHash)[chainSuperRole] |= negatedSuperRole ? CRDINVERSED : CRDNONINVERSED;
 					return true;
 				}
 				return false;
@@ -1060,7 +1059,7 @@ namespace Konclude {
 
 
 
-			bool CRoleChainAutomataTransformationPreProcess::requiresRecursiveTraversalForRole(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,bool>* criticalRoleNegationHash) {
+			bool CRoleChainAutomataTransformationPreProcess::requiresRecursiveTraversalForRole(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,cint64>* criticalRoleNegationHash) {
 				CRole* chainSuperRole = chainData.mRole;
 				for (CSortedNegLinker<CRole*>* superRoleIt = chainSuperRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
 					CRole* superRole = superRoleIt->getData();
@@ -1138,7 +1137,7 @@ namespace Konclude {
 				QList<CRoleSubRoleChainData> relevantChainDataList(getRelevantChainDataList(role,roleSubChainDataList));
 				CRecTravSubRoleChainDataItem& recTravSubRoleChainData = mRoleRecTravSubRoleChainDataHash[role];
 				recTravSubRoleChainData.mRole = role;
-				QHash<CRole*,bool> criticalRoleNegationHash;
+				QHash<CRole*,cint64> criticalRoleNegationHash;
 				bool criticalRecursiveTraversalRoles = false;
 				for (QList<CRoleSubRoleChainData>::const_iterator it = relevantChainDataList.constBegin(), itEnd = relevantChainDataList.constEnd(); it != itEnd; ++it) {
 					const CRoleSubRoleChainData& chainData(*it);
@@ -1147,20 +1146,25 @@ namespace Konclude {
 				if (!criticalRecursiveTraversalRoles) {
 					recTravSubRoleChainData.mDirectSubRoleChainDataList = relevantChainDataList;
 				} else {
-					QHash<CRole*,bool> relevantCriticalRoleNegationHash(getRelevantRecursiveTraversalCriticalRoles(&criticalRoleNegationHash));
+					QHash<CRole*,cint64> relevantCriticalRoleNegationHash(getRelevantRecursiveTraversalCriticalRoles(&criticalRoleNegationHash));
 					for (QList<CRoleSubRoleChainData>::const_iterator it = relevantChainDataList.constBegin(), itEnd = relevantChainDataList.constEnd(); it != itEnd; ++it) {
 						const CRoleSubRoleChainData& chainData(*it);
 						if (!requiresRecursiveTraversalForRole(role,chainData,&relevantCriticalRoleNegationHash)) {
 							recTravSubRoleChainData.mDirectSubRoleChainDataList.append(chainData);
 						}
 					}
-					for (QHash<CRole*,bool>::const_iterator it = relevantCriticalRoleNegationHash.constBegin(), itEnd = relevantCriticalRoleNegationHash.constEnd(); it != itEnd; ++it) {
+					for (QHash<CRole*,cint64>::const_iterator it = relevantCriticalRoleNegationHash.constBegin(), itEnd = relevantCriticalRoleNegationHash.constEnd(); it != itEnd; ++it) {
 						CRole* role(it.key());
-						bool inversed(it.value());
+						cint64 directions(it.value());
 						if (recTravSubRoleChainData.mRole->isSymmetric() && recTravSubRoleChainData.mRole->getInverseRole() == recTravSubRoleChainData.mRole) {
-							recTravSubRoleChainData.mRecTraversalSubRoleList.append(TRoleNegationPair(role,!inversed));
+							directions = CRDNONINVERSED | CRDINVERSED;
 						}
-						recTravSubRoleChainData.mRecTraversalSubRoleList.append(TRoleNegationPair(role,inversed));
+						if (directions & CRDINVERSED) {
+							recTravSubRoleChainData.mRecTraversalSubRoleList.append(TRoleNegationPair(role,true));
+						}
+						if (directions & CRDNONINVERSED) {
+							recTravSubRoleChainData.mRecTraversalSubRoleList.append(TRoleNegationPair(role,false));
+						}
 					}
 				}
 				return this;

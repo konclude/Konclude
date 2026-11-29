@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-asserted-link-to-group-member. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"><OntologyIRI IRI="file:rr-asserted-link-to-group-member.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106072#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106072#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106072#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106072#a1"/></GetObjectPropertySources>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106072#h"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106072#x3"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-asserted-link-to-group-member"/>
+</RequestMessage>

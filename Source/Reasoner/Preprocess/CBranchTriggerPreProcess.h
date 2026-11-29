@@ -101,13 +101,19 @@ namespace Konclude {
 
 					// work containers reused across all concepts (cleared, capacity kept)
 					typedef QPair<CConcept*,bool> TConNegPair;
+					// the (negated) concepts reached while flattening, each at most once: a definition may refer to
+					// itself (A == A AND ALL r.B), which would otherwise be expanded again and again
 					QVector<TConNegPair> mDisjInitVec;
+					QSet<TConNegPair> mDisjInitSet;
+					bool mDisjInitSetUsed;
 					QVector<TConNegPair> mDisjVec;
 					QVector<TConNegPair> mTriggerKeyVec;
 					QSet<TConNegPair> mTriggerKeySet;
 					bool mTriggerKeySetUsed;
 
 					bool addTriggerKey(CConcept* concept, bool negated);
+					bool addFlatteningConcept(CConcept* concept, bool negated);
+					bool addUniqueConNegPair(const TConNegPair& key, QVector<TConNegPair>& keyVec, QSet<TConNegPair>& keySet, bool& keySetUsed);
 
 
 				// private methods

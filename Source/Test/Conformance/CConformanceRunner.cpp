@@ -22,9 +22,12 @@
 
 #include <QScopedPointer>
 #include <QThread>
+#include <QSet>
+#include <QTemporaryDir>
 
 #include "CConformanceTaskHandler.h"
 #include "CConformanceTaskHandlerFactory.h"
+#include "CConformanceStatisticsTaskHandler.h"
 #include "CConformanceResultWriter.h"
 #include "CConformanceResultWriterFactory.h"
 
@@ -315,6 +318,15 @@ namespace Konclude {
 			void CConformanceRunner::parseDataPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById) {
 				// DataPropertyAssertion(kt:<name>, individual, literal) carries the test data.
 				QDomNodeList dataAssertions = root.elementsByTagName("DataPropertyAssertion");
+				// Statistic bounds are individuals of their own (kt:statisticName, kt:statisticMaximum, kt:statisticMinimum,
+				// kt:description), they are collected first so that their description does not declare a test.
+				QSet<QString> boundIds;
+				for (int i = 0; i < dataAssertions.count(); ++i) {
+					QDomElement assertion = dataAssertions.at(i).toElement();
+					if (elementIRI(assertion.firstChildElement("DataProperty")).endsWith("statisticName")) {
+						boundIds.insert(elementIRI(assertion.firstChildElement("NamedIndividual")));
+					}
+				}
 				for (int i = 0; i < dataAssertions.count(); ++i) {
 					QDomElement assertion = dataAssertions.at(i).toElement();
 					QString propertyName = elementIRI(assertion.firstChildElement("DataProperty"));
@@ -325,6 +337,10 @@ namespace Konclude {
 					}
 					// Suite and run configuration individuals have their own properties.
 					if (mSuites.contains(individualName) || mRunConfigs.contains(individualName)) {
+						continue;
+					}
+					if (boundIds.contains(individualName)) {
+						parseStatisticBoundAssertion(individualName, propertyName, literal.text().trimmed(), filePath);
 						continue;
 					}
 
@@ -394,6 +410,9 @@ namespace Konclude {
 						// property instead of being bound to the folder implicitly.
 						CConformanceTestCase& testCase = testCaseFor(caseById, individualName, filePath, suiteId);
 						testCase.mSuiteId = elementIRI(target);
+					} else if (propertyName.endsWith("hasStatisticBound") && !target.isNull()) {
+						CConformanceTestCase& testCase = testCaseFor(caseById, individualName, filePath, suiteId);
+						appendUnique(testCase.mStatisticBoundIds, elementIRI(target));
 					} else if (propertyName.endsWith("usesTestRunConfig") && !target.isNull()) {
 						// Execution configuration for a test or for a whole suite.
 						appendUnique(mRunConfigAssignments[individualName], elementIRI(target));
@@ -824,7 +843,6 @@ namespace Konclude {
 					isFirstRun = false;
 				}
 
-				result.mDurationMs = timer.elapsed();
 				result.mActualVerdict = lastTaskResult.mVerdict;
 				result.mExplanation = lastTaskResult.mExplanation;
 
@@ -836,8 +854,99 @@ namespace Konclude {
 				} else if (lastTaskResult.mStatus != CConformanceTaskResult::STATUS::EXECUTION_ERROR && lastTaskResult.isMatched()) {
 					observedOutcome = CConformanceOutcome::TYPE::PASS;
 				}
+				// a right answer passes only when the processing statistics are within the bounds of the test as well
+				if (observedOutcome == CConformanceOutcome::TYPE::PASS && !execution.mTestCase.mStatisticBoundIds.isEmpty()) {
+					QString statisticsExplanation;
+					if (!checkStatisticBounds(execution, timeoutMs, result.mObservedStatistics, statisticsExplanation)) {
+						observedOutcome = CConformanceOutcome::TYPE::FAIL;
+						result.mExplanation = statisticsExplanation;
+					}
+				}
+				result.mDurationMs = timer.elapsed();
 				result.mOutcome = getReportedOutcome(execution.mTestCase, observedOutcome);
 				return result;
+			}
+
+
+			bool CConformanceRunner::checkStatisticBounds(const CConformanceExecution& execution, qint64 timeoutMs, QStringList& observedStatistics, QString& explanation) {
+				const CConformanceTestCase& testCase = execution.mTestCase;
+				QList<CConformanceStatisticBound> bounds;
+				for (const QString& boundId : testCase.mStatisticBoundIds) {
+					if (!mStatisticBounds.contains(boundId) || mStatisticBounds.value(boundId).mStatisticName.isEmpty()) {
+						explanation = QString("statistic bound '%1' is not declared (kt:statisticName)").arg(boundId);
+						return false;
+					}
+					bounds.append(mStatisticBounds.value(boundId));
+				}
+
+				QString directoryPath = resolveOutputDirectory();
+				QScopedPointer<QTemporaryDir> temporaryDirectory;
+				if (directoryPath.isEmpty()) {
+					temporaryDirectory.reset(new QTemporaryDir());
+					directoryPath = temporaryDirectory->path();
+				}
+				QString fileBase = resolveExecutionFileBase(execution, 0);
+				QString requestFilePath;
+				QString configFilePath;
+				if (!CConformanceStatisticsTaskHandler::prepareStatisticsFiles(testCase, execution.mSystemConfigPath, directoryPath, fileBase, requestFilePath, configFilePath, explanation)) {
+					return false;
+				}
+				// the statistics are always read from a file response, also for tests that run on a server channel
+				CConformanceTestCase statisticsTestCase = testCase;
+				statisticsTestCase.mChannel = CConformanceChannel::TYPE::COMMAND_LINE;
+				CConformanceStatisticsTaskHandler handler(statisticsTestCase, resolveBinaryFile(), configFilePath, requestFilePath);
+				QDir directory(directoryPath);
+				CConformanceTaskResult statisticsResult = handler.run(timeoutMs, directory.absoluteFilePath(fileBase + "-statistics-output.log"), directory.absoluteFilePath(fileBase + "-statistics-response.xml"));
+				if (statisticsResult.mStatus == CConformanceTaskResult::STATUS::TIMEOUT) {
+					explanation = QString("the statistics run timed out");
+					return false;
+				}
+				if (statisticsResult.mStatus != CConformanceTaskResult::STATUS::COMPLETED) {
+					explanation = statisticsResult.mExplanation.isEmpty() ? QString("the statistics run failed") : statisticsResult.mExplanation;
+					return false;
+				}
+
+				bool allSatisfied = true;
+				for (const CConformanceStatisticBound& bound : bounds) {
+					if (!statisticsResult.mStatistics.contains(bound.mStatisticName)) {
+						observedStatistics.append(QString("%1 not reported (%2)").arg(bound.mStatisticName).arg(bound.describe()));
+						if (allSatisfied) {
+							explanation = QString("statistic '%1' is not reported by the statistics run").arg(bound.mStatisticName);
+						}
+						allSatisfied = false;
+						continue;
+					}
+					qint64 value = statisticsResult.mStatistics.value(bound.mStatisticName);
+					observedStatistics.append(QString("%1 = %2 (%3)").arg(bound.mStatisticName).arg(value).arg(bound.describe()));
+					if (!bound.isSatisfiedBy(value)) {
+						if (allSatisfied) {
+							explanation = QString("statistic %1 = %2 violates %3").arg(bound.mStatisticName).arg(value).arg(bound.describe());
+						}
+						allSatisfied = false;
+					}
+				}
+				return allSatisfied;
+			}
+
+
+			void CConformanceRunner::parseStatisticBoundAssertion(const QString& boundId, const QString& propertyName, const QString& value, const QString& filePath) {
+				CConformanceStatisticBound& bound = mStatisticBounds[boundId];
+				bound.mId = boundId;
+				bool valueOk = true;
+				if (propertyName.endsWith("statisticName")) {
+					bound.mStatisticName = value;
+				} else if (propertyName.endsWith("statisticMaximum")) {
+					bound.mMaximum = value.toLongLong(&valueOk);
+					bound.mHasMaximum = valueOk;
+				} else if (propertyName.endsWith("statisticMinimum")) {
+					bound.mMinimum = value.toLongLong(&valueOk);
+					bound.mHasMinimum = valueOk;
+				} else if (propertyName.endsWith("description")) {
+					bound.mDescription = value;
+				}
+				if (!valueOk) {
+					LOG(WARN, getLogDomain(), logTr("Statistic bound '%1' in '%2' has the non-integer value '%3'; the bound is ignored.").arg(boundId).arg(filePath).arg(value), this);
+				}
 			}
 
 

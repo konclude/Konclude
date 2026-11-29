@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Neither the completion graph caching nor the loading of individuals from the
+  representative backend cache: every test continues the stored deterministic
+  consistency graph and has to process all of its open work itself.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.CompletionGraphCaching'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.IndividualsBackendCacheLoading'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

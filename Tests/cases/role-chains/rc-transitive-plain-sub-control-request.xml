@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role chains: rc-transitive-plain-sub-control. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-chains/rc-transitive-plain-sub-control"/>
+  <LoadOntologies kb="http://konclude.test/role-chains/rc-transitive-plain-sub-control"><OntologyIRI IRI="file:rc-transitive-plain-sub-control.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-chains/rc-transitive-plain-sub-control"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/200348#r4"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/200348#x9"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-chains/rc-transitive-plain-sub-control"/>
+</RequestMessage>

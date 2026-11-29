@@ -23,6 +23,7 @@
 
 // Libraries includes
 #include <QString>
+#include <QHash>
 
 // Namespace includes
 #include "CConformanceTask.h"
@@ -75,6 +76,7 @@ namespace Konclude {
 					CConformanceTask::VERDICT mVerdict;
 					bool mMatched;
 					QString mExplanation;
+					QHash<QString, qint64> mStatistics;		//!< processing statistics of a statistics run, by name
 			};
 
 

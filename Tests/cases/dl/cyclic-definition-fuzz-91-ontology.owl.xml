@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Randomly generated disjunction-heavy ontology (disjunction fuzz seed 91, gen_disj_fuzz.py default settings):
+  A6 = A6 and all r2.A4 made the branch trigger extraction loop in preprocessing, see the description of the test
+  dl-cyclic-definition-fuzz-91-classification in dl.kt.owl.xml.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/disjfuzz" ontologyIRI="http://konclude.test/disjfuzz/91">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><Class IRI="#A0"/></Declaration>
+  <Declaration><Class IRI="#A1"/></Declaration>
+  <Declaration><Class IRI="#A2"/></Declaration>
+  <Declaration><Class IRI="#A3"/></Declaration>
+  <Declaration><Class IRI="#A4"/></Declaration>
+  <Declaration><Class IRI="#A5"/></Declaration>
+  <Declaration><Class IRI="#A6"/></Declaration>
+  <Declaration><Class IRI="#A7"/></Declaration>
+  <Declaration><Class IRI="#A8"/></Declaration>
+  <Declaration><Class IRI="#A9"/></Declaration>
+  <Declaration><Class IRI="#A10"/></Declaration>
+  <Declaration><ObjectProperty IRI="#r0"/></Declaration>
+  <Declaration><ObjectProperty IRI="#r1"/></Declaration>
+  <Declaration><ObjectProperty IRI="#r2"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectUnionOf><Class IRI="#A7"/><Class IRI="#A10"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectUnionOf><Class IRI="#A7"/><Class IRI="#A4"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><ObjectUnionOf><Class IRI="#A3"/><Class IRI="#A10"/><Class IRI="#A6"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A1"/><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#r1"/><Class IRI="#A8"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty IRI="#r2"/><Class IRI="#A5"/></ObjectSomeValuesFrom><Class IRI="#A6"/></SubClassOf>
+  <SubClassOf><Class IRI="#A10"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r2"/><Class IRI="#A8"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A6"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A4"/></ObjectSomeValuesFrom><Class IRI="#A8"/></SubClassOf>
+  <EquivalentClasses><Class IRI="#A8"/><ObjectUnionOf><Class IRI="#A0"/><Class IRI="#A6"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A8"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A1"/></ObjectSomeValuesFrom></SubClassOf>
+  <EquivalentClasses><Class IRI="#A6"/><ObjectIntersectionOf><Class IRI="#A6"/><ObjectAllValuesFrom><ObjectProperty IRI="#r2"/><Class IRI="#A4"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A5"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A9"/><Class IRI="#A10"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <EquivalentClasses><Class IRI="#A7"/><ObjectUnionOf><Class IRI="#A10"/><Class IRI="#A5"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A9"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A10"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r0"/><Class IRI="#A9"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A8"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r1"/><Class IRI="#A3"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A8"/><ObjectAllValuesFrom><ObjectProperty IRI="#r0"/><ObjectUnionOf><Class IRI="#A9"/><Class IRI="#A1"/></ObjectUnionOf></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A0"/><ObjectSomeValuesFrom><ObjectProperty IRI="#r1"/><Class IRI="#A8"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class IRI="#A9"/><ObjectUnionOf><Class IRI="#A0"/><Class IRI="#A8"/><Class IRI="#A4"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><ObjectUnionOf><Class IRI="#A6"/><Class IRI="#A3"/></ObjectUnionOf></SubClassOf>
+</Ontology>

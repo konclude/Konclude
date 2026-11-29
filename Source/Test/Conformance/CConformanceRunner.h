@@ -38,6 +38,7 @@
 
 // Namespace includes
 #include "CConformanceTestCase.h"
+#include "CConformanceStatisticBound.h"
 #include "CConformanceTestResult.h"
 #include "CConformanceExecution.h"
 #include "CConformanceRunConfig.h"
@@ -151,6 +152,12 @@ namespace Konclude {
 					//! against the expectation and the known-issue marker. The worker
 					//! index and thread id are only recorded for the report.
 					CConformanceTestResult executeTestRun(const CConformanceExecution& execution, int workerIndex, const QString& threadId);
+					//! Runs the task once more with the processing statistics switched on and checks the statistic bounds of the test.
+					//! Returns false with an explanation when a bound is violated or the statistics cannot be obtained; the observed
+					//! values are appended to observedStatistics.
+					bool checkStatisticBounds(const CConformanceExecution& execution, qint64 timeoutMs, QStringList& observedStatistics, QString& explanation);
+					//! Stores one data property assertion of a statistic bound individual.
+					void parseStatisticBoundAssertion(const QString& boundId, const QString& propertyName, const QString& value, const QString& filePath);
 
 					//! Maps the observed outcome (PASS/FAIL/TIMEOUT/FLAKY) to the reported one: a known
 					//! failure that passes is FIXED, a known or flaky test that fails is KNOWN, and a flaky
@@ -232,6 +239,7 @@ namespace Konclude {
 					QHash<QString, QStringList> mSystemConfigAssignments;	// subject (test/suite) -> '-c' file paths
 					QHash<QString, CConformanceKnownIssue> mKnownIssues;	// issue id -> metadata
 					QHash<QString, QStringList> mKnownIssuesByTest;			// test id -> issue ids
+					QHash<QString, CConformanceStatisticBound> mStatisticBounds;	// bound id -> statistic bound
 			};
 
 		}; // end namespace Conformance

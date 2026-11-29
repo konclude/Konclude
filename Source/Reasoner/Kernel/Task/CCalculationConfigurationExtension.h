@@ -87,6 +87,8 @@ namespace Konclude {
 						bool isAnywhereBlockingCandidateHashSearchActivated();
 						bool isSemanticBranchingActivated();
 						bool isAtomicSemanticBranchingActivated();
+						bool isLearnedDisjunctionOrderingActivated();
+						bool isLearnedCachedModelPreferenceReliabilityActivated();
 						bool isBranchTriggeringActivated();
 						bool isStrictIndiNodeProcessingActivated();
 						bool isIDIndiPriorizationActivated();
@@ -234,6 +236,8 @@ namespace Konclude {
 						bool mConfAnywhereBlockingCandidateHashSearchActivated;
 						bool mConfSemanticBranchingActivated;
 						bool mConfAtomicSemanticBranchingActivated;
+						bool mConfLearnedDisjunctionOrderingActivated;
+						bool mConfLearnedCachedModelPreferenceReliabilityActivated;
 						bool mConfBranchTriggeringActivated;
 						bool mConfStrictIndiNodeProcessingActivated;
 						bool mConfIDIndiPriorizationActivated;
@@ -391,6 +395,8 @@ namespace Konclude {
 						bool mConfAnywhereBlockingCandidateHashSearchChecked;
 						bool mConfSemanticBranchingChecked;
 						bool mConfAtomicSemanticBranchingChecked;
+						bool mConfLearnedDisjunctionOrderingChecked;
+						bool mConfLearnedCachedModelPreferenceReliabilityChecked;
 						bool mConfBranchTriggeringChecked;
 						bool mConfStrictIndiNodeProcessingChecked;
 						bool mConfIDIndiPriorizationChecked;

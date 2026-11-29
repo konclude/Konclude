@@ -239,6 +239,7 @@ namespace Konclude {
 						void applyORRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						void applySOMERule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						void applySELFRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
+						bool hasSuperRoleAtmostRestriction(CIndividualSaturationProcessNode* processIndi, CRole* role);
 						void applyALLRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						bool isRoleSubRoleOf(CRole* subRole, bool subRoleNegation, CRole* superRole, CCalculationAlgorithmContextBase* calcAlgContext);
 						void markInsufficientForOutsideBatchUniversalSuccessor(CIndividualSaturationProcessNode* processIndi, CConcept* allConcept, bool allNegation, CRole* allRole, CCalculationAlgorithmContextBase* calcAlgContext);

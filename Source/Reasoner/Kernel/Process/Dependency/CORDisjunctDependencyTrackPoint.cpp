@@ -35,6 +35,7 @@ namespace Konclude {
 					CORDisjunctDependencyTrackPoint::CORDisjunctDependencyTrackPoint(CDependencyNode* depNode) : CNonDeterministicDependencyTrackPoint(depNode) {
 						mDisjunctConceptLinker = nullptr;
 						mDisjunctBranchStats = nullptr;
+						mCachedModelPreferred = false;
 					}
 
 
@@ -54,6 +55,15 @@ namespace Konclude {
 
 					CORDisjunctDependencyTrackPoint* CORDisjunctDependencyTrackPoint::setDisjunctBranchingStatistics(CDisjunctBranchingStatistics* disjunctBranchStats) {
 						mDisjunctBranchStats = disjunctBranchStats;
+						return this;
+					}
+
+					bool CORDisjunctDependencyTrackPoint::isCachedModelPreferred() {
+						return mCachedModelPreferred;
+					}
+
+					CORDisjunctDependencyTrackPoint* CORDisjunctDependencyTrackPoint::setCachedModelPreferred(bool cachedModelPreferred) {
+						mCachedModelPreferred = cachedModelPreferred;
 						return this;
 					}
 

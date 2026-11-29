@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-002-one-of-candidate.owl.xml: Konclude, confirmed by FaCT++, Openllet and Pellet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106533#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106533#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106533#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106533#C2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106533#x0"/></ClassAssertion>
+</Ontology>

@@ -2986,12 +2986,16 @@ namespace Konclude {
 										}
 
 
-										cint64 otherDestIndiId = tmpDetSameMergingCompletionReferenceHash.value(detSameId);
-										CBackendRepresentativeMemoryCacheIndividualAssociationData* otherDestIndiAssociationData = ontologyData->getIndividualIdAssoiationDataVector()[otherDestIndiId];
-										CBackendRepresentativeMemoryLabelCacheItem* otherDestDetSameLabItem = otherDestIndiAssociationData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);
-										if (otherDestDetSameLabItem && otherDestDetSameLabItem != procDetSameLabItem && !mergingDetSameLabelItemSet.contains(otherDestDetSameLabItem)) {
-											mergingDetSameLabelItemSet.insert(otherDestDetSameLabItem);
-											processingDetSameLabelItemList.append(otherDestDetSameLabItem);
+										// only individuals that have a completion reference are redirected to their destination (a missing key must not
+										// default to the individual with id 0, which would merge unrelated deterministic same individual sets)
+										if (tmpDetSameMergingCompletionReferenceHash.contains(detSameId)) {
+											cint64 otherDestIndiId = tmpDetSameMergingCompletionReferenceHash.value(detSameId);
+											CBackendRepresentativeMemoryCacheIndividualAssociationData* otherDestIndiAssociationData = ontologyData->getIndividualIdAssoiationDataVector()[otherDestIndiId];
+											CBackendRepresentativeMemoryLabelCacheItem* otherDestDetSameLabItem = otherDestIndiAssociationData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::DETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL);
+											if (otherDestDetSameLabItem && otherDestDetSameLabItem != procDetSameLabItem && !mergingDetSameLabelItemSet.contains(otherDestDetSameLabItem)) {
+												mergingDetSameLabelItemSet.insert(otherDestDetSameLabItem);
+												processingDetSameLabelItemList.append(otherDestDetSameLabItem);
+											}
 										}
 									}
 								}

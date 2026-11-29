@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-no-duplicate-synonym-group. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-no-duplicate-synonym-group"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-no-duplicate-synonym-group"><OntologyIRI IRI="file:rr-no-duplicate-synonym-group.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-no-duplicate-synonym-group"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106313#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-no-duplicate-synonym-group"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106313#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a1"/></GetObjectPropertyTargets>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-no-duplicate-synonym-group"/>
+</RequestMessage>

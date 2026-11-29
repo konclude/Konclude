@@ -412,6 +412,7 @@ namespace Konclude {
 
 
 
+						CDisjunctionBranchingStatistics* getDisjunctionBranchingStatistics(CConceptDescriptor* disjunctionConDes);
 						bool analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext);
 
 
@@ -1338,7 +1339,6 @@ namespace Konclude {
 						bool mBacktrackDebug;
 
 						bool mConfBranchingStatisticsAnalysing;
-						CBranchTreeNode* mLastAnalysingBranchNodeTree;
 
 
 

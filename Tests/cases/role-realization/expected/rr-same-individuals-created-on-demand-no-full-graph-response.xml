@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for rr-same-individuals-created-on-demand-no-full-graph-request.xml (Openllet 2.6.5, confirmed by HermiT 1.4.5); set order and namespace prefixes are ignored by the comparator. --><KB kb="http://konclude.test/role-realization/rr-same-individuals-created-on-demand-no-full-graph"/>
+ <OK/>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a0"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a1"/>
+ </IndividualSynonyms>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#x2"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#x3"/>
+ </IndividualSynonyms>
+ <IndividualSynonyms>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a0"/>
+  <owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a1"/>
+ </IndividualSynonyms>
+ <OK/>
+</ResponseMessage>

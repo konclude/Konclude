@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definitions that refer to themselves (A = A and all r.B) or to each other
+  (K = L and all s.B, L = K and not G). The branch trigger extraction flattened
+  the negation of such a definition without remembering the visited concepts and
+  never terminated (disjunction fuzz seeds 6, 34, 41, 91, 153, 183, 210, 216, 289).
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/dl/cyclic-definition">
+  <Prefix name="" IRI="http://konclude.test/dl/cyclic-definition#"/>
+
+  <Declaration><Class abbreviatedIRI=":A"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":D"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":F"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":G"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":H"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":K"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":L"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":M"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+
+  <!-- self-referential definitions with a universal, an at-most and a complement -->
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":A"/>
+    <ObjectIntersectionOf>
+      <Class abbreviatedIRI=":A"/>
+      <ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":B"/></ObjectAllValuesFrom>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":C"/>
+    <ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":B"/></ObjectAllValuesFrom>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":D"/>
+    <ObjectIntersectionOf>
+      <Class abbreviatedIRI=":D"/>
+      <ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":B"/></ObjectMaxCardinality>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":E"/>
+    <ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":B"/></ObjectMaxCardinality>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":F"/>
+    <ObjectIntersectionOf>
+      <Class abbreviatedIRI=":F"/>
+      <ObjectComplementOf><Class abbreviatedIRI=":G"/></ObjectComplementOf>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":H"/>
+    <ObjectComplementOf><Class abbreviatedIRI=":G"/></ObjectComplementOf>
+  </EquivalentClasses>
+
+  <!-- two definitions that refer to each other -->
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":K"/>
+    <ObjectIntersectionOf>
+      <Class abbreviatedIRI=":L"/>
+      <ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":s"/><Class abbreviatedIRI=":B"/></ObjectAllValuesFrom>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":L"/>
+    <ObjectIntersectionOf>
+      <Class abbreviatedIRI=":K"/>
+      <ObjectComplementOf><Class abbreviatedIRI=":G"/></ObjectComplementOf>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":M"/>
+    <ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":s"/><Class abbreviatedIRI=":B"/></ObjectAllValuesFrom>
+  </EquivalentClasses>
+</Ontology>

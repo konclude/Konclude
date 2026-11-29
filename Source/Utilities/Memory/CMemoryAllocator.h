@@ -23,6 +23,9 @@
 
 // Library includes
 #include <QtGlobal>
+#ifdef KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING
+#include <QAtomicInteger>
+#endif
 
 // Namespace includes
 #include "MemorySettings.h"
@@ -62,12 +65,35 @@ namespace Konclude {
 					virtual ~CMemoryAllocator() {
 					}
 
+
+#ifdef KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING
+					//! Counting of the allocations that had to fall back to malloc because no memory manager was given.
+					//! It is compiled in only for the unit tests (see Tests/unit/unit-tests.pro): a container that was
+					//! created with a context must never raise it, because the nodes of a container that gets no memory
+					//! manager are allocated with malloc and, inside the memory pools of a task, are never released.
+					static inline QAtomicInteger<qint64>* unmanagedAllocationCounter() {
+						static QAtomicInteger<qint64> sUnmanagedAllocationCounter(0);
+						return &sUnmanagedAllocationCounter;
+					}
+
+					static inline void resetUnmanagedAllocationCount() {
+						unmanagedAllocationCounter()->storeRelease(0);
+					}
+
+					static inline qint64 getUnmanagedAllocationCount() {
+						return unmanagedAllocationCounter()->loadAcquire();
+					}
+#endif
+
 					static inline void* allocateMemory(CMemoryAllocationManager* memoryAllocatorManager, size_t memorySize) {
 						void* memAddr = 0;
 						if (memoryAllocatorManager) {
 							memAddr = memoryAllocatorManager->allocate(memorySize);
 						} else {
                             memAddr = qMallocAligned(memorySize,0);
+#ifdef KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING
+							unmanagedAllocationCounter()->fetchAndAddRelaxed(1);
+#endif
 						}
 						return memAddr;
 					}
@@ -80,6 +106,9 @@ namespace Konclude {
 							memoryAllocatorManager->release(memAddr);
 						} else {
                             newMemAddr = qReallocAligned(memAddr,newMemorySize,prevMemorySize,0);
+#ifdef KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING
+							unmanagedAllocationCounter()->fetchAndAddRelaxed(1);
+#endif
 						}
 						return newMemAddr;
 					}
@@ -91,6 +120,9 @@ namespace Konclude {
 							memAddr = memoryAllocatorManager->allocateAligned(memorySize,alignment);
 						} else {
 							memAddr = qMallocAligned(memorySize,alignment);
+#ifdef KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING
+							unmanagedAllocationCounter()->fetchAndAddRelaxed(1);
+#endif
 						}
 						return memAddr;
 					}

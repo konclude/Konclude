@@ -73,6 +73,7 @@ namespace Konclude {
 					mBlockableIndividualNodeUpdatedLinker = nullptr;
 					mConstructedIndiNode = nullptr;
 					mLastConDesIndiReapplication = false;
+					mLastConDesIndiScheduling = false;
 					mLastProcessingIndiNode = nullptr;
 					mLastProcessingConDes = nullptr;
 					mIndiProcessNodeLinker = nullptr;
@@ -293,6 +294,7 @@ namespace Konclude {
 					mIndividualNodeResolveLinker = nullptr;
 					mBlockableIndividualNodeUpdatedLinker = nullptr;
 					mLastConDesIndiReapplication = false;
+					mLastConDesIndiScheduling = false;
 					mIndiProcessNodeLinker = nullptr;
 					mRemSatUpdateLinker = nullptr;
 					mRemSatIndiNodeLinker = nullptr;
@@ -1636,6 +1638,15 @@ namespace Konclude {
 
 				CProcessingDataBox* CProcessingDataBox::setReapplicationLastConceptDesciptorOnLastIndividualNodeRequired(bool requiresReapplication) {
 					mLastConDesIndiReapplication = requiresReapplication;
+					return this;
+				}
+
+				bool CProcessingDataBox::isSchedulingLastIndividualNodeForReapplicationRequired() {
+					return mLastConDesIndiScheduling;
+				}
+
+				CProcessingDataBox* CProcessingDataBox::setSchedulingLastIndividualNodeForReapplicationRequired(bool requiresScheduling) {
+					mLastConDesIndiScheduling = requiresScheduling;
 					return this;
 				}
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Role realization: rr-same-individuals-choice-into-representative. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/role-realization/rr-same-individuals-choice-into-representative"/>
+  <LoadOntologies kb="http://konclude.test/role-realization/rr-same-individuals-choice-into-representative"><OntologyIRI IRI="file:rr-same-individuals-choice-into-representative.owl.xml"/></LoadOntologies>
+  <GetObjectPropertyTargets kb="http://konclude.test/role-realization/rr-same-individuals-choice-into-representative"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106313#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#a0"/></GetObjectPropertyTargets>
+  <GetObjectPropertySources kb="http://konclude.test/role-realization/rr-same-individuals-choice-into-representative"><owl:ObjectProperty IRI="http://konclude.test/dlfuzz/106313#t"/><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106313#x0"/></GetObjectPropertySources>
+  <ReleaseKB kb="http://konclude.test/role-realization/rr-same-individuals-choice-into-representative"/>
+</RequestMessage>

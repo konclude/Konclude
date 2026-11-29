@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Oracle error oe-hermit-004-functional-one-of-same: the same individuals of every member of the equality class. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"/>
+  <LoadOntologies kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"><OntologyIRI IRI="file:oe-hermit-004-functional-one-of-same.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106177#x0"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106177#x1"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"><owl:NamedIndividual IRI="http://konclude.test/dlfuzz/106177#x4"/></GetSameIndividuals>
+  <ReleaseKB kb="http://konclude.test/oracle-errors/oe-hermit-004-functional-one-of-same"/>
+</RequestMessage>

@@ -1305,7 +1305,7 @@ namespace Konclude {
 
 												CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
 
-												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getIndividualInstantiatedItem(indiId, true, indiVec->getData(indiId));
+												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(indiId);
 												COptimizedKPSetRoleNeighbourInstancesHash* roleNeighbourInstanceHash = individualItem->getKnownPossibleRoleNeighboursInstancesHash();
 												COptimizedKPSetRoleNeighbourInstancesHashData& roleNeighbourInstanceHashData = (*roleNeighbourInstanceHash)[roleInstItem];
 
@@ -1321,7 +1321,7 @@ namespace Konclude {
 														neighbourRoleArray->at(data->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourIndiId)->bool {
 
 															COptimizedKPSetRoleInstancesHash* roleNeighbourSuccessorHash = roleNeighbourInstanceHashData.getRoleSuccessorInstancesHash(true);
-															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getIndividualInstantiatedItem(neighbourIndiId, true, indiVec->getData(neighbourIndiId));
+															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(neighbourIndiId);
 															if (precIndiItem->getIndividualId() == neighbourIndiId) {
 																COptimizedKPSetRoleInstancesHashData& roleNeighbourSuccessorHashData = (*roleNeighbourSuccessorHash)[neighbourIndiId];
 
@@ -1416,7 +1416,7 @@ namespace Konclude {
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
 						}
 					}
@@ -1465,7 +1465,7 @@ namespace Konclude {
 							QSet<COptimizedKPSetIndividualItem*> singleIndividualSet;
 							for (QHash<cint64, QList<CIndividualReference> >::const_iterator it = individualPossibleSameIndividualListHash[i].constBegin(), itEnd = individualPossibleSameIndividualListHash[i].constEnd(); it != itEnd; ++it) {
 								cint64 individualId = it.key();
-								COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getIndividualInstantiatedItem(individualId, true);
+								COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(individualId);
 								if (!singleIndividualSet.contains(individualItem)) {
 									singleIndividualSet.insert(individualItem);
 									const QList<CIndividualReference> possibleSameIndividualList = it.value();
@@ -1484,7 +1484,11 @@ namespace Konclude {
 				reqConfPreCompItem->addPossibleSameIndividualsItem(individualItem);
 				for (QList<CIndividualReference>::const_iterator it = possibleSameIndividualList.constBegin(), itEnd = possibleSameIndividualList.constEnd(); it != itEnd; ++it) {
 					CIndividualReference possSameIndividual(*it);
-					COptimizedKPSetIndividualItem* possSameIndividualItem = reqConfPreCompItem->getIndividualInstantiatedItem(possSameIndividual.getIndividualID(),true);
+					COptimizedKPSetIndividualItem* possSameIndividualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(possSameIndividual.getIndividualID());
+					// several possibly same individuals can be deterministically same and, therefore, share an item, which is tested once
+					if (possSameIndividualItem == individualItem || individualItem->hasPossibleSameIndividualItem(possSameIndividualItem)) {
+						continue;
+					}
 					individualItem->addPossibleSameIndividualItem(possSameIndividualItem);
 					possSameIndividualItem->addPossibleSameIndividualItem(individualItem);
 					incOpenPossibleSameIndividualsCount(reqConfPreCompItem);
@@ -2863,7 +2867,11 @@ namespace Konclude {
 
 
 				bool directCollectable = true;
-				if (roleInstancesItem->hasOnlyTransitiveComplexRoleCandidates() && roleInstancesItem->hasOnlyDeterministicComplexRoleStarterCandidatesUsage()) {
+				// the transitive links between individuals do not show paths through anonymous elements; such a path can only end
+				// at a named individual through a nominal, e.g. a : some r.(some r.{b}) with r transitive
+				CConcreteOntology* realizationOntology = reqConfPreCompItem->getOntology();
+				bool existentialNominalPathsPossible = realizationOntology->getStructureSummary()->hasNominalOccurrence() && (!roleInstancesItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(false)->isEmpty() || !roleInstancesItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(true)->isEmpty());
+				if (!existentialNominalPathsPossible && roleInstancesItem->hasOnlyTransitiveComplexRoleCandidates() && roleInstancesItem->hasOnlyDeterministicComplexRoleStarterCandidatesUsage()) {
 					for (TRoleItemInversionPair subRoleItemInversePair : *roleInstancesItem->getOnlyTransitiveComplexSubRoleItems()) {
 						COptimizedKPSetRoleInstancesItem* subRoleInstancesItem = subRoleItemInversePair.first;
 						bool subRoleItemInversed = subRoleItemInversePair.second ^ inversed;
@@ -2911,7 +2919,7 @@ namespace Konclude {
 								COptimizedKPSetIndividualComplexRoleData* indiComplexSubRoleData = subRoleInstancesItem->getIndividualIdComplexRoleData(indiId, true);
 								COptimizedKPSetIndividualComplexRoleExplicitIndirectLinksData* indiExplicitIndirectLinkComplexRoleRepresentationData = (COptimizedKPSetIndividualComplexRoleExplicitIndirectLinksData*)indiComplexRoleData;
 								COptimizedKPSetIndividualComplexRoleExplicitIndirectLinksData* indiExplicitIndirectLinkComplexSubRoleRepresentationData = (COptimizedKPSetIndividualComplexRoleExplicitIndirectLinksData*)indiComplexSubRoleData;
-								COptimizedKPSetRoleInstancesHash* subRoleComplexInstancesHash = indiExplicitIndirectLinkComplexSubRoleRepresentationData->getRoleNeighbourInstancesHash(inversed, true);
+								COptimizedKPSetRoleInstancesHash* subRoleComplexInstancesHash = indiExplicitIndirectLinkComplexSubRoleRepresentationData->getRoleNeighbourInstancesHash(subRoleItemInversed, true);
 								for (QHash<cint64, COptimizedKPSetRoleInstancesHashData>::const_iterator it = subRoleComplexInstancesHash->constBegin(), itEnd = subRoleComplexInstancesHash->constEnd(); it != itEnd; ++it) {
 									cint64 succIndiId = it.key();
 									CRealizationIndividualInstanceItemReference succIndiItemRef = reqConfPreCompItem->getInstanceItemReference(succIndiId, true);
@@ -4540,6 +4548,10 @@ namespace Konclude {
 							} else {
 								updateCalculatedNonRoleInstance(indiItemPair, instancesItem, reqConfPreCompItem);
 							}
+						} else if (isIndividualPairInstance) {
+							// the items were merged with same individuals while the test was running, the merged items do not take over the
+							// role instance data of the items, hence, the entailed instance is added for the items the individuals are merged into
+							addKPSetDirectSuperInstances(reqConfPreCompItem, instancesItem, false, getMergingResolvedIndividualItem(indiItem1), getMergingResolvedIndividualItem(indiItem2), true);
 						}
 
 						if (!instancesItem->hasTestingPossibleInstances() && !instancesItem->hasPossibleInstances()) {

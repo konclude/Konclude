@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/103324">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/103324#"/>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T4"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x0"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x3"/></Declaration>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":f"/></FunctionalObjectProperty>
+  <EquivalentClasses><Class abbreviatedIRI=":C0"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":a3"/><NamedIndividual abbreviatedIRI=":a0"/></ObjectOneOf></EquivalentClasses>
+  <SubClassOf><Class abbreviatedIRI=":C0"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":f"/><ObjectIntersectionOf><Class abbreviatedIRI=":C2"/><Class abbreviatedIRI=":C0"/></ObjectIntersectionOf></ObjectSomeValuesFrom></SubClassOf>
+  <ClassAssertion><ObjectOneOf><NamedIndividual abbreviatedIRI=":x4"/></ObjectOneOf><NamedIndividual abbreviatedIRI=":x3"/></ClassAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":f"/><NamedIndividual abbreviatedIRI=":a0"/><NamedIndividual abbreviatedIRI=":x4"/></ObjectPropertyAssertion>
+</Ontology>

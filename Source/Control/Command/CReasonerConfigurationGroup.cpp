@@ -203,6 +203,14 @@ namespace Konclude {
 						"Determines whether the reasoner uses semantic branching.",
 						new CBooleanConfigType(false)),
 						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedDisjunctionOrdering",
+						"Determines whether disjunctions whose alternatives tended to clash are branched before the other disjunctions of a node.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedCachedModelPreferenceReliability",
+						"Determines whether the priority bonus for the disjunct of the cached consistency model is weighted with how often that choice led to a model in tasks of the same purpose.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.AtomicSemanticBranching",
 						"Determines whether the reasoner uses semantic branching for atomic concepts that has no additional effort.",
 						new CBooleanConfigType(true)),

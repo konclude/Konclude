@@ -166,10 +166,12 @@ namespace Konclude {
 					bool isTransitiveChainData(const CRoleSubRoleChainData& chainData);
 
 					bool isChainDataRecursiveTraversalCritical(CRole* role, const CRoleSubRoleChainData& chainData);
-					bool collectRecursiveTraversalCriticalRoles(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,bool>* criticalRoleNegationHash);
-					QHash<CRole*,bool> getRelevantRecursiveTraversalCriticalRoles(QHash<CRole*,bool>* criticalRoleNegationHash);
+					// directions in which a role is a critical recursive traversal sub-role (bit mask, both can be set)
+					enum CRITICALROLEDIRECTION { CRDNONINVERSED = 0x1, CRDINVERSED = 0x2 };
+					bool collectRecursiveTraversalCriticalRoles(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,cint64>* criticalRoleNegationHash);
+					QHash<CRole*,cint64> getRelevantRecursiveTraversalCriticalRoles(QHash<CRole*,cint64>* criticalRoleNegationHash);
 
-					bool requiresRecursiveTraversalForRole(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,bool>* criticalRoleNegationHash);
+					bool requiresRecursiveTraversalForRole(CRole* role, const CRoleSubRoleChainData& chainData, QHash<CRole*,cint64>* criticalRoleNegationHash);
 
 
 					bool generateRoleChainAutomatConcept(CRole* lastRole, const CRecTravSubRoleChainDataItem& recTravSubRoleChainDataItem, QSet<CRole*>& alreadyUnfoldRoleSet, CConcept* beginConcept, CConcept* endConcept, TRANSLATIONTYPE transType);

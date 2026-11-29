@@ -98,11 +98,16 @@ namespace Konclude {
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationMap<Key, T>* CQtManagedRestrictedModificationMap<Key, T>::init(const CQtManagedRestrictedModificationMap<Key, T> &other, CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				if (d != other.d) {
 					//other.d->ref.ref();
 					//if (!d->ref.deref())
 					if (d->refMap == this)
 						freeData(d);
+					mContext = context;
+					mMemMan = CContext::getMemoryAllocationManager(mContext);
 					d = other.d;
 					if (!d->sharable)
 						detach_helper();
@@ -115,12 +120,17 @@ namespace Konclude {
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationMap<Key, T>* CQtManagedRestrictedModificationMap<Key, T>::init(const CQtManagedRestrictedModificationMap<Key, T>* other, CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				if (other) {
 					if (d != other->d) {
 						//other.d->ref.ref();
 						//if (!d->ref.deref())
 						if (d->refMap == this)
 							freeData(d);
+						mContext = context;
+						mMemMan = CContext::getMemoryAllocationManager(mContext);
 						d = other->d;
 						if (!d->sharable)
 							detach_helper();
@@ -169,9 +179,14 @@ namespace Konclude {
 			}
 
 
+			// The copied nodes have to be allocated from the memory manager of the passed context, so the context
+			// is adopted before the data is detached. Without an explicit context, the context of this map is kept.
 			template <class Key, class T>
 			Q_INLINE_TEMPLATE CQtManagedRestrictedModificationMap<Key, T>* CQtManagedRestrictedModificationMap<Key, T>::init(CContext* context)
 			{
+				if (!context) {
+					context = mContext;
+				}
 				clear();
 				mContext = context;
 				mMemMan = CContext::getMemoryAllocationManager(mContext);

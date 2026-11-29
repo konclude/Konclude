@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Reduced from the OWL-Time based time.owl of the ORE 2014 corpus: every class is a DateTimeDescription
+  (domain of dayOfWeek and the all-values definitions), which has exactly one unitType among seven unit
+  nominals and at most one dayOfWeek among seven day nominals. The consistency check makes a choice on a
+  nominal; each subsumption test of the classification must not decide it again while the completion
+  graph caching covers it.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/dl/reapplied-nominal-choice" ontologyIRI="http://konclude.test/dl/reapplied-nominal-choice">
+  <EquivalentClasses><Class IRI="#kWeekday"/><ObjectOneOf><NamedIndividual IRI="#Wednesday"/><NamedIndividual IRI="#Friday"/><NamedIndividual IRI="#Tuesday"/><NamedIndividual IRI="#Monday"/><NamedIndividual IRI="#Thursday"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#kWeekdayDateTimeDescription"/><ObjectAllValuesFrom><ObjectProperty IRI="#dayOfWeek"/><Class IRI="#kWeekday"/></ObjectAllValuesFrom></EquivalentClasses>
+  <SubClassOf><Class IRI="#kWeekdayDateTimeDescription"/><Class IRI="#DateTimeDescription"/></SubClassOf>
+  <EquivalentClasses><Class IRI="#kWeekend"/><ObjectOneOf><NamedIndividual IRI="#Sunday"/><NamedIndividual IRI="#Saturday"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#kWeekendDateTimeDescription"/><ObjectAllValuesFrom><ObjectProperty IRI="#dayOfWeek"/><Class IRI="#kWeekend"/></ObjectAllValuesFrom></EquivalentClasses>
+  <SubClassOf><Class IRI="#kWeekendDateTimeDescription"/><Class IRI="#DateTimeDescription"/></SubClassOf>
+  <SubClassOf><Class IRI="#DateTimeDescription"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="#unitType"/></ObjectExactCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#DateTimeDescription"/><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#dayOfWeek"/></ObjectMaxCardinality></SubClassOf>
+  <EquivalentClasses><Class IRI="#DayOfWeek"/><ObjectOneOf><NamedIndividual IRI="#Wednesday"/><NamedIndividual IRI="#Friday"/><NamedIndividual IRI="#Saturday"/><NamedIndividual IRI="#Tuesday"/><NamedIndividual IRI="#Monday"/><NamedIndividual IRI="#Sunday"/><NamedIndividual IRI="#Thursday"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#TemporalUnit"/><ObjectOneOf><NamedIndividual IRI="#unitMonth"/><NamedIndividual IRI="#unitMinute"/><NamedIndividual IRI="#unitDay"/><NamedIndividual IRI="#unitHour"/><NamedIndividual IRI="#unitYear"/><NamedIndividual IRI="#unitSecond"/><NamedIndividual IRI="#unitWeek"/></ObjectOneOf></EquivalentClasses>
+  <ObjectPropertyDomain><ObjectProperty IRI="#dayOfWeek"/><Class IRI="#DateTimeDescription"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty IRI="#dayOfWeek"/><Class IRI="#DayOfWeek"/></ObjectPropertyRange>
+  <ObjectPropertyRange><ObjectProperty IRI="#unitType"/><Class IRI="#TemporalUnit"/></ObjectPropertyRange>
+</Ontology>

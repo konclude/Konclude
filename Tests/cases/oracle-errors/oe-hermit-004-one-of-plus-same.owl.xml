@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://t/sa">
+<Prefix name="" IRI="http://t/sa#"/>
+<Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration><Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration><Declaration><NamedIndividual abbreviatedIRI=":c"/></Declaration>
+<ClassAssertion><ObjectOneOf><NamedIndividual abbreviatedIRI=":b"/></ObjectOneOf><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion><SameIndividual><NamedIndividual abbreviatedIRI=":c"/><NamedIndividual abbreviatedIRI=":b"/></SameIndividual></Ontology>

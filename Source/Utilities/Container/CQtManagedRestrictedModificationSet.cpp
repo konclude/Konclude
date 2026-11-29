@@ -169,26 +169,38 @@ namespace Konclude {
 			//}
 
 
+			// The hash has to get the context that has been passed in (or the context of this set when none is
+			// given), not the context the set had before, so that the nodes of the set are allocated from the
+			// memory manager of the requested context.
 			template <typename T>
 			CQtManagedRestrictedModificationSet<T>* CQtManagedRestrictedModificationSet<T>::init(CContext* context) {
-				mHash.init(mContext);
+				if (!context) {
+					context = mContext;
+				}
+				mHash.init(context);
 				mContext = context;
 				return this;
 			}
 
 			template <typename T>
 			CQtManagedRestrictedModificationSet<T>* CQtManagedRestrictedModificationSet<T>::init(const CQtManagedRestrictedModificationSet<T> &other, CContext* context) {
-				mHash.init(other.mHash,mContext);
+				if (!context) {
+					context = mContext;
+				}
+				mHash.init(other.mHash,context);
 				mContext = context;
 				return this;
 			}
 
 			template <typename T>
 			CQtManagedRestrictedModificationSet<T>* CQtManagedRestrictedModificationSet<T>::init(CQtManagedRestrictedModificationSet<T> *other, CContext* context) {
+				if (!context) {
+					context = mContext;
+				}
 				if (other) {
-					mHash.init(other->mHash,mContext);
+					mHash.init(other->mHash,context);
 				} else {
-					mHash.init(mContext);
+					mHash.init(context);
 				}
 				mContext = context;
 				return this;

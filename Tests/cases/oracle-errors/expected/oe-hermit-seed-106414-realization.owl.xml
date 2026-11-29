@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-seed-106414.owl.xml: Konclude, confirmed by Openllet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#C2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/106414#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/106414#x3"/></ClassAssertion>
+</Ontology>

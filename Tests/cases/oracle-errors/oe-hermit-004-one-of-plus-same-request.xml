@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Oracle error oe-hermit-004-one-of-plus-same: the same individuals of every member of the equality class. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"/>
+  <LoadOntologies kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"><OntologyIRI IRI="file:oe-hermit-004-one-of-plus-same.owl.xml"/></LoadOntologies>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"><owl:NamedIndividual IRI="http://t/sa#a"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"><owl:NamedIndividual IRI="http://t/sa#b"/></GetSameIndividuals>
+  <GetSameIndividuals kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"><owl:NamedIndividual IRI="http://t/sa#c"/></GetSameIndividuals>
+  <ReleaseKB kb="http://konclude.test/oracle-errors/oe-hermit-004-one-of-plus-same"/>
+</RequestMessage>
