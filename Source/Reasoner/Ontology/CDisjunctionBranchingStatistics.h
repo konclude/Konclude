@@ -49,7 +49,8 @@ namespace Konclude {
 			 *		\class		CDisjunctionBranchingStatistics
 			 *		\author		Andreas Steigmiller
 			 *		\version	0.1
-			 *		\brief		TODO
+			 *		\brief		Branching data of a disjunction (an OR concept or an AND/EQ concept whose negation branches): the list of
+			 *					the learned records of its disjuncts, in the order of the operands
 			 *
 			 */
 			class CDisjunctionBranchingStatistics : public CBranchingStatistics {
@@ -58,27 +59,11 @@ namespace Konclude {
 					//! Constructor
 					CDisjunctionBranchingStatistics();
 
-					cint64 getExpandedCount();
-					cint64 getClashFullyInvolvedCount();
-					cint64 getClashPartiallyInvolvedCount();
-					cint64 getSatisfiableOccurrenceCount();
  
 					CDisjunctionBranchingStatistics* initDisjunctionBranchingStatistics();
 
 
-					CDisjunctionBranchingStatistics* setExpandedCount(cint64 count);
-					CDisjunctionBranchingStatistics* setClashFullyInvolvedCount(cint64 count);
-					CDisjunctionBranchingStatistics* setClashPartiallyInvolvedCount(cint64 count);
-					CDisjunctionBranchingStatistics* setSatisfiableOccurrenceCount(cint64 count);
-
-
-					CDisjunctionBranchingStatistics* incExpandedCount(cint64 incCount = 1);
-					CDisjunctionBranchingStatistics* incClashFullyInvolvedCount(cint64 incCount = 1);
-					CDisjunctionBranchingStatistics* incClashPartiallyInvolvedCount(cint64 incCount = 1);
-					CDisjunctionBranchingStatistics* incSatisfiableOccurrenceCount(cint64 incCount = 1);
-
-
-					CDisjunctBranchingStatistics* getDisjunctBranchingStatistics();
+CDisjunctBranchingStatistics* getDisjunctBranchingStatistics();
 					CDisjunctionBranchingStatistics* addDisjunctBranchingStatistics(CDisjunctBranchingStatistics* disjunctBranchingStatistics);
 					CDisjunctionBranchingStatistics* setDisjunctBranchingStatistics(CDisjunctBranchingStatistics* disjunctBranchingStatistics);
 
@@ -96,10 +81,6 @@ namespace Konclude {
 
 					CDisjunctBranchingStatistics* mDisjunctBranchingStatistics;
 
-					cint64 mExpandedCount;
-					cint64 mClashesFullyInvolvedCount;
-					cint64 mClashesPartiallyInvolvedCount;
-					cint64 mSatisfiableOccurrenceCount;
 
 			};
 

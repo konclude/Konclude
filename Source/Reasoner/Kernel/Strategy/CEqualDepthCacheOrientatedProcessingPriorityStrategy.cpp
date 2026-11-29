@@ -69,33 +69,12 @@ namespace Konclude {
 						prioritySubOffset = 0.3;
 					}
 
+					// the learned offset (at most 0.1 in each direction) is smoothed, so that a few lucky tries do not outrank a long record,
+					// and the position offset does not depend on the counters, so that the first use of a disjunct does not move it by itself
 					double learningOffset = 0.0;
-					double branchOffset = -branchNumber / (10 * maxBranchCount);
+					double branchOffset = CDisjunctBranchingStatistics::getBranchPositionPriorityOffset(branchNumber, (cint64)maxBranchCount);
 					if (branchStats) {
-						cint64 clashCount = branchStats->getClashInvolvedCount();
-						cint64 expandedCount = branchStats->getExpandedCount();
-						cint64 satCount = branchStats->getSatisfiableOccurrenceCount();
-						if (clashCount != 0 || expandedCount != 0 || satCount != 0) {
-							branchOffset = -branchNumber / (100000 * maxBranchCount);
-						}
-						double clashFactor = 0;
-						if (expandedCount != 0) {
-							clashFactor = qMax(qMin(clashCount / (double)expandedCount,1.0),0.0);
-						} else if (clashCount != 0) {
-							clashFactor = (1./(clashCount*10));
-						}
-						double satFactor = 0;
-						if (expandedCount != 0) {
-							satFactor = qMax(qMin(satCount / (double)expandedCount,1.0),0.0);
-						} else if (satCount != 0) {
-							satFactor = (1./(satCount*10));
-						}
-						learningOffset = 0.0;
-						learningOffset += satFactor - clashFactor;
-						learningOffset = learningOffset/10.;
-						if (expandedCount != 0) {
-							learningOffset += 1./(expandedCount*10000);
-						}
+						learningOffset = branchStats->getLearnedPriorityOffset();
 					}
 
 					priority = parentDepth + 1. + prioritySubOffset + learningOffset + branchOffset;

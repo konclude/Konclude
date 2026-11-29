@@ -889,7 +889,6 @@ namespace Konclude {
 
 
 						mLastUnsatCacheTestedIndiNode = nullptr;
-						mLastAnalysingBranchNodeTree = nullptr;
 
 						CProcessContext* processContext = satCalcTask->getProcessContext(processorContext);
 						CCalculationAlgorithmContextBase* calcAlgContext = createCalculationAlgorithmContext(processorContext,processContext,satCalcTask);
@@ -4549,17 +4548,6 @@ namespace Konclude {
 							CDependencyNode* dependencyNode = nonDetDepTrackPoint->getDependencyNode();
 							if (dependencyNode) {
 								if (dependencyNode->getDependencyType() == CDependencyNode::DNTORDEPENDENCY) {
-									CORDependencyNode* orDependencyNode = (CORDependencyNode*)dependencyNode;
-									CConceptDescriptor* conDes = orDependencyNode->getConceptDescriptor();
-									CConcept* orConcept = conDes->getConcept();
-									CConceptProcessData* conProData = (CConceptProcessData*)orConcept->getConceptData();
-									if (conProData) {
-										CDisjunctionBranchingStatistics* disjunctionBranchingStatistics = (CDisjunctionBranchingStatistics*)conProData->getBranchingStatistics();
-										if (disjunctionBranchingStatistics) {
-											disjunctionBranchingStatistics->incExpandedCount();
-											disjunctionBranchingStatistics->incSatisfiableOccurrenceCount();
-										}
-									}
 									CORDisjunctDependencyTrackPoint* orDepTrackPoint = (CORDisjunctDependencyTrackPoint*)nonDetDepTrackPoint;
 									CDisjunctBranchingStatistics* disjunctBranchStats = orDepTrackPoint->getDisjunctBranchingStatistics();
 									if (disjunctBranchStats) {
@@ -7359,35 +7347,6 @@ namespace Konclude {
 								disjunctBranchStats->incClashInvolvedCount();
 							}
 						}
-						if (!mLastAnalysingBranchNodeTree) {
-							mLastAnalysingBranchNodeTree = calcAlgContext->getUsedBranchTreeNode();
-						}
-						while (mLastAnalysingBranchNodeTree && mLastAnalysingBranchNodeTree != nonDetDepTrackPoint->getBranchNode()) {
-							CDependencyTrackPoint* analDepTrackPoint = mLastAnalysingBranchNodeTree->getDependencyTrackPoint();
-							if (analDepTrackPoint) {
-								CDependencyNode* analDepNode = analDepTrackPoint->getDependencyNode();
-								if (analDepNode->getDependencyType() == CDependencyNode::DNTORDEPENDENCY) {
-									CORDisjunctDependencyTrackPoint* orDisjunctAnalDepTrackPoint = (CORDisjunctDependencyTrackPoint*)analDepTrackPoint;
-									CDisjunctBranchingStatistics* analDisjunctBranchStats = orDisjunctAnalDepTrackPoint->getDisjunctBranchingStatistics();
-									if (analDisjunctBranchStats) {
-										analDisjunctBranchStats->incExpandedCount();
-									}
-								}
-								CConceptDescriptor* analOrConDes = analDepNode->getConceptDescriptor();
-								if (analOrConDes) {
-									CConcept* analOrConcept = analOrConDes->getConcept();
-									CConceptProcessData* analConProData = (CConceptProcessData*)analOrConcept->getConceptData();
-									if (analConProData) {
-										CDisjunctionBranchingStatistics* analDisjunctionBranchStatistics = (CDisjunctionBranchingStatistics*)analConProData->getBranchingStatistics();
-										if (analDisjunctionBranchStatistics) {
-											analDisjunctionBranchStatistics->incExpandedCount();
-										}
-									}
-								}
-
-							}
-							mLastAnalysingBranchNodeTree = mLastAnalysingBranchNodeTree->getParentNode();
-						}
 					}
 
 
@@ -7400,21 +7359,6 @@ namespace Konclude {
 					// test whether all branches has clash descriptors
 					bool otherOpenedTrackPoints = nonDetDependencyNode->hasOtherOpenedDependencyTrackingPoints(nonDetDepTrackPoint);
 					if (!otherOpenedTrackPoints) {
-
-						if (mConfBranchingStatisticsAnalysing && nonDetDependencyNode->getDependencyType() == CDependencyNode::DNTORDEPENDENCY) {
-							CConceptDescriptor* orConDes = nonDetDependencyNode->getConceptDescriptor();
-							if (orConDes) {
-								CConcept* orConcept = orConDes->getConcept();
-								CConceptProcessData* conProData = (CConceptProcessData*)orConcept->getConceptData();
-								if (conProData) {
-									CDisjunctionBranchingStatistics* branchingStatistics = (CDisjunctionBranchingStatistics*)conProData->getBranchingStatistics();
-									if (branchingStatistics) {
-										branchingStatistics->incExpandedCount();
-										branchingStatistics->incClashFullyInvolvedCount();
-									}
-								}
-							}
-						}
 
 						++mRelevantNonDeterministicDecisionCount;
 

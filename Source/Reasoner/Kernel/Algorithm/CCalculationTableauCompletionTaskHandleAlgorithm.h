@@ -1338,7 +1338,6 @@ namespace Konclude {
 						bool mBacktrackDebug;
 
 						bool mConfBranchingStatisticsAnalysing;
-						CBranchTreeNode* mLastAnalysingBranchNodeTree;
 
 
 

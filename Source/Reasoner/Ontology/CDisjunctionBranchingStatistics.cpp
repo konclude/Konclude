@@ -29,80 +29,12 @@ namespace Konclude {
 
 
 			CDisjunctionBranchingStatistics::CDisjunctionBranchingStatistics() {
-				mExpandedCount = 0;
-				mClashesFullyInvolvedCount = 0;
-				mClashesPartiallyInvolvedCount = 0;
-				mSatisfiableOccurrenceCount = 0;
 				mDisjunctBranchingStatistics = nullptr;
 			}
 
 
 			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::initDisjunctionBranchingStatistics() {
-				mExpandedCount = 0;
-				mClashesFullyInvolvedCount = 0;
-				mClashesPartiallyInvolvedCount = 0;
-				mSatisfiableOccurrenceCount = 0;
 				mDisjunctBranchingStatistics = nullptr;
-				return this;
-			}
-
-
-			cint64 CDisjunctionBranchingStatistics::getExpandedCount() {
-				return mExpandedCount;
-			}
-
-			cint64 CDisjunctionBranchingStatistics::getClashFullyInvolvedCount() {
-				return mClashesFullyInvolvedCount;
-			}
-
-			cint64 CDisjunctionBranchingStatistics::getClashPartiallyInvolvedCount() {
-				return mClashesPartiallyInvolvedCount;
-			}
-
-			cint64 CDisjunctionBranchingStatistics::getSatisfiableOccurrenceCount() {
-				return mSatisfiableOccurrenceCount;
-			}
-
-
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::setExpandedCount(cint64 count) {
-				mExpandedCount = count;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::setClashFullyInvolvedCount(cint64 count) {
-				mClashesFullyInvolvedCount = count;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::setClashPartiallyInvolvedCount(cint64 count) {
-				mClashesPartiallyInvolvedCount = count;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::setSatisfiableOccurrenceCount(cint64 count) {
-				mSatisfiableOccurrenceCount = count;
-				return this;
-			}
-
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::incExpandedCount(cint64 incCount) {
-				mExpandedCount += incCount;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::incClashFullyInvolvedCount(cint64 incCount) {
-				mClashesFullyInvolvedCount += incCount;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::incClashPartiallyInvolvedCount(cint64 incCount) {
-				mClashesPartiallyInvolvedCount += incCount;
-				return this;
-			}
-
-			CDisjunctionBranchingStatistics* CDisjunctionBranchingStatistics::incSatisfiableOccurrenceCount(cint64 incCount) {
-				mSatisfiableOccurrenceCount += incCount;
 				return this;
 			}
 

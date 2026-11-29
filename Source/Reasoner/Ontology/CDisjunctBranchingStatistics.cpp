@@ -29,17 +29,17 @@ namespace Konclude {
 
 
 			CDisjunctBranchingStatistics::CDisjunctBranchingStatistics() {
-				mExpandedCount = 0;
-				mClashesInvolvedCount = 0;
-				mSatisfiableOccurrenceCount = 0;
+				mExpandedCount.store(0, std::memory_order_relaxed);
+				mClashesInvolvedCount.store(0, std::memory_order_relaxed);
+				mSatisfiableOccurrenceCount.store(0, std::memory_order_relaxed);
 				setData(nullptr);
 			}
 
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::initDisjunctBranchingStatistics(CSortedNegLinker<CConcept*>* disjunctLinker) {
-				mExpandedCount = 0;
-				mClashesInvolvedCount = 0;
-				mSatisfiableOccurrenceCount = 0;
+				mExpandedCount.store(0, std::memory_order_relaxed);
+				mClashesInvolvedCount.store(0, std::memory_order_relaxed);
+				mSatisfiableOccurrenceCount.store(0, std::memory_order_relaxed);
 				setData(disjunctLinker);
 				return this;
 			}
@@ -51,52 +51,73 @@ namespace Konclude {
 
 
 			cint64 CDisjunctBranchingStatistics::getExpandedCount() {
-				return mExpandedCount;
+				return mExpandedCount.load(std::memory_order_relaxed);
 			}
 
 			cint64 CDisjunctBranchingStatistics::getClashInvolvedCount() {
-				return mClashesInvolvedCount;
+				return mClashesInvolvedCount.load(std::memory_order_relaxed);
 			}
 
 			cint64 CDisjunctBranchingStatistics::getSatisfiableOccurrenceCount() {
-				return mSatisfiableOccurrenceCount;
+				return mSatisfiableOccurrenceCount.load(std::memory_order_relaxed);
 			}
 
 
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::setExpandedCount(cint64 count) {
-				mExpandedCount = count;
+				mExpandedCount.store(count, std::memory_order_relaxed);
 				return this;
 			}
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::setClashInvolvedCount(cint64 count) {
-				mClashesInvolvedCount = count;
+				mClashesInvolvedCount.store(count, std::memory_order_relaxed);
 				return this;
 			}
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::setSatisfiableOccurrenceCount(cint64 count) {
-				mSatisfiableOccurrenceCount = count;
+				mSatisfiableOccurrenceCount.store(count, std::memory_order_relaxed);
 				return this;
 			}
 
 
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::incExpandedCount(cint64 incCount) {
-				mExpandedCount += incCount;
+				mExpandedCount.fetch_add(incCount, std::memory_order_relaxed);
 				return this;
 			}
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::incClashInvolvedCount(cint64 incCount) {
-				mClashesInvolvedCount += incCount;
+				mClashesInvolvedCount.fetch_add(incCount, std::memory_order_relaxed);
 				return this;
 			}
 
 			CDisjunctBranchingStatistics* CDisjunctBranchingStatistics::incSatisfiableOccurrenceCount(cint64 incCount) {
-				mSatisfiableOccurrenceCount += incCount;
+				mSatisfiableOccurrenceCount.fetch_add(incCount, std::memory_order_relaxed);
 				return this;
 			}
 
 
+			double CDisjunctBranchingStatistics::getLearnedPriorityOffset() {
+				return getLearnedPriorityOffset(getExpandedCount(), getClashInvolvedCount(), getSatisfiableOccurrenceCount());
+			}
+
+
+			double CDisjunctBranchingStatistics::getLearnedPriorityOffset(cint64 expandedCount, cint64 clashInvolvedCount, cint64 satisfiableOccurrenceCount) {
+				// each clash and each model also counts as an expansion; the counters are updated without a common lock, so a reader
+				// can see a clash or satisfiable count that is ahead of the expanded count, the sample size is at least their sum
+				cint64 sampleCount = qMax(expandedCount, clashInvolvedCount + satisfiableOccurrenceCount);
+				double satisfiableRate = (satisfiableOccurrenceCount + 1) / (double)(sampleCount + 2);
+				double clashRate = (clashInvolvedCount + 1) / (double)(sampleCount + 2);
+				return (satisfiableRate - clashRate) / 10.;
+			}
+
+
+			double CDisjunctBranchingStatistics::getBranchPositionPriorityOffset(cint64 branchNumber, cint64 branchCount) {
+				if (branchCount <= 0 || branchNumber <= 0) {
+					return 0.;
+				}
+				return -qMin(branchNumber, branchCount) / (100. * (branchCount + 1));
+			}
 
 
 		}; // end namespace Ontology
