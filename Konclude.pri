@@ -258,6 +258,8 @@ HEADERS += \
     ./Source/Test/Conformance/CRealizationResultComparator.h \
    ./Source/Test/Conformance/CConformanceReporter.h \
    ./Source/Test/Conformance/CConformanceTestCase.h \
+   ./Source/Test/Conformance/CConformanceStatisticBound.h \
+   ./Source/Test/Conformance/CConformanceStatisticsTaskHandler.h \
    ./Source/Test/Conformance/CConformanceTestResult.h \
    ./Source/Control/Interface/CommandLine/CHelpComandLinePreparationTranslator.h \
    ./Source/Control/Interface/CommandLine/CCommandLinePreparationTranslatorSelector.h \
@@ -2940,6 +2942,7 @@ SOURCES += \
    ./Source/Test/Conformance/CClassificationTaskHandler.cpp \
     ./Source/Test/Conformance/CRealizationTaskHandler.cpp \
    ./Source/Test/Conformance/COWLLinkBooleanTaskHandler.cpp \
+   ./Source/Test/Conformance/CConformanceStatisticsTaskHandler.cpp \
    ./Source/Test/Conformance/CSPARQLBooleanTaskHandler.cpp \
    ./Source/Test/Conformance/CConformanceResultWriter.cpp \
    ./Source/Test/Conformance/CConformanceResultWriterFactory.cpp \

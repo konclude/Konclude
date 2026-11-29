@@ -73,6 +73,7 @@ namespace Konclude {
 					bool mKnownFailure;                      // marked via kt:knownFailure
 					bool mFlaky;                             // kt:flaky: a failure is tolerated, a pass stays PASS
 					QStringList mKnownIssueIds;              // issues the test is linked to
+					QStringList mStatisticBoundIds;          // kt:hasStatisticBound: bounds the processing statistics must satisfy
 			};
 
 

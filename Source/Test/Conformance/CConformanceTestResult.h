@@ -64,6 +64,7 @@ namespace Konclude {
 					CConformanceTask::VERDICT mExpectedVerdict; // expected answer
 					CConformanceTask::VERDICT mActualVerdict;   // observed answer, UNSET when none was obtained
 					QString mExplanation;                   // why the run failed or mismatched
+					QStringList mObservedStatistics;        // checked statistic bounds with the observed values, e.g. "task-creation-count = 4841 (task-creation-count <= 6000)"
 					QString mOutputLogFile;                 // absolute path to the logged output of the executed run
 					QString mResponseFile;                  // absolute path to the answer written by the run
 					int mWorkerIndex;                       // 1-based test worker that executed the test

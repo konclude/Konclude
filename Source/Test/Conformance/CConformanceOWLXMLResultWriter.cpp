@@ -123,6 +123,9 @@ namespace Konclude {
 				if (!result.mExplanation.isEmpty()) {
 					writeLiteralAssertion(stream, "kt:explanation", resultIRI, result.mExplanation);
 				}
+				for (const QString& observedStatistic : result.mObservedStatistics) {
+					writeLiteralAssertion(stream, "kt:observedStatistic", resultIRI, observedStatistic);
+				}
 				for (int i = 0; i < result.mKnownIssueIds.count(); ++i) {
 					writeObjectPropertyAssertion(stream, "kt:knownIssue", resultIRI, result.mKnownIssueIds.at(i));
 					writeLiteralAssertion(stream, "kt:knownIssueType", resultIRI, result.mKnownIssueTypes.value(i));
