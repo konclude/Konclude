@@ -33,6 +33,7 @@ namespace Konclude {
 				mLastConceptId = 0;
 				mConfLocalizeRolesToGetTrigger = false;
 				mTriggerKeySetUsed = false;
+				mDisjInitSetUsed = false;
 			}
 
 
@@ -126,32 +127,42 @@ namespace Konclude {
 			}
 
 
-			bool CBranchTriggerPreProcess::addTriggerKey(CConcept* concept, bool negated) {
-				// returns true if the key was not yet present (and adds it); a linear scan while the key list is short,
-				// the set only for the rare concepts with many triggers
+			bool CBranchTriggerPreProcess::addUniqueConNegPair(const TConNegPair& key, QVector<TConNegPair>& keyVec, QSet<TConNegPair>& keySet, bool& keySetUsed) {
+				// returns true if the key was not yet present and appends it to the vector; a linear scan while the vector
+				// is short, the set only for the rare concepts with many operands or triggers
 				const cint64 linearLimit = 32;
-				TConNegPair key(concept,negated);
-				if (mTriggerKeySetUsed) {
-					if (mTriggerKeySet.contains(key)) {
+				if (keySetUsed) {
+					if (keySet.contains(key)) {
 						return false;
 					}
-					mTriggerKeySet.insert(key);
+					keySet.insert(key);
+					keyVec.append(key);
 					return true;
 				}
-				for (QVector<TConNegPair>::const_iterator it = mTriggerKeyVec.constBegin(), itEnd = mTriggerKeyVec.constEnd(); it != itEnd; ++it) {
+				for (QVector<TConNegPair>::const_iterator it = keyVec.constBegin(), itEnd = keyVec.constEnd(); it != itEnd; ++it) {
 					if (*it == key) {
 						return false;
 					}
 				}
-				mTriggerKeyVec.append(key);
-				if (mTriggerKeyVec.size() > linearLimit) {
-					mTriggerKeySetUsed = true;
-					mTriggerKeySet.clear();
-					for (QVector<TConNegPair>::const_iterator it = mTriggerKeyVec.constBegin(), itEnd = mTriggerKeyVec.constEnd(); it != itEnd; ++it) {
-						mTriggerKeySet.insert(*it);
+				keyVec.append(key);
+				if (keyVec.size() > linearLimit) {
+					keySetUsed = true;
+					keySet.clear();
+					for (QVector<TConNegPair>::const_iterator it = keyVec.constBegin(), itEnd = keyVec.constEnd(); it != itEnd; ++it) {
+						keySet.insert(*it);
 					}
 				}
 				return true;
+			}
+
+
+			bool CBranchTriggerPreProcess::addTriggerKey(CConcept* concept, bool negated) {
+				return addUniqueConNegPair(TConNegPair(concept,negated), mTriggerKeyVec, mTriggerKeySet, mTriggerKeySetUsed);
+			}
+
+
+			bool CBranchTriggerPreProcess::addFlatteningConcept(CConcept* concept, bool negated) {
+				return addUniqueConNegPair(TConNegPair(concept,negated), mDisjInitVec, mDisjInitSet, mDisjInitSetUsed);
 			}
 
 
@@ -159,13 +170,15 @@ namespace Konclude {
 				CConceptRoleBranchingTrigger* branchingTriggerList = nullptr;
 
 				mDisjInitVec.resize(0);
+				mDisjInitSetUsed = false;
 				mDisjVec.resize(0);
 				mTriggerKeyVec.resize(0);
 				mTriggerKeySetUsed = false;
-				mDisjInitVec.append(TConNegPair(concept,negated));
+				addFlatteningConcept(concept,negated);
 
 
-				// flatten the (negated) disjunction, breadth first as before
+				// flatten the (negated) disjunction, breadth first as before; every (negated) concept is expanded at most
+				// once, which terminates for cyclic definitions (A == A AND ALL r.B) and gives the same leaves otherwise
 				for (cint64 initIdx = 0; initIdx < mDisjInitVec.size(); ++initIdx) {
 					const TConNegPair disConNegPair(mDisjInitVec.at(initIdx));
 					CConcept *disCon = disConNegPair.first;
@@ -176,7 +189,7 @@ namespace Konclude {
 						while (splitOrOpIt) {
 							CConcept *splitCon = splitOrOpIt->getData();
 							bool splitConNeg = splitOrOpIt->isNegated();
-							mDisjInitVec.append(TConNegPair(splitCon,splitConNeg^disNeg));
+							addFlatteningConcept(splitCon,splitConNeg^disNeg);
 							splitOrOpIt = splitOrOpIt->getNext();
 						}
 					} else {
