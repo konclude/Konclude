@@ -49,9 +49,8 @@
  *   model chose is multiplied with (hits + 4) / (hits + misses + 4), so that a choice that keeps clashing in, e.g., the
  *   classification tests loses its bonus there without losing it in the consistency check.
  *
- * Build and run: cd Tests/unit/branchingstatistics && qmake branching-statistics-tests.pro && make
- *                && ./Release/KoncludeBranchingStatisticsTests
- * Exit code 0 = all checks passed, 1 = at least one failed.
+ * Part of Tests/unit (unit-tests.pro); main.cpp runs this suite with runBranchingStatisticsTests(), which returns
+ * the number of failed checks.
  */
 
 #include <QString>
@@ -344,7 +343,7 @@ namespace {
 }
 
 
-int main(int argc, char* argv[]) {
+cint64 runBranchingStatisticsTests() {
 	std::cout << "Branching statistics tests" << std::endl;
 
 	testUnusedDisjunctIsNeutral();
@@ -361,5 +360,5 @@ int main(int argc, char* argv[]) {
 	testInitResets();
 
 	std::cout << "Branching statistics tests: " << sCheckCount << " checks, " << sFailureCount << " failed" << std::endl;
-	return sFailureCount == 0 ? 0 : 1;
+	return sFailureCount;
 }

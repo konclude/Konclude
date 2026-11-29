@@ -34,8 +34,8 @@
  * malloc counter of CMemoryAllocator (KONCLUDE_MEMORY_ALLOCATION_ACCOUNTING, see unit-tests.pro) to
  * show that a container created with a context never takes the malloc path.
  *
- * Build and run: cd Tests/unit && qmake unit-tests.pro && make -j && ./Release/KoncludeUnitTests
- * Exit code 0 = all checks passed, 1 = at least one failed.
+ * Part of Tests/unit (unit-tests.pro); main.cpp runs this suite with runManagedContainerTests(), which returns
+ * the number of failed checks.
  */
 
 #include <QString>
@@ -305,7 +305,7 @@ namespace {
 }
 
 
-int main(int argc, char* argv[]) {
+cint64 runManagedContainerTests() {
 	std::cout << "Managed container memory tests" << std::endl;
 
 	CCountingMemoryAllocationManager* memMan = new CCountingMemoryAllocationManager(true);
@@ -337,5 +337,5 @@ int main(int argc, char* argv[]) {
 	delete taskMemMan;
 
 	std::cout << "Managed container memory tests: " << sCheckCount << " checks, " << sFailureCount << " failed" << std::endl;
-	return sFailureCount == 0 ? 0 : 1;
+	return sFailureCount;
 }

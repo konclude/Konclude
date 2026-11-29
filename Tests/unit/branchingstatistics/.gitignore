@@ -1,7 +1,0 @@
-# build output of the unit tests (qmake writes the Makefile here)
-Makefile
-Makefile.Release
-Makefile.Debug
-.qmake.stash
-Release/
-release/
