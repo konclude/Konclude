@@ -40,6 +40,15 @@
  *   use alone moved a disjunct by up to 0.1);
  * - the counters are atomic: increments from several threads are not lost.
  *
+ * The record of a disjunction (CDisjunctionBranchingStatistics) adds two learned parts:
+ *
+ * - the difficulty offset of the disjunction order: a disjunction waits at priority 1.5 in the concept queue of a node, and
+ *   the ones whose alternatives tended to clash get up to 0.4 more, so that they are branched first (fail first), but never
+ *   reach the at-most rule (3);
+ * - the reliability of the cached model bonus, per task purpose: the 0.1 bonus for the disjunct that the cached consistency
+ *   model chose is multiplied with (hits + 4) / (hits + misses + 4), so that a choice that keeps clashing in, e.g., the
+ *   classification tests loses its bonus there without losing it in the consistency check.
+ *
  * Build and run: cd Tests/unit/branchingstatistics && qmake branching-statistics-tests.pro && make
  *                && ./Release/KoncludeBranchingStatisticsTests
  * Exit code 0 = all checks passed, 1 = at least one failed.
@@ -52,6 +61,7 @@
 #include <vector>
 
 #include "Reasoner/Ontology/CDisjunctBranchingStatistics.h"
+#include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
 
 
 using namespace Konclude;
@@ -219,6 +229,109 @@ namespace {
 	}
 
 
+	void testDisjunctionDifficulty() {
+		check(CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(0, 0, 0) == 0., QString("difficulty: an unused disjunction gets 0"));
+		check(CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(50, 0, 0) == 0., QString("difficulty: a disjunction whose first alternative always works gets 0"));
+		double previous = -1.;
+		for (cint64 clashes = 0; clashes <= 40; ++clashes) {
+			double offset = CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(40, clashes, 0);
+			check(offset > previous, QString("difficulty: one more clash (%1 of 40 branch points) raises the offset").arg(clashes));
+			previous = offset;
+		}
+		check(CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(1, 1, 0) < 0.15,
+			QString("difficulty: one clash at one branch point gives at most 0.15, got %1").arg(CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(1, 1, 0)));
+		check(std::fabs(CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(100000, 100000, 100000) - 0.4) < 1e-12,
+			QString("difficulty: clashing at every branch point gives the maximum 0.4"));
+		cint64 values[] = { -1, 0, 1, 2, 10, 1000000 };
+		for (cint64 expanded : values) {
+			for (cint64 partially : values) {
+				for (cint64 fully : values) {
+					double offset = CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(expanded, partially, fully);
+					check(offset >= 0. && offset <= 0.4 && !std::isnan(offset),
+						QString("difficulty: offset %1 for expanded %2, partially %3, fully %4 is in [0, 0.4]").arg(offset).arg(expanded).arg(partially).arg(fully));
+					// a disjunction waits at 1.5 in the concept queue, the at-most rule has 3: the learned offset must not reach it
+					check(1.5 + offset < 3., QString("difficulty: the disjunction stays below the at-most rule"));
+				}
+			}
+		}
+		CDisjunctionBranchingStatistics* hard = new CDisjunctionBranchingStatistics();
+		CDisjunctionBranchingStatistics* easy = new CDisjunctionBranchingStatistics();
+		hard->incExpandedCount(20)->incClashPartiallyInvolvedCount(15)->incClashFullyInvolvedCount(3)->incSatisfiableOccurrenceCount(2);
+		easy->incExpandedCount(20)->incSatisfiableOccurrenceCount(20);
+		check(hard->getBranchingDifficultyPriorityOffset() > easy->getBranchingDifficultyPriorityOffset(), QString("difficulty: a disjunction whose alternatives clash is branched before one whose first alternative works"));
+		delete hard;
+		delete easy;
+	}
+
+
+	void testCachedModelPreferenceReliability() {
+		check(CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(0, 0) == 1., QString("reliability: without evidence the cached model choice is trusted fully"));
+		check(CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(100, 0) == 1., QString("reliability: only hits keep the full trust"));
+		double previous = 2.;
+		for (cint64 misses = 0; misses <= 30; ++misses) {
+			double reliability = CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(0, misses);
+			check(reliability < previous && reliability > 0., QString("reliability: one more miss (%1) lowers the trust and keeps it positive").arg(misses));
+			previous = reliability;
+		}
+		check(CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(0, 1) >= 0.8, QString("reliability: a single miss costs at most a fifth of the bonus"));
+		check(CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(20, 4) > CDisjunctionBranchingStatistics::getCachedModelPreferenceReliability(0, 4),
+			QString("reliability: hits restore the trust"));
+
+		CDisjunctionBranchingStatistics* stats = new CDisjunctionBranchingStatistics();
+		const cint64 consistencyPurpose = 0;
+		const cint64 classificationPurpose = 1;
+		stats->incCachedModelPreferenceMissCount(classificationPurpose, 40);
+		stats->incCachedModelPreferenceHitCount(consistencyPurpose, 40);
+		check(stats->getCachedModelPreferenceReliability(consistencyPurpose) == 1., QString("reliability: misses in classification tests do not lower the trust in consistency checks"));
+		check(stats->getCachedModelPreferenceReliability(classificationPurpose) < 0.1,
+			QString("reliability: 40 misses in classification tests lower the trust there to below 0.1, got %1").arg(stats->getCachedModelPreferenceReliability(classificationPurpose)));
+		stats->incCachedModelPreferenceMissCount(-3)->incCachedModelPreferenceMissCount(1000);
+		check(stats->getCachedModelPreferenceMissCount(CDisjunctionBranchingStatistics::CACHEDMODELPREFERENCEPURPOSECOUNT - 1) == 2,
+			QString("reliability: purposes outside the range are counted in the last slot"));
+
+		// the time.owl shape: the cached model preferred the disjunct that keeps failing in the tests; once the misses are learned,
+		// the long record of the other disjunct outweighs the bonus
+		CDisjunctBranchingStatistics* goodRecord = createRecord(40, 0);
+		CDisjunctBranchingStatistics* cachedRecord = createRecord(0, 0);
+		double cachedBonus = 0.2 + 0.1 * stats->getCachedModelPreferenceReliability(classificationPurpose);
+		double cachedPriority = cachedBonus + cachedRecord->getLearnedPriorityOffset() + CDisjunctBranchingStatistics::getBranchPositionPriorityOffset(1, 2);
+		double otherPriority = 0.2 + goodRecord->getLearnedPriorityOffset() + CDisjunctBranchingStatistics::getBranchPositionPriorityOffset(2, 2);
+		check(otherPriority > cachedPriority, QString("reliability: after the misses a good record beats an unreliable cached model choice"));
+		check(0.3 + cachedRecord->getLearnedPriorityOffset() > 0.2 + createRecord(1, 0)->getLearnedPriorityOffset(),
+			QString("reliability: without misses the cached model choice still beats a single lucky try"));
+		delete goodRecord;
+		delete cachedRecord;
+		delete stats;
+	}
+
+
+	void testDisjunctionConcurrentIncrements() {
+		CDisjunctionBranchingStatistics* shared = new CDisjunctionBranchingStatistics();
+		const cint64 threadCount = 4;
+		const cint64 incrementCount = 100000;
+		std::vector<std::thread> threads;
+		for (cint64 i = 0; i < threadCount; ++i) {
+			threads.push_back(std::thread([shared, incrementCount, i]() {
+				for (cint64 j = 0; j < incrementCount; ++j) {
+					shared->incExpandedCount()->incClashPartiallyInvolvedCount()->incClashFullyInvolvedCount()->incSatisfiableOccurrenceCount();
+					shared->incCachedModelPreferenceHitCount(i % 2)->incCachedModelPreferenceMissCount(i % 2);
+				}
+			}));
+		}
+		for (std::thread& thread : threads) {
+			thread.join();
+		}
+		cint64 expected = threadCount * incrementCount;
+		check(shared->getExpandedCount() == expected && shared->getClashPartiallyInvolvedCount() == expected && shared->getClashFullyInvolvedCount() == expected && shared->getSatisfiableOccurrenceCount() == expected,
+			QString("atomic: the disjunction counters lose no update (%1, %2, %3, %4 of %5)").arg(shared->getExpandedCount()).arg(shared->getClashPartiallyInvolvedCount()).arg(shared->getClashFullyInvolvedCount()).arg(shared->getSatisfiableOccurrenceCount()).arg(expected));
+		check(shared->getCachedModelPreferenceHitCount(0) + shared->getCachedModelPreferenceHitCount(1) == expected && shared->getCachedModelPreferenceMissCount(0) + shared->getCachedModelPreferenceMissCount(1) == expected,
+			QString("atomic: the cached model preference counters lose no update"));
+		shared->initDisjunctionBranchingStatistics();
+		check(shared->getExpandedCount() == 0 && shared->getCachedModelPreferenceHitCount(0) == 0 && shared->getDisjunctBranchingStatistics() == nullptr, QString("init: the disjunction record is reset"));
+		delete shared;
+	}
+
+
 	void testInitResets() {
 		CDisjunctBranchingStatistics* stats = createRecord(3, 4);
 		stats->initDisjunctBranchingStatistics(nullptr);
@@ -242,6 +355,9 @@ int main(int argc, char* argv[]) {
 	testPositionOffset();
 	testFirstUseDoesNotJump();
 	testConcurrentIncrements();
+	testDisjunctionDifficulty();
+	testCachedModelPreferenceReliability();
+	testDisjunctionConcurrentIncrements();
 	testInitResets();
 
 	std::cout << "Branching statistics tests: " << sCheckCount << " checks, " << sFailureCount << " failed" << std::endl;
