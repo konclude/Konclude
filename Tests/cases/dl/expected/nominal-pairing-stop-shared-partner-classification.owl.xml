@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected classification of nominal-pairing-stop-shared-partner-ontology.owl.xml, derived with HermiT 1.4.5. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#D1"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#D2"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#Z1"/></Declaration>
+  <Declaration><Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></Declaration>
+  <Declaration><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></Declaration>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#D1"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#D2"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#Z1"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+</Ontology>

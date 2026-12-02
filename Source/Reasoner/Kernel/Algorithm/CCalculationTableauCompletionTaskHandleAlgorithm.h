@@ -358,6 +358,11 @@ namespace Konclude {
 
 						bool establishIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CIndividualProcessNode*& blockerIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool refreshIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext);
+
+						bool isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode);
+						bool hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role);
+						void markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
+						void markNominalCardinalityCountedIndividualNodes(CPROCESSINGLIST<CIndividualProcessNode*>& markingList, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool updateSignatureBlockingConceptExpansion(CIndividualProcessNode*& blockingIndividualNode, CSignatureBlockingIndividualNodeConceptExpansionData* sigBlockingData, CIndividualProcessNode*& blockerIndividualNode, CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData, CCalculationAlgorithmContextBase* calcAlgContext);
 					
 						bool removeSignatureBlockingBlockerFollowing(CIndividualProcessNode*& blockingIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext);

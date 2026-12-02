@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Signature blocking (mirroring) is switched off, so only the ordinary blocking
+  test decides which nodes are not expanded.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.SignatureMirroringBlocking'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

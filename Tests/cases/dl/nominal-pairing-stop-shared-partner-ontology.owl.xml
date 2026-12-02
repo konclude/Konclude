@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Stop of the counted mark. D1 and D2 are disjoint and alternate along s (D1 has an s-partner in D2 and the other way round), every D node has a
+  t-partner in Z1, every Z1 has the nominal o as r-partner, and o has at most one r-partner (r is inverse functional), so all
+  Z1 nodes are one node.
+  The Z1 node has no limit on its t-predecessors, so all D nodes share it and D1 is satisfiable.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-pairing-stop-shared-partner#"/>
+  <Declaration><Class abbreviatedIRI=":D1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":D2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Z1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":o"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI=":D1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><Class abbreviatedIRI=":D2"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":D1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":t"/><Class abbreviatedIRI=":Z1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":D2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><Class abbreviatedIRI=":D1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":D2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":t"/><Class abbreviatedIRI=":Z1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Z1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":o"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r"/></InverseFunctionalObjectProperty>
+  <DisjointClasses><Class abbreviatedIRI=":D1"/><Class abbreviatedIRI=":D2"/></DisjointClasses>
+</Ontology>

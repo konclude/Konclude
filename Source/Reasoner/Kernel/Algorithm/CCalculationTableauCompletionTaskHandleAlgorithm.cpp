@@ -5717,7 +5717,87 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode) {
+					return indiNode->isNominalIndividualNode() || indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role) {
+					if (role->isFunctional()) {
+						return true;
+					}
+					CReapplyQueueIterator reapplyQueueIt = indiNode->getRoleReapplyIterator(role,false);
+					while (reapplyQueueIt.hasNext()) {
+						CConceptDescriptor* conDes = reapplyQueueIt.next()->getConceptDescriptor();
+						cint64 opCode = conDes->getConcept()->getOperatorCode();
+						bool negated = conDes->isNegated();
+						if (!negated && opCode == CCATMOST || negated && opCode == CCATLEAST) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node restricts how many role neighbours it has (at-most or functional restriction). If the node is a nominal or is itself
+					// counted, then these neighbours exist only in a fixed number, too, i.e., they are counted: signature blocking must not use
+					// them as blockers, since the mirrored node would be one node more than the restrictions allow.
+					CPROCESSINGLIST<CIndividualProcessNode*> markingList(calcAlgContext->getUsedTaskProcessorContext());
+					CRoleSuccessorLinkIterator roleSuccIt = indiNode->getRoleSuccessorLinkIterator(role);
+					while (roleSuccIt.hasNext()) {
+						CIndividualProcessNode* neighbourNode = getSuccessorIndividual(indiNode,roleSuccIt.next(),calcAlgContext);
+						if (!isNominalCardinalityCountingIndividualNode(neighbourNode)) {
+							markingList.append(neighbourNode);
+						}
+					}
+					markNominalCardinalityCountedIndividualNodes(markingList,calcAlgContext);
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedIndividualNodes(CPROCESSINGLIST<CIndividualProcessNode*>& markingList, CCalculationAlgorithmContextBase* calcAlgContext) {
+					while (!markingList.isEmpty()) {
+						CIndividualProcessNode* markingNode = getUpToDateIndividual(markingList.takeFirst(),calcAlgContext);
+						if (isNominalCardinalityCountingIndividualNode(markingNode)) {
+							continue;
+						}
+						CIndividualProcessNode* locMarkingNode = getLocalizedIndividual(markingNode,true,calcAlgContext);
+						locMarkingNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED);
+						STATINC(NOMINALCARDINALITYCOUNTEDMARKINGCOUNT,calcAlgContext);
+
+						// the node's own restrictions were applied before it was counted, so its restricted neighbours are counted here
+						CSuccessorRoleHash* succRoleHash = locMarkingNode->getSuccessorRoleHash(false);
+						if (succRoleHash) {
+							CSuccessorIterator succIt = succRoleHash->getSuccessorIterator();
+							while (succIt.hasNext()) {
+								CIndividualLinkEdge* link = succIt.nextLink();
+								if (hasRoleCardinalityRestriction(locMarkingNode,link->getLinkRole())) {
+									markingList.append(getSuccessorIndividual(locMarkingNode,link,calcAlgContext));
+								}
+							}
+						}
+
+						// nodes that already mirror the counted node are reviewed, the refreshed signature blocking then fails
+						if (locMarkingNode->hasBlockingFollower()) {
+							CBlockingFollowSet* followSet = locMarkingNode->getBlockingFollowSet(false);
+							for (CBlockingFollowSet::const_iterator it = followSet->constBegin(), itEnd = followSet->constEnd(); it != itEnd; ++it) {
+								CIndividualProcessNode* followerNode = getLocalizedIndividual(*it,calcAlgContext);
+								addIndividualToBlockingUpdateReviewProcessingQueue(followerNode,calcAlgContext);
+							}
+						}
+					}
+				}
+
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::establishIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CIndividualProcessNode*& blockerIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The node only takes over the blocker's label and its successors are not processed, i.e., the blocker's neighbours stand
+					// in for its own. A counted blocker exists only in a fixed number (see markNominalCardinalityCountedNeighbours), a further
+					// node like it would have to be merged with one of them, which cannot happen for a mirrored node.
+					if (blockerIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
+						STATINC(SIGNATUREMIRRORINGBLOCKINGCOUNTEDREFUSEDCOUNT,calcAlgContext);
+						return false;
+					}
 					bool blockingEstablished = false;
 					anlyzeIndiviudalNodesConceptExpansion(blockerIndividualNode,calcAlgContext);
 					CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = blockerIndividualNode->getAnalizedConceptExpansionData(false);
@@ -5796,6 +5876,9 @@ namespace Konclude {
 						CIndividualProcessNode* blockerIndividualNode = sigBlockingData->getBlockerIndividualNode();
 						blockerIndividualNode = getUpToDateIndividual(blockerIndividualNode,calcAlgContext);
 						if (!isIndividualNodeValidBlocker(blockerIndividualNode,calcAlgContext)) {
+							return false;
+						}
+						if (blockerIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
 							return false;
 						}
 						if (blockingIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFINVALIDBLOCKINGORCACHING)) {
@@ -8205,6 +8288,9 @@ namespace Konclude {
 					}
 					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSUCCESSORNEWNOMINALCONNECTION)) {
 						statusStringList.append("successor-new-nominal-connection");
+					}
+					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
+						statusStringList.append("nominal-cardinality-counted");
 					}
 					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCONCRETEDATAINDINODE)) {
 						statusStringList.append("data-node");
@@ -14975,6 +15061,11 @@ namespace Konclude {
 					CProcessingRestrictionSpecification* procRest = conProDes->getProcessingRestrictionSpecification();
 
 					cint64 cardinality = concept->getParameter() - 1*negate;
+
+					if (isNominalCardinalityCountingIndividualNode(processIndi)) {
+						// the restriction is applied again for every new link over the role, i.e., every neighbour is seen here
+						markNominalCardinalityCountedNeighbours(processIndi,role,calcAlgContext);
+					}
 
 					bool installReapplication = false;
 					if (cardinality < 0) {

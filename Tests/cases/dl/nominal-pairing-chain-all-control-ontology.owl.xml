@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The consistent control of nominal-pairing-chain-all-ontology.owl.xml: C1 = B1, so all
+  chains have as many elements as A1.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-pairing-chain-all-control">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-pairing-chain-all-control#"/>
+  <Declaration><Class abbreviatedIRI=":A1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A4"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":X1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Y1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Y2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":i"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":j"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":k"/></Declaration>
+  <EquivalentClasses><Class abbreviatedIRI=":A1"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/><NamedIndividual abbreviatedIRI=":k"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":C1"/><Class abbreviatedIRI=":B1"/></EquivalentClasses>
+  <Declaration><ObjectProperty abbreviatedIRI=":r0"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r0i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r0"/><ObjectProperty abbreviatedIRI=":r0i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r0"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r0"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r0i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r0i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r0"/><Class abbreviatedIRI=":E1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":E1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r0i"/><Class abbreviatedIRI=":A1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r1"/><ObjectProperty abbreviatedIRI=":r1i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r1"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r1"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r1i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r1i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":E1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1"/><Class abbreviatedIRI=":A2"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1i"/><Class abbreviatedIRI=":E1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r2"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r2i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r2"/><ObjectProperty abbreviatedIRI=":r2i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r2"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r2"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r2i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r2i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r2"/><Class abbreviatedIRI=":A3"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A3"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r2i"/><Class abbreviatedIRI=":A2"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r3"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r3i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r3"/><ObjectProperty abbreviatedIRI=":r3i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r3"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r3"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r3i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r3i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A3"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r3"/><Class abbreviatedIRI=":A4"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A4"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r3i"/><Class abbreviatedIRI=":A3"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r4"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r4i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r4"/><ObjectProperty abbreviatedIRI=":r4i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r4"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r4"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r4i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r4i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A4"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r4"/><Class abbreviatedIRI=":C1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r4i"/><Class abbreviatedIRI=":A4"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r5"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r5i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r5"/><ObjectProperty abbreviatedIRI=":r5i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r5"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r5"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r5i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r5i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r5"/><Class abbreviatedIRI=":X1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":X1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r5i"/><Class abbreviatedIRI=":A1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r6"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r6i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r6"/><ObjectProperty abbreviatedIRI=":r6i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r6"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r6"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r6i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r6i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":X1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r6"/><Class abbreviatedIRI=":B1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r6i"/><Class abbreviatedIRI=":X1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r7"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r7i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r7"/><ObjectProperty abbreviatedIRI=":r7i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r7"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r7"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r7i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r7i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":B1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r7"/><Class abbreviatedIRI=":Y1"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r7i"/><Class abbreviatedIRI=":B1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r8"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r8i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r8"/><ObjectProperty abbreviatedIRI=":r8i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r8"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r8"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r8i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r8i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":Y1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r8"/><Class abbreviatedIRI=":Y2"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r8i"/><Class abbreviatedIRI=":Y1"/></ObjectSomeValuesFrom></SubClassOf>
+  <Declaration><ObjectProperty abbreviatedIRI=":r9"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r9i"/></Declaration>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":r9"/><ObjectProperty abbreviatedIRI=":r9i"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r9"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r9"/></InverseFunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r9i"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":r9i"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":Y2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r9"/><Class abbreviatedIRI=":B2"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r9i"/><Class abbreviatedIRI=":Y2"/></ObjectSomeValuesFrom></SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":A1"/><Class abbreviatedIRI=":A2"/><Class abbreviatedIRI=":A3"/><Class abbreviatedIRI=":A4"/><Class abbreviatedIRI=":B1"/><Class abbreviatedIRI=":B2"/><Class abbreviatedIRI=":E1"/><Class abbreviatedIRI=":X1"/><Class abbreviatedIRI=":Y1"/><Class abbreviatedIRI=":Y2"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":A2"/><Class abbreviatedIRI=":C1"/></DisjointClasses>
+  <DifferentIndividuals><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/><NamedIndividual abbreviatedIRI=":k"/></DifferentIndividuals>
+</Ontology>
