@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Late initialisation of the NN-rule with three places: n has at most 3 s-predecessors, the individuals e1 and e2 are
+  s-predecessors of n, Y has at least two W-successors. Y, T1 (Y and W) and T3 (some t.Y) are satisfiable, P is
+  subsumed by F2.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-late-nn-three-places">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-late-nn-three-places#"/>
+  <Declaration><Class abbreviatedIRI=":P"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Y"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":W"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Z"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":F2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":m"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":e1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":e2"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <ClassAssertion><Class abbreviatedIRI=":P"/><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+  <SubClassOf><Class abbreviatedIRI=":P"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":Y"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectMinCardinality cardinality="2"><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":W"/></ObjectMinCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":m"/></ObjectOneOf></SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":F2"/><Class abbreviatedIRI=":Z"/></DisjointClasses>
+  <SubClassOf><Class abbreviatedIRI=":W"/><ObjectAllValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":F2"/></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":W"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf><ObjectMaxCardinality cardinality="3"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":s"/></ObjectInverseOf></ObjectMaxCardinality></SubClassOf>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":e1"/><NamedIndividual abbreviatedIRI=":n"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":e2"/><NamedIndividual abbreviatedIRI=":n"/></ObjectPropertyAssertion>
+  <EquivalentClasses><Class abbreviatedIRI=":T1"/><ObjectIntersectionOf><Class abbreviatedIRI=":Y"/><Class abbreviatedIRI=":W"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":T2"/><ObjectIntersectionOf><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf><ObjectAllValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":s"/></ObjectInverseOf><Class abbreviatedIRI=":F2"/></ObjectAllValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":T3"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":t"/><Class abbreviatedIRI=":Y"/></ObjectSomeValuesFrom></EquivalentClasses>
+</Ontology>

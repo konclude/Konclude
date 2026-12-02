@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Late initialisation of the NN-rule (fuzz seed 23310, reduced). As nominal-late-nn-extra-neighbour-ontology.owl.xml
+  without the individual k: Y is satisfiable (y = m, one W-successor is m itself).
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-late-nn-two-successors">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-late-nn-two-successors#"/>
+  <Declaration><Class abbreviatedIRI=":P"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Y"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":W"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Z"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Q"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":F1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":F2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":G1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":G2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":M"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":m"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":k"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI=":d"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <ClassAssertion><Class abbreviatedIRI=":P"/><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+  <SubClassOf><Class abbreviatedIRI=":P"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":Y"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectMinCardinality cardinality="2"><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":W"/></ObjectMinCardinality></SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":F2"/><Class abbreviatedIRI=":Z"/></DisjointClasses>
+  <SubClassOf><Class abbreviatedIRI=":W"/><ObjectAllValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":F2"/></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf><ObjectMaxCardinality cardinality="2"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":s"/></ObjectInverseOf></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":Y"/><ObjectUnionOf><ObjectOneOf><NamedIndividual abbreviatedIRI=":m"/></ObjectOneOf><Class abbreviatedIRI=":Z"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":W"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":s"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":n"/></ObjectOneOf></ObjectSomeValuesFrom></SubClassOf>
+</Ontology>

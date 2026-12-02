@@ -15217,6 +15217,40 @@ namespace Konclude {
 				}
 
 
+				cint64 CCalculationTableauCompletionTaskHandleAlgorithm::initializeNominalMergingDistinctNodes(CIndividualProcessNode* processIndi, CRole* role, CPROCESSSET<cint64>* distinctMergedSet, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// the set is changed while the distinct nodes are checked, so they are collected first
+					CPROCESSINGLIST<cint64> distinctIDList(calcAlgContext->getUsedTaskProcessorContext());
+					for (CPROCESSSET<cint64>::const_iterator disIt = distinctMergedSet->constBegin(), disItEnd = distinctMergedSet->constEnd(); disIt != disItEnd; ++disIt) {
+						distinctIDList.append(*disIt);
+					}
+					distinctMergedSet->clear();
+
+					for (CPROCESSINGLIST<cint64>::const_iterator disIt = distinctIDList.constBegin(), disItEnd = distinctIDList.constEnd(); disIt != disItEnd; ++disIt) {
+						cint64 distinctIndiID = *disIt;
+						CIndividualLinkEdge* disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,distinctIndiID,true);
+						if (!disIndiLink) {
+							// a distinct node that was merged away is replaced by the node it was merged into
+							CIndividualProcessNode* mergedIntoNode = getCorrectedNominalIndividualNode(distinctIndiID,calcAlgContext);
+							disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,mergedIntoNode->getIndividualNodeID(),true);
+						}
+						if (disIndiLink) {
+							CIndividualProcessNode* disIndiNode = getSuccessorIndividual(processIndi,disIndiLink,calcAlgContext);
+							cint64 disIndiNodeID = disIndiNode->getIndividualNodeID();
+							if (!distinctMergedSet->contains(disIndiNodeID)) {
+								if (disIndiNode->isNominalIndividualNode()) {
+									distinctMergedSet->insert(disIndiNodeID);
+								} else {
+									CBranchingMergingIndividualNodeCandidateLinker* mergeIndiNodeCandLinker = CObjectParameterizingAllocator< CBranchingMergingIndividualNodeCandidateLinker,CProcessContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedProcessTaskMemoryAllocationManager(),calcAlgContext->getUsedProcessContext());
+									mergeIndiNodeCandLinker->initBranchingMergingIndividualNodeCandidate(disIndiNode,disIndiLink);
+									branchingMergingProcRest->addMergingCandidateNodeLinker(mergeIndiNodeCandLinker);
+								}
+							}
+						}
+					}
+					return distinctMergedSet->count();
+				}
+
+
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::mergeMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 linkCount, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
@@ -15273,14 +15307,22 @@ namespace Konclude {
 					bool fixedNominalMerging = processIndi->isNominalIndividualNode() && branchingMergingProcRest->hasAddedBlockablePredecessorMergingNodeCandidate();
 					bool requiresNNOperating = false;
 					if (fixedNominalMerging) {
-						cint64 fixDisCount = distinctCount + branchingMergingProcRest->getRemainingNominalCreationCount();
-						if (fixDisCount > 0) {
-							tmpCardinality = distinctCount;
-							if (branchingMergingProcRest->hasRemainingMergingCandidates()) {
+						if (!branchingMergingProcRest->isDistinctSetFixed()) {
+							// the nominal merging is initialized below, the distinct nodes of the preceding at-most handling are not yet
+							// counted as fixed places
+							if (linkAndCandidateCount > 0) {
 								requiresNNOperating = true;
 							}
-						} else if (linkAndCandidateCount > 0) {
-							requiresNNOperating = true;
+						} else {
+							cint64 fixDisCount = distinctCount + branchingMergingProcRest->getRemainingNominalCreationCount();
+							if (fixDisCount > 0) {
+								tmpCardinality = distinctCount;
+								if (branchingMergingProcRest->hasRemainingMergingCandidates()) {
+									requiresNNOperating = true;
+								}
+							} else if (linkAndCandidateCount > 0) {
+								requiresNNOperating = true;
+							}
 						}
 					}
 
@@ -15307,17 +15349,21 @@ namespace Konclude {
 								if (!locDistinctMergedSet) {
 									locDistinctMergedSet = branchingMergingProcRest->getDistinctMergedNodesSet(true);
 									distinctMergedSet = locDistinctMergedSet;
-									locDistinctMergedSet->clear();
-									distinctCount = 0;
 								}
+								// The at-most restriction may already have been handled without a blockable neighbour, i.e., there may be distinct
+								// nodes. The nominals among them keep their places, the other ones become merging candidates again (they have to be
+								// merged into a nominal), and new nominals are only allowed for the remaining places.
+								distinctCount = initializeNominalMergingDistinctNodes(processIndi,role,locDistinctMergedSet,branchingMergingProcRest,calcAlgContext);
+								cint64 newNominalCount = cardinality - distinctCount;
 
 								if (mConfLazyNewNominalGeneration) {
-									branchingMergingProcRest->setRemainingNominalCreationCount(tmpCardinality);
-									tmpCardinality = 0;
+									branchingMergingProcRest->setRemainingNominalCreationCount(newNominalCount);
+									tmpCardinality = distinctCount;
 								} else {
 									// generate new nominal successor nodes
-									createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,branchingMergingProcRest->getAddedBlockablePredecessorDependencyTrackPoint(),tmpCardinality,calcAlgContext);
-									distinctCount = tmpCardinality;
+									createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,branchingMergingProcRest->getAddedBlockablePredecessorDependencyTrackPoint(),newNominalCount,calcAlgContext);
+									distinctCount += newNominalCount;
+									tmpCardinality = distinctCount;
 
 									cint64 disIndiIdx = 0;
 
