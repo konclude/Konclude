@@ -2445,6 +2445,9 @@ namespace Konclude {
 									mCompGraphCacheHandler->getMergeDependentReactivationIndividuals(indiProcNode, mEarlyIndiReactProcessingQueue, calcAlgContext);
 								}
 								indiProcNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHINGINVALIDATED);
+								// the successors of this node that still wait from the deterministic expansion of the stored graph are not reached
+								// by its rules (their existential restrictions are already satisfied), so they are processed together with it
+								releaseProcessingBlockedSuccessors(indiProcNode,calcAlgContext);
 							}
 							mIndiNodeFromQueueType = INQT_COMPCACHEDREACT;
 						}
@@ -2664,6 +2667,9 @@ namespace Konclude {
 									mCompGraphCacheHandler->getMergeDependentReactivationIndividuals(indiProcNode, mLateIndiReactProcessingQueue, calcAlgContext);
 								}
 								indiProcNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHINGINVALIDATED);
+								// the successors of this node that still wait from the deterministic expansion of the stored graph are not reached
+								// by its rules (their existential restrictions are already satisfied), so they are processed together with it
+								releaseProcessingBlockedSuccessors(indiProcNode,calcAlgContext);
 							}
 							mIndiNodeFromQueueType = INQT_COMPCACHEDREACT;
 						}
@@ -9580,11 +9586,6 @@ namespace Konclude {
 						CIndividualProcessNode* blockedNode = processingBlockedNodeLinker->getData();
 						CIndividualProcessNode* locBlockedNode = getLocalizedIndividual(blockedNode,true,calcAlgContext);
 						locBlockedNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFBLOCKINGRETESTDUEPROCESSINGCOMPLETED);
-						// a blocked node that is presumed cached is only covered by the cached graph as long as its blocker
-						// is unchanged, hence its caching has to be tested again
-						if (locBlockedNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHED)) {
-							locBlockedNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFRETESTCOMPLETIONGRAPHCACHEDDUEDIRECTMODIFIED);
-						}
 						addIndividualToProcessingQueue(locBlockedNode,calcAlgContext);
 						processingBlockedNodeLinker = processingBlockedNodeLinker->getNext();
 					}
@@ -19430,15 +19431,7 @@ namespace Konclude {
 								locAncTestIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFDIRECTBLOCKED);
 							} else {
 								locAncTestIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFPROCESSINGBLOCKED);
-								// The blocker has to know the nodes it blocks: when it is merged or pruned, they are queued again
-								// (eliminiateBlockedIndividuals). Otherwise a node of the deterministic graph that is still blocked
-								// by a node that a later test merges is never processed, since the processing queues of the deterministic
-								// graph are not taken over by the test.
-								CIndividualProcessNode* locBlockingNode = getLocalizedIndividual(blockingIndi,false,calcAlgContext);
-								CXLinker<CIndividualProcessNode*>* procBlockedIndiNodeLinker = CObjectAllocator< CXLinker<CIndividualProcessNode*> >::allocateAndConstruct(calcAlgContext->getUsedProcessTaskMemoryAllocationManager());
-								procBlockedIndiNodeLinker->initLinker(locAncTestIndi);
-								locBlockingNode->addProcessingBlockedIndividualsLinker(procBlockedIndiNodeLinker);
-								addIndividualToBlockingUpdateReviewProcessingQueue(locBlockingNode,calcAlgContext);
+								addIndividualToBlockingUpdateReviewProcessingQueue(blockingIndi,calcAlgContext);
 							}
 							propagateIndirectSuccessorBlocking(locAncTestIndi,calcAlgContext);
 							blocked = true;
@@ -20204,6 +20197,32 @@ namespace Konclude {
 						}
 					}
 				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::releaseProcessingBlockedSuccessors(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node that waits for a similar node during the deterministic expansion (processing blocked) is processed when that
+					// node is completed. A test that continues the stored deterministic graph does not take over its processing queues, and
+					// the cached graph has no state of its own for a waiting node that it removed by a merge, so such a node stays
+					// unprocessed unless it is released here, when its predecessor is rebuilt because it lost its completion graph caching.
+					if (mOptDetExpPreporcessing) {
+						return;
+					}
+					CSuccessorIterator succIt = indi->getSuccessorIterator();
+					cint64 ancDepth = indi->getIndividualAncestorDepth();
+					while (succIt.hasNext()) {
+						CIndividualLinkEdge* succLink = succIt.nextLink(true);
+						CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);
+						if (succIndi->getIndividualAncestorDepth() > ancDepth && succIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPROCESSINGBLOCKED)) {
+							CIndividualProcessNode* locSuccIndi = getLocalizedIndividual(succIndi,true,calcAlgContext);
+							locSuccIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFBLOCKINGRETESTDUEPROCESSINGCOMPLETED);
+							if (locSuccIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHED)) {
+								locSuccIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFRETESTCOMPLETIONGRAPHCACHEDDUEDIRECTMODIFIED);
+							}
+							addIndividualToProcessingQueue(locSuccIndi,calcAlgContext);
+						}
+					}
+				}
+
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::reactivateBlockedIndividuals(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext) {

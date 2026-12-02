@@ -876,6 +876,7 @@ namespace Konclude {
 						void reactivateIndirectBlockedSuccessors(CIndividualProcessNode*& indi, bool recursive, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool reactivateBlockedIndividuals(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext);
+						void releaseProcessingBlockedSuccessors(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
 
