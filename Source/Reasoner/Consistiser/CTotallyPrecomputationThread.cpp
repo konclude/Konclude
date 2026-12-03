@@ -2279,6 +2279,15 @@ namespace Konclude {
 
 			bool CTotallyPrecomputationThread::precomputationTested(COntologyPrecomputationItem* ontPreCompItem, CPrecomputationTestingItem* preTestItem, CSaturationPrecomputationCalculatedCallbackEvent* pcce) {
 				CTotallyOntologyPrecomputationItem* totallyPreCompItem = (CTotallyOntologyPrecomputationItem*)ontPreCompItem;
+				if (pcce->hasTaskCalculationError() && preTestItem->getPrecomputationTestingType() != CPrecomputationTestingItem::OCCURRENCESTATISTICSSATURATIONPRECOMPUTATIONTYPE) {
+					// The consistency check and every later step read the saturation data, which is incomplete after an error. The
+					// failure flags are combined, so a later successful update of a step cannot hide it; the bookkeeping below still
+					// runs so that the precomputation finishes instead of waiting for the failed task.
+					LOG(ERROR, getLogDomain(), logTr("Error in computation, saturation for ontology '%1' failed.").arg(ontPreCompItem->getOntology()->getTerminologyName()), getLogObject());
+					totallyPreCompItem->getSaturationPrecomputationStep()->submitRequirementsUpdate(COntologyProcessingStatus::PSFAILED);
+					totallyPreCompItem->getConsistencePrecomputationStep()->submitRequirementsUpdate(COntologyProcessingStatus::PSFAILED);
+					totallyPreCompItem->getIndividualPrecomputationStep()->submitRequirementsUpdate(COntologyProcessingStatus::PSFAILED);
+				}
 				if (preTestItem->getPrecomputationTestingType() == CPrecomputationTestingItem::OCCURRENCESTATISTICSSATURATIONPRECOMPUTATIONTYPE) {
 					totallyPreCompItem->setSaturationOccurrenceStatisticsCollected(true);
 					return true;
