@@ -34,6 +34,8 @@
 
 #include "Reasoner/Query/CSatisfiableCalculationJob.h"
 
+#include "Reasoner/Kernel/Algorithm/CCalculationErrorProcessingException.h"
+
 
 // Logger includes
 #include "Logger/CLogger.h"

@@ -605,10 +605,12 @@ namespace Konclude {
 							}
 						} catch (const CMemoryAllocationException& memAllocException) {
 							error = true;
-							errorCode = 2;
+							errorCode = CCalculationErrorProcessingException::ECMEMORYALLOCATIONFAILED;
+							LOG(ERROR, "::Konclude::Reasoner::Kernel::Algorithm::TableauSaturationAlgorihm", logTr("Memory allocation failed, computation stopped."), this);
 						} catch (...) {
 							error = true;
-							errorCode = 3;
+							errorCode = CCalculationErrorProcessingException::ECUNEXPECTEDEXCEPTION;
+							LOG(ERROR, "::Konclude::Reasoner::Kernel::Algorithm::TableauSaturationAlgorihm", logTr("Unexpected exception (e.g., out of memory), computation stopped."), this);
 						}
 
 
