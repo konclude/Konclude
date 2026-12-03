@@ -2027,6 +2027,11 @@ namespace Konclude {
 									// remove adapter such that no further merging tests are performed
 									CProcessingDataBox* newProcessingDataBox = newSatCalcTask->getProcessingDataBox();
 									newProcessingDataBox->setPossibleInstanceIndividualMergingStopped(true);
+									// The merge records were copied from this task, where the candidate of the other alternative was registered before
+									// branching. Nothing is merged in this alternative, so its satisfiable completion must not credit the candidate as a
+									// non-instance.
+									newProcessingDataBox->setLastMergedPossibleInstanceIndividualLinker(nullptr);
+									newProcessingDataBox->setCurrentMergedPossibleInstanceIndividualLinkersLinker(nullptr);
 									newProcessingDataBox->setBackendCacheLoadedAssociationHash(processingDataBox->getBackendCacheLoadedAssociationHash(true));
 
 									CIndividualProcessNode* newLocIndiNode = getLocalizedIndividual(processIndi, false, newCalcAlgContext);
