@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/usda-merging">
+  <Prefix name="c" IRI="http://db-tom.cs.uwaterloo.ca/ont/concept/"/>
+  <Prefix name="r" IRI="http://db-tom.cs.uwaterloo.ca/ont/role/"/>
+  <Prefix name="i" IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration><Class abbreviatedIRI="c:ExcellentFoodDVProteinForMale"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="r:Protein-in-g"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="r:producedBy"/></Declaration>
+  <EquivalentClasses>
+    <Class abbreviatedIRI="c:ExcellentFoodDVProteinForMale"/>
+    <ObjectComplementOf>
+      <DataSomeValuesFrom>
+        <DataProperty abbreviatedIRI="r:Protein-in-g"/>
+        <DatatypeRestriction>
+          <Datatype abbreviatedIRI="xsd:double"/>
+          <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxExclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">42.0</Literal></FacetRestriction>
+        </DatatypeRestriction>
+      </DataSomeValuesFrom>
+    </ObjectComplementOf>
+  </EquivalentClasses>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="r:Protein-in-g"/></FunctionalDataProperty>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="r:producedBy"/><NamedIndividual abbreviatedIRI="i:Margarine-like_spread_SMART_BALANCE_Regular_Buttery_Spread_with_flax_oil"/><NamedIndividual abbreviatedIRI="i:manu4"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="r:producedBy"/><NamedIndividual abbreviatedIRI="i:Margarine-like_spread_SMART_BEAT_Smart_Squeeze"/><NamedIndividual abbreviatedIRI="i:manu4"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="r:producedBy"/><NamedIndividual abbreviatedIRI="i:Oil_PAM_cooking_spray_original"/><NamedIndividual abbreviatedIRI="i:manu6"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="r:producedBy"/><NamedIndividual abbreviatedIRI="i:Oil_cooking_and_salad_ENOVA_80_0iglycerides"/><NamedIndividual abbreviatedIRI="i:manu7"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="r:producedBy"/><NamedIndividual abbreviatedIRI="i:Oil_vegetable_Natreon_canola_high_stability_non_trans_high_oleic_70_pct"/><NamedIndividual abbreviatedIRI="i:manu5"/></ObjectPropertyAssertion>
+  <ClassAssertion>
+    <DataHasValue><DataProperty abbreviatedIRI="r:Protein-in-g"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">50.0</Literal></DataHasValue>
+    <NamedIndividual abbreviatedIRI="i:Protein_supplement_milk_based_Muscle_Milk_Light_powder"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataHasValue><DataProperty abbreviatedIRI="r:Protein-in-g"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">45.71</Literal></DataHasValue>
+    <NamedIndividual abbreviatedIRI="i:Protein_supplement_milk_based_Muscle_Milk_powder"/>
+  </ClassAssertion>
+</Ontology>

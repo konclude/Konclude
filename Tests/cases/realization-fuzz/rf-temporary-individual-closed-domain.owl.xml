@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/closed-domain">
+  <Prefix name="" IRI="http://konclude.test/closed-domain#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><NamedIndividual abbreviatedIRI=":n1"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n4"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n5"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n6"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n7"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n8"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":n9"/></Declaration>
+  <SubClassOf>
+    <Class abbreviatedIRI="owl:Thing"/>
+    <ObjectOneOf>
+      <NamedIndividual abbreviatedIRI=":n1"/>
+      <NamedIndividual abbreviatedIRI=":n3"/>
+      <NamedIndividual abbreviatedIRI=":n2"/>
+      <NamedIndividual abbreviatedIRI=":n4"/>
+      <NamedIndividual abbreviatedIRI=":n5"/>
+      <NamedIndividual abbreviatedIRI=":n6"/>
+      <NamedIndividual abbreviatedIRI=":n7"/>
+      <NamedIndividual abbreviatedIRI=":n8"/>
+      <NamedIndividual abbreviatedIRI=":n9"/>
+    </ObjectOneOf>
+  </SubClassOf>
+</Ontology>
