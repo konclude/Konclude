@@ -286,6 +286,8 @@ namespace Konclude {
 
 
 						void addAutomateTransitionOperands(CIndividualSaturationProcessNode*& processIndi, CConcept* automatConcept, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
+						//! Whether a concept of a node holds independently of the node's further neighbours, i.e., a new neighbour can neither violate it nor be changed by it.
+						bool isNeighbourIndependentConcept(CConcept* concept, bool negated);
 						bool testAutomateTransitionOperandsAddable(CIndividualSaturationProcessNode*& processIndi, CConcept* automatConcept, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
 
 

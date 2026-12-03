@@ -7229,6 +7229,10 @@ namespace Konclude {
 													}
 												} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_AQAND_TYPE)) {
 													addAutomateTransitionOperands(processIndi,reapplyConcept,role,mCalcAlgContext);
+												} else if (isNeighbourIndependentConcept(reapplyConcept, reapplyConceptNegation)) {
+													// The full label of the cached nominal also contains concepts that its reapply queues never hold, e.g., the
+													// existential self restriction of the universal role that every individual has. They neither affect nor
+													// restrict the new neighbour.
 												} else {
 													insufficientNominalConnection = true;
 												}
@@ -7286,6 +7290,20 @@ namespace Konclude {
 					processIndi->getNominalHandlingData(true)->addDelayedNominalConceptSaturationProcessLinker(nomDelayedConSatProcLinker);
 					setDelayedNominalProcessingOccured(calcAlgContext);
 				}
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isNeighbourIndependentConcept(CConcept* concept, bool negated) {
+					cint64 opCode = concept->getOperatorCode();
+					// Existential, at-least, value and self restrictions are satisfied or violated by the node's own successors and
+					// itself; universal and at-most restrictions (and the negations that represent them) constrain every neighbour.
+					if (opCode == CCSELF) {
+						return true;
+					}
+					if (!negated) {
+						return opCode == CCSOME || opCode == CCATLEAST || opCode == CCVALUE;
+					}
+					return opCode == CCALL || opCode == CCATMOST;
+				}
+
 
 				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::addAutomateTransitionOperands(CIndividualSaturationProcessNode*& processIndi, CConcept* automatConcept, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConceptOperator* automatConceptOperator = automatConcept->getConceptOperator();
