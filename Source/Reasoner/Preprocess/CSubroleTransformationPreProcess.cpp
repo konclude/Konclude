@@ -69,6 +69,13 @@ namespace Konclude {
 
 					bool confForceInverseRoleCreation = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Preprocessing.ForceInverseRoleCreation",true);
 					bool confComplexQueryingSupport = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingSupport",true);
+					// The universal super role makes every ontology SROIQ-like (transitive, symmetric and reflexive top role), which
+					// the saturation and the absorption handle less efficiently; it is only built when complex queries can be asked.
+					bool confComplexQueryingSupportOnlyIfRequired = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingSupportOnlyIfRequired",false);
+					bool confComplexQueryingRequired = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingRequired",true);
+					if (confComplexQueryingSupportOnlyIfRequired && !confComplexQueryingRequired) {
+						confComplexQueryingSupport = false;
+					}
 
 
 					if (topObjectRuleUsed || confComplexQueryingSupport) {

@@ -1419,6 +1419,14 @@ namespace Konclude {
 						"Determines whether the ontology is prepared for complex querying.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupportOnlyIfRequired",
+						"Determines whether the ontology is only prepared for complex querying if the interface that executes Konclude can issue complex queries (see 'Konclude.Calculation.Querying.ComplexQueryingRequired'). Off by default: reasoning without the universal super role is not yet validated (wrong answers in the completion graph caching tests).",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingRequired",
+						"Determines whether the interface that executes Konclude can issue complex queries. The command line batch tasks (classification, consistency, satisfiability, realization) and the ORE batch processing do not, all other interfaces (OWLlink, SPARQL, servers, Java/OWL API) do.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 
 
 
