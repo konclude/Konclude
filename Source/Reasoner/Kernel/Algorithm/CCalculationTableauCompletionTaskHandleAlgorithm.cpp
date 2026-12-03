@@ -9431,6 +9431,14 @@ namespace Konclude {
 											}
 										}
 										newProcessTagger->incLocalizationTag();
+										// the reused completion graph was built by another task and its nodes can have localization tags that are
+										// equal to or higher than the tag of this task, such nodes would be taken as local nodes and modified in
+										// place, i.e., links allocated in the memory of this task would be added to the cached graph and remain
+										// there after this task is released, hence, the tag is raised above the tags of the reused graph
+										cint64 reuseLocalizationTag = reuseProcessingDataBox->getProcessContext()->getUsedProcessTagger()->getCurrentLocalizationTag();
+										if (newProcessTagger->getCurrentLocalizationTag() <= reuseLocalizationTag) {
+											newProcessTagger->setCurrentLocalizationTag(reuseLocalizationTag + 1);
+										}
 
 
 										CIndividualProcessNodeVector* indiNodeVec = newProcessingDataBox->getIndividualProcessNodeVector();
