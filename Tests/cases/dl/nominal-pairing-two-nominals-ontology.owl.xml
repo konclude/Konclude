@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Pigeonhole over nominals (a reduced form of the W3C test one=two).
+  A = {i, j}; A, TwoA, B and C are pairwise disjoint and TwoA is disjoint with BC; every A has exactly one
+  TwoA-partner and one B-partner, every TwoA one A-partner and one BC-partner, every B one C-partner, every BC one
+  TwoA-partner (each pairing is a role and its inverse, both functional and inverse functional). BC = B or C, so
+  |BC| = 2|A| but |BC| = |TwoA| = |A|: inconsistent (i and j are different).
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-pairing-two-nominals">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-pairing-two-nominals#"/>
+  <Declaration><Class abbreviatedIRI=":A"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":TwoA"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":BC"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":i"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":j"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":twoAToA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":aToTwoA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":twoAToBC"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bcToTwoA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":aToB"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bToA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bToC"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":cToB"/></Declaration>
+  <EquivalentClasses><Class abbreviatedIRI=":A"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":BC"/><ObjectUnionOf><Class abbreviatedIRI=":B"/><Class abbreviatedIRI=":C"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":twoAToA"/><Class abbreviatedIRI=":A"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":aToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":twoAToA"/><ObjectProperty abbreviatedIRI=":aToTwoA"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":twoAToA"/></FunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":aToTwoA"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":twoAToA"/></InverseFunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":aToTwoA"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":twoAToBC"/><Class abbreviatedIRI=":BC"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":BC"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bcToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":twoAToBC"/><ObjectProperty abbreviatedIRI=":bcToTwoA"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":twoAToBC"/></FunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bcToTwoA"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":twoAToBC"/></InverseFunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bcToTwoA"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":aToB"/><Class abbreviatedIRI=":B"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bToA"/><Class abbreviatedIRI=":A"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":aToB"/><ObjectProperty abbreviatedIRI=":bToA"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":aToB"/></FunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bToA"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":aToB"/></InverseFunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bToA"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bToC"/><Class abbreviatedIRI=":C"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":cToB"/><Class abbreviatedIRI=":B"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":bToC"/><ObjectProperty abbreviatedIRI=":cToB"/></InverseObjectProperties>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bToC"/></FunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI=":cToB"/></FunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":bToC"/></InverseFunctionalObjectProperty>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":cToB"/></InverseFunctionalObjectProperty>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":A"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":B"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":BC"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":A"/><Class abbreviatedIRI=":B"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":A"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":B"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DifferentIndividuals><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/></DifferentIndividuals>
+</Ontology>

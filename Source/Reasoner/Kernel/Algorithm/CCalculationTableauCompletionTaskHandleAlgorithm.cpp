@@ -2445,6 +2445,9 @@ namespace Konclude {
 									mCompGraphCacheHandler->getMergeDependentReactivationIndividuals(indiProcNode, mEarlyIndiReactProcessingQueue, calcAlgContext);
 								}
 								indiProcNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHINGINVALIDATED);
+								// the successors of this node that still wait from the deterministic expansion of the stored graph are not reached
+								// by its rules (their existential restrictions are already satisfied), so they are processed together with it
+								releaseProcessingBlockedSuccessors(indiProcNode,calcAlgContext);
 							}
 							mIndiNodeFromQueueType = INQT_COMPCACHEDREACT;
 						}
@@ -2664,6 +2667,9 @@ namespace Konclude {
 									mCompGraphCacheHandler->getMergeDependentReactivationIndividuals(indiProcNode, mLateIndiReactProcessingQueue, calcAlgContext);
 								}
 								indiProcNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHINGINVALIDATED);
+								// the successors of this node that still wait from the deterministic expansion of the stored graph are not reached
+								// by its rules (their existential restrictions are already satisfied), so they are processed together with it
+								releaseProcessingBlockedSuccessors(indiProcNode,calcAlgContext);
 							}
 							mIndiNodeFromQueueType = INQT_COMPCACHEDREACT;
 						}
@@ -5717,7 +5723,87 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode) {
+					return indiNode->isNominalIndividualNode() || indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role) {
+					if (role->isFunctional()) {
+						return true;
+					}
+					CReapplyQueueIterator reapplyQueueIt = indiNode->getRoleReapplyIterator(role,false);
+					while (reapplyQueueIt.hasNext()) {
+						CConceptDescriptor* conDes = reapplyQueueIt.next()->getConceptDescriptor();
+						cint64 opCode = conDes->getConcept()->getOperatorCode();
+						bool negated = conDes->isNegated();
+						if (!negated && opCode == CCATMOST || negated && opCode == CCATLEAST) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node restricts how many role neighbours it has (at-most or functional restriction). If the node is a nominal or is itself
+					// counted, then these neighbours exist only in a fixed number, too, i.e., they are counted: signature blocking must not use
+					// them as blockers, since the mirrored node would be one node more than the restrictions allow.
+					CPROCESSINGLIST<CIndividualProcessNode*> markingList(calcAlgContext->getUsedTaskProcessorContext());
+					CRoleSuccessorLinkIterator roleSuccIt = indiNode->getRoleSuccessorLinkIterator(role);
+					while (roleSuccIt.hasNext()) {
+						CIndividualProcessNode* neighbourNode = getSuccessorIndividual(indiNode,roleSuccIt.next(),calcAlgContext);
+						if (!isNominalCardinalityCountingIndividualNode(neighbourNode)) {
+							markingList.append(neighbourNode);
+						}
+					}
+					markNominalCardinalityCountedIndividualNodes(markingList,calcAlgContext);
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedIndividualNodes(CPROCESSINGLIST<CIndividualProcessNode*>& markingList, CCalculationAlgorithmContextBase* calcAlgContext) {
+					while (!markingList.isEmpty()) {
+						CIndividualProcessNode* markingNode = getUpToDateIndividual(markingList.takeFirst(),calcAlgContext);
+						if (isNominalCardinalityCountingIndividualNode(markingNode)) {
+							continue;
+						}
+						CIndividualProcessNode* locMarkingNode = getLocalizedIndividual(markingNode,true,calcAlgContext);
+						locMarkingNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED);
+						STATINC(NOMINALCARDINALITYCOUNTEDMARKINGCOUNT,calcAlgContext);
+
+						// the node's own restrictions were applied before it was counted, so its restricted neighbours are counted here
+						CSuccessorRoleHash* succRoleHash = locMarkingNode->getSuccessorRoleHash(false);
+						if (succRoleHash) {
+							CSuccessorIterator succIt = succRoleHash->getSuccessorIterator();
+							while (succIt.hasNext()) {
+								CIndividualLinkEdge* link = succIt.nextLink();
+								if (hasRoleCardinalityRestriction(locMarkingNode,link->getLinkRole())) {
+									markingList.append(getSuccessorIndividual(locMarkingNode,link,calcAlgContext));
+								}
+							}
+						}
+
+						// nodes that already mirror the counted node are reviewed, the refreshed signature blocking then fails
+						if (locMarkingNode->hasBlockingFollower()) {
+							CBlockingFollowSet* followSet = locMarkingNode->getBlockingFollowSet(false);
+							for (CBlockingFollowSet::const_iterator it = followSet->constBegin(), itEnd = followSet->constEnd(); it != itEnd; ++it) {
+								CIndividualProcessNode* followerNode = getLocalizedIndividual(*it,calcAlgContext);
+								addIndividualToBlockingUpdateReviewProcessingQueue(followerNode,calcAlgContext);
+							}
+						}
+					}
+				}
+
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::establishIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CIndividualProcessNode*& blockerIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The node only takes over the blocker's label and its successors are not processed, i.e., the blocker's neighbours stand
+					// in for its own. A counted blocker exists only in a fixed number (see markNominalCardinalityCountedNeighbours), a further
+					// node like it would have to be merged with one of them, which cannot happen for a mirrored node.
+					if (blockerIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
+						STATINC(SIGNATUREMIRRORINGBLOCKINGCOUNTEDREFUSEDCOUNT,calcAlgContext);
+						return false;
+					}
 					bool blockingEstablished = false;
 					anlyzeIndiviudalNodesConceptExpansion(blockerIndividualNode,calcAlgContext);
 					CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = blockerIndividualNode->getAnalizedConceptExpansionData(false);
@@ -5796,6 +5882,9 @@ namespace Konclude {
 						CIndividualProcessNode* blockerIndividualNode = sigBlockingData->getBlockerIndividualNode();
 						blockerIndividualNode = getUpToDateIndividual(blockerIndividualNode,calcAlgContext);
 						if (!isIndividualNodeValidBlocker(blockerIndividualNode,calcAlgContext)) {
+							return false;
+						}
+						if (blockerIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
 							return false;
 						}
 						if (blockingIndividualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFINVALIDBLOCKINGORCACHING)) {
@@ -8206,6 +8295,9 @@ namespace Konclude {
 					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSUCCESSORNEWNOMINALCONNECTION)) {
 						statusStringList.append("successor-new-nominal-connection");
 					}
+					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
+						statusStringList.append("nominal-cardinality-counted");
+					}
 					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCONCRETEDATAINDINODE)) {
 						statusStringList.append("data-node");
 					}
@@ -9494,11 +9586,6 @@ namespace Konclude {
 						CIndividualProcessNode* blockedNode = processingBlockedNodeLinker->getData();
 						CIndividualProcessNode* locBlockedNode = getLocalizedIndividual(blockedNode,true,calcAlgContext);
 						locBlockedNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFBLOCKINGRETESTDUEPROCESSINGCOMPLETED);
-						// a blocked node that is presumed cached is only covered by the cached graph as long as its blocker
-						// is unchanged, hence its caching has to be tested again
-						if (locBlockedNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHED)) {
-							locBlockedNode->addProcessingRestrictionFlags(CIndividualProcessNode::PRFRETESTCOMPLETIONGRAPHCACHEDDUEDIRECTMODIFIED);
-						}
 						addIndividualToProcessingQueue(locBlockedNode,calcAlgContext);
 						processingBlockedNodeLinker = processingBlockedNodeLinker->getNext();
 					}
@@ -14976,6 +15063,11 @@ namespace Konclude {
 
 					cint64 cardinality = concept->getParameter() - 1*negate;
 
+					if (isNominalCardinalityCountingIndividualNode(processIndi)) {
+						// the restriction is applied again for every new link over the role, i.e., every neighbour is seen here
+						markNominalCardinalityCountedNeighbours(processIndi,role,calcAlgContext);
+					}
+
 					bool installReapplication = false;
 					if (cardinality < 0) {
 						// clash
@@ -15217,6 +15309,40 @@ namespace Konclude {
 				}
 
 
+				cint64 CCalculationTableauCompletionTaskHandleAlgorithm::initializeNominalMergingDistinctNodes(CIndividualProcessNode* processIndi, CRole* role, CPROCESSSET<cint64>* distinctMergedSet, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// the set is changed while the distinct nodes are checked, so they are collected first
+					CPROCESSINGLIST<cint64> distinctIDList(calcAlgContext->getUsedTaskProcessorContext());
+					for (CPROCESSSET<cint64>::const_iterator disIt = distinctMergedSet->constBegin(), disItEnd = distinctMergedSet->constEnd(); disIt != disItEnd; ++disIt) {
+						distinctIDList.append(*disIt);
+					}
+					distinctMergedSet->clear();
+
+					for (CPROCESSINGLIST<cint64>::const_iterator disIt = distinctIDList.constBegin(), disItEnd = distinctIDList.constEnd(); disIt != disItEnd; ++disIt) {
+						cint64 distinctIndiID = *disIt;
+						CIndividualLinkEdge* disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,distinctIndiID,true);
+						if (!disIndiLink) {
+							// a distinct node that was merged away is replaced by the node it was merged into
+							CIndividualProcessNode* mergedIntoNode = getCorrectedNominalIndividualNode(distinctIndiID,calcAlgContext);
+							disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,mergedIntoNode->getIndividualNodeID(),true);
+						}
+						if (disIndiLink) {
+							CIndividualProcessNode* disIndiNode = getSuccessorIndividual(processIndi,disIndiLink,calcAlgContext);
+							cint64 disIndiNodeID = disIndiNode->getIndividualNodeID();
+							if (!distinctMergedSet->contains(disIndiNodeID)) {
+								if (disIndiNode->isNominalIndividualNode()) {
+									distinctMergedSet->insert(disIndiNodeID);
+								} else {
+									CBranchingMergingIndividualNodeCandidateLinker* mergeIndiNodeCandLinker = CObjectParameterizingAllocator< CBranchingMergingIndividualNodeCandidateLinker,CProcessContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedProcessTaskMemoryAllocationManager(),calcAlgContext->getUsedProcessContext());
+									mergeIndiNodeCandLinker->initBranchingMergingIndividualNodeCandidate(disIndiNode,disIndiLink);
+									branchingMergingProcRest->addMergingCandidateNodeLinker(mergeIndiNodeCandLinker);
+								}
+							}
+						}
+					}
+					return distinctMergedSet->count();
+				}
+
+
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::mergeMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 linkCount, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
@@ -15273,14 +15399,22 @@ namespace Konclude {
 					bool fixedNominalMerging = processIndi->isNominalIndividualNode() && branchingMergingProcRest->hasAddedBlockablePredecessorMergingNodeCandidate();
 					bool requiresNNOperating = false;
 					if (fixedNominalMerging) {
-						cint64 fixDisCount = distinctCount + branchingMergingProcRest->getRemainingNominalCreationCount();
-						if (fixDisCount > 0) {
-							tmpCardinality = distinctCount;
-							if (branchingMergingProcRest->hasRemainingMergingCandidates()) {
+						if (!branchingMergingProcRest->isDistinctSetFixed()) {
+							// the nominal merging is initialized below, the distinct nodes of the preceding at-most handling are not yet
+							// counted as fixed places
+							if (linkAndCandidateCount > 0) {
 								requiresNNOperating = true;
 							}
-						} else if (linkAndCandidateCount > 0) {
-							requiresNNOperating = true;
+						} else {
+							cint64 fixDisCount = distinctCount + branchingMergingProcRest->getRemainingNominalCreationCount();
+							if (fixDisCount > 0) {
+								tmpCardinality = distinctCount;
+								if (branchingMergingProcRest->hasRemainingMergingCandidates()) {
+									requiresNNOperating = true;
+								}
+							} else if (linkAndCandidateCount > 0) {
+								requiresNNOperating = true;
+							}
 						}
 					}
 
@@ -15307,17 +15441,21 @@ namespace Konclude {
 								if (!locDistinctMergedSet) {
 									locDistinctMergedSet = branchingMergingProcRest->getDistinctMergedNodesSet(true);
 									distinctMergedSet = locDistinctMergedSet;
-									locDistinctMergedSet->clear();
-									distinctCount = 0;
 								}
+								// The at-most restriction may already have been handled without a blockable neighbour, i.e., there may be distinct
+								// nodes. The nominals among them keep their places, the other ones become merging candidates again (they have to be
+								// merged into a nominal), and new nominals are only allowed for the remaining places.
+								distinctCount = initializeNominalMergingDistinctNodes(processIndi,role,locDistinctMergedSet,branchingMergingProcRest,calcAlgContext);
+								cint64 newNominalCount = cardinality - distinctCount;
 
 								if (mConfLazyNewNominalGeneration) {
-									branchingMergingProcRest->setRemainingNominalCreationCount(tmpCardinality);
-									tmpCardinality = 0;
+									branchingMergingProcRest->setRemainingNominalCreationCount(newNominalCount);
+									tmpCardinality = distinctCount;
 								} else {
 									// generate new nominal successor nodes
-									createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,branchingMergingProcRest->getAddedBlockablePredecessorDependencyTrackPoint(),tmpCardinality,calcAlgContext);
-									distinctCount = tmpCardinality;
+									createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,branchingMergingProcRest->getAddedBlockablePredecessorDependencyTrackPoint(),newNominalCount,calcAlgContext);
+									distinctCount += newNominalCount;
+									tmpCardinality = distinctCount;
 
 									cint64 disIndiIdx = 0;
 
@@ -19293,15 +19431,7 @@ namespace Konclude {
 								locAncTestIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFDIRECTBLOCKED);
 							} else {
 								locAncTestIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFPROCESSINGBLOCKED);
-								// The blocker has to know the nodes it blocks: when it is merged or pruned, they are queued again
-								// (eliminiateBlockedIndividuals). Otherwise a node of the deterministic graph that is still blocked
-								// by a node that a later test merges is never processed, since the processing queues of the deterministic
-								// graph are not taken over by the test.
-								CIndividualProcessNode* locBlockingNode = getLocalizedIndividual(blockingIndi,false,calcAlgContext);
-								CXLinker<CIndividualProcessNode*>* procBlockedIndiNodeLinker = CObjectAllocator< CXLinker<CIndividualProcessNode*> >::allocateAndConstruct(calcAlgContext->getUsedProcessTaskMemoryAllocationManager());
-								procBlockedIndiNodeLinker->initLinker(locAncTestIndi);
-								locBlockingNode->addProcessingBlockedIndividualsLinker(procBlockedIndiNodeLinker);
-								addIndividualToBlockingUpdateReviewProcessingQueue(locBlockingNode,calcAlgContext);
+								addIndividualToBlockingUpdateReviewProcessingQueue(blockingIndi,calcAlgContext);
 							}
 							propagateIndirectSuccessorBlocking(locAncTestIndi,calcAlgContext);
 							blocked = true;
@@ -20067,6 +20197,32 @@ namespace Konclude {
 						}
 					}
 				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::releaseProcessingBlockedSuccessors(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node that waits for a similar node during the deterministic expansion (processing blocked) is processed when that
+					// node is completed. A test that continues the stored deterministic graph does not take over its processing queues, and
+					// the cached graph has no state of its own for a waiting node that it removed by a merge, so such a node stays
+					// unprocessed unless it is released here, when its predecessor is rebuilt because it lost its completion graph caching.
+					if (mOptDetExpPreporcessing) {
+						return;
+					}
+					CSuccessorIterator succIt = indi->getSuccessorIterator();
+					cint64 ancDepth = indi->getIndividualAncestorDepth();
+					while (succIt.hasNext()) {
+						CIndividualLinkEdge* succLink = succIt.nextLink(true);
+						CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);
+						if (succIndi->getIndividualAncestorDepth() > ancDepth && succIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPROCESSINGBLOCKED)) {
+							CIndividualProcessNode* locSuccIndi = getLocalizedIndividual(succIndi,true,calcAlgContext);
+							locSuccIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFBLOCKINGRETESTDUEPROCESSINGCOMPLETED);
+							if (locSuccIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCOMPLETIONGRAPHCACHED)) {
+								locSuccIndi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFRETESTCOMPLETIONGRAPHCACHEDDUEDIRECTMODIFIED);
+							}
+							addIndividualToProcessingQueue(locSuccIndi,calcAlgContext);
+						}
+					}
+				}
+
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::reactivateBlockedIndividuals(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext) {

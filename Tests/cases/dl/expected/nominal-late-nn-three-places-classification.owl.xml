@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected classification of nominal-late-nn-three-places-ontology.owl.xml, derived with HermiT 1.4.5. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#F2"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#P"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T1"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T2"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T3"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#W"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#Y"/></Declaration>
+  <Declaration><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#Z"/></Declaration>
+  <Declaration><Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></Declaration>
+  <Declaration><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></Declaration>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#Y"/><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#F2"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T1"/><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#W"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T1"/><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#Y"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#F2"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#P"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T2"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#T3"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#W"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+  <SubClassOf><Class IRI="http://konclude.test/dl/nominal-late-nn-three-places#Z"/><Class IRI="http://www.w3.org/2002/07/owl#Thing"/></SubClassOf>
+</Ontology>

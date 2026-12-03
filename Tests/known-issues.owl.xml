@@ -228,9 +228,11 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-rational-002"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-datatypes: 4 test(s); kt:w3c-datatype-datacomplementof-001
+  <!-- issue-w3c-datatypes: 3 test(s); kt:w3c-datatype-datacomplementof-001
        passes since the datatype value-space fix of the merged fork (PR #103),
-       so it is no longer listed as affected. -->
+       so it is no longer listed as affected, and kt:w3c-one-two (no datatype
+       test: a counting argument over nominals) passes since signature blocking
+       does not use a blocker that a nominal's at-most restriction counts. -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
@@ -275,12 +277,6 @@
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
     <NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-one-two"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-disjoint-data-properties: 1 test(s) -->
