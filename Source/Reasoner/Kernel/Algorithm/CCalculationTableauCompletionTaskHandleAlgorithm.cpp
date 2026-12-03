@@ -24255,9 +24255,12 @@ namespace Konclude {
 							// is deactivated), such an individual has no indirectly connected individuals in the cache
 							if (!backendSyncData->hasNominalIndirectConnectionIndividualExpanded() && backendSyncData->getAssocitaionData()) {
 								locBackendSyncDataIndiNode = getLocalizedIndividual(locBackendSyncDataIndiNode, true, calcAlgContext);
-								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)locBackendSyncDataIndiNode->getIndividualBackendCacheSynchronisationData(true);
-								locBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(indiNode, calcAlgContext);
-								mBackendCacheHandler->visitNominalIndirectlyConnectedIndividualIds(locBackendSyncData->getAssocitaionData(), locBackendSyncDataIndiNode->getNominalIndividual()->getIndividualID(), [&](cint64 connIndiId)->bool {
+								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(locBackendSyncDataIndiNode, calcAlgContext);
+								// The individual of the merged node can lack a cache entry of its own, e.g., the temporary individual of a realization
+								// test that is merged into a nominal; its synchronisation data refers to the cached data of the individual it was
+								// merged with, and the indirect connections are stored for that individual.
+								CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedAssocData = locBackendSyncData->getAssocitaionData();
+								mBackendCacheHandler->visitNominalIndirectlyConnectedIndividualIds(mergedAssocData, mergedAssocData->getAssociatedIndividualId(), [&](cint64 connIndiId)->bool {
 
 									expanded = true;
 									CIndividualProcessNode* locIndirectlyConnIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(connIndiId, calcAlgContext);
