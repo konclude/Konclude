@@ -17525,9 +17525,14 @@ namespace Konclude {
 					} else {
 						CReapplyConceptLabelSetIterator subConSetIt(subConceptSet->getConceptLabelSetIterator(true,false,false));
 						CReapplyConceptLabelSetIterator superConSetIt(superConceptSet->getConceptLabelSetIterator(true,false,false));
-						CConceptDescriptor* superConDes = superConSetIt.getConceptDescriptor();
-						cint64 superConTag = superConDes->getConceptTag();
-						superConSetIt.moveNext();
+						// an empty super label is handled like an exhausted one by the loop below
+						CConceptDescriptor* superConDes = nullptr;
+						cint64 superConTag = 0;
+						if (superConSetIt.hasValue()) {
+							superConDes = superConSetIt.getConceptDescriptor();
+							superConTag = superConDes->getConceptTag();
+							superConSetIt.moveNext();
+						}
 						while (subConSetIt.hasValue()) {
 							CConceptDescriptor* subConDes = subConSetIt.getConceptDescriptor();
 							cint64 subConTag = subConDes->getConceptTag();
@@ -17596,23 +17601,30 @@ namespace Konclude {
 					} else {
 						CReapplyConceptLabelSetIterator subConSetIt(subConceptSet->getConceptLabelSetIterator(true,false,false));
 						CReapplyConceptLabelSetIterator superConSetIt(superConceptSet->getConceptLabelSetIterator(true,false,false));
-						CConceptDescriptor* superConDes = superConSetIt.getConceptDescriptor();
-						cint64 superConTag = superConDes->getConceptTag();
-						superConSetIt.moveNext();
+						// an empty or exhausted super label contains none of the remaining sub concepts
+						bool superConSetExhausted = !superConSetIt.hasValue();
+						CConceptDescriptor* superConDes = nullptr;
+						cint64 superConTag = 0;
+						if (!superConSetExhausted) {
+							superConDes = superConSetIt.getConceptDescriptor();
+							superConTag = superConDes->getConceptTag();
+							superConSetIt.moveNext();
+						}
 						while (subConSetIt.hasValue()) {
 							CConceptDescriptor* subConDes = subConSetIt.getConceptDescriptor();
 							cint64 subConTag = subConDes->getConceptTag();
 
 							bool conceptInSuperConSet = true;
-							while (superConTag < subConTag) {
+							while (!superConSetExhausted && superConTag < subConTag) {
 								if (!superConSetIt.hasValue()) {
-									conceptInSuperConSet = false;
+									superConSetExhausted = true;
+								} else {
+									superConDes = superConSetIt.getConceptDescriptor();
+									superConTag = superConDes->getConceptTag();
+									superConSetIt.moveNext();
 								}
-								superConDes = superConSetIt.getConceptDescriptor();
-								superConTag = superConDes->getConceptTag();
-								superConSetIt.moveNext();
 							}
-							if (subConTag != superConTag) {
+							if ((superConSetExhausted && (!superConDes || superConTag < subConTag)) || subConTag != superConTag) {
 								conceptInSuperConSet = false;
 							} else {
 								if (subConDes->isNegated() != superConDes->isNegated()) {
