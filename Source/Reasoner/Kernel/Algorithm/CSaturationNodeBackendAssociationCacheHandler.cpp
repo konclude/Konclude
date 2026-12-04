@@ -861,6 +861,10 @@ namespace Konclude {
 
 					CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* roleSetNeighbourUpdateLinker = nullptr;
 
+					// the Self loops of the node and the role assertions of the individual to itself (e.g., r(a, a)) describe the same neighbour,
+					// i.e., the individual itself, and they have to end up in one role set label since only one label per neighbour is kept
+					cint64 selfIndiId = satNode->getNominalIndividual()->getIndividualID();
+					CBackendRepresentativeMemoryCacheRoleAssertionLinker* selfRoleConnectionLinker = nullptr;
 					if (selfRoleInstantiatedLinker) {
 
 						CBackendRepresentativeMemoryCacheRoleAssertionLinker* superRoleAssertionLinker = nullptr;
@@ -884,12 +888,7 @@ namespace Konclude {
 							}
 						}
 
-						CBackendRepresentativeMemoryCacheTemporaryLabelReference neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(nullptr, superRoleAssertionLinker, nullptr, calcAlgContext);
-						neigbourRoleInstantiatedSetCompination->insert(neighbourRoleSetLabelRef);
-
-						CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* newRoleSetNeighbourUpdateLinker = CObjectAllocator< CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker >::allocateAndConstruct(mMemAllocMan);
-						newRoleSetNeighbourUpdateLinker->initRoleSetNeighbourUpdateDataLinker(neighbourRoleSetLabelRef, satNode->getNominalIndividual()->getIndividualID());
-						roleSetNeighbourUpdateLinker = newRoleSetNeighbourUpdateLinker->append(roleSetNeighbourUpdateLinker);
+						selfRoleConnectionLinker = superRoleAssertionLinker;
 					}
 
 
@@ -908,15 +907,21 @@ namespace Konclude {
 								mNominalNeighbourIndiIdRoleConnectionDataHash->remove(neighbourIndiId);
 							}
 
+							CBackendRepresentativeMemoryCacheRoleAssertionLinker* neighbourSelfRoleConnectionLinker = nullptr;
+							if (neighbourIndiId == selfIndiId) {
+								neighbourSelfRoleConnectionLinker = selfRoleConnectionLinker;
+								selfRoleConnectionLinker = nullptr;
+							}
+
 							CBackendRepresentativeMemoryCacheTemporaryLabelReference neighbourRoleSetLabelRef;
 							CLinkedNeighbourRoleAssertionLinker* linkedRoleAssertedLinker = data->getLinkedRoleAssertedLinker();
-							if (linkedRoleAssertedLinker && !linkedRoleAssertedLinker->hasNext() && !nominalNeighbourConnection) {
+							if (linkedRoleAssertedLinker && !linkedRoleAssertedLinker->hasNext() && !nominalNeighbourConnection && !neighbourSelfRoleConnectionLinker) {
 								CRole* role = linkedRoleAssertedLinker->getAssertedRole();
 								bool inversed = linkedRoleAssertedLinker->isAssertedRoleInversed();
 								neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(role, inversed, calcAlgContext);
 								neigbourRoleInstantiatedSetCompination->insert(neighbourRoleSetLabelRef);
 							} else {
-								neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(linkedRoleAssertedLinker, nullptr, nominalNeighbourConnection, calcAlgContext);
+								neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(linkedRoleAssertedLinker, neighbourSelfRoleConnectionLinker, nominalNeighbourConnection, calcAlgContext);
 								neigbourRoleInstantiatedSetCompination->insert(neighbourRoleSetLabelRef);
 							}
 
@@ -930,13 +935,27 @@ namespace Konclude {
 							cint64 neighbourIndiId = it.key();
 							CBackendRepresentativeMemoryCacheTemporaryNominalRoleConnectionData* nominalNeighbourConnection = it.value();
 
-							CBackendRepresentativeMemoryCacheTemporaryLabelReference neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(nullptr, nullptr, nominalNeighbourConnection, calcAlgContext);
+							CBackendRepresentativeMemoryCacheRoleAssertionLinker* neighbourSelfRoleConnectionLinker = nullptr;
+							if (neighbourIndiId == selfIndiId) {
+								neighbourSelfRoleConnectionLinker = selfRoleConnectionLinker;
+								selfRoleConnectionLinker = nullptr;
+							}
+
+							CBackendRepresentativeMemoryCacheTemporaryLabelReference neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(nullptr, neighbourSelfRoleConnectionLinker, nominalNeighbourConnection, calcAlgContext);
 							neigbourRoleInstantiatedSetCompination->insert(neighbourRoleSetLabelRef);
 
 							CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* newRoleSetNeighbourUpdateLinker = CObjectAllocator< CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker >::allocateAndConstruct(mMemAllocMan);
 							newRoleSetNeighbourUpdateLinker->initRoleSetNeighbourUpdateDataLinker(neighbourRoleSetLabelRef, neighbourIndiId);
 							roleSetNeighbourUpdateLinker = newRoleSetNeighbourUpdateLinker->append(roleSetNeighbourUpdateLinker);
 						}
+					}
+					if (selfRoleConnectionLinker) {
+						CBackendRepresentativeMemoryCacheTemporaryLabelReference neighbourRoleSetLabelRef = getNeighbourRoleInstantiatedSetLabelAssociationBackendItem(nullptr, selfRoleConnectionLinker, nullptr, calcAlgContext);
+						neigbourRoleInstantiatedSetCompination->insert(neighbourRoleSetLabelRef);
+
+						CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* newRoleSetNeighbourUpdateLinker = CObjectAllocator< CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker >::allocateAndConstruct(mMemAllocMan);
+						newRoleSetNeighbourUpdateLinker->initRoleSetNeighbourUpdateDataLinker(neighbourRoleSetLabelRef, selfIndiId);
+						roleSetNeighbourUpdateLinker = newRoleSetNeighbourUpdateLinker->append(roleSetNeighbourUpdateLinker);
 					}
 
 					tmpAssWriteDataLinker->setRoleSetNeighbourUpdateDataLinker(roleSetNeighbourUpdateLinker);

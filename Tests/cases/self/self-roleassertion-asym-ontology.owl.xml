@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/i47-asym">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><ObjectProperty IRI="http://example.org/self#r"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/self#s"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#a"/></Declaration>
+  <ObjectPropertyAssertion><ObjectProperty IRI="http://example.org/self#r"/><NamedIndividual IRI="http://example.org/self#a"/><NamedIndividual IRI="http://example.org/self#a"/></ObjectPropertyAssertion>
+  <AsymmetricObjectProperty><ObjectProperty IRI="http://example.org/self#r"/></AsymmetricObjectProperty>
+  <ReflexiveObjectProperty><ObjectProperty IRI="http://example.org/self#s"/></ReflexiveObjectProperty>
+</Ontology>

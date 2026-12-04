@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/i47-tbox">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><ObjectProperty IRI="http://example.org/self#r"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#a"/></Declaration>
+  <ObjectPropertyAssertion><ObjectProperty IRI="http://example.org/self#r"/><NamedIndividual IRI="http://example.org/self#a"/><NamedIndividual IRI="http://example.org/self#a"/></ObjectPropertyAssertion>
+  <SubClassOf><ObjectHasSelf><ObjectProperty IRI="http://example.org/self#r"/></ObjectHasSelf><Class abbreviatedIRI="owl:Nothing"/></SubClassOf>
+</Ontology>

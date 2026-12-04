@@ -806,6 +806,7 @@ namespace Konclude {
 						bool isLabelConceptEqualPairwiseBlocking(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool isIndividualNodeBlocking(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
 						bool isNominalVariablePropagationBindingSubSet(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -979,6 +980,9 @@ namespace Konclude {
 						bool testIndividualNodeBackendCacheConceptsSynchronization(CIndividualProcessNode* indi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool testIndividualNodeBackendCacheNeighbourExpansionBlockingCritical(CIndividualProcessNode* indi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool testIndividualNodeBackendCacheSameMergedBlockingCritical(CIndividualProcessNode* indi, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isSelfLoopImplyingRole(CRole* linkRole, CRole* selfRole);
+						bool hasIndividualNodeSelfConnection(CIndividualProcessNode* indiNode, CRole* selfRole, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool testIndividualNodeNegatedSelfBlockingCritical(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool testIndividualNodeBackendCacheRoleCharacteristicsBlockingCritical(CIndividualProcessNode* indi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool testIndividualNodeAssociationRoleSetsBlockingCritical(CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool testIndividualNodeAssociationNeighbourRoleSetBlockingCritical(CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData, CBackendRepresentativeMemoryLabelCacheItem* neighbourRoleSetLabel, cint64 selfIndiId, cint64 neighbourIndiId, bool mirroredDirection, bool& characteristicRoleFound, CCalculationAlgorithmContextBase* calcAlgContext);

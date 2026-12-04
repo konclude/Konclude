@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/v-subrole-false">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><ObjectProperty IRI="http://example.org/self#r"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/self#s"/></Declaration>
+  <Declaration><Class IRI="http://example.org/self#C"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#a"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#b"/></Declaration>
+  <SubObjectPropertyOf><ObjectProperty IRI="http://example.org/self#s"/><ObjectProperty IRI="http://example.org/self#r"/></SubObjectPropertyOf>
+  <ObjectPropertyAssertion><ObjectProperty IRI="http://example.org/self#s"/><NamedIndividual IRI="http://example.org/self#a"/><NamedIndividual IRI="http://example.org/self#a"/></ObjectPropertyAssertion>
+  <ClassAssertion><ObjectComplementOf><ObjectHasSelf><ObjectProperty IRI="http://example.org/self#r"/></ObjectHasSelf></ObjectComplementOf><NamedIndividual IRI="http://example.org/self#a"/></ClassAssertion>
+</Ontology>

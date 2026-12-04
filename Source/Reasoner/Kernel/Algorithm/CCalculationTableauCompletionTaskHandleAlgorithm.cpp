@@ -19348,6 +19348,10 @@ namespace Konclude {
 						}
 					}
 
+					if (blockingConcepts && hasBlockerSelfLinkForAtMostRestriction(testIndi, blockingIndi, calcAlgContext)) {
+						blockingConcepts = false;
+					}
+
 					bool blockingPropBindings = false;
 					if (blockingConcepts) {
 						if (mOptAnalogousPropagationPathBlocking) {
@@ -19361,6 +19365,44 @@ namespace Konclude {
 				}
 
 
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The blocked node stands for a copy of its blocker, also of the blocker's Self loops, i.e., such a loop is a further
+					// neighbour of the blocked node next to its predecessor. The label comparison does not see it, so an at-most restriction
+					// of the blocked node over the loop's role (in either direction, a loop is its own inverse) could be violated by the
+					// copy although the blocker satisfies it, e.g., the loop and an s-predecessor are two inverse s-neighbours for an
+					// at-most restriction "<= 1 inverse(s)".
+					CSuccessorRoleHash* succRoleHash = blockingIndi->getSuccessorRoleHash(false);
+					if (!succRoleHash) {
+						return false;
+					}
+					cint64 blockingIndiId = blockingIndi->getIndividualNodeID();
+					if (!succRoleHash->getSuccessorRoleIterator(blockingIndiId).hasNext()) {
+						return false;
+					}
+					CReapplyConceptLabelSet* testConSet = testIndi->getReapplyConceptLabelSet(false);
+					if (!testConSet) {
+						return false;
+					}
+					for (CConceptDescriptor* conDesIt = testConSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
+						CConcept* concept = conDesIt->getConcept();
+						bool negated = conDesIt->getNegation();
+						cint64 opCode = concept->getOperatorCode();
+						if ((!negated && opCode == CCATMOST) || (negated && opCode == CCATLEAST)) {
+							CRole* role = concept->getRole();
+							CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(blockingIndiId);
+							while (succRoleIt.hasNext()) {
+								CIndividualLinkEdge* link = succRoleIt.next(true);
+								CRole* linkRole = link->getLinkRole();
+								if (linkRole == role || linkRole->getInverseRole() == role) {
+									return true;
+								}
+							}
+						}
+					}
+					return false;
+				}
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::detectIndividualNodeBlockedStatus(CIndividualProcessNode*& testIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
@@ -21394,9 +21436,12 @@ namespace Konclude {
 						switchNodes = false;
 					} else if (individual2->isNominalIndividualNode()) {
 						switchNodes = true;
-					} else if (preferedMergeIntoIndividualNode->isIndividualAncestor(individual2)) {
-						switchNodes = false;
 					} else if (individual2->isIndividualAncestor(preferedMergeIntoIndividualNode)) {
+						// the successor is merged into its ancestor, since merging prunes the successors of the merged node, i.e., the
+						// other way round would prune the node that is merged into (e.g., a node with a Self loop is merged with its
+						// successor by an at-most restriction)
+						switchNodes = false;
+					} else if (preferedMergeIntoIndividualNode->isIndividualAncestor(individual2)) {
 						switchNodes = true;
 					} else {
 						if (individual2->getIndividualAncestorDepth() < preferedMergeIntoIndividualNode->getIndividualAncestorDepth()) {
@@ -26972,10 +27017,94 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isSelfLoopImplyingRole(CRole* linkRole, CRole* selfRole) {
+					// a loop is its own inverse, i.e., a link over a role implies a loop over each super role in both directions
+					CRole* inverseSelfRole = selfRole->getInverseRole();
+					for (CSortedNegLinker<CRole*>* superRoleLinkerIt = linkRole->getIndirectSuperRoleList(); superRoleLinkerIt; superRoleLinkerIt = superRoleLinkerIt->getNext()) {
+						CRole* superRole = superRoleLinkerIt->getData();
+						if (superRole == selfRole || (inverseSelfRole && superRole == inverseSelfRole)) {
+							return true;
+						}
+					}
+					return linkRole == selfRole || (inverseSelfRole && linkRole == inverseSelfRole);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasIndividualNodeSelfConnection(CIndividualProcessNode* indiNode, CRole* selfRole, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The node is connected to itself by every connection of its individual to itself and to the individuals that are merged
+					// into the node (e.g., r(a, b) with a = b), the latter are the keys of the node's merging hash.
+					CIndividual* nominalIndi = indiNode->getNominalIndividual();
+					if (!nominalIndi) {
+						return false;
+					}
+					CIndividualMergingHash* mergingHash = indiNode->getIndividualMergingHash(false);
+					auto isNodeIndividualId = [&](cint64 indiId)->bool {
+						return indiId == nominalIndi->getIndividualID() || (mergingHash && mergingHash->contains(indiId));
+					};
+					for (CRoleAssertionLinker* assertionRoleLinkerIt = indiNode->getAssertionRoleLinker(); assertionRoleLinkerIt; assertionRoleLinkerIt = assertionRoleLinkerIt->getNext()) {
+						if (isNodeIndividualId(assertionRoleLinkerIt->getIndividual()->getIndividualID()) && isSelfLoopImplyingRole(assertionRoleLinkerIt->getRole(), selfRole)) {
+							return true;
+						}
+					}
+					for (CAdditionalProcessRoleAssertionsLinker* additionalRoleAssertionsLinkerIt = indiNode->getAdditionalRoleAssertionsLinker(); additionalRoleAssertionsLinkerIt; additionalRoleAssertionsLinkerIt = additionalRoleAssertionsLinkerIt->getNext()) {
+						for (CRoleAssertionLinker* assertionRoleLinkerIt = additionalRoleAssertionsLinkerIt->getRoleAssertionLinker(); assertionRoleLinkerIt; assertionRoleLinkerIt = assertionRoleLinkerIt->getNext()) {
+							if (isNodeIndividualId(assertionRoleLinkerIt->getIndividual()->getIndividualID()) && isSelfLoopImplyingRole(assertionRoleLinkerIt->getRole(), selfRole)) {
+								return true;
+							}
+						}
+					}
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(false);
+					CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData = backendSyncData ? backendSyncData->getAssocitaionData() : nullptr;
+					CBackendRepresentativeMemoryCacheIndividualNeighbourRoleSetHash* neighbourRoleSetHash = assocData ? assocData->getNeighbourRoleSetHash() : nullptr;
+					if (!mBackendCacheHandler || !neighbourRoleSetHash) {
+						return false;
+					}
+					bool selfConnected = false;
+					auto testNeighbourRoleSet = [&](cint64 neighbourIndiId) {
+						CBackendRepresentativeMemoryLabelCacheItem* neighbourRoleSetLabel = neighbourRoleSetHash->getNeighbourRoleSetLabel(neighbourIndiId);
+						if (neighbourRoleSetLabel) {
+							mBackendCacheHandler->visitRolesOfAssociatedNeigbourRoleSetLabel(assocData, neighbourRoleSetLabel, [&](CRole* role, bool inversed, bool aboxAsserted, bool nominalConnection, bool nondeterministic)->bool {
+								selfConnected = isSelfLoopImplyingRole(role, selfRole);
+								return !selfConnected;
+							});
+						}
+					};
+					testNeighbourRoleSet(nominalIndi->getIndividualID());
+					if (mergingHash) {
+						for (CIndividualMergingHash::const_iterator it = mergingHash->constBegin(), itEnd = mergingHash->constEnd(); it != itEnd && !selfConnected; ++it) {
+							testNeighbourRoleSet(it.key());
+						}
+					}
+					return selfConnected;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::testIndividualNodeNegatedSelfBlockingCritical(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A negated Self concept clashes only with a link of the node to itself. A connection that makes such a link (a role
+					// assertion of the individual to itself or to an individual merged into the node) is not materialised while the
+					// neighbour expansion is suppressed, and the saturation does not handle negated Self concepts, i.e., it cannot be
+					// relied on that the cached data reflects the clash.
+					CReapplyConceptLabelSet* conSet = indiNode->getReapplyConceptLabelSet(false);
+					if (!conSet) {
+						return false;
+					}
+					for (CConceptDescriptor* conDesIt = conSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
+						CConcept* concept = conDesIt->getConcept();
+						if (conDesIt->getNegation() && concept->getOperatorCode() == CCSELF && hasIndividualNodeSelfConnection(indiNode, concept->getRole(), calcAlgContext)) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::testIndividualNodeBackendCacheRoleCharacteristicsBlockingCritical(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConcreteOntology* ontology = calcAlgContext->getUsedProcessingDataBox()->getOntology();
 					COntologyStructureSummary* structureSummary = ontology ? ontology->getStructureSummary() : nullptr;
 					if (!structureSummary) {
+						return true;
+					}
+					if (structureSummary->getConceptSelfCount() > 0 && testIndividualNodeNegatedSelfBlockingCritical(indiNode, calcAlgContext)) {
 						return true;
 					}
 					if (!structureSummary->hasRoleAsymmetrics() && !structureSummary->hasRoleIrreflexivitys() && !structureSummary->hasRoleDisjoints()) {

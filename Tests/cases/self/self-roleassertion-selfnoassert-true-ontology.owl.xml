@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/v-selfnoassert-true">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><ObjectProperty IRI="http://example.org/self#r"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/self#s"/></Declaration>
+  <Declaration><Class IRI="http://example.org/self#C"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#a"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/self#b"/></Declaration>
+  <ObjectPropertyAssertion><ObjectProperty IRI="http://example.org/self#r"/><NamedIndividual IRI="http://example.org/self#a"/><NamedIndividual IRI="http://example.org/self#b"/></ObjectPropertyAssertion>
+  <ClassAssertion><ObjectHasSelf><ObjectProperty IRI="http://example.org/self#s"/></ObjectHasSelf><NamedIndividual IRI="http://example.org/self#a"/></ClassAssertion>
+  <ClassAssertion><ObjectComplementOf><ObjectHasSelf><ObjectProperty IRI="http://example.org/self#r"/></ObjectHasSelf></ObjectComplementOf><NamedIndividual IRI="http://example.org/self#a"/></ClassAssertion>
+</Ontology>
