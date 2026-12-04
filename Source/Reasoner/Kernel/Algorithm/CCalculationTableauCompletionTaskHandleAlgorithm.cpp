@@ -19147,6 +19147,10 @@ namespace Konclude {
 						}
 					}
 
+					if (blockingConcepts && hasBlockerSelfLinkForAtMostRestriction(testIndi, blockingIndi, calcAlgContext)) {
+						blockingConcepts = false;
+					}
+
 					bool blockingPropBindings = false;
 					if (blockingConcepts) {
 						if (mOptAnalogousPropagationPathBlocking) {
@@ -19160,6 +19164,44 @@ namespace Konclude {
 				}
 
 
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The blocked node stands for a copy of its blocker, also of the blocker's Self loops, i.e., such a loop is a further
+					// neighbour of the blocked node next to its predecessor. The label comparison does not see it, so an at-most restriction
+					// of the blocked node over the loop's role (in either direction, a loop is its own inverse) could be violated by the
+					// copy although the blocker satisfies it, e.g., the loop and an s-predecessor are two inverse s-neighbours for an
+					// at-most restriction "<= 1 inverse(s)".
+					CSuccessorRoleHash* succRoleHash = blockingIndi->getSuccessorRoleHash(false);
+					if (!succRoleHash) {
+						return false;
+					}
+					cint64 blockingIndiId = blockingIndi->getIndividualNodeID();
+					if (!succRoleHash->getSuccessorRoleIterator(blockingIndiId).hasNext()) {
+						return false;
+					}
+					CReapplyConceptLabelSet* testConSet = testIndi->getReapplyConceptLabelSet(false);
+					if (!testConSet) {
+						return false;
+					}
+					for (CConceptDescriptor* conDesIt = testConSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
+						CConcept* concept = conDesIt->getConcept();
+						bool negated = conDesIt->getNegation();
+						cint64 opCode = concept->getOperatorCode();
+						if ((!negated && opCode == CCATMOST) || (negated && opCode == CCATLEAST)) {
+							CRole* role = concept->getRole();
+							CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(blockingIndiId);
+							while (succRoleIt.hasNext()) {
+								CIndividualLinkEdge* link = succRoleIt.next(true);
+								CRole* linkRole = link->getLinkRole();
+								if (linkRole == role || linkRole->getInverseRole() == role) {
+									return true;
+								}
+							}
+						}
+					}
+					return false;
+				}
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::detectIndividualNodeBlockedStatus(CIndividualProcessNode*& testIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
@@ -21175,9 +21217,12 @@ namespace Konclude {
 						switchNodes = false;
 					} else if (individual2->isNominalIndividualNode()) {
 						switchNodes = true;
-					} else if (preferedMergeIntoIndividualNode->isIndividualAncestor(individual2)) {
-						switchNodes = false;
 					} else if (individual2->isIndividualAncestor(preferedMergeIntoIndividualNode)) {
+						// the successor is merged into its ancestor, since merging prunes the successors of the merged node, i.e., the
+						// other way round would prune the node that is merged into (e.g., a node with a Self loop is merged with its
+						// successor by an at-most restriction)
+						switchNodes = false;
+					} else if (preferedMergeIntoIndividualNode->isIndividualAncestor(individual2)) {
 						switchNodes = true;
 					} else {
 						if (individual2->getIndividualAncestorDepth() < preferedMergeIntoIndividualNode->getIndividualAncestorDepth()) {

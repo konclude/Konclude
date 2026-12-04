@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/i48-ex4u">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><Class IRI="http://example.org/selfcard#C4"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#r"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#s"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#t"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#b"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a0"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a1"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a2"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a3"/></Declaration>
+  <ObjectPropertyDomain><ObjectProperty IRI="http://example.org/selfcard#s"/><ObjectOneOf><NamedIndividual IRI="http://example.org/selfcard#a"/></ObjectOneOf></ObjectPropertyDomain>
+  <SubClassOf><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="http://example.org/selfcard#s"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="http://example.org/selfcard#r"/><Class abbreviatedIRI="owl:Thing"/></ObjectExactCardinality></ObjectMaxCardinality><ObjectHasSelf><ObjectProperty IRI="http://example.org/selfcard#r"/></ObjectHasSelf></SubClassOf>
+  <InverseObjectProperties><ObjectProperty IRI="http://example.org/selfcard#r"/><ObjectProperty IRI="http://example.org/selfcard#t"/></InverseObjectProperties>
+  <SubClassOf><ObjectSomeValuesFrom><ObjectProperty IRI="http://example.org/selfcard#t"/><Class IRI="http://example.org/selfcard#C4"/></ObjectSomeValuesFrom><ObjectMinCardinality cardinality="2"><ObjectProperty IRI="http://example.org/selfcard#r"/><ObjectHasValue><ObjectProperty IRI="http://example.org/selfcard#t"/><NamedIndividual IRI="http://example.org/selfcard#b"/></ObjectHasValue></ObjectMinCardinality></SubClassOf>
+  <SubClassOf><ObjectHasSelf><ObjectProperty IRI="http://example.org/selfcard#r"/></ObjectHasSelf><ObjectOneOf><NamedIndividual IRI="http://example.org/selfcard#b"/></ObjectOneOf></SubClassOf>
+</Ontology>

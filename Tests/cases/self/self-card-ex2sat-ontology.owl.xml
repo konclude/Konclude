@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/i48-ex2sat">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><Class IRI="http://example.org/selfcard#D"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#r"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#s"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#a"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/selfcard#b"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectHasSelf><ObjectProperty IRI="http://example.org/selfcard#r"/></ObjectHasSelf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectExactCardinality cardinality="1"><ObjectProperty IRI="http://example.org/selfcard#r"/><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="http://example.org/selfcard#r"/><Class abbreviatedIRI="owl:Thing"/></ObjectMaxCardinality></ObjectExactCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectOneOf><NamedIndividual IRI="http://example.org/selfcard#a"/><NamedIndividual IRI="http://example.org/selfcard#b"/></ObjectOneOf></SubClassOf>
+  <SubClassOf><Class IRI="http://example.org/selfcard#D"/><ObjectMinCardinality cardinality="2"><ObjectProperty IRI="http://example.org/selfcard#s"/><Class abbreviatedIRI="owl:Thing"/></ObjectMinCardinality></SubClassOf>
+</Ontology>

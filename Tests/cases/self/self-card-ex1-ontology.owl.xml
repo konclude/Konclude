@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/self/i48-ex1">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration><Class IRI="http://example.org/selfcard#D"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#s"/></Declaration>
+  <Declaration><ObjectProperty IRI="http://example.org/selfcard#t"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI="owl:Thing"/><ObjectAllValuesFrom><ObjectProperty IRI="http://example.org/selfcard#t"/><Class abbreviatedIRI="owl:Nothing"/></ObjectAllValuesFrom></SubClassOf>
+  <SubClassOf><ObjectAllValuesFrom><ObjectProperty IRI="http://example.org/selfcard#t"/><Class abbreviatedIRI="owl:Nothing"/></ObjectAllValuesFrom><ObjectHasSelf><ObjectProperty IRI="http://example.org/selfcard#s"/></ObjectHasSelf></SubClassOf>
+  <InverseFunctionalObjectProperty><ObjectProperty IRI="http://example.org/selfcard#s"/></InverseFunctionalObjectProperty>
+  <SubClassOf><Class IRI="http://example.org/selfcard#D"/><ObjectMinCardinality cardinality="2"><ObjectProperty IRI="http://example.org/selfcard#s"/><Class abbreviatedIRI="owl:Thing"/></ObjectMinCardinality></SubClassOf>
+</Ontology>
