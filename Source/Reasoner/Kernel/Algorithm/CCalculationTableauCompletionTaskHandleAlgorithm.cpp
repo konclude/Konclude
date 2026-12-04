@@ -120,6 +120,7 @@ namespace Konclude {
 					mConfSaveCoreBlockingConceptsCandidates = true;
 					mConfSemanticBranching = false;
 					mConfAtomicSemanticBranching = true;
+					mConfLearnedQualificationOrdering = true;
 					mConfBranchTriggering = true;
 					mConfStrictIndiNodeProcessing = true;
 					mConfIDIndiPriorization = true;
@@ -510,6 +511,7 @@ namespace Konclude {
 							mConfAnywhereBlockingCandidateHashSearch = config->isAnywhereBlockingCandidateHashSearchActivated();
 							mConfSemanticBranching = config->isSemanticBranchingActivated();
 							mConfAtomicSemanticBranching = config->isAtomicSemanticBranchingActivated();
+							mConfLearnedQualificationOrdering = config->isLearnedQualificationOrderingActivated();
 							mConfBranchTriggering = config->isBranchTriggeringActivated();
 							mConfStrictIndiNodeProcessing = config->isStrictIndiNodeProcessingActivated();
 							mConfIDIndiPriorization = config->isIDIndiPriorizationActivated();
@@ -621,6 +623,7 @@ namespace Konclude {
 							mConfAnywhereBlockingLinkedCandidateHashSearch = true;
 							mConfSemanticBranching = false;
 							mConfAtomicSemanticBranching = true;
+							mConfLearnedQualificationOrdering = true;
 							mConfBranchTriggering = true;
 							mConfStrictIndiNodeProcessing = true;
 							mConfIDIndiPriorization = true;
@@ -4558,6 +4561,18 @@ namespace Konclude {
 				}
 
 
+				CQualifyBranchingStatistics* CCalculationTableauCompletionTaskHandleAlgorithm::getQualifyBranchingStatistics(CConceptDescriptor* cardinalityConDes) {
+					if (!cardinalityConDes || !mConfBranchingStatisticsAnalysing || !mConfLearnedQualificationOrdering) {
+						return nullptr;
+					}
+					CConceptProcessData* conProData = (CConceptProcessData*)cardinalityConDes->getConcept()->getConceptData();
+					if (!conProData) {
+						return nullptr;
+					}
+					return conProData->getQualifyBranchingStatistics();
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext) {
 					CBranchTreeNode* branchTreeNode = calcAlgContext->getBranchTreeNode();
 					while (mConfBranchingStatisticsAnalysing && branchTreeNode) {
@@ -4579,6 +4594,12 @@ namespace Konclude {
 										if (orDepTrackPoint->isCachedModelPreferred()) {
 											disjunctionBranchStats->incCachedModelPreferenceHitCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
 										}
+									}
+								} else if (dependencyNode->getDependencyType() == CDependencyNode::DNTQUALIFYDEPENDENCY) {
+									CDisjunctBranchingStatistics* qualificationBranchStats = ((CQUALIFYChoiceDependencyTrackPoint*)nonDetDepTrackPoint)->getQualificationBranchingStatistics();
+									if (qualificationBranchStats) {
+										qualificationBranchStats->incExpandedCount();
+										qualificationBranchStats->incSatisfiableOccurrenceCount();
 									}
 								}
 							}
@@ -7377,6 +7398,12 @@ namespace Konclude {
 								if (disjunctionBranchStats) {
 									disjunctionBranchStats->incCachedModelPreferenceMissCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
 								}
+							}
+						} else if (nonDetDependencyNode->getDependencyType() == CDependencyNode::DNTQUALIFYDEPENDENCY) {
+							CDisjunctBranchingStatistics* qualificationBranchStats = ((CQUALIFYChoiceDependencyTrackPoint*)nonDetDepTrackPoint)->getQualificationBranchingStatistics();
+							if (qualificationBranchStats) {
+								qualificationBranchStats->incExpandedCount();
+								qualificationBranchStats->incClashInvolvedCount();
 							}
 						}
 					}
@@ -15912,6 +15939,7 @@ namespace Konclude {
 
 									CSatisfiableCalculationTask* newTaskList = createDependendBranchingTaskList(2,calcAlgContext);
 									CTaskProcessorContext* processorContext = calcAlgContext->getUsedTaskProcessorContext();
+									CQualifyBranchingStatistics* qualifyBranchStats = getQualifyBranchingStatistics(conDes);
 
 									CSatisfiableCalculationTask* newTaskIt = newTaskList;
 									cint64 branchNumber = 1;
@@ -15937,7 +15965,15 @@ namespace Konclude {
 
 
 										// create dependency track point
-										CDependencyTrackPoint* newDependencyTrackPoint = createNonDeterministicDependencyTrackPointBranch(qualifyDepNode,false,newCalcAlgContext);
+										CNonDeterministicDependencyTrackPoint* newNonDetDependencyTrackPoint = createNonDeterministicDependencyTrackPointBranch(qualifyDepNode,false,newCalcAlgContext);
+										CDependencyTrackPoint* newDependencyTrackPoint = newNonDetDependencyTrackPoint;
+										CDisjunctBranchingStatistics* qualificationBranchStats = nullptr;
+										if (qualifyBranchStats) {
+											qualificationBranchStats = qualifyBranchStats->getQualificationBranchingStatistics(qualNeg);
+											if (newNonDetDependencyTrackPoint) {
+												((CQUALIFYChoiceDependencyTrackPoint*)newNonDetDependencyTrackPoint)->setQualificationBranchingStatistics(qualificationBranchStats);
+											}
+										}
 
 										if (!qualNeg) {
 											CMemoryAllocationManager* newTaskMemMan = newCalcAlgContext->getUsedProcessTaskMemoryAllocationManager();
@@ -15964,7 +16000,7 @@ namespace Konclude {
 										prepareBranchedTaskProcessing(newLocIndiNode,newTaskIt,newCalcAlgContext);
 
 										// set new task priority
-										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg);
+										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg,qualificationBranchStats);
 										newSatCalcTask->setTaskPriority(newTaskPriority);
 
 										++branchNumber;

@@ -46,13 +46,18 @@ namespace Konclude {
 				}
 
 
-				double CEqualDepthTaskProcessingPriorityStrategy::getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated) {
+				double CEqualDepthTaskProcessingPriorityStrategy::getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, CDisjunctBranchingStatistics* qualificationBranchStats) {
 					double parentDepth = parentTask->getTaskDepth();
 					double priority = 0.;
 					double parentPriority = parentTask->getTaskPriority();
 					priority = parentDepth + 1.;
 					if (qualifingNegated) {
 						priority += 0.1;
+					}
+					// the learned offset is in [-0.1, 0.1] for each alternative, so the negated qualification stays first unless the records
+					// of the two alternatives clearly differ (e.g., the negated one mostly clashed and the other one mostly led to models)
+					if (qualificationBranchStats) {
+						priority += qualificationBranchStats->getLearnedPriorityOffset();
 					}
 					return priority;
 				}

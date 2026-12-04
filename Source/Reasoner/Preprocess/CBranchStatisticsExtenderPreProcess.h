@@ -32,6 +32,7 @@
 #include "Reasoner/Ontology/CConceptProcessData.h"
 #include "Reasoner/Ontology/CDisjunctBranchingStatistics.h"
 #include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
+#include "Reasoner/Ontology/CQualifyBranchingStatistics.h"
 
 // Logger includes
 #include "Logger/CLogger.h"
@@ -70,6 +71,7 @@ namespace Konclude {
 				protected:
 					CBranchStatisticsExtenderPreProcess* extendDisjunction(CConcept* concept, bool disjunctionNegation);
 					CBranchStatisticsExtenderPreProcess* extendDisjunctions();
+					CBranchStatisticsExtenderPreProcess* extendQualifiedCardinality(CConcept* concept);
 
 
 				// protected variables
@@ -84,6 +86,7 @@ namespace Konclude {
 
 					cint64 mExtendedDisjunctionsBranchingStatistics;
 					cint64 mExtendedDisjunctsBranchingStatistics;
+					cint64 mExtendedQualifiedCardinalitiesBranchingStatistics;
 
 					cint64 mLastConceptId;
 

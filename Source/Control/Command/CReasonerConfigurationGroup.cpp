@@ -207,6 +207,10 @@ namespace Konclude {
 						"Determines whether disjunctions whose alternatives tended to clash are branched before the other disjunctions of a node.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedQualificationOrdering",
+						"Determines whether the choose rule of qualified at-most restrictions learns which of its alternatives (negated qualification or qualification) tended to clash and moves the order of the two branches accordingly.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedCachedModelPreferenceReliability",
 						"Determines whether the priority bonus for the disjunct of the cached consistency model is weighted with how often that choice led to a model in tasks of the same purpose.",
 						new CBooleanConfigType(true)),

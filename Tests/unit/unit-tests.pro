@@ -35,6 +35,7 @@ SOURCES += \
     branchingstatistics/BranchingStatisticsTests.cpp \
     ../../Source/Reasoner/Ontology/CBranchingStatistics.cpp \
     ../../Source/Reasoner/Ontology/CDisjunctBranchingStatistics.cpp \
+    ../../Source/Reasoner/Ontology/CQualifyBranchingStatistics.cpp \
     ../../Source/Reasoner/Ontology/CDisjunctionBranchingStatistics.cpp \
     ../../Source/Context/CContext.cpp \
     ../../Source/Context/CContextBase.cpp \
@@ -50,6 +51,7 @@ HEADERS += \
     ../../Source/Utilities/Container/CQtManagedRestrictedModificationMap.h \
     ../../Source/Reasoner/Ontology/CBranchingStatistics.h \
     ../../Source/Reasoner/Ontology/CDisjunctBranchingStatistics.h \
+    ../../Source/Reasoner/Ontology/CQualifyBranchingStatistics.h \
     ../../Source/Reasoner/Ontology/CDisjunctionBranchingStatistics.h
 
 OBJECTS_DIR += ./release

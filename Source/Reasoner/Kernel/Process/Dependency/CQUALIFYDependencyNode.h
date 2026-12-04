@@ -27,6 +27,7 @@
 // Namespace includes
 #include "DependencySettings.h"
 #include "CNonDeterministicDependencyNode.h"
+#include "CQUALIFYChoiceDependencyTrackPoint.h"
 
 
 // Other includes
@@ -63,6 +64,9 @@ namespace Konclude {
 
 
 							CQUALIFYDependencyNode* initQUALIFYDependencyNode(CBranchTreeNode* branchNode, CConceptDescriptor* conceptDescriptor, CIndividualProcessNode* individualNode, CDependencyTrackPoint* depTrackPoint);
+
+							//! Creates a branch that can keep the learned record of its alternative
+							virtual CNonDeterministicDependencyTrackPoint* getDependencyTrackPointBranch();
 							
 
 						// protected methods
