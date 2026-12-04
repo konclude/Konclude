@@ -23529,8 +23529,10 @@ namespace Konclude {
 							if (fullConSetLabelCacheItem && !expansionBlockingCritical) {
 								CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData* cardExtensionData = (CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData*)fullConSetLabelCacheItem->getExtensionData(CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData::CARDINALITY_HASH);
 								
+								// a node without local links has no role successor hash, but its neighbours in the backend cache count
+								// for its cardinality restrictions anyway, otherwise an exceeded at-most restriction is never expanded
 								CReapplyRoleSuccessorHash* roleSuccHash = indiNode->getReapplyRoleSuccessorHash(false);
-								if (roleSuccHash && cardExtensionData) {
+								if (cardExtensionData) {
 									CIndividualLinkEdge* lastAddedLinkEdge = indiNode->getLastAddedRoleLink();
 									CIndividualLinkEdge* lastTestedLinkEdge = backendSyncData->getLastCriticalCardinalityLinkEdge();
 									CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData = backendSyncData->getAssocitaionData();
@@ -23544,7 +23546,7 @@ namespace Konclude {
 											CRole* role = roleVector->getData(it.key());
 											CBackendRepresentativeMemoryLabelCacheItemCardinalityData* cardData = it.value();
 
-											cint64 linkCount = roleSuccHash->getRoleSuccessorCount(role);
+											cint64 linkCount = roleSuccHash ? roleSuccHash->getRoleSuccessorCount(role) : 0;
 											if (indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSYNCHRONIZEDBACKENDSUCCESSOREXPANSIONBLOCKED)) {
 												linkCount += cardData->getExistentialMaxUsedCardinality();
 											}

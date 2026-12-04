@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Runs a test without the complex querying support. Without it, the TBox has no
+  universal role, so no node gets a universal-role self link. Tests that use
+  this configuration check that no rule depends on every node having a link.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Querying.ComplexQueryingSupport'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>
