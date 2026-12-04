@@ -64,7 +64,7 @@ namespace Konclude {
 						virtual ~CEqualDepthTaskProcessingPriorityStrategy();
 
 						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CConceptDescriptor* branchingConcept, bool cachedModelContainsDisjunct, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats);
-						virtual double getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated);
+						virtual double getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, CDisjunctBranchingStatistics* qualificationBranchStats);
 						virtual double getPriorityForTaskMerging(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask);
 						virtual double getPriorityForTaskReusing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool reusingAlternative);
 

@@ -56,11 +56,12 @@ namespace Konclude {
 
 					mExtendedDisjunctionsBranchingStatistics = 0;
 					mExtendedDisjunctsBranchingStatistics = 0;
+					mExtendedQualifiedCardinalitiesBranchingStatistics = 0;
 
 					extendDisjunctions();
 
 
-					LOG(INFO,"::Konclude::Reasoner::Preprocess::BranchStatisticsExtender",logTr("Extended %1 potential disjunctions with branching statistics for %2 disjuncts.").arg(mExtendedDisjunctionsBranchingStatistics).arg(mExtendedDisjunctsBranchingStatistics),this);
+					LOG(INFO,"::Konclude::Reasoner::Preprocess::BranchStatisticsExtender",logTr("Extended %1 potential disjunctions with branching statistics for %2 disjuncts and %3 qualified cardinality restrictions with choose rule statistics.").arg(mExtendedDisjunctionsBranchingStatistics).arg(mExtendedDisjunctsBranchingStatistics).arg(mExtendedQualifiedCardinalitiesBranchingStatistics),this);
 				}
 				return ontology;
 			}
@@ -80,6 +81,10 @@ namespace Konclude {
 					if (concept) {
 						cint64 conOpCode = concept->getOperatorCode();
 						cint64 opCount = concept->getOperandCount();
+						if ((conOpCode == CCATMOST || conOpCode == CCATLEAST) && opCount > 0) {
+							// an at-least restriction is an at-most restriction where it occurs negated
+							extendQualifiedCardinality(concept);
+						}
 						if (opCount > 1) {
 							bool extendBranchStats = false;
 							bool disjunctionNegation = false;
@@ -124,6 +129,18 @@ namespace Konclude {
 						disjunctionBranchingStats->setDisjunctBranchingStatistics(firstDisjunctBranchStats);
 						conData->setBranchingStatistics(disjunctionBranchingStats);
 					}
+				}
+				return this;
+			}
+
+
+			CBranchStatisticsExtenderPreProcess* CBranchStatisticsExtenderPreProcess::extendQualifiedCardinality(CConcept* concept) {
+				CConceptProcessData* conData = (CConceptProcessData*)concept->getConceptData();
+				if (conData && !conData->getQualifyBranchingStatistics()) {
+					CQualifyBranchingStatistics* qualifyBranchingStats = CObjectAllocator<CQualifyBranchingStatistics>::allocateAndConstruct(mMemMan);
+					qualifyBranchingStats->initQualifyBranchingStatistics(concept->getOperandList());
+					conData->setQualifyBranchingStatistics(qualifyBranchingStats);
+					++mExtendedQualifiedCardinalitiesBranchingStatistics;
 				}
 				return this;
 			}

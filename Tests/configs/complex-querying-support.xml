@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Runs a test with the complex querying support forced on, as the OWLlink and
+  SPARQL interfaces have it. The TBox then has the universal super role and
+  every node gets a universal-role self link. The command line batch tasks run
+  without it by default, so suites that use this configuration check both
+  shapes of the same ontology.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Querying.ComplexQueryingSupport'>
+		<Literal>true</Literal>
+	</Set>
+</RequestMessage>

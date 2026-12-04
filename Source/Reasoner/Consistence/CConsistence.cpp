@@ -29,7 +29,7 @@ namespace Konclude {
 
 
 			CConsistence::CConsistence() {
-				mConsistent = false;
+				mConsistencyState = CSUNDECIDED;
 				mConsData = nullptr;
 				mRepresentativelyStored = false;
 				mAllRepresentativelyStored = false;
@@ -43,12 +43,27 @@ namespace Konclude {
 
 
 			bool CConsistence::isOntologyConsistent() {
-				return mConsistent;
+				return mConsistencyState == CSCONSISTENT;
 			}
 
 			CConsistence* CConsistence::setOntologyConsistent(bool consistency) {
-				mConsistent = consistency;
+				mConsistencyState = consistency ? CSCONSISTENT : CSINCONSISTENT;
 				return this;
+			}
+
+
+			bool CConsistence::isOntologyInconsistent() {
+				return mConsistencyState == CSINCONSISTENT;
+			}
+
+
+			bool CConsistence::isOntologyConsistencyDecided() {
+				return mConsistencyState != CSUNDECIDED;
+			}
+
+
+			CConsistence::CONSISTENCYSTATE CConsistence::getConsistencyState() {
+				return mConsistencyState;
 			}
 
 

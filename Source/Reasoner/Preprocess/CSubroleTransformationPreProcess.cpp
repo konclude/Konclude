@@ -68,7 +68,14 @@ namespace Konclude {
 
 
 					bool confForceInverseRoleCreation = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Preprocessing.ForceInverseRoleCreation",true);
-					bool confComplexQueryingSupport = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingSupport",true);
+					// The universal super role makes every ontology SROIQ-like (transitive, symmetric and reflexive top role), which
+					// the saturation and the absorption handle less efficiently. It is built if it is forced, or if the interface can
+					// issue arbitrary queries after loading (OWLlink, SPARQL, servers), but not for the batch tasks of the command line
+					// and the ORE processing, which answer one fixed reasoning task.
+					bool confComplexQueryingSupportForced = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingSupport",false);
+					bool confComplexQueryingSupportForDynamicInterfaces = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.ComplexQueryingSupportForDynamicQueryingInterfaces",true);
+					bool confDynamicQueryingInterface = CConfigDataReader::readConfigBoolean(context->getConfiguration(),"Konclude.Calculation.Querying.DynamicQueryingInterface",true);
+					bool confComplexQueryingSupport = confComplexQueryingSupportForced || (confComplexQueryingSupportForDynamicInterfaces && confDynamicQueryingInterface);
 
 
 					if (topObjectRuleUsed || confComplexQueryingSupport) {

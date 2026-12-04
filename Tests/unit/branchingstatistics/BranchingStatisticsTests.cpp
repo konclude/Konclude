@@ -49,6 +49,9 @@
  *   model chose is multiplied with (hits + 4) / (hits + misses + 4), so that a choice that keeps clashing in, e.g., the
  *   classification tests loses its bonus there without losing it in the consistency check.
  *
+ * The choose rule of a qualified at-most restriction (CQualifyBranchingStatistics) keeps one such record for each of its two
+ * alternatives; the negated qualification gets 0.1 more, so it stays first unless the records clearly differ.
+ *
  * Part of Tests/unit (unit-tests.pro); main.cpp runs this suite with runBranchingStatisticsTests(), which returns
  * the number of failed checks.
  */
@@ -61,6 +64,7 @@
 
 #include "Reasoner/Ontology/CDisjunctBranchingStatistics.h"
 #include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
+#include "Reasoner/Ontology/CQualifyBranchingStatistics.h"
 
 
 using namespace Konclude;
@@ -331,6 +335,35 @@ namespace {
 	}
 
 
+	// the part of the priority of a choose rule branch that the statistics decide: the negated qualification gets 0.1 more
+	double qualifyBranchPriority(bool negated, CDisjunctBranchingStatistics* stats) {
+		return (negated ? 0.1 : 0.) + stats->getLearnedPriorityOffset();
+	}
+
+
+	void testQualifyRecords() {
+		CQualifyBranchingStatistics* stats = new CQualifyBranchingStatistics();
+		stats->initQualifyBranchingStatistics(nullptr);
+		CDisjunctBranchingStatistics* negatedStats = stats->getQualificationBranchingStatistics(true);
+		CDisjunctBranchingStatistics* positiveStats = stats->getQualificationBranchingStatistics(false);
+		check(negatedStats != positiveStats, QString("qualify: the two alternatives have their own records"));
+		check(stats->getQualificationBranchingStatistics(true) == negatedStats, QString("qualify: an alternative always gets the same record"));
+		check(qualifyBranchPriority(true, negatedStats) > qualifyBranchPriority(false, positiveStats), QString("qualify: without records the negated qualification is tried first"));
+
+		negatedStats->incExpandedCount()->incClashInvolvedCount();
+		check(qualifyBranchPriority(true, negatedStats) > qualifyBranchPriority(false, positiveStats), QString("qualify: a single clash of the negated qualification does not change the order"));
+
+		negatedStats->incExpandedCount(40)->incClashInvolvedCount(40);
+		positiveStats->incExpandedCount(40)->incSatisfiableOccurrenceCount(40);
+		check(qualifyBranchPriority(true, negatedStats) < qualifyBranchPriority(false, positiveStats), QString("qualify: a negated qualification that keeps clashing goes behind a qualification that leads to models"));
+		check(positiveStats->getClashInvolvedCount() == 0 && negatedStats->getSatisfiableOccurrenceCount() == 0, QString("qualify: the counts of one alternative do not reach the other one"));
+
+		stats->initQualifyBranchingStatistics(nullptr);
+		check(negatedStats->getExpandedCount() == 0 && positiveStats->getExpandedCount() == 0, QString("qualify: init resets both records"));
+		delete stats;
+	}
+
+
 	void testInitResets() {
 		CDisjunctBranchingStatistics* stats = createRecord(3, 4);
 		stats->initDisjunctBranchingStatistics(nullptr);
@@ -357,6 +390,7 @@ cint64 runBranchingStatisticsTests() {
 	testDisjunctionDifficulty();
 	testCachedModelPreferenceReliability();
 	testDisjunctionConcurrentIncrements();
+	testQualifyRecords();
 	testInitResets();
 
 	std::cout << "Branching statistics tests: " << sCheckCount << " checks, " << sFailureCount << " failed" << std::endl;

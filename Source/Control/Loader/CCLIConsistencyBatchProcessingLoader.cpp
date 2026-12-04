@@ -108,7 +108,8 @@ namespace Konclude {
 						}
 					}
 				}
-				if (requiresDetailedConsistencyChecking) {
+				// only the trivial check escalates to the detailed one; a detailed check without a result failed (e.g., out of memory)
+				if (requiresDetailedConsistencyChecking && processedCommand != mConsistencyKBCommand) {
 					addProcessingCommand(mConsistencyKBCommand,false,"",true,mResponseFileString);
 				} else if (!outputWritten) {
 					logOutputError("Consistency checking failed.");

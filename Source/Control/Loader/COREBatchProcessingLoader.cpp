@@ -122,6 +122,12 @@ namespace Konclude {
 			}
 
 
+			CCommand* COREBatchProcessingLoader::createNoDynamicQueryingInterfaceCommand(const QString& knowledgeBaseName) {
+				// The ORE batch processing answers one fixed reasoning task, no complex query can follow.
+				return new CSetKnowledgeBaseConfigCommand("Konclude.Calculation.Querying.DynamicQueryingInterface", "false", knowledgeBaseName);
+			}
+
+
 			void COREBatchProcessingLoader::createClassificationTestingCommands() {
 				logOutputMessage(QString("Started %1 on %2").arg(mProcessingOperationString).arg(mOntologyFileString));
 				QString oreTestKB = QString("http://konclude.com/ore/test/kb");
@@ -135,6 +141,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(classifyKBCommand,true,mOperationTimeOutputString);
 				addProcessingCommand(writeHierarchyCommand);
@@ -155,6 +162,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(realizeKBCommand,true,mOperationTimeOutputString);
 				addProcessingCommand(writeIndividualTypesCommand);
@@ -175,6 +183,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(mTriviallyConsistencyKBCommand,true,mOperationTimeOutputString,true,mResponseFileString);
 				processNextCommand();
@@ -194,6 +203,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(consistencyKBCommand,true,mOperationTimeOutputString,true,mResponseFileString);
 				processNextCommand();

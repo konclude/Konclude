@@ -107,6 +107,7 @@
 #include "Reasoner/Kernel/Process/Dependency/CREUSECONCEPTSDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CREUSECOMPLETIONGRAPHDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CORDisjunctDependencyTrackPoint.h"
+#include "Reasoner/Kernel/Process/Dependency/CQUALIFYChoiceDependencyTrackPoint.h"
 #include "Reasoner/Kernel/Process/Dependency/CMERGEPOSSIBLEINSTANCEINDIVIDUALDependencyNode.h"
 
 
@@ -130,6 +131,7 @@
 #include "Reasoner/Ontology/CConceptProcessData.h"
 #include "Reasoner/Ontology/CConceptTextFormater.h"
 #include "Reasoner/Ontology/CDisjunctionBranchingStatistics.h"
+#include "Reasoner/Ontology/CQualifyBranchingStatistics.h"
 #include "Reasoner/Ontology/CConceptNegationPair.h"
 
 #include "Utilities/Memory/CObjectMemoryPoolAllocator.h"
@@ -418,6 +420,7 @@ namespace Konclude {
 
 
 						CDisjunctionBranchingStatistics* getDisjunctionBranchingStatistics(CConceptDescriptor* disjunctionConDes);
+						CQualifyBranchingStatistics* getQualifyBranchingStatistics(CConceptDescriptor* cardinalityConDes);
 						bool analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext);
 
 
@@ -1216,6 +1219,7 @@ namespace Konclude {
 						bool mConfSpecializedAutomateRules;
 						bool mConfSemanticBranching;
 						bool mConfAtomicSemanticBranching;
+						bool mConfLearnedQualificationOrdering;
 						bool mConfBranchTriggering;
 						bool mConfStrictIndiNodeProcessing;
 						bool mConfIDIndiPriorization;

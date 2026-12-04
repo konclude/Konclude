@@ -841,7 +841,9 @@ namespace Konclude {
 							if (ontology) {
 								CConsistence* cons = ontology->getConsistence();
 								if (cons) {
-									if (!cons->isOntologyConsistent()) {
+									// A failed requirement does not imply inconsistency: the consistency test itself may have failed (e.g.,
+									// out of memory), then the query must report the failure instead of answering for an inconsistent ontology.
+									if (cons->isOntologyInconsistent()) {
 										LOG(INFO,"::Konclude::Reasoner::Kernel::ReasonerManager",logTr("Ontology '%1' for Query '%2' is inconsistent.").arg(ontology->getOntologyName()).arg(query->getQueryName()),this);
 
 										query->addQueryError(new CQueryInconsitentOntologyError(ontology));

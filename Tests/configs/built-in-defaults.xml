@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Runs a test with the reasoner's built-in defaults. A suite that assigns other
+  system configurations lists this one as well, so that its tests keep the
+  execution without any configuration file.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+</RequestMessage>

@@ -53,6 +53,9 @@ namespace Konclude {
 			class CConsistence {
 				// public methods
 				public:
+					//! Whether the consistency of the ontology has been decided, and how.
+					enum CONSISTENCYSTATE { CSUNDECIDED, CSCONSISTENT, CSINCONSISTENT };
+
 					//! Constructor
 					CConsistence();
 
@@ -60,7 +63,13 @@ namespace Konclude {
 					virtual ~CConsistence();
 
 
+					//! True only if the consistency was decided and the ontology is consistent.
 					bool isOntologyConsistent();
+					//! True only if the consistency was decided and the ontology is inconsistent.
+					bool isOntologyInconsistent();
+					//! False as long as no consistency test has finished, e.g., after a failed (out of memory) computation.
+					bool isOntologyConsistencyDecided();
+					CONSISTENCYSTATE getConsistencyState();
 					CConsistence* setOntologyConsistent(bool consistency);
 
 					CConsistenceData* getConsistenceModelData();
@@ -86,7 +95,7 @@ namespace Konclude {
 
 				// protected variables
 				protected:
-					bool mConsistent;
+					CONSISTENCYSTATE mConsistencyState;
 					CConsistenceData* mConsData;
 					bool mRepresentativelyStored;
 					bool mAllRepresentativelyStored;

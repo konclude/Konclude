@@ -32,6 +32,7 @@
 #include "CConceptReferenceLinking.h"
 #include "CReplacementData.h"
 #include "CBranchingStatistics.h"
+#include "CQualifyBranchingStatistics.h"
 
 
 // Other includes
@@ -101,6 +102,10 @@ namespace Konclude {
 					CBranchingStatistics* getBranchingStatistics();
 					CConceptProcessData* setBranchingStatistics(CBranchingStatistics* branchingStatistics);
 
+					//! The records of the choose rule alternatives, only for at-most and at-least restrictions with a qualification
+					CQualifyBranchingStatistics* getQualifyBranchingStatistics();
+					CConceptProcessData* setQualifyBranchingStatistics(CQualifyBranchingStatistics* qualifyBranchingStatistics);
+
 
 				// protected methods
 				protected:
@@ -116,6 +121,7 @@ namespace Konclude {
 					bool mInferRelevantFlag;
 					bool mCoreConceptFlags[2];
 					CBranchingStatistics* mBranchingStatistics;
+					CQualifyBranchingStatistics* mQualifyBranchingStatistics;
 
 				// private methods
 				private:

@@ -44,6 +44,14 @@ namespace Konclude {
 					}
 
 
+					CNonDeterministicDependencyTrackPoint* CQUALIFYDependencyNode::getDependencyTrackPointBranch() {
+						CQUALIFYChoiceDependencyTrackPoint* nonDetTrackPoint = CObjectParameterizingAllocator< CQUALIFYChoiceDependencyTrackPoint,CNonDeterministicDependencyNode* >::allocateAndConstructAndParameterize(mProcessContext->getUsedMemoryAllocationManager(),this);
+						mBranchTrackPoints = nonDetTrackPoint->append(mBranchTrackPoints);
+						updateDependencyTrackPointBranchingTag(nonDetTrackPoint,mBranchTag);
+						return nonDetTrackPoint;
+					}
+
+
 				}; // end namespace Dependency
 
 			}; // end namespace Process

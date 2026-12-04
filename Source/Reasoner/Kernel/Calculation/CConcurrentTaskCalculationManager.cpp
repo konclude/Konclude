@@ -104,14 +104,20 @@ namespace Konclude {
 
 				QString CConcurrentTaskCalculationManager::getCalculationErrorString(cint64 errorCode) {
 					switch (errorCode) {
-						case 1: {
+						case Algorithm::CCalculationErrorProcessingException::ECNOMINALMISSING: {
 							return QString("Nominal couldn't be resolved.");
 						}
-						case 2: {
+						case Algorithm::CCalculationErrorProcessingException::ECCANCELED: {
+							return QString("Calculation canceled.");
+						}
+						case Algorithm::CCalculationErrorProcessingException::ECINVALIDRECOMPUATIONID: {
+							return QString("Invalid recomputation id.");
+						}
+						case Algorithm::CCalculationErrorProcessingException::ECMEMORYALLOCATIONFAILED: {
 							return QString("Memory allocation failed / out of memory / memory allocation limit reached.");
 						}
-						case 3: {
-							return QString("Unknow fatal error.");
+						case Algorithm::CCalculationErrorProcessingException::ECUNEXPECTEDEXCEPTION: {
+							return QString("Unknown fatal error.");
 						}
 					}
 					return QString("Unknown error.");

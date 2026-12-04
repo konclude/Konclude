@@ -207,6 +207,10 @@ namespace Konclude {
 						"Determines whether disjunctions whose alternatives tended to clash are branched before the other disjunctions of a node.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedQualificationOrdering",
+						"Determines whether the choose rule of qualified at-most restrictions learns which of its alternatives (negated qualification or qualification) tended to clash and moves the order of the two branches accordingly.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedCachedModelPreferenceReliability",
 						"Determines whether the priority bonus for the disjunct of the cached consistency model is weighted with how often that choice led to a model in tasks of the same purpose.",
 						new CBooleanConfigType(true)),
@@ -1416,7 +1420,15 @@ namespace Konclude {
 
 
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupport",
-						"Determines whether the ontology is prepared for complex querying.",
+						"Determines whether the ontology is always prepared for complex querying (universal super role and inverse roles), independently of the interface. Without it, the ontology is only prepared if 'Konclude.Calculation.Querying.ComplexQueryingSupportForDynamicQueryingInterfaces' is set and the interface is a dynamic querying interface.",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupportForDynamicQueryingInterfaces",
+						"Determines whether the ontology is prepared for complex querying if the interface that executes Konclude can issue arbitrary queries (see 'Konclude.Calculation.Querying.DynamicQueryingInterface').",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.DynamicQueryingInterface",
+						"Set by the interface that executes Konclude: whether it can issue arbitrary (complex) queries after loading. The command line batch tasks (classification, consistency, satisfiability, realization) and the ORE batch processing set it to false, all other interfaces (OWLlink, SPARQL, servers, Java/OWL API) keep the default true.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 

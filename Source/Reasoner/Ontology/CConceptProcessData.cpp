@@ -39,6 +39,7 @@ namespace Konclude {
 				mPropagationIntoCreationDirection = false;
 				mInferRelevantFlag = false;
 				mBranchingStatistics = nullptr;
+				mQualifyBranchingStatistics = nullptr;
 			}
 
 
@@ -143,6 +144,15 @@ namespace Konclude {
 
 			CConceptProcessData* CConceptProcessData::setBranchingStatistics(CBranchingStatistics* branchingStatistics) {
 				mBranchingStatistics = branchingStatistics;
+				return this;
+			}
+
+			CQualifyBranchingStatistics* CConceptProcessData::getQualifyBranchingStatistics() {
+				return mQualifyBranchingStatistics;
+			}
+
+			CConceptProcessData* CConceptProcessData::setQualifyBranchingStatistics(CQualifyBranchingStatistics* qualifyBranchingStatistics) {
+				mQualifyBranchingStatistics = qualifyBranchingStatistics;
 				return this;
 			}
 

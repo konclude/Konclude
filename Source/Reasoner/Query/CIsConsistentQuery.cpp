@@ -54,7 +54,7 @@ namespace Konclude {
 
 
 			CBooleanQueryResult* CIsConsistentQuery::constructConsistenceResult(CConsistence* consistence) {
-				if (consistence) {					
+				if (consistence && consistence->isOntologyConsistencyDecided()) {					
 					mResult = new CBooleanQueryResult(consistence->isOntologyConsistent());
 				}
 				return mResult;

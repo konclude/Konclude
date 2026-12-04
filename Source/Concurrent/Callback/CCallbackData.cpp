@@ -31,6 +31,8 @@ namespace Konclude {
 
 			CCallbackData::CCallbackData(CCallbackDataContext* callbackContext) : CLinkerBase<CCallbackData*,CCallbackData>(this,nullptr) {
 				mContext = callbackContext;
+				mTaskCalculationError = false;
+				mTaskCalculationErrorCode = 0;
 			}
 
 
@@ -55,6 +57,23 @@ namespace Konclude {
 				CCallbackDataContext* context = mContext;
 				mContext = nullptr;
 				return context;
+			}
+
+
+			CCallbackData* CCallbackData::setTaskCalculationError(qint64 errorCode) {
+				mTaskCalculationError = true;
+				mTaskCalculationErrorCode = errorCode;
+				return this;
+			}
+
+
+			bool CCallbackData::hasTaskCalculationError() {
+				return mTaskCalculationError;
+			}
+
+
+			qint64 CCallbackData::getTaskCalculationErrorCode() {
+				return mTaskCalculationErrorCode;
 			}
 
 		}; // end namespace Callback

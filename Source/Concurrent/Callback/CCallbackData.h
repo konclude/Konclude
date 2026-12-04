@@ -65,12 +65,19 @@ namespace Konclude {
 					CCallbackDataContext* getCallbackDataContext();
 					CCallbackDataContext* takeCallbackDataContext();
 
+					//! Records that the task behind this callback stopped with an error (e.g., out of memory), so the receiver does not take its partial data as a result.
+					CCallbackData* setTaskCalculationError(qint64 errorCode);
+					bool hasTaskCalculationError();
+					qint64 getTaskCalculationErrorCode();
+
 				// protected methods
 				protected:
 
 				// protected variables
 				protected:
 					CCallbackDataContext* mContext;
+					bool mTaskCalculationError;
+					qint64 mTaskCalculationErrorCode;
 
 				// private methods
 				private:

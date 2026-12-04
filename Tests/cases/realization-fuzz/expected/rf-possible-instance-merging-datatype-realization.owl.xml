@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of rf-possible-instance-merging-datatype.owl.xml: all named types; cross-checked with HermiT 1.4.5.519. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Margarine-like_spread_SMART_BALANCE_Regular_Buttery_Spread_with_flax_oil"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Margarine-like_spread_SMART_BEAT_Smart_Squeeze"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Oil_PAM_cooking_spray_original"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Oil_cooking_and_salad_ENOVA_80_0iglycerides"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Oil_vegetable_Natreon_canola_high_stability_non_trans_high_oleic_70_pct"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://db-tom.cs.uwaterloo.ca/ont/concept/ExcellentFoodDVProteinForMale"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Protein_supplement_milk_based_Muscle_Milk_Light_powder"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Protein_supplement_milk_based_Muscle_Milk_Light_powder"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://db-tom.cs.uwaterloo.ca/ont/concept/ExcellentFoodDVProteinForMale"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Protein_supplement_milk_based_Muscle_Milk_powder"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/Protein_supplement_milk_based_Muscle_Milk_powder"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/manu4"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/manu5"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/manu6"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://db-tom.cs.uwaterloo.ca/ont/instance/manu7"/></ClassAssertion>
+</Ontology>

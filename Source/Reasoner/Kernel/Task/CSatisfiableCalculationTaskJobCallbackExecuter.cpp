@@ -53,6 +53,11 @@ namespace Konclude {
 							satCallbackData->setCalculationError(true,taskStatus->getErrorCode());
 						}
 					}
+					// saturation tasks have no satisfiability result, their receivers learn about an error only from the callback data
+					CTaskStatus* taskStatus = satCalcTask->getTaskStatus();
+					if (taskStatus->isError()) {
+						callbackData->setTaskCalculationError(taskStatus->getErrorCode());
+					}
 
 					callbackData->doCallback();
 

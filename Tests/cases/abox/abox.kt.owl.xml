@@ -22,6 +22,16 @@
     <NamedIndividual abbreviatedIRI="kt:suite-abox"/>
     <Literal>Control ontology for the ABox reasoning conformance cases: role characteristics on asserted links (asymmetry, irreflexivity, disjointness), universal restrictions across saturation rounds and existentials whose successor the saturation integrated into a nominal.</Literal>
   </DataPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/>
+    <NamedIndividual abbreviatedIRI="kt:suite-abox"/>
+    <NamedIndividual IRI="../../configs/built-in-defaults.xml"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/>
+    <NamedIndividual abbreviatedIRI="kt:suite-abox"/>
+    <NamedIndividual IRI="../../configs/complex-querying-support.xml"/>
+  </ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:asymmetric-3-cycle"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:asymmetric-3-cycle"/><Literal>asymmetric-3-cycle</Literal></DataPropertyAssertion>

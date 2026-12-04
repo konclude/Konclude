@@ -430,6 +430,10 @@ namespace Konclude {
 							if (concept->getOperatorCode() == CCEQ) {
 								structureFlags.mValidEL = false;
 								structureFlags.mValidDeterministic = false;
+								// an equivalence is neither EL nor deterministic, but its definition can still contain nominals,
+								// which are used in both directions of the equivalence
+								analyseConceptStructureFlags(concept,false,singleConNegSet,&existRoleHash,structureFlags);
+								analyseConceptStructureFlags(concept,true,singleConNegSet,&existRoleHash,structureFlags);
 							} else {
 								analyseConceptStructureFlags(concept,false,singleConNegSet,&existRoleHash,structureFlags);
 							}

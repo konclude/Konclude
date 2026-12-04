@@ -120,6 +120,7 @@ namespace Konclude {
 					mConfSaveCoreBlockingConceptsCandidates = true;
 					mConfSemanticBranching = false;
 					mConfAtomicSemanticBranching = true;
+					mConfLearnedQualificationOrdering = true;
 					mConfBranchTriggering = true;
 					mConfStrictIndiNodeProcessing = true;
 					mConfIDIndiPriorization = true;
@@ -510,6 +511,7 @@ namespace Konclude {
 							mConfAnywhereBlockingCandidateHashSearch = config->isAnywhereBlockingCandidateHashSearchActivated();
 							mConfSemanticBranching = config->isSemanticBranchingActivated();
 							mConfAtomicSemanticBranching = config->isAtomicSemanticBranchingActivated();
+							mConfLearnedQualificationOrdering = config->isLearnedQualificationOrderingActivated();
 							mConfBranchTriggering = config->isBranchTriggeringActivated();
 							mConfStrictIndiNodeProcessing = config->isStrictIndiNodeProcessingActivated();
 							mConfIDIndiPriorization = config->isIDIndiPriorizationActivated();
@@ -621,6 +623,7 @@ namespace Konclude {
 							mConfAnywhereBlockingLinkedCandidateHashSearch = true;
 							mConfSemanticBranching = false;
 							mConfAtomicSemanticBranching = true;
+							mConfLearnedQualificationOrdering = true;
 							mConfBranchTriggering = true;
 							mConfStrictIndiNodeProcessing = true;
 							mConfIDIndiPriorization = true;
@@ -1386,10 +1389,12 @@ namespace Konclude {
 							}
 						} catch (const CMemoryAllocationException& memAllocException) {
 							error = true;
-							errorCode = 2;
+							errorCode = CCalculationErrorProcessingException::ECMEMORYALLOCATIONFAILED;
+							LOG(ERROR, "::Konclude::Reasoner::Kernel::Algorithm::TableauCompletionAlgorihm", logTr("Memory allocation failed, computation stopped."), this);
 						} catch (...) {
 							error = true;
-							errorCode = 3;
+							errorCode = CCalculationErrorProcessingException::ECUNEXPECTEDEXCEPTION;
+							LOG(ERROR, "::Konclude::Reasoner::Kernel::Algorithm::TableauCompletionAlgorihm", logTr("Unexpected exception (e.g., out of memory), computation stopped."), this);
 						}
 
 						KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mEndTaskDebugIndiModelString = generateDebugIndiModelStringList(calcAlgContext));
@@ -2025,6 +2030,11 @@ namespace Konclude {
 									// remove adapter such that no further merging tests are performed
 									CProcessingDataBox* newProcessingDataBox = newSatCalcTask->getProcessingDataBox();
 									newProcessingDataBox->setPossibleInstanceIndividualMergingStopped(true);
+									// The merge records were copied from this task, where the candidate of the other alternative was registered before
+									// branching. Nothing is merged in this alternative, so its satisfiable completion must not credit the candidate as a
+									// non-instance.
+									newProcessingDataBox->setLastMergedPossibleInstanceIndividualLinker(nullptr);
+									newProcessingDataBox->setCurrentMergedPossibleInstanceIndividualLinkersLinker(nullptr);
 									newProcessingDataBox->setBackendCacheLoadedAssociationHash(processingDataBox->getBackendCacheLoadedAssociationHash(true));
 
 									CIndividualProcessNode* newLocIndiNode = getLocalizedIndividual(processIndi, false, newCalcAlgContext);
@@ -4557,6 +4567,18 @@ namespace Konclude {
 				}
 
 
+				CQualifyBranchingStatistics* CCalculationTableauCompletionTaskHandleAlgorithm::getQualifyBranchingStatistics(CConceptDescriptor* cardinalityConDes) {
+					if (!cardinalityConDes || !mConfBranchingStatisticsAnalysing || !mConfLearnedQualificationOrdering) {
+						return nullptr;
+					}
+					CConceptProcessData* conProData = (CConceptProcessData*)cardinalityConDes->getConcept()->getConceptData();
+					if (!conProData) {
+						return nullptr;
+					}
+					return conProData->getQualifyBranchingStatistics();
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::analyseBranchingStatistics(CCalculationAlgorithmContextBase* calcAlgContext) {
 					CBranchTreeNode* branchTreeNode = calcAlgContext->getBranchTreeNode();
 					while (mConfBranchingStatisticsAnalysing && branchTreeNode) {
@@ -4578,6 +4600,12 @@ namespace Konclude {
 										if (orDepTrackPoint->isCachedModelPreferred()) {
 											disjunctionBranchStats->incCachedModelPreferenceHitCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
 										}
+									}
+								} else if (dependencyNode->getDependencyType() == CDependencyNode::DNTQUALIFYDEPENDENCY) {
+									CDisjunctBranchingStatistics* qualificationBranchStats = ((CQUALIFYChoiceDependencyTrackPoint*)nonDetDepTrackPoint)->getQualificationBranchingStatistics();
+									if (qualificationBranchStats) {
+										qualificationBranchStats->incExpandedCount();
+										qualificationBranchStats->incSatisfiableOccurrenceCount();
 									}
 								}
 							}
@@ -7460,6 +7488,12 @@ namespace Konclude {
 									disjunctionBranchStats->incCachedModelPreferenceMissCount(calcAlgContext->getUsedSatisfiableCalculationTask()->getTaskPurpose());
 								}
 							}
+						} else if (nonDetDependencyNode->getDependencyType() == CDependencyNode::DNTQUALIFYDEPENDENCY) {
+							CDisjunctBranchingStatistics* qualificationBranchStats = ((CQUALIFYChoiceDependencyTrackPoint*)nonDetDepTrackPoint)->getQualificationBranchingStatistics();
+							if (qualificationBranchStats) {
+								qualificationBranchStats->incExpandedCount();
+								qualificationBranchStats->incClashInvolvedCount();
+							}
 						}
 					}
 
@@ -9516,6 +9550,14 @@ namespace Konclude {
 											}
 										}
 										newProcessTagger->incLocalizationTag();
+										// the reused completion graph was built by another task and its nodes can have localization tags that are
+										// equal to or higher than the tag of this task, such nodes would be taken as local nodes and modified in
+										// place, i.e., links allocated in the memory of this task would be added to the cached graph and remain
+										// there after this task is released, hence, the tag is raised above the tags of the reused graph
+										cint64 reuseLocalizationTag = reuseProcessingDataBox->getProcessContext()->getUsedProcessTagger()->getCurrentLocalizationTag();
+										if (newProcessTagger->getCurrentLocalizationTag() <= reuseLocalizationTag) {
+											newProcessTagger->setCurrentLocalizationTag(reuseLocalizationTag + 1);
+										}
 
 
 										CIndividualProcessNodeVector* indiNodeVec = newProcessingDataBox->getIndividualProcessNodeVector();
@@ -16035,6 +16077,7 @@ namespace Konclude {
 
 									CSatisfiableCalculationTask* newTaskList = createDependendBranchingTaskList(2,calcAlgContext);
 									CTaskProcessorContext* processorContext = calcAlgContext->getUsedTaskProcessorContext();
+									CQualifyBranchingStatistics* qualifyBranchStats = getQualifyBranchingStatistics(conDes);
 
 									CSatisfiableCalculationTask* newTaskIt = newTaskList;
 									cint64 branchNumber = 1;
@@ -16060,7 +16103,15 @@ namespace Konclude {
 
 
 										// create dependency track point
-										CDependencyTrackPoint* newDependencyTrackPoint = createNonDeterministicDependencyTrackPointBranch(qualifyDepNode,false,newCalcAlgContext);
+										CNonDeterministicDependencyTrackPoint* newNonDetDependencyTrackPoint = createNonDeterministicDependencyTrackPointBranch(qualifyDepNode,false,newCalcAlgContext);
+										CDependencyTrackPoint* newDependencyTrackPoint = newNonDetDependencyTrackPoint;
+										CDisjunctBranchingStatistics* qualificationBranchStats = nullptr;
+										if (qualifyBranchStats) {
+											qualificationBranchStats = qualifyBranchStats->getQualificationBranchingStatistics(qualNeg);
+											if (newNonDetDependencyTrackPoint) {
+												((CQUALIFYChoiceDependencyTrackPoint*)newNonDetDependencyTrackPoint)->setQualificationBranchingStatistics(qualificationBranchStats);
+											}
+										}
 
 										if (!qualNeg) {
 											CMemoryAllocationManager* newTaskMemMan = newCalcAlgContext->getUsedProcessTaskMemoryAllocationManager();
@@ -16087,7 +16138,7 @@ namespace Konclude {
 										prepareBranchedTaskProcessing(newLocIndiNode,newTaskIt,newCalcAlgContext);
 
 										// set new task priority
-										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg);
+										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg,qualificationBranchStats);
 										newSatCalcTask->setTaskPriority(newTaskPriority);
 
 										++branchNumber;
@@ -17661,9 +17712,14 @@ namespace Konclude {
 					} else {
 						CReapplyConceptLabelSetIterator subConSetIt(subConceptSet->getConceptLabelSetIterator(true,false,false));
 						CReapplyConceptLabelSetIterator superConSetIt(superConceptSet->getConceptLabelSetIterator(true,false,false));
-						CConceptDescriptor* superConDes = superConSetIt.getConceptDescriptor();
-						cint64 superConTag = superConDes->getConceptTag();
-						superConSetIt.moveNext();
+						// an empty super label is handled like an exhausted one by the loop below
+						CConceptDescriptor* superConDes = nullptr;
+						cint64 superConTag = 0;
+						if (superConSetIt.hasValue()) {
+							superConDes = superConSetIt.getConceptDescriptor();
+							superConTag = superConDes->getConceptTag();
+							superConSetIt.moveNext();
+						}
 						while (subConSetIt.hasValue()) {
 							CConceptDescriptor* subConDes = subConSetIt.getConceptDescriptor();
 							cint64 subConTag = subConDes->getConceptTag();
@@ -17732,23 +17788,30 @@ namespace Konclude {
 					} else {
 						CReapplyConceptLabelSetIterator subConSetIt(subConceptSet->getConceptLabelSetIterator(true,false,false));
 						CReapplyConceptLabelSetIterator superConSetIt(superConceptSet->getConceptLabelSetIterator(true,false,false));
-						CConceptDescriptor* superConDes = superConSetIt.getConceptDescriptor();
-						cint64 superConTag = superConDes->getConceptTag();
-						superConSetIt.moveNext();
+						// an empty or exhausted super label contains none of the remaining sub concepts
+						bool superConSetExhausted = !superConSetIt.hasValue();
+						CConceptDescriptor* superConDes = nullptr;
+						cint64 superConTag = 0;
+						if (!superConSetExhausted) {
+							superConDes = superConSetIt.getConceptDescriptor();
+							superConTag = superConDes->getConceptTag();
+							superConSetIt.moveNext();
+						}
 						while (subConSetIt.hasValue()) {
 							CConceptDescriptor* subConDes = subConSetIt.getConceptDescriptor();
 							cint64 subConTag = subConDes->getConceptTag();
 
 							bool conceptInSuperConSet = true;
-							while (superConTag < subConTag) {
+							while (!superConSetExhausted && superConTag < subConTag) {
 								if (!superConSetIt.hasValue()) {
-									conceptInSuperConSet = false;
+									superConSetExhausted = true;
+								} else {
+									superConDes = superConSetIt.getConceptDescriptor();
+									superConTag = superConDes->getConceptTag();
+									superConSetIt.moveNext();
 								}
-								superConDes = superConSetIt.getConceptDescriptor();
-								superConTag = superConDes->getConceptTag();
-								superConSetIt.moveNext();
 							}
-							if (subConTag != superConTag) {
+							if ((superConSetExhausted && (!superConDes || superConTag < subConTag)) || subConTag != superConTag) {
 								conceptInSuperConSet = false;
 							} else {
 								if (subConDes->isNegated() != superConDes->isNegated()) {
@@ -23658,8 +23721,10 @@ namespace Konclude {
 							if (fullConSetLabelCacheItem && !expansionBlockingCritical) {
 								CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData* cardExtensionData = (CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData*)fullConSetLabelCacheItem->getExtensionData(CBackendRepresentativeMemoryLabelCacheItemCardinalityExtensionData::CARDINALITY_HASH);
 								
+								// a node without local links has no role successor hash, but its neighbours in the backend cache count
+								// for its cardinality restrictions anyway, otherwise an exceeded at-most restriction is never expanded
 								CReapplyRoleSuccessorHash* roleSuccHash = indiNode->getReapplyRoleSuccessorHash(false);
-								if (roleSuccHash && cardExtensionData) {
+								if (cardExtensionData) {
 									CIndividualLinkEdge* lastAddedLinkEdge = indiNode->getLastAddedRoleLink();
 									CIndividualLinkEdge* lastTestedLinkEdge = backendSyncData->getLastCriticalCardinalityLinkEdge();
 									CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData = backendSyncData->getAssocitaionData();
@@ -23673,7 +23738,7 @@ namespace Konclude {
 											CRole* role = roleVector->getData(it.key());
 											CBackendRepresentativeMemoryLabelCacheItemCardinalityData* cardData = it.value();
 
-											cint64 linkCount = roleSuccHash->getRoleSuccessorCount(role);
+											cint64 linkCount = roleSuccHash ? roleSuccHash->getRoleSuccessorCount(role) : 0;
 											if (indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSYNCHRONIZEDBACKENDSUCCESSOREXPANSIONBLOCKED)) {
 												linkCount += cardData->getExistentialMaxUsedCardinality();
 											}
@@ -24397,9 +24462,12 @@ namespace Konclude {
 							// is deactivated), such an individual has no indirectly connected individuals in the cache
 							if (!backendSyncData->hasNominalIndirectConnectionIndividualExpanded() && backendSyncData->getAssocitaionData()) {
 								locBackendSyncDataIndiNode = getLocalizedIndividual(locBackendSyncDataIndiNode, true, calcAlgContext);
-								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)locBackendSyncDataIndiNode->getIndividualBackendCacheSynchronisationData(true);
-								locBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(indiNode, calcAlgContext);
-								mBackendCacheHandler->visitNominalIndirectlyConnectedIndividualIds(locBackendSyncData->getAssocitaionData(), locBackendSyncDataIndiNode->getNominalIndividual()->getIndividualID(), [&](cint64 connIndiId)->bool {
+								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(locBackendSyncDataIndiNode, calcAlgContext);
+								// The individual of the merged node can lack a cache entry of its own, e.g., the temporary individual of a realization
+								// test that is merged into a nominal; its synchronisation data refers to the cached data of the individual it was
+								// merged with, and the indirect connections are stored for that individual.
+								CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedAssocData = locBackendSyncData->getAssocitaionData();
+								mBackendCacheHandler->visitNominalIndirectlyConnectedIndividualIds(mergedAssocData, mergedAssocData->getAssociatedIndividualId(), [&](cint64 connIndiId)->bool {
 
 									expanded = true;
 									CIndividualProcessNode* locIndirectlyConnIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(connIndiId, calcAlgContext);

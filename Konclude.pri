@@ -1660,6 +1660,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/Dependency/CREPRESENTATIVEANDDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CREPRESENTATIVEALLDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CQUALIFYDependencyNode.h \
+   ./Source/Reasoner/Kernel/Process/Dependency/CQUALIFYChoiceDependencyTrackPoint.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLECONNECTIONDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLEBINDINGSSUCCESSORDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLEBINDINGDependencyNode.h \
@@ -1836,6 +1837,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/CExpressionDataBoxMapping.h \
    ./Source/Reasoner/Ontology/CDisjunctionBranchingStatistics.h \
    ./Source/Reasoner/Ontology/CDisjunctBranchingStatistics.h \
+   ./Source/Reasoner/Ontology/CQualifyBranchingStatistics.h \
    ./Source/Reasoner/Ontology/CDatatypeVector.h \
    ./Source/Reasoner/Ontology/CDatatypeValueSpaceXMLType.h \
    ./Source/Reasoner/Ontology/CDatatypeValueSpaceXMLTriggers.h \
@@ -4320,6 +4322,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/Dependency/CREPRESENTATIVEANDDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CREPRESENTATIVEALLDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CQUALIFYDependencyNode.cpp \
+   ./Source/Reasoner/Kernel/Process/Dependency/CQUALIFYChoiceDependencyTrackPoint.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLECONNECTIONDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLEBINDINGSSUCCESSORDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CPROPAGATEVARIABLEBINDINGDependencyNode.cpp \
@@ -4496,6 +4499,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/CExpressionDataBoxMapping.cpp \
    ./Source/Reasoner/Ontology/CDisjunctionBranchingStatistics.cpp \
    ./Source/Reasoner/Ontology/CDisjunctBranchingStatistics.cpp \
+   ./Source/Reasoner/Ontology/CQualifyBranchingStatistics.cpp \
    ./Source/Reasoner/Ontology/CDatatypeVector.cpp \
    ./Source/Reasoner/Ontology/CDatatypeValueSpaceXMLType.cpp \
    ./Source/Reasoner/Ontology/CDatatypeValueSpaceXMLTriggers.cpp \
