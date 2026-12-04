@@ -26748,10 +26748,94 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isSelfLoopImplyingRole(CRole* linkRole, CRole* selfRole) {
+					// a loop is its own inverse, i.e., a link over a role implies a loop over each super role in both directions
+					CRole* inverseSelfRole = selfRole->getInverseRole();
+					for (CSortedNegLinker<CRole*>* superRoleLinkerIt = linkRole->getIndirectSuperRoleList(); superRoleLinkerIt; superRoleLinkerIt = superRoleLinkerIt->getNext()) {
+						CRole* superRole = superRoleLinkerIt->getData();
+						if (superRole == selfRole || (inverseSelfRole && superRole == inverseSelfRole)) {
+							return true;
+						}
+					}
+					return linkRole == selfRole || (inverseSelfRole && linkRole == inverseSelfRole);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasIndividualNodeSelfConnection(CIndividualProcessNode* indiNode, CRole* selfRole, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The node is connected to itself by every connection of its individual to itself and to the individuals that are merged
+					// into the node (e.g., r(a, b) with a = b), the latter are the keys of the node's merging hash.
+					CIndividual* nominalIndi = indiNode->getNominalIndividual();
+					if (!nominalIndi) {
+						return false;
+					}
+					CIndividualMergingHash* mergingHash = indiNode->getIndividualMergingHash(false);
+					auto isNodeIndividualId = [&](cint64 indiId)->bool {
+						return indiId == nominalIndi->getIndividualID() || (mergingHash && mergingHash->contains(indiId));
+					};
+					for (CRoleAssertionLinker* assertionRoleLinkerIt = indiNode->getAssertionRoleLinker(); assertionRoleLinkerIt; assertionRoleLinkerIt = assertionRoleLinkerIt->getNext()) {
+						if (isNodeIndividualId(assertionRoleLinkerIt->getIndividual()->getIndividualID()) && isSelfLoopImplyingRole(assertionRoleLinkerIt->getRole(), selfRole)) {
+							return true;
+						}
+					}
+					for (CAdditionalProcessRoleAssertionsLinker* additionalRoleAssertionsLinkerIt = indiNode->getAdditionalRoleAssertionsLinker(); additionalRoleAssertionsLinkerIt; additionalRoleAssertionsLinkerIt = additionalRoleAssertionsLinkerIt->getNext()) {
+						for (CRoleAssertionLinker* assertionRoleLinkerIt = additionalRoleAssertionsLinkerIt->getRoleAssertionLinker(); assertionRoleLinkerIt; assertionRoleLinkerIt = assertionRoleLinkerIt->getNext()) {
+							if (isNodeIndividualId(assertionRoleLinkerIt->getIndividual()->getIndividualID()) && isSelfLoopImplyingRole(assertionRoleLinkerIt->getRole(), selfRole)) {
+								return true;
+							}
+						}
+					}
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(false);
+					CBackendRepresentativeMemoryCacheIndividualAssociationData* assocData = backendSyncData ? backendSyncData->getAssocitaionData() : nullptr;
+					CBackendRepresentativeMemoryCacheIndividualNeighbourRoleSetHash* neighbourRoleSetHash = assocData ? assocData->getNeighbourRoleSetHash() : nullptr;
+					if (!mBackendCacheHandler || !neighbourRoleSetHash) {
+						return false;
+					}
+					bool selfConnected = false;
+					auto testNeighbourRoleSet = [&](cint64 neighbourIndiId) {
+						CBackendRepresentativeMemoryLabelCacheItem* neighbourRoleSetLabel = neighbourRoleSetHash->getNeighbourRoleSetLabel(neighbourIndiId);
+						if (neighbourRoleSetLabel) {
+							mBackendCacheHandler->visitRolesOfAssociatedNeigbourRoleSetLabel(assocData, neighbourRoleSetLabel, [&](CRole* role, bool inversed, bool aboxAsserted, bool nominalConnection, bool nondeterministic)->bool {
+								selfConnected = isSelfLoopImplyingRole(role, selfRole);
+								return !selfConnected;
+							});
+						}
+					};
+					testNeighbourRoleSet(nominalIndi->getIndividualID());
+					if (mergingHash) {
+						for (CIndividualMergingHash::const_iterator it = mergingHash->constBegin(), itEnd = mergingHash->constEnd(); it != itEnd && !selfConnected; ++it) {
+							testNeighbourRoleSet(it.key());
+						}
+					}
+					return selfConnected;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::testIndividualNodeNegatedSelfBlockingCritical(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A negated Self concept clashes only with a link of the node to itself. A connection that makes such a link (a role
+					// assertion of the individual to itself or to an individual merged into the node) is not materialised while the
+					// neighbour expansion is suppressed, and the saturation does not handle negated Self concepts, i.e., it cannot be
+					// relied on that the cached data reflects the clash.
+					CReapplyConceptLabelSet* conSet = indiNode->getReapplyConceptLabelSet(false);
+					if (!conSet) {
+						return false;
+					}
+					for (CConceptDescriptor* conDesIt = conSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
+						CConcept* concept = conDesIt->getConcept();
+						if (conDesIt->getNegation() && concept->getOperatorCode() == CCSELF && hasIndividualNodeSelfConnection(indiNode, concept->getRole(), calcAlgContext)) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::testIndividualNodeBackendCacheRoleCharacteristicsBlockingCritical(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConcreteOntology* ontology = calcAlgContext->getUsedProcessingDataBox()->getOntology();
 					COntologyStructureSummary* structureSummary = ontology ? ontology->getStructureSummary() : nullptr;
 					if (!structureSummary) {
+						return true;
+					}
+					if (structureSummary->getConceptSelfCount() > 0 && testIndividualNodeNegatedSelfBlockingCritical(indiNode, calcAlgContext)) {
 						return true;
 					}
 					if (!structureSummary->hasRoleAsymmetrics() && !structureSummary->hasRoleIrreflexivitys() && !structureSummary->hasRoleDisjoints()) {
