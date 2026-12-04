@@ -131,7 +131,7 @@ namespace Konclude {
 					void createRealisationTestingCommands();
 					void createSatisfiabilityTesingCommands();
 					//! Creates the command that tells the knowledge base that no complex query will be asked.
-					CCommand* createComplexQueryingNotRequiredCommand(const QString& knowledgeBaseName);
+					CCommand* createNoDynamicQueryingInterfaceCommand(const QString& knowledgeBaseName);
 
 					void addProcessingCommand(CCommand* command);
 					void addProcessingCommand(CCommand* command, bool measureTime, const QString& measuredOutputString);

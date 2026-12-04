@@ -34,7 +34,7 @@ namespace Konclude {
 					mMinNecessaryArguments = false;
 					mFirstArgumentTranslation = false;
 					// A batch task answers one fixed reasoning task, no complex query can follow.
-					mReasonerConfList.append(QString("+=Konclude.Calculation.Querying.ComplexQueryingRequired=false"));
+					mReasonerConfList.append(QString("+=Konclude.Calculation.Querying.DynamicQueryingInterface=false"));
 				}
 
 

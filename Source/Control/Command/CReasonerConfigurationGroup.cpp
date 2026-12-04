@@ -1420,15 +1420,15 @@ namespace Konclude {
 
 
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupport",
-						"Determines whether the ontology is prepared for complex querying.",
-						new CBooleanConfigType(true)),
-						new CBooleanConfigType(true));
-				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupportOnlyIfRequired",
-						"Determines whether the ontology is only prepared for complex querying if the interface that executes Konclude can issue complex queries (see 'Konclude.Calculation.Querying.ComplexQueryingRequired'). Off by default: reasoning without the universal super role is not yet validated (wrong answers in the completion graph caching tests).",
+						"Determines whether the ontology is always prepared for complex querying (universal super role and inverse roles), independently of the interface. Without it, the ontology is only prepared if 'Konclude.Calculation.Querying.ComplexQueryingSupportForDynamicQueryingInterfaces' is set and the interface is a dynamic querying interface.",
 						new CBooleanConfigType(false)),
 						new CBooleanConfigType(false));
-				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingRequired",
-						"Determines whether the interface that executes Konclude can issue complex queries. The command line batch tasks (classification, consistency, satisfiability, realization) and the ORE batch processing do not, all other interfaces (OWLlink, SPARQL, servers, Java/OWL API) do.",
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.ComplexQueryingSupportForDynamicQueryingInterfaces",
+						"Determines whether the ontology is prepared for complex querying if the interface that executes Konclude can issue arbitrary queries (see 'Konclude.Calculation.Querying.DynamicQueryingInterface').",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Querying.DynamicQueryingInterface",
+						"Set by the interface that executes Konclude: whether it can issue arbitrary (complex) queries after loading. The command line batch tasks (classification, consistency, satisfiability, realization) and the ORE batch processing set it to false, all other interfaces (OWLlink, SPARQL, servers, Java/OWL API) keep the default true.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 

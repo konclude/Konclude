@@ -122,9 +122,9 @@ namespace Konclude {
 			}
 
 
-			CCommand* COREBatchProcessingLoader::createComplexQueryingNotRequiredCommand(const QString& knowledgeBaseName) {
+			CCommand* COREBatchProcessingLoader::createNoDynamicQueryingInterfaceCommand(const QString& knowledgeBaseName) {
 				// The ORE batch processing answers one fixed reasoning task, no complex query can follow.
-				return new CSetKnowledgeBaseConfigCommand("Konclude.Calculation.Querying.ComplexQueryingRequired", "false", knowledgeBaseName);
+				return new CSetKnowledgeBaseConfigCommand("Konclude.Calculation.Querying.DynamicQueryingInterface", "false", knowledgeBaseName);
 			}
 
 
@@ -141,7 +141,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
-				addProcessingCommand(createComplexQueryingNotRequiredCommand(oreTestKB));
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(classifyKBCommand,true,mOperationTimeOutputString);
 				addProcessingCommand(writeHierarchyCommand);
@@ -162,7 +162,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
-				addProcessingCommand(createComplexQueryingNotRequiredCommand(oreTestKB));
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(realizeKBCommand,true,mOperationTimeOutputString);
 				addProcessingCommand(writeIndividualTypesCommand);
@@ -183,7 +183,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
-				addProcessingCommand(createComplexQueryingNotRequiredCommand(oreTestKB));
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(mTriviallyConsistencyKBCommand,true,mOperationTimeOutputString,true,mResponseFileString);
 				processNextCommand();
@@ -203,7 +203,7 @@ namespace Konclude {
 					mReportAllTime = true;
 				}
 				addProcessingCommand(createKBCommand);
-				addProcessingCommand(createComplexQueryingNotRequiredCommand(oreTestKB));
+				addProcessingCommand(createNoDynamicQueryingInterfaceCommand(oreTestKB));
 				addProcessingCommand(loadKBCommand);
 				addProcessingCommand(consistencyKBCommand,true,mOperationTimeOutputString,true,mResponseFileString);
 				processNextCommand();
