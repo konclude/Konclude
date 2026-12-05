@@ -1550,13 +1550,14 @@ CBuildExpressionPtr functionalDataProperty():
 /* 9.4 Datatype Definitions */
 CBuildExpressionPtr datatypeDefinition():
 {
+	CBuildExpressionPtr x, y;
 }{
 	<DATATYPE_DEFINITION> <OPEN_BRACKET>
 		axiomAnnotations()
-		datatype()
-		dataRange()
+		x = datatype()
+		y = dataRange()
 	<CLOSE_BRACKET> {
-		return nullptr;
+		return getBuilder()->getDatatypeDefinition(x,y);
 	}
 }
 

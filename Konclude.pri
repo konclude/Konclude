@@ -625,6 +625,7 @@ HEADERS += \
    ./Source/Parser/Expressions/CDatatypeRestrictionExpression.h \
    ./Source/Parser/Expressions/CDatatypeExpressionAssociator.h \
    ./Source/Parser/Expressions/CDatatypeExpression.h \
+   ./Source/Parser/Expressions/CDatatypeDefinitionExpression.h \
    ./Source/Parser/Expressions/CDataSomeValuesFromExpression.h \
    ./Source/Parser/Expressions/CDataRangeTermExpressionAssociator.h \
    ./Source/Parser/Expressions/CDataRangeTermExpression.h \
@@ -3308,6 +3309,7 @@ SOURCES += \
    ./Source/Parser/Expressions/CDatatypeRestrictionExpression.cpp \
    ./Source/Parser/Expressions/CDatatypeExpressionAssociator.cpp \
    ./Source/Parser/Expressions/CDatatypeExpression.cpp \
+   ./Source/Parser/Expressions/CDatatypeDefinitionExpression.cpp \
    ./Source/Parser/Expressions/CDataSomeValuesFromExpression.cpp \
    ./Source/Parser/Expressions/CDataRangeTermExpressionAssociator.cpp \
    ./Source/Parser/Expressions/CDataRangeTermExpression.cpp \

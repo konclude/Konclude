@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/datatype-definitions/dtdef-complement-of-equal">
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration><Datatype IRI="http://example.org/datatype-definitions#DA"/></Declaration>
+  <Declaration><Datatype IRI="http://example.org/datatype-definitions#DB"/></Declaration>
+  <Declaration><DataProperty IRI="http://example.org/datatype-definitions#p"/></Declaration>
+  <Declaration><NamedIndividual IRI="http://example.org/datatype-definitions#a"/></Declaration>
+  <DatatypeDefinition><Datatype IRI="http://example.org/datatype-definitions#DA"/><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal></FacetRestriction><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal></FacetRestriction></DatatypeRestriction></DatatypeDefinition>
+  <DatatypeDefinition><Datatype IRI="http://example.org/datatype-definitions#DB"/><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal></FacetRestriction><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal></FacetRestriction></DatatypeRestriction></DatatypeDefinition>
+  <ClassAssertion><DataSomeValuesFrom><DataProperty IRI="http://example.org/datatype-definitions#p"/><Datatype IRI="http://example.org/datatype-definitions#DA"/></DataSomeValuesFrom><NamedIndividual IRI="http://example.org/datatype-definitions#a"/></ClassAssertion>
+  <ClassAssertion><DataAllValuesFrom><DataProperty IRI="http://example.org/datatype-definitions#p"/><DataComplementOf><Datatype IRI="http://example.org/datatype-definitions#DB"/></DataComplementOf></DataAllValuesFrom><NamedIndividual IRI="http://example.org/datatype-definitions#a"/></ClassAssertion>
+</Ontology>

@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/datatype-definitions#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/datatype-definitions/dtdef-value-outside>
+  Declaration(Datatype(:DA))
+  Declaration(DataProperty(:p))
+  Declaration(NamedIndividual(:a))
+  DatatypeDefinition(:DA DatatypeRestriction(xsd:integer xsd:minInclusive "0"^^xsd:integer xsd:maxInclusive "10"^^xsd:integer))
+  ClassAssertion(DataAllValuesFrom(:p :DA) :a)
+  DataPropertyAssertion(:p :a "20"^^xsd:integer)
+)

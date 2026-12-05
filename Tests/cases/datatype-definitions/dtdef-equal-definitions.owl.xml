@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/datatype-definitions/dtdef-equal-definitions">
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration><Datatype IRI="http://example.org/datatype-definitions#DA"/></Declaration>
+  <Declaration><Datatype IRI="http://example.org/datatype-definitions#DB"/></Declaration>
+  <Declaration><Class IRI="http://example.org/datatype-definitions#A"/></Declaration>
+  <Declaration><DataProperty IRI="http://example.org/datatype-definitions#p"/></Declaration>
+  <Declaration><Class IRI="http://example.org/datatype-definitions#B"/></Declaration>
+  <DatatypeDefinition><Datatype IRI="http://example.org/datatype-definitions#DA"/><DataIntersectionOf><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#double"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">0.0</Literal></FacetRestriction></DatatypeRestriction><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#double"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">10000.0</Literal></FacetRestriction></DatatypeRestriction></DataIntersectionOf></DatatypeDefinition>
+  <DatatypeDefinition><Datatype IRI="http://example.org/datatype-definitions#DB"/><DataIntersectionOf><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#double"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">0.0</Literal></FacetRestriction></DatatypeRestriction><DatatypeRestriction><Datatype IRI="http://www.w3.org/2001/XMLSchema#double"/><FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive"><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#double">10000.0</Literal></FacetRestriction></DatatypeRestriction></DataIntersectionOf></DatatypeDefinition>
+  <EquivalentClasses><Class IRI="http://example.org/datatype-definitions#A"/><DataSomeValuesFrom><DataProperty IRI="http://example.org/datatype-definitions#p"/><Datatype IRI="http://example.org/datatype-definitions#DA"/></DataSomeValuesFrom></EquivalentClasses>
+  <EquivalentClasses><Class IRI="http://example.org/datatype-definitions#B"/><DataSomeValuesFrom><DataProperty IRI="http://example.org/datatype-definitions#p"/><Datatype IRI="http://example.org/datatype-definitions#DB"/></DataSomeValuesFrom></EquivalentClasses>
+</Ontology>

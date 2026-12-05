@@ -1,0 +1,13 @@
+Prefix(:=<http://example.org/datatype-definitions#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/datatype-definitions/dtdef-chained>
+  Declaration(Datatype(:DA))
+  Declaration(Datatype(:DB))
+  Declaration(DataProperty(:p))
+  Declaration(NamedIndividual(:a))
+  DatatypeDefinition(:DA DatatypeRestriction(xsd:integer xsd:minInclusive "0"^^xsd:integer xsd:maxInclusive "10"^^xsd:integer))
+  DatatypeDefinition(:DB :DA)
+  ClassAssertion(DataAllValuesFrom(:p :DB) :a)
+  DataPropertyAssertion(:p :a "20"^^xsd:integer)
+)

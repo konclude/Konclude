@@ -556,13 +556,13 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::declaration() {CBuildExpressionPt
     
     jj_consume_token(CLOSE_BRACKET);
     }
-
+    
 if (!x) {
-      // an annotation property (entity() builds nothing for one, as annotations are not
-      // reasoned with): its declaration is skipped like any other annotation axiom
-      return nullptr;
-    }
-return getBuilder()->getDeclaration(x);
+                        // an annotation property (entity() builds nothing for one, as annotations are not
+                        // reasoned with): its declaration is skipped like any other annotation axiom
+                        return nullptr;
+                }
+                return getBuilder()->getDeclaration(x);
 assert(false);
   }
 
@@ -3302,7 +3302,7 @@ assert(false);
   }
 
 
-CBuildExpressionPtr OWL2FunctionalStyleParser::datatypeDefinition() {if (!hasError) {
+CBuildExpressionPtr OWL2FunctionalStyleParser::datatypeDefinition() {CBuildExpressionPtr x, y;if (!hasError) {
     
     jj_consume_token(DATATYPE_DEFINITION);
     }
@@ -3316,18 +3316,18 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::datatypeDefinition() {if (!hasErr
     }
     if (!hasError) {
     
-    datatype();
+    x = datatype();
     }
     if (!hasError) {
     
-    dataRange();
+    y = dataRange();
     }
     if (!hasError) {
     
     jj_consume_token(CLOSE_BRACKET);
     }
     
-return nullptr;
+return getBuilder()->getDatatypeDefinition(x,y);
 assert(false);
   }
 

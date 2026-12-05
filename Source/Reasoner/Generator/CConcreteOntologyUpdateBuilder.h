@@ -123,6 +123,13 @@ namespace Konclude {
 					bool buildDataPropertyRole(CDataPropertyTermExpression* dataPropTermExp);
 					bool buildDatatype(CDatatypeExpression* datatypeExp);
 
+					//! records a told or retracted DatatypeDefinition and schedules the concept of its datatype for a rebuild
+					void updateDatatypeDefinition(CDatatypeDefinitionExpression* datatypeDefExp, bool tellAxiom);
+					//! builds the concept of a defined datatype as the conjunction of its defining data ranges, returns false if the datatype has no usable definition
+					bool buildDefinedDatatypeConcept(CConcept* concept, CDatatypeExpression* datatypeExp);
+					//! whether the definitions of the datatype refer back to it (not allowed in OWL 2 DL, the definitions are then ignored)
+					bool hasCyclicDatatypeDefinition(CDatatypeExpression* datatypeExp);
+
 					
 					bool buildIndividualIndi(CIndividualTermExpression* indiTermExp);
 
@@ -200,6 +207,7 @@ namespace Konclude {
 					CBUILDSET< QPair<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*> >* mDataPropTermDataPropAxiomSet;
 					CBUILDHASH<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*>* mDataPropTermDataPropAxiomHash;
 
+					CBUILDHASH<CDatatypeExpression*,CDatatypeDefinitionExpression*>* mDatatypeDatatypeDefinitionHash;
 
 
 					CBUILDSET<CClassTermExpression*>* mTopRebuildClassTermExpressionsSet;

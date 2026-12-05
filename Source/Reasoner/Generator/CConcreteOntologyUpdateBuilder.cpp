@@ -162,6 +162,8 @@ namespace Konclude {
 				mDataPropTermDataPropAxiomSet = mOntoData->getExpressionDataBoxMapping()->getDataPropertyTermDataPropertyAxiomSet();
 				mDataPropTermDataPropAxiomHash = mOntoData->getExpressionDataBoxMapping()->getDataPropertyTermDataPropertyAxiomHash();
 
+				mDatatypeDatatypeDefinitionHash = mOntoData->getExpressionDataBoxMapping()->getDatatypeDatatypeDefinitionHash();
+
 
 				mIndiTermAssertionAxiomSet = mOntoData->getExpressionDataBoxMapping()->getIndividualTermAssertionAxiomSet();
 				mIndiTermAssertionAxiomHash = mOntoData->getExpressionDataBoxMapping()->getIndividualTermAssertionAxiomHash();
@@ -453,6 +455,8 @@ namespace Konclude {
 						mDeclarationAxiomSet->insert(static_cast<CDeclarationAxiomExpression*>(axiomExp));
 					} else if (kind & CBuildExpression::EKFASSERTIONAXIOM) {
 						mUpdateAssertionAxiomHash->insert(static_cast<CAssertionAxiomExpression*>(axiomExp),true);
+					} else if (kind & CBuildExpression::EKFDATATYPEDEFINITIONAXIOM) {
+						updateDatatypeDefinition(static_cast<CDatatypeDefinitionExpression*>(axiomExp),true);
 					}
 				}
 				foreach (CAxiomExpression* axiomExp, orderedByBuild(newRetractUpdatedAxiomSet)) {
@@ -467,6 +471,8 @@ namespace Konclude {
 						mDeclarationAxiomSet->remove(static_cast<CDeclarationAxiomExpression*>(axiomExp));
 					} else if (kind & CBuildExpression::EKFASSERTIONAXIOM) {
 						mUpdateAssertionAxiomHash->insert(static_cast<CAssertionAxiomExpression*>(axiomExp),false);
+					} else if (kind & CBuildExpression::EKFDATATYPEDEFINITIONAXIOM) {
+						updateDatatypeDefinition(static_cast<CDatatypeDefinitionExpression*>(axiomExp),false);
 					}
 				}
 
@@ -998,9 +1004,13 @@ namespace Konclude {
 								if (expType == CBuildExpression::BETDATATYPE) {
 									mConstructFlags->setNonELConstructUsed();
 									CDatatypeExpression* datatypeExp = (CDatatypeExpression*)dataRangeExp;
-									CDatatype* datatype = getDatatypeForDatatypeExpression(datatypeExp);
-									concept->setOperatorCode(CCDATATYPE);
-									concept->setDatatype(datatype);
+									// a datatype introduced by a DatatypeDefinition denotes exactly the values of its data range,
+									// built as a plain datatype it would not be related to that range or to another definition
+									if (!buildDefinedDatatypeConcept(concept,datatypeExp)) {
+										CDatatype* datatype = getDatatypeForDatatypeExpression(datatypeExp);
+										concept->setOperatorCode(CCDATATYPE);
+										concept->setDatatype(datatype);
+									}
 
 								} else if (expType == CBuildExpression::BETDATALITERAL) {
 									mConstructFlags->setNonELConstructUsed();
@@ -1550,6 +1560,71 @@ namespace Konclude {
 
 			bool CConcreteOntologyUpdateBuilder::buildDatatype(CDatatypeExpression* datatypeExp) {
 				return true;
+			}
+
+
+			void CConcreteOntologyUpdateBuilder::updateDatatypeDefinition(CDatatypeDefinitionExpression* datatypeDefExp, bool tellAxiom) {
+				CDatatypeExpression* datatypeExp = datatypeDefExp->getDatatypeExpression();
+				for (auto it = mDatatypeDatatypeDefinitionHash->find(datatypeExp); it != mDatatypeDatatypeDefinitionHash->end() && it.key() == datatypeExp; ) {
+					if (it.value() == datatypeDefExp) {
+						it = mDatatypeDatatypeDefinitionHash->erase(it);
+					} else {
+						++it;
+					}
+				}
+				if (tellAxiom) {
+					mDatatypeDatatypeDefinitionHash->insertMulti(datatypeExp,datatypeDefExp);
+				}
+				// datatypes are not in the data range build list, so their concept is only (re)built from the definition
+				// if it is scheduled here, also when it already exists without or with other definitions
+				mNewBuildDataRangeSet.insert(datatypeExp);
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::buildDefinedDatatypeConcept(CConcept* concept, CDatatypeExpression* datatypeExp) {
+				if (!mDatatypeDatatypeDefinitionHash->contains(datatypeExp)) {
+					return false;
+				}
+				if (hasCyclicDatatypeDefinition(datatypeExp)) {
+					LOG(WARN,"::Konclude::Reasoner::Generator::ConcretOntologyUpdateBuilder",logTr("Ignoring cyclic definition of datatype '%1'.").arg(datatypeExp->getName()),this);
+					return false;
+				}
+				// several definitions of the same datatype all denote its values, hence their conjunction
+				FOREACHIT (CDatatypeDefinitionExpression* datatypeDefExp, mDatatypeDatatypeDefinitionHash->values(datatypeExp)) {
+					setConceptOperandsFromDataRangeTerms(concept,datatypeDefExp->getDataRangeTermExpression());
+				}
+				concept->setOperatorCode(CCAND);
+				return true;
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::hasCyclicDatatypeDefinition(CDatatypeExpression* datatypeExp) {
+				CBUILDSET<CDatatypeExpression*> visitedDatatypeSet;
+				CBUILDLIST<CDataRangeTermExpression*> dataRangeList;
+				dataRangeList.append(datatypeExp);
+				while (!dataRangeList.isEmpty()) {
+					CDataRangeTermExpression* dataRangeExp = dataRangeList.takeFirst();
+					CBuildExpression::ExpressionType expType = dataRangeExp->getType();
+					if (expType == CBuildExpression::BETDATATYPE) {
+						CDatatypeExpression* refDatatypeExp = (CDatatypeExpression*)dataRangeExp;
+						if (refDatatypeExp == datatypeExp && !visitedDatatypeSet.isEmpty()) {
+							return true;
+						}
+						if (!visitedDatatypeSet.contains(refDatatypeExp)) {
+							visitedDatatypeSet.insert(refDatatypeExp);
+							FOREACHIT (CDatatypeDefinitionExpression* datatypeDefExp, mDatatypeDatatypeDefinitionHash->values(refDatatypeExp)) {
+								dataRangeList.append(datatypeDefExp->getDataRangeTermExpression());
+							}
+						}
+					} else if (expType == CBuildExpression::BETDATAINTERSECTIONOF) {
+						dataRangeList.append(*((CDataIntersectionOfExpression*)dataRangeExp)->getDataRangeTermExpressionList());
+					} else if (expType == CBuildExpression::BETDATAUNIONOF) {
+						dataRangeList.append(*((CDataUnionOfExpression*)dataRangeExp)->getDataRangeTermExpressionList());
+					} else if (expType == CBuildExpression::BETDATACOMPLEMENTOF) {
+						dataRangeList.append(((CDataComplementOfExpression*)dataRangeExp)->getDataRangeTermExpression());
+					}
+				}
+				return false;
 			}
 
 

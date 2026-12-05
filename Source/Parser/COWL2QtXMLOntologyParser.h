@@ -259,6 +259,7 @@ namespace Konclude {
 				CBuildExpression* jumpFunctionParseDisjointDataPropertiesNode(QDomElement* node);
 				CBuildExpression* jumpFunctionParseDataPropertyDomainNode(QDomElement* node);
 				CBuildExpression* jumpFunctionParseDataPropertyRangeNode(QDomElement* node);
+				CBuildExpression* jumpFunctionParseDatatypeDefinitionNode(QDomElement* node);
 				CBuildExpression* jumpFunctionParseFunctionalDataPropertyNode(QDomElement* node);
 
 				CBuildExpression* jumpFunctionParseDataFacetRestrictionNode(QDomElement* node);
@@ -294,6 +295,7 @@ namespace Konclude {
 				CDisjointDataPropertiesExpression* parseDisjointDataPropertiesNode(QDomElement* node);
 				CDataPropertyDomainExpression* parseDataPropertyDomainNode(QDomElement* node);
 				CDataPropertyRangeExpression* parseDataPropertyRangeNode(QDomElement* node);
+				CDatatypeDefinitionExpression* parseDatatypeDefinitionNode(QDomElement* node);
 				CFunctionalDataPropertyExpression* parseFunctionalDataPropertyNode(QDomElement* node);
 
 			// protected variables

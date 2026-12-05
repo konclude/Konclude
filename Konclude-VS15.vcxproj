@@ -1120,6 +1120,7 @@
     <ClCompile Include="Source\Parser\Expressions\CDataRangeTermExpressionAssociator.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDataSomeValuesFromExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeExpression.cpp" />
+    <ClCompile Include="Source\Parser\Expressions\CDatatypeDefinitionExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeExpressionAssociator.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeRestrictionExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDataUnionOfExpression.cpp" />
@@ -4246,6 +4247,7 @@
     <ClInclude Include="Source\Parser\Expressions\CDataRangeTermExpressionAssociator.h" />
     <ClInclude Include="Source\Parser\Expressions\CDataSomeValuesFromExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeExpression.h" />
+    <ClInclude Include="Source\Parser\Expressions\CDatatypeDefinitionExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeExpressionAssociator.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeRestrictionExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDataUnionOfExpression.h" />
