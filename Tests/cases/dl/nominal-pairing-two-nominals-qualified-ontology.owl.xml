@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The pigeonhole of nominal-pairing-two-nominals with qualified pairings: instead of (inverse) functional roles,
+  every class allows at most one partner of its partner class over each pairing role (for example A <= 1 aToTwoA.TwoA
+  and TwoA <= 1 inverse(aToTwoA).A). |BC| = 2|A| = |TwoA| = |A| still holds: inconsistent.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/nominal-pairing-two-nominals-qualified">
+  <Prefix name="" IRI="http://konclude.test/dl/nominal-pairing-two-nominals-qualified#"/>
+  <Declaration><Class abbreviatedIRI=":A"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":TwoA"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":BC"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":i"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":j"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":twoAToA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":aToTwoA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":twoAToBC"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bcToTwoA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":aToB"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bToA"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":bToC"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":cToB"/></Declaration>
+  <EquivalentClasses><Class abbreviatedIRI=":A"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/></ObjectOneOf></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":BC"/><ObjectUnionOf><Class abbreviatedIRI=":B"/><Class abbreviatedIRI=":C"/></ObjectUnionOf></EquivalentClasses>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":twoAToA"/><Class abbreviatedIRI=":A"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":aToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":twoAToA"/><ObjectProperty abbreviatedIRI=":aToTwoA"/></InverseObjectProperties>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":twoAToBC"/><Class abbreviatedIRI=":BC"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":BC"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bcToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":twoAToBC"/><ObjectProperty abbreviatedIRI=":bcToTwoA"/></InverseObjectProperties>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":aToB"/><Class abbreviatedIRI=":B"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bToA"/><Class abbreviatedIRI=":A"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":aToB"/><ObjectProperty abbreviatedIRI=":bToA"/></InverseObjectProperties>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":bToC"/><Class abbreviatedIRI=":C"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":cToB"/><Class abbreviatedIRI=":B"/></ObjectSomeValuesFrom></SubClassOf>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":bToC"/><ObjectProperty abbreviatedIRI=":cToB"/></InverseObjectProperties>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":twoAToA"/><Class abbreviatedIRI=":A"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":twoAToA"/></ObjectInverseOf><Class abbreviatedIRI=":TwoA"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":aToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":aToTwoA"/></ObjectInverseOf><Class abbreviatedIRI=":A"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":twoAToBC"/><Class abbreviatedIRI=":BC"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":BC"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":twoAToBC"/></ObjectInverseOf><Class abbreviatedIRI=":TwoA"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":BC"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":bcToTwoA"/><Class abbreviatedIRI=":TwoA"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":TwoA"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":bcToTwoA"/></ObjectInverseOf><Class abbreviatedIRI=":BC"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":aToB"/><Class abbreviatedIRI=":B"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":aToB"/></ObjectInverseOf><Class abbreviatedIRI=":A"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":bToA"/><Class abbreviatedIRI=":A"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":bToA"/></ObjectInverseOf><Class abbreviatedIRI=":B"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":bToC"/><Class abbreviatedIRI=":C"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":bToC"/></ObjectInverseOf><Class abbreviatedIRI=":B"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C"/><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":cToB"/><Class abbreviatedIRI=":B"/></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":B"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":cToB"/></ObjectInverseOf><Class abbreviatedIRI=":C"/></ObjectMaxCardinality></SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":A"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":B"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":BC"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":TwoA"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":A"/><Class abbreviatedIRI=":B"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":A"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DisjointClasses><Class abbreviatedIRI=":B"/><Class abbreviatedIRI=":C"/></DisjointClasses>
+  <DifferentIndividuals><NamedIndividual abbreviatedIRI=":i"/><NamedIndividual abbreviatedIRI=":j"/></DifferentIndividuals>
+</Ontology>
