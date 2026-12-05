@@ -5756,17 +5756,24 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role) {
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role, CIndividualProcessNode* neighbourNode, CCalculationAlgorithmContextBase* calcAlgContext) {
 					if (role->isFunctional()) {
 						return true;
 					}
 					CReapplyQueueIterator reapplyQueueIt = indiNode->getRoleReapplyIterator(role,false);
 					while (reapplyQueueIt.hasNext()) {
 						CConceptDescriptor* conDes = reapplyQueueIt.next()->getConceptDescriptor();
-						cint64 opCode = conDes->getConcept()->getOperatorCode();
+						CConcept* concept = conDes->getConcept();
+						cint64 opCode = concept->getOperatorCode();
 						bool negated = conDes->isNegated();
-						if (!negated && opCode == CCATMOST || negated && opCode == CCATLEAST) {
-							return true;
+						if ((!negated && opCode == CCATMOST) || (negated && opCode == CCATLEAST)) {
+							// a qualified restriction only counts the neighbours that have the qualification, the ones with the negated
+							// qualification are not limited by it
+							CSortedNegLinker<CConcept*>* qualificationLinker = concept->getOperandList();
+							bool containsNegation = false;
+							if (!qualificationLinker || (containsIndividualNodeConcepts(neighbourNode,qualificationLinker,&containsNegation,calcAlgContext) && !containsNegation)) {
+								return true;
+							}
 						}
 					}
 					return false;
@@ -5774,15 +5781,36 @@ namespace Konclude {
 
 
 				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext) {
-					// A node restricts how many role neighbours it has (at-most or functional restriction). If the node is a nominal or is itself
-					// counted, then these neighbours exist only in a fixed number, too, i.e., they are counted: signature blocking must not use
-					// them as blockers, since the mirrored node would be one node more than the restrictions allow.
+					// A node restricts how many role neighbours it has (an unqualified at-most or functional restriction). If the node is a
+					// nominal or is itself counted, then these neighbours exist only in a fixed number, too, i.e., they are counted: signature
+					// blocking must not use them as blockers, since the mirrored node would be one node more than the restrictions allow.
 					CPROCESSINGLIST<CIndividualProcessNode*> markingList(calcAlgContext->getUsedTaskProcessorContext());
 					CRoleSuccessorLinkIterator roleSuccIt = indiNode->getRoleSuccessorLinkIterator(role);
 					while (roleSuccIt.hasNext()) {
 						CIndividualProcessNode* neighbourNode = getSuccessorIndividual(indiNode,roleSuccIt.next(),calcAlgContext);
 						if (!isNominalCardinalityCountingIndividualNode(neighbourNode)) {
 							markingList.append(neighbourNode);
+						}
+					}
+					markNominalCardinalityCountedIndividualNodes(markingList,calcAlgContext);
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::markNominalCardinalityCountedMergingCandidates(CIndividualProcessNode* indiNode, CRole* role, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A qualified at-most restriction of a nominal or counted node only limits the neighbours with the qualification. These are
+					// exactly the candidates of the merging pools after the choose rule decided the qualification of every neighbour, the
+					// neighbours with the negated qualification are left out and can be used as blockers.
+					CPROCESSINGLIST<CIndividualProcessNode*> markingList(calcAlgContext->getUsedTaskProcessorContext());
+					CBranchingMergingIndividualNodeCandidateLinker* candidateLinkerLists[] = {
+						branchingMergingProcRest->getMergingInitializationCandidateNodeLinker(),
+						branchingMergingProcRest->getMergingCandidateNodeLinker()
+					};
+					for (CBranchingMergingIndividualNodeCandidateLinker* candidateLinkerList : candidateLinkerLists) {
+						for (CBranchingMergingIndividualNodeCandidateLinker* candidateLinker = candidateLinkerList; candidateLinker; candidateLinker = candidateLinker->getNext()) {
+							CIndividualProcessNode* candidateNode = candidateLinker->getMergingIndividualNodeCandidate();
+							if (!isNominalCardinalityCountingIndividualNode(candidateNode) && indiNode->getRoleSuccessorToIndividualLink(role,candidateNode->getIndividualNodeID(),true)) {
+								markingList.append(candidateNode);
+							}
 						}
 					}
 					markNominalCardinalityCountedIndividualNodes(markingList,calcAlgContext);
@@ -5805,8 +5833,9 @@ namespace Konclude {
 							CSuccessorIterator succIt = succRoleHash->getSuccessorIterator();
 							while (succIt.hasNext()) {
 								CIndividualLinkEdge* link = succIt.nextLink();
-								if (hasRoleCardinalityRestriction(locMarkingNode,link->getLinkRole())) {
-									markingList.append(getSuccessorIndividual(locMarkingNode,link,calcAlgContext));
+								CIndividualProcessNode* neighbourNode = getSuccessorIndividual(locMarkingNode,link,calcAlgContext);
+								if (hasRoleCardinalityRestriction(locMarkingNode,link->getLinkRole(),neighbourNode,calcAlgContext)) {
+									markingList.append(neighbourNode);
 								}
 							}
 						}
@@ -15105,8 +15134,9 @@ namespace Konclude {
 
 					cint64 cardinality = concept->getParameter() - 1*negate;
 
-					if (isNominalCardinalityCountingIndividualNode(processIndi)) {
-						// the restriction is applied again for every new link over the role, i.e., every neighbour is seen here
+					if (!conceptOpLinkerIt && isNominalCardinalityCountingIndividualNode(processIndi)) {
+						// an unqualified restriction counts every neighbour; it is applied again for every new link over the role, i.e., every
+						// neighbour is seen here (qualified restrictions mark their merging candidates after the choose rule)
 						markNominalCardinalityCountedNeighbours(processIndi,role,calcAlgContext);
 					}
 
@@ -15231,6 +15261,9 @@ namespace Konclude {
 					
 					initializeMergingIndividualNodes(processIndi,conProDes,&roleSuccIt,usingLastLink,conceptOpLinkerIt,branchingMergingProcRest,calcAlgContext);
 					qualifyMergingIndividualNodes(processIndi,conProDes,branchingMergingProcRest,calcAlgContext);
+					if (conceptOpLinkerIt && isNominalCardinalityCountingIndividualNode(processIndi)) {
+						markNominalCardinalityCountedMergingCandidates(processIndi,role,branchingMergingProcRest,calcAlgContext);
+					}
 					if (mConfPairwiseMerging) {
 						mergeMergingIndividualNodesPairwise(processIndi,conProDes,linkCount,cardinality,branchingMergingProcRest,calcAlgContext);
 					} else {
