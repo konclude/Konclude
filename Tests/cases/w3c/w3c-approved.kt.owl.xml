@@ -1553,7 +1553,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-012"/><Literal>ontologies/webont-description-logic-012.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-012"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-012"/><Literal>WebOnt-description-logic-012</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-012"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/><Literal>DL Test: t10.5</Literal></DataPropertyAssertion>
@@ -1561,7 +1560,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/><Literal>ontologies/webont-description-logic-013.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/><Literal>WebOnt-description-logic-013</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-013"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-014"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-014"/><Literal>DL Test: t11.1</Literal></DataPropertyAssertion>
@@ -1590,7 +1588,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-017"/><Literal>ontologies/webont-description-logic-017.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-017"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-017"/><Literal>WebOnt-description-logic-017</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-017"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-018"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-018"/><Literal>DL Test: t3.1 There are 90 possible partitions in the satisfiable case</Literal></DataPropertyAssertion>
@@ -1941,7 +1938,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-612"/><Literal>ontologies/webont-description-logic-612.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-612"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-612"/><Literal>WebOnt-description-logic-612</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-612"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/><Literal>DL Test: t10.5</Literal></DataPropertyAssertion>
@@ -1949,7 +1945,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/><Literal>ontologies/webont-description-logic-613.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/><Literal>WebOnt-description-logic-613</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-613"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-614"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-614"/><Literal>DL Test: t11.1</Literal></DataPropertyAssertion>
@@ -1978,7 +1973,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/><Literal>ontologies/webont-description-logic-617.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/><Literal>WebOnt-description-logic-617</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-623"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-623"/><Literal>DL Test: t4.1 Dynamic blocking example</Literal></DataPropertyAssertion>

@@ -1354,6 +1354,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHashData.h \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHash.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHashData.h \
+   ./Source/Reasoner/Kernel/Process/CSaturationATMOSTMergingReservation.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHash.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingData.h \
    ./Source/Reasoner/Kernel/Process/CRoleSuccessorLinkIterator.h \
@@ -4019,6 +4020,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHashData.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHash.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHashData.cpp \
+   ./Source/Reasoner/Kernel/Process/CSaturationATMOSTMergingReservation.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHash.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingData.cpp \
    ./Source/Reasoner/Kernel/Process/CRoleSuccessorLinkIterator.cpp \

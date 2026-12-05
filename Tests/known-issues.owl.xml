@@ -29,7 +29,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -41,7 +41,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>Legacy OWL 1 description-logic tests whose current result differs. Not yet triaged; some cases may reflect OWL 1/RDF-based semantics rather than a defect.</Literal>
+    <Literal>Fixed. All six tests have an existential restriction over a role s that is a sub-role of two functional roles (or at-most restrictions) whose other successors are incompatible, so the s-successor has to be merged with both of them. The saturation represented the s-successor by the shared node of its filler (owl:Thing or the qualification), which the critical at-most test does not count because it can be merged into any counted successor; each restriction was tested alone, so neither test marked the individual insufficient and the consistency was decided without the tableau completion. The critical at-most tests of a node (CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient) now reserve the necessary merges of such representative successors, identified by node and creation role, and a later test of the same node counts the successor as a further one if it would have to be merged outside of its reserved group. Guards: the kt:dl-shared-* tests in Tests/cases/dl.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>

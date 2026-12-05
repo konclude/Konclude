@@ -2331,6 +2331,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\CRoleSuccessorIterator.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CRoleSuccessorLinkIterator.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingData.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTMergingReservation.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHash.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHashData.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationDisjunctCommonConceptCountHash.cpp" />
@@ -5291,6 +5292,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\CRoleSuccessorIterator.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CRoleSuccessorLinkIterator.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingData.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTMergingReservation.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHash.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHashData.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationDisjunctCommonConceptCountHash.h" />
