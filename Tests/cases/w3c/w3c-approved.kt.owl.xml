@@ -183,7 +183,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/><Literal>ontologies/inconsistent-disjoint-dataproperties.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/><Literal>Inconsistent Disjoint Dataproperties</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-integer-filler"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-integer-filler"/><Literal>The individual has an asserted hasAge filler of 18 as integer. At the same time it is an instance of the negation of the class Eighteen, which implies that all hasAge fillers for a are not 18.</Literal></DataPropertyAssertion>
@@ -254,7 +253,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/><Literal>ontologies/new-feature-disjointdataproperties-001.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/><Literal>New-Feature-DisjointDataProperties-001</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-002"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-002"/><Literal>Demonstrates use of a ternary disjoint data properties axiom to infer different individuals. Adapted from test New-Feature-DisjointDataProperties-001.</Literal></DataPropertyAssertion>

@@ -437,6 +437,16 @@ namespace Konclude {
 					return depNode;
 				}
 
+				CDISJOINTDATADependencyNode* CDependencyFactory::createDISJOINTDATADependency(CDependencyTrackPoint*& disjointDataContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CDependencyTrackPoint* prevLink1DependencyTrackPoint, CDependencyTrackPoint* prevLink2DependencyTrackPoint, CCalculationAlgorithmContext* calcAlgContext) {
+					CDISJOINTDATADependencyNode* depNode = nullptr;
+					if (mConfBuildDependencies) {
+						depNode = CObjectParameterizingAllocator< CDISJOINTDATADependencyNode,CProcessContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedProcessTaskMemoryAllocationManager(),calcAlgContext->getUsedProcessContext());
+						depNode->initDISJOINTDATADependencyNode(processIndi,prevLink1DependencyTrackPoint,prevLink2DependencyTrackPoint);
+						disjointDataContinueDepTrackPoint = depNode->getContinueDependencyTrackPoint();
+					}
+					return depNode;
+				}
+
 				CDISTINCTDependencyNode* CDependencyFactory::createDISTINCTDependency(CDependencyTrackPoint*& distinctDepTrackPoint, CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext) {
 					CDISTINCTDependencyNode* depNode = nullptr;
 					if (mConfBuildDependencies) {

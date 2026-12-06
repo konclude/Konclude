@@ -455,12 +455,6 @@ namespace Konclude {
 					if (distinctIndividualNodeSet->size() >= 1) {
 
 						CTaskProcessorContext* taskProcessorContext = calcAlgContext->getUsedTaskProcessorContext();
-						CIndividualProcessNodeVector* indiNodeVector = calcAlgContext->getProcessingDataBox()->getIndividualProcessNodeVector();
-						CConcreteOntology* ontology = calcAlgContext->getUsedProcessingDataBox()->getOntology();
-						CDatatypeValueSpaceTypes* valueSpaceTypes = ontology->getDataBoxes()->getDatatypeValueSpaceTypes();
-						CDatatypeValueSpaceType* valueSpaceLinker = valueSpaceTypes->getValueSpaceTypeLinker();
-
-
 						CPROCESSINGMAP<cint64,CIndividualProcessNode*>* sortedDistinctNodeMap = CObjectParameterizingAllocator< CPROCESSINGMAP<cint64,CIndividualProcessNode*>,CContext* >::allocateAndConstructAndParameterize(taskProcessorContext->getMemoryAllocationManager(),taskProcessorContext);
 						for (CPROCESSINGSET<CIndividualProcessNode*>::const_iterator it = distinctIndividualNodeSet->constBegin(), itEnd = distinctIndividualNodeSet->constEnd(); it != itEnd; ++it) {
 							CIndividualProcessNode* distinctIndiNode(*it);
@@ -469,94 +463,7 @@ namespace Konclude {
 						}
 
 
-						CDatatypeValueTestingCollection valueTestingCollection(calcAlgContext);
-						CPROCESSINGHASH<cint64,CDataLiteralValue*>* nodeValueAssociationHash = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CDataLiteralValue*>,CContext* >::allocateAndConstructAndParameterize(taskProcessorContext->getMemoryAllocationManager(),taskProcessorContext);
-						CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>* nodeValueTypeAssociationHash = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>,CContext* >::allocateAndConstructAndParameterize(taskProcessorContext->getMemoryAllocationManager(),taskProcessorContext);
-
-
-
-						CPROCESSINGMAP<cint64,CIndividualProcessNode*>::iterator firstValueit = sortedDistinctNodeMap->begin();
-						cint64 firstIndiNodeID = firstValueit.key();
-						CIndividualProcessNode* firstIndiNode = firstValueit.value();
-						sortedDistinctNodeMap->erase(firstValueit);
-						CDatatypeValueSpaceType* firstIndiNodeValueSpaceType = valueSpaceLinker;
-						CDataLiteralValue* firstIndiNextValue = nullptr;
-						CDataLiteralValue* firstIndiLastValue = nullptr;
-
-
-						bool foundSatisfiableValues = false;
-						bool moreValuesPossible = true;
-						while (moreValuesPossible && !foundSatisfiableValues) {
-							valueTestingCollection.releaseUsedDataLiteralValues();
-							CDatatypeValueSpaceType* firstIndiNodeLastValueSpaceType = firstIndiNodeValueSpaceType;
-							bool firstNodeFoundValue = seachNextPossibleDataValue(firstIndiNode,firstIndiNextValue,firstIndiNodeValueSpaceType,firstIndiLastValue,&valueTestingCollection,calcAlgContext);
-							if (firstNodeFoundValue) {
-								if (firstIndiLastValue) {
-									valueTestingCollection.releaseDataLiteralValue(firstIndiLastValue,firstIndiNodeLastValueSpaceType);
-								}
-								firstIndiLastValue = firstIndiNextValue;
-
-								for (CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator it = sortedDistinctNodeMap->constBegin(), itEnd = sortedDistinctNodeMap->constEnd(); it != itEnd; ++it) {
-									cint64 indiNodeID = it.key();
-									CIndividualProcessNode* indiNode = it.value();
-									nodeValueAssociationHash->insert(indiNodeID,nullptr);
-									nodeValueTypeAssociationHash->insert(indiNodeID,valueSpaceLinker);
-								}
-
-
-								nodeValueAssociationHash->insert(firstIndiNodeID,firstIndiLastValue);
-								nodeValueTypeAssociationHash->insert(firstIndiNodeID,firstIndiNodeValueSpaceType);
-
-
-
-								bool allNodesFoundValue = true;
-
-								for (CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator it = sortedDistinctNodeMap->constBegin(), itEnd = sortedDistinctNodeMap->constEnd(); allNodesFoundValue && it != itEnd; ++it) {
-									valueTestingCollection.releaseUsedDataLiteralValues();
-									cint64 indiNodeID = it.key();
-									CIndividualProcessNode* indiNode = it.value();
-									CDataLiteralValue* nodeLastTestingValue = nodeValueAssociationHash->value(indiNodeID);
-									CDatatypeValueSpaceType* nodeValueSpaceType = nodeValueTypeAssociationHash->value(indiNodeID);
-									CDataLiteralValue* nodeNextTestingValue = nullptr;
-
-
-									CDistinctHash* distinctHash = indiNode->getDistinctHash(false);
-									if (distinctHash) {
-										CDistinctIterator distinctIterator = distinctHash->getDistinctIterator();
-										while (distinctIterator.hasNext()) {
-											cint64 distinctIndiID = distinctIterator.nextDistinctIndividualID();
-											if (distinctIndiID < indiNodeID && (distinctIndiID == firstIndiNodeID || sortedDistinctNodeMap->contains(distinctIndiID))) {
-												CDataLiteralValue* distinctValue = nodeValueAssociationHash->value(distinctIndiID);
-												CDatatypeValueSpaceType* distinctValueSpaceType = nodeValueTypeAssociationHash->value(distinctIndiID);
-												valueTestingCollection.addDataLiteralValueUse(distinctValue,distinctValueSpaceType);
-											}
-										}
-									}
-
-									
-									CDatatypeValueSpaceType* nodeLastValueSpaceType = nodeValueSpaceType;
-									bool foundValue = seachNextPossibleDataValue(indiNode,nodeNextTestingValue,nodeValueSpaceType,nodeLastTestingValue,&valueTestingCollection,calcAlgContext);
-									if (!foundValue) {
-										allNodesFoundValue = false;
-									} else {
-										if (nodeLastTestingValue) {
-											valueTestingCollection.releaseDataLiteralValue(nodeLastTestingValue,nodeLastValueSpaceType);
-										}
-										nodeValueAssociationHash->insert(indiNodeID,nodeNextTestingValue);
-										nodeValueTypeAssociationHash->insert(indiNodeID,nodeValueSpaceType);
-									}
-								}
-
-
-								if (allNodesFoundValue) {
-									foundSatisfiableValues = true;
-								}
-
-
-							} else {
-								moreValuesPossible = false;
-							}
-						}
+						bool foundSatisfiableValues = searchDistinctNodeValues(sortedDistinctNodeMap,calcAlgContext);
 
 
 						if (foundSatisfiableValues) {
@@ -625,6 +532,73 @@ namespace Konclude {
 					}
 
 					return false;
+				}
+
+
+				bool CDatatypeIndividualProcessNodeHandler::searchDistinctNodeValues(CPROCESSINGMAP<cint64,CIndividualProcessNode*>* sortedDistinctNodeMap, CCalculationAlgorithmContext* calcAlgContext) {
+					// The nodes are only involved if they have at most as many possible values as distinct neighbours, i.e.,
+					// each node has finitely many values and the search terminates. A greedy choice for one node can block a later node although another
+					// value would work (e.g., two independent pairs of distinct nodes), therefore every node backtracks
+					// to its previous node when it has no further value that differs from its assigned distinct neighbours.
+					CTaskProcessorContext* taskProcessorContext = calcAlgContext->getUsedTaskProcessorContext();
+					CConcreteOntology* ontology = calcAlgContext->getUsedProcessingDataBox()->getOntology();
+					CDatatypeValueSpaceType* valueSpaceLinker = ontology->getDataBoxes()->getDatatypeValueSpaceTypes()->getValueSpaceTypeLinker();
+
+					CDatatypeValueTestingCollection valueTestingCollection(calcAlgContext);
+					CPROCESSINGHASH<cint64,CDataLiteralValue*>* nodeValueHash = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CDataLiteralValue*>,CContext* >::allocateAndConstructAndParameterize(taskProcessorContext->getMemoryAllocationManager(),taskProcessorContext);
+					CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>* nodeValueTypeHash = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>,CContext* >::allocateAndConstructAndParameterize(taskProcessorContext->getMemoryAllocationManager(),taskProcessorContext);
+					for (CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator it = sortedDistinctNodeMap->constBegin(), itEnd = sortedDistinctNodeMap->constEnd(); it != itEnd; ++it) {
+						nodeValueHash->insert(it.key(),nullptr);
+						nodeValueTypeHash->insert(it.key(),valueSpaceLinker);
+					}
+
+					CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator itBegin = sortedDistinctNodeMap->constBegin();
+					CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator itEnd = sortedDistinctNodeMap->constEnd();
+					CPROCESSINGMAP<cint64,CIndividualProcessNode*>::const_iterator it = itBegin;
+					while (it != itEnd) {
+						cint64 indiNodeID = it.key();
+						CIndividualProcessNode* indiNode = it.value();
+						valueTestingCollection.releaseUsedDataLiteralValues();
+						addAssignedDistinctNeighbourValues(indiNode,nodeValueHash,nodeValueTypeHash,&valueTestingCollection);
+
+						CDataLiteralValue* lastValue = nodeValueHash->value(indiNodeID);
+						CDatatypeValueSpaceType* lastValueSpaceType = nodeValueTypeHash->value(indiNodeID);
+						CDatatypeValueSpaceType* nextValueSpaceType = lastValueSpaceType;
+						CDataLiteralValue* nextValue = nullptr;
+						bool foundValue = seachNextPossibleDataValue(indiNode,nextValue,nextValueSpaceType,lastValue,&valueTestingCollection,calcAlgContext);
+						valueTestingCollection.releaseDataLiteralValue(lastValue,lastValueSpaceType);
+						if (foundValue) {
+							nodeValueHash->insert(indiNodeID,nextValue);
+							nodeValueTypeHash->insert(indiNodeID,nextValueSpaceType);
+							++it;
+						} else {
+							// all values of this node are tested, restart it from its first value and change the previous node
+							nodeValueHash->insert(indiNodeID,nullptr);
+							nodeValueTypeHash->insert(indiNodeID,valueSpaceLinker);
+							if (it == itBegin) {
+								return false;
+							}
+							--it;
+						}
+					}
+					return true;
+				}
+
+
+				void CDatatypeIndividualProcessNodeHandler::addAssignedDistinctNeighbourValues(CIndividualProcessNode* indiProcNode, CPROCESSINGHASH<cint64,CDataLiteralValue*>* nodeValueHash, CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>* nodeValueTypeHash, CDatatypeValueTestingCollection* valueTestingCollection) {
+					// the nodes are assigned in the order of their ids, hence exactly the involved neighbours with smaller ids have a value
+					cint64 indiNodeID = indiProcNode->getIndividualNodeID();
+					CDistinctHash* distinctHash = indiProcNode->getDistinctHash(false);
+					if (distinctHash) {
+						CDistinctIterator distinctIterator = distinctHash->getDistinctIterator();
+						while (distinctIterator.hasNext()) {
+							cint64 distinctIndiID = distinctIterator.nextDistinctIndividualID();
+							CDataLiteralValue* distinctValue = nodeValueHash->value(distinctIndiID,nullptr);
+							if (distinctIndiID < indiNodeID && distinctValue) {
+								valueTestingCollection->addDataLiteralValueUse(distinctValue,nodeValueTypeHash->value(distinctIndiID));
+							}
+						}
+					}
 				}
 
 

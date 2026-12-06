@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration>
+    <Class IRI="http://example.org/A"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="http://example.org/B"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/d2"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/d3"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/ds"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <DisjointDataProperties>
+    <DataProperty IRI="http://example.org/dp"/>
+    <DataProperty IRI="http://example.org/d2"/>
+  </DisjointDataProperties>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/a"/>
+    <Literal>x</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/a"/>
+    <Literal>x</Literal>
+  </DataPropertyAssertion>
+</Ontology>

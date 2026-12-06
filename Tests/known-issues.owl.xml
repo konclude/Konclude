@@ -115,7 +115,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-new-features: 2 test(s) -->
+  <!-- issue-w3c-new-features: 1 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
@@ -141,14 +141,8 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>Disjoint data properties and keys are not enforced: DisjointDataProperties with the same value on both properties and HasKey (dropped by every parser) leave the ontology consistent (New-Feature-DisjointDataProperties-001, New-Feature-Keys-002). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
+    <Literal>Keys are not enforced: HasKey axioms are dropped by every parser, so New-Feature-Keys-002 is reported consistent. New-Feature-DisjointDataProperties-001 passes since disjoint data properties are enforced (see kt:issue-w3c-disjoint-data-properties). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/>
-  </ObjectPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
@@ -207,7 +201,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-disjoint-data-properties: 1 test(s) -->
+  <!-- issue-w3c-disjoint-data-properties: 2 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
@@ -221,7 +215,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -233,13 +227,19 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>Disjoint data properties are not enforced, so the test is reported consistent instead of inconsistent.</Literal>
+    <Literal>Fixed. Disjoint data properties were not enforced: the data successors of two disjoint data roles of one individual could take the same value, so the tests were reported consistent. The completion now adds a distinct edge between the data successors of disjoint data roles when a role link is installed (CCalculationTableauCompletionTaskHandleAlgorithm::createDataSuccessorDisjointRolesDistinct), with the dependencies of both links, and the value search of CDatatypeIndividualProcessNodeHandler::checkSatisfiability backtracks over all involved value nodes instead of only over the first one, so independent value choices of several disjoint data properties are found. The compare value space stops its next-value loop when the value does not grow. Guards: the two W3C tests and Tests/cases/disjoint-data-properties.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
     <NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
+    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-xmlliteral: 1 test(s) -->

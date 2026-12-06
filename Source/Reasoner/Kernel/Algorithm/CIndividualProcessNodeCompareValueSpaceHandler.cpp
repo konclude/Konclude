@@ -775,7 +775,11 @@ namespace Konclude {
 						bool searchNextValue = true;
 						while (searchNextValue) {
 							if (compareValueSpaceMap->getNextPossibleDataValue(nextCompareValue,tmpLastCompareValue)) {
-								if (!valueTestingCollection->isDataLiteralValueUsed(tmpNextValue,mCompareValueSpaceType)) {
+								if (tmpLastCompareValue && !nextCompareValue->isGreaterThan(tmpLastCompareValue)) {
+									// the values are enumerated in ascending order, a value that is not greater than the last one
+									// means that the value space is exhausted (e.g., 'true' is followed by 'true' again for booleans)
+									searchNextValue = false;
+								} else if (!valueTestingCollection->isDataLiteralValueUsed(tmpNextValue,mCompareValueSpaceType)) {
 									valueTestingCollection->releaseDataLiteralValue(tmpLastValue,mCompareValueSpaceType);
 									nextValue = tmpNextValue;
 									return true;

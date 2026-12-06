@@ -2458,6 +2458,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CDISTINCTDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CEXPANDEDDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CFUNCTIONALDependencyNode.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CDISJOINTDATADependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CIMPLICATIONDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CIndependentBaseDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CMERGEDCONCEPTDependencyNode.cpp" />
@@ -5385,6 +5386,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CDISTINCTDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CEXPANDEDDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CFUNCTIONALDependencyNode.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CDISJOINTDATADependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CIMPLICATIONDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CIndependentBaseDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CMERGEDCONCEPTDependencyNode.h" />

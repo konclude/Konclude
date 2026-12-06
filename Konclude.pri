@@ -1683,6 +1683,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/Dependency/CIndependentBaseDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CIMPLICATIONDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CFUNCTIONALDependencyNode.h \
+   ./Source/Reasoner/Kernel/Process/Dependency/CDISJOINTDATADependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CEXPANDEDDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CDISTINCTDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CDeterministicDependencyNode.h \
@@ -4347,6 +4348,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/Dependency/CIndependentBaseDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CIMPLICATIONDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CFUNCTIONALDependencyNode.cpp \
+   ./Source/Reasoner/Kernel/Process/Dependency/CDISJOINTDATADependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CEXPANDEDDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CDISTINCTDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CDeterministicDependencyNode.cpp \

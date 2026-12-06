@@ -45,6 +45,7 @@
 #include "Reasoner/Kernel/Process/Dependency/CDISTINCTDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CNOMINALDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CFUNCTIONALDependencyNode.h"
+#include "Reasoner/Kernel/Process/Dependency/CDISJOINTDATADependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CATMOSTDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CMERGEDependencyNode.h"
 #include "Reasoner/Kernel/Process/Dependency/CQUALIFYDependencyNode.h"
@@ -174,6 +175,7 @@ namespace Konclude {
 						CNEGVALUEDependencyNode* createNEGVALUEDependency(CDependencyTrackPoint*& negValueContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CDependencyTrackPoint* nominalDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
 						CNOMINALDependencyNode* createNOMINALDependency(CDependencyTrackPoint*& nominalContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CDependencyTrackPoint* nominalDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
 						CFUNCTIONALDependencyNode* createFUNCTIONALDependency(CDependencyTrackPoint*& functionalContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CDependencyTrackPoint* prevLink1DependencyTrackPoint, CDependencyTrackPoint* prevLink2DependencyTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
+						CDISJOINTDATADependencyNode* createDISJOINTDATADependency(CDependencyTrackPoint*& disjointDataContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CDependencyTrackPoint* prevLink1DependencyTrackPoint, CDependencyTrackPoint* prevLink2DependencyTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
 						CORDependencyNode* createORDependency(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
 						CATMOSTDependencyNode* createATMOSTDependency(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
 						CMERGEDependencyNode* createMERGEDependency(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* prevDepTrackPoint, CCalculationAlgorithmContext* calcAlgContext);
