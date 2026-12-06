@@ -16,7 +16,14 @@ The control ontology and this notice are part of the Konclude test harness.
 Known divergences are recorded in `Tests/known-issues.owl.xml` (with
 `kt:knownFailure` links in the control ontology), not in separate lists.
 Approved tests whose RDF premises the RDF-to-OWL mapping rejects are not
-imported into the corpus.
+imported into the corpus. Only tests whose `test:species` includes `DL` are
+imported: the direct semantics is defined for OWL 2 DL ontologies only, and the
+OWL 2 Full-only premises (for example `owl:AllDifferent` or negative property
+assertions written with IRIs instead of blank nodes) have no faithful
+structural form. A test that has a functional-syntax premise is converted from
+that premise instead of its RDF/XML premise, because the RDF/XML conversion
+turns reification blank nodes into named individuals and loses, for example,
+negative property assertions.
 
 `WebOnt-miscellaneous-001`, `WebOnt-miscellaneous-002` and `WebOnt-imports-011`
 import further W3C ontologies, which are published as RDF/XML only. The

@@ -80,90 +80,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-rdf-semantics-idioms: 9 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-  </ClassAssertion>
-
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:CorpusLimitation"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-  </ClassAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:tracker"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>https://www.w3.org/TR/owl2-test/</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:description"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>RDF-based equality/disjointness and negative-assertion idioms whose direct-semantics form is not unique. To be triaged.</Literal>
-  </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-eqdis-different-irrflxv"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldifferent-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldifferent-fw-distinctmembers"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldisjointclasses-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldisjointproperties-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-npa-dat-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-npa-ind-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-restrict-maxcard-inst-obj-zero"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-restrict-maxqcr-inst-obj-zero"/>
-  </ObjectPropertyAssertion>
-
-  <!-- issue-w3c-new-features: 6 test(s) -->
+  <!-- issue-w3c-new-features: 2 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
@@ -189,14 +106,8 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>OWL 2 features that are not handled or not handled correctly: the bottom data property, keys, owl:rational, disjoint data properties and negative assertions. The bottom object property is handled since the trivial consistency check treats a reference to it as problematic (w3c-new-feature-bottomobjectproperty-001 passes).</Literal>
+    <Literal>Disjoint data properties and keys are not enforced: DisjointDataProperties with the same value on both properties and HasKey (dropped by every parser) leave the ontology consistent (New-Feature-DisjointDataProperties-001, New-Feature-Keys-002). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomdataproperty-001"/>
-  </ObjectPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
@@ -208,24 +119,6 @@
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
     <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-keys-002"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-negativedatapropertyassertion-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-negativeobjectpropertyassertion-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-rational-002"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-datatypes: 3 test(s); kt:w3c-datatype-datacomplementof-001
