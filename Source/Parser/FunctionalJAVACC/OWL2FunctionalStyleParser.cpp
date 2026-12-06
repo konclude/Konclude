@@ -531,7 +531,21 @@ QString OWL2FunctionalStyleParser::quotedQString() {Token* t;if (!hasError) {
     t = jj_consume_token(QUOTED_QString);
     }
     
-return JAVACC_TO_QSTRING(t->image);
+// a quoted string escapes the quote and the backslash with a backslash (OWL 2 Structural Specification,
+                // section 2.3), the lexical form is the string without these escapes
+                QString quoted = JAVACC_TO_QSTRING(t->image);
+                if (!quoted.contains('\\')) {
+                        return quoted;
+                }
+                QString unescaped;
+                unescaped.reserve(quoted.length());
+                for (int i = 0; i < quoted.length(); ++i) {
+                        if (quoted[i] == '\\' && i + 1 < quoted.length() && (quoted[i + 1] == '"' || quoted[i + 1] == '\\')) {
+                                ++i;
+                        }
+                        unescaped += quoted[i];
+                }
+                return unescaped;
 assert(false);
   }
 

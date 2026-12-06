@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/suite/functional-syntax-literals">
+  <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-literals"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-literals"/><Literal>Functional-syntax-literals</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteDirectory"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-literals"/><Literal>functional-syntax-literals</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-literals"/><Literal>Quoted strings of the OWL 2 functional syntax escape the quote and the backslash with a backslash; the lexical form of a literal is the string without these escapes. The ontologies are in functional syntax on purpose, so that the functional-syntax parser is tested. The expected answers are confirmed by Openllet 2.6.5, Pellet 2.4.0 and FaCT++ 1.6.3, which read functional syntax; the HermiT 1.4.5 check of this repository reads OWL/XML only.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><Literal>Two rdf:XMLLiteral values with quoted attributes ("&lt;b x=\"1\"/&gt;" and "&lt;b x=\"2\"/&gt;") for a functional data property. The functional-syntax parser must remove the backslash of an escaped quote; with the backslashes kept, both lexical forms are not well-formed XML, both literals are dropped and the ontology looks consistent.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><Literal>f1-xml-two-values.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f1-xml-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><Literal>Negative control: the same rdf:XMLLiteral value twice for a functional data property.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><Literal>f2-xml-same-value.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f2-xml-same-value"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><Literal>The value must be the XMLLiteral &lt;b x="1"/&gt; and must not be it.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><Literal>f3-xml-oneof-complement.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f3-xml-oneof-complement"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><Literal>Negative control: the value &lt;b x="1"/&gt; is not the excluded &lt;b x="2"/&gt;.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><Literal>f4-xml-oneof-other.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f4-xml-oneof-other"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><Literal>The string a"b, written with an escaped quote, is asserted and negated.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><Literal>f5-string-quote-negative.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f5-string-quote-negative"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><Literal>The string a\ (escaped backslash) and the string a are two values of a functional data property.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><Literal>f6-string-backslash-two-values.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f6-string-backslash-two-values"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><Literal>The XMLLiteral &lt;b y="\"/&gt; (an attribute value that is one backslash, written with escaped quotes and an escaped backslash) and &lt;b x="1"/&gt; are two values.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><Literal>consistency</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><Literal>f7-xml-backslash-text.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsl-f7-xml-backslash-text"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+
+</Ontology>
