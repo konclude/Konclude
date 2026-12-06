@@ -82,6 +82,7 @@ namespace Konclude {
 					bool normalizeDataLiteral(CConcept* dataLiteralConcept, CPreProcessContext* context);
 					bool normalizeDatatypeRestriction(CConcept* datatypeRestrictionConcept, CPreProcessContext* context);
 					CDataLiteral* getNormalizedDataLiteralForLengthRestriction(CDatatype* datatype, CDataLiteral* dataLiteral, bool roundUp, CPreProcessContext* context);
+					CDataLiteral* getDateTimeFacetBoundaryDataLiteral(CDatatype* datatype, CDataLiteral* dataLiteral, cint64 restrictionCode);
 
 					CConcept* createConcept();
 					CConcept* addConceptOperand(CConcept* concept, CConcept* operand, bool negated);

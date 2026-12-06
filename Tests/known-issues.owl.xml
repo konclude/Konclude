@@ -29,7 +29,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -41,7 +41,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-    <Literal>xsd:dateTime literals for the same time instant with different time zone offsets are equal but not identical data values, and the facets minInclusive, maxInclusive, minExclusive and maxExclusive compare time instants only (OWL 2 Structural Specification, section 4.7). The dateTime value space orders the values by instant and offset, so an exclusive facet at an instant also removes the other offsets of that instant and an inclusive facet keeps only one of them; CDatatypeDateTimeValueSpaceMap::getIntervalValueCount also overwrites the offset count it computes. A range that only keeps the two end instants therefore has two values instead of one per offset (kt:dv-g9-datetime-gap-offsets).</Literal>
+    <Literal>Fixed. xsd:dateTime literals for the same time instant with different time zone offsets are equal but not identical data values, and the facets compare time instants only (OWL 2 Structural Specification, section 4.7). The parser dropped the offset of the lexical form (10:00+01:00 became 10:00Z) and kept offsets in seconds while the value space counts minutes; CDatatypeDateTimeValueSpaceMap::getIntervalValueCount overwrote its offset count. The facet values are now replaced by the value of their instant with the lowest or highest offset (CDataLiteralNormalizerPreProcess::getDateTimeFacetBoundaryDataLiteral), so a facet covers all offsets of its instant. Guards: kt:dv-g9-datetime-gap-offsets and the kt:dv-o*-datetime tests.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>

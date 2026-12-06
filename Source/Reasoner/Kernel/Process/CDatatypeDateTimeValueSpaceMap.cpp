@@ -81,27 +81,24 @@ namespace Konclude {
 				cuint64 CDatatypeDateTimeValueSpaceMap::getIntervalValueCount(CDataLiteralCompareValue* leftValueExcluded, CDataLiteralCompareValue* rightValueExcluded) {
 					CDataLiteralDateTimeValue* dateTimeLeftValue = dynamic_cast<CDataLiteralDateTimeValue*>(leftValueExcluded);
 					CDataLiteralDateTimeValue* dateTimeRightValue = dynamic_cast<CDataLiteralDateTimeValue*>(rightValueExcluded);
-					cuint64 valueCount = 0;
-
-					QDateTime leftValueDateTime = dateTimeLeftValue->getDateTimeValue();
-					QDateTime rightValueDateTime = dateTimeRightValue->getDateTimeValue();
-					cuint64 secondsBetween = leftValueDateTime.secsTo(rightValueDateTime)-1;
-					if (secondsBetween < 0) {
-						secondsBetween = 0;
-						valueCount += dateTimeRightValue->getTimeZoneOffset()-dateTimeLeftValue->getTimeZoneOffset()-1;
-					} else if (secondsBetween >= 0) {
-						if (dateTimeLeftValue->getTimeZoneOffset() < 840) {
-							valueCount += 840-dateTimeLeftValue->getTimeZoneOffset()-1;
-						}
-						if (dateTimeRightValue->getTimeZoneOffset() > -840) {
-							valueCount += dateTimeRightValue->getTimeZoneOffset()+840-1;
-						}
-						if (secondsBetween > 0) {
-							secondsBetween--;
-						}
+					// the values are ordered by second and then by time zone offset, each second has one value per offset
+					const cint64 minOffset = CDataLiteralDateTimeValue::MINIMUM_TIME_ZONE_OFFSET;
+					const cint64 maxOffset = CDataLiteralDateTimeValue::MAXIMUM_TIME_ZONE_OFFSET;
+					const cint64 offsetsPerSecond = maxOffset-minOffset+1;
+					cint64 leftOffset = dateTimeLeftValue->getTimeZoneOffset();
+					cint64 rightOffset = dateTimeRightValue->getTimeZoneOffset();
+					cint64 secondsBetween = dateTimeLeftValue->getDateTimeValue().secsTo(dateTimeRightValue->getDateTimeValue());
+					cint64 valueCount = 0;
+					if (secondsBetween <= 0) {
+						valueCount = rightOffset-leftOffset-1;
+					} else {
+						// the remaining offsets of the left second, the full seconds in between, the first offsets of the right second
+						valueCount = (maxOffset-leftOffset) + (secondsBetween-1)*offsetsPerSecond + (rightOffset-minOffset);
 					}
-					valueCount = secondsBetween*(840*2-1);
-					return valueCount;
+					if (valueCount < 0) {
+						valueCount = 0;
+					}
+					return (cuint64)valueCount;
 				}
 
 

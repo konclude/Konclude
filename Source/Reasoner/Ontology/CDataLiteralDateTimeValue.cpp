@@ -193,13 +193,13 @@ namespace Konclude {
 				if (mFirstDateTime || mLastDateTime) {
 					return false;
 				}
-				if (mZoneOffset >= 840) {
+				if (mZoneOffset >= MAXIMUM_TIME_ZONE_OFFSET) {
 					QDateTime tmpDateTime = mDateTimeValue.addSecs(1);
 					if (!tmpDateTime.isValid()) {
 						return false;
 					}
 					mDateTimeValue = tmpDateTime;
-					mZoneOffset = -840;
+					mZoneOffset = MINIMUM_TIME_ZONE_OFFSET;
 				} else {
 					mZoneOffset++;
 				}

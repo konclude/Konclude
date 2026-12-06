@@ -55,6 +55,10 @@ namespace Konclude {
 			class CDataLiteralDateTimeValue : public CDataLiteralCompareValue {
 				// public methods
 				public:
+					//! Range of the time zone offsets in minutes (-14:00 to +14:00).
+					static const cint64 MINIMUM_TIME_ZONE_OFFSET = -840;
+					static const cint64 MAXIMUM_TIME_ZONE_OFFSET = 840;
+
 					//! Constructor
 					CDataLiteralDateTimeValue();
 

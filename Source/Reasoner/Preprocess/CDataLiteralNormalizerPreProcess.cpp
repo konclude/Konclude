@@ -293,6 +293,12 @@ namespace Konclude {
 						datatypeRestrictionConcept->setParameter(CDFC_MAX_EXCLUSIVE);
 						datatypeRestrictionConcept->setDataLiteral(dataLiteral);
 						datatypeRestrictionNormalized = true;
+					} else if (datatype && datatype->getBasicDatatypeType() == CDatatype::DBT_DATETIME) {
+						CDataLiteral* dataLiteral = datatypeRestrictionConcept->getDataLiteral();
+						CDataLiteral* boundaryDataLiteral = getDateTimeFacetBoundaryDataLiteral(datatype,dataLiteral,restrictionCode);
+						if (boundaryDataLiteral) {
+							datatypeRestrictionConcept->setDataLiteral(boundaryDataLiteral);
+						}
 					}
 				}
 				return datatypeRestrictionNormalized;
@@ -385,6 +391,41 @@ namespace Konclude {
 
 				}
 				return adaptedDataLiteral;
+			}
+
+
+
+			/*! The dateTime values are ordered by time instant and then by time zone offset, since literals of one instant with
+			 *  different offsets are equal but not identical data values (OWL 2 Structural Specification, section 4.7). The
+			 *  facets compare time instants only, so the facet value is replaced by the value of its instant with the offset
+			 *  that covers all offsets of the instant: the lowest one for minInclusive and maxExclusive, the highest one for
+			 *  minExclusive and maxInclusive. The boundary is the same for a negated facet.
+			 */
+			CDataLiteral* CDataLiteralNormalizerPreProcess::getDateTimeFacetBoundaryDataLiteral(CDatatype* datatype, CDataLiteral* dataLiteral, cint64 restrictionCode) {
+				if (!dataLiteral) {
+					return nullptr;
+				}
+				CDataLiteralDateTimeValue* dateTimeValue = dynamic_cast<CDataLiteralDateTimeValue*>(dataLiteral->getDataLiteralValue());
+				if (!dateTimeValue || dateTimeValue->isFirstDateTime() || dateTimeValue->isLastDateTime()) {
+					return nullptr;
+				}
+				cint64 boundaryZoneOffset = 0;
+				if (restrictionCode == CDFC_MIN_INCLUSIVE || restrictionCode == CDFC_MAX_EXCLUSIVE) {
+					boundaryZoneOffset = CDataLiteralDateTimeValue::MINIMUM_TIME_ZONE_OFFSET;
+				} else if (restrictionCode == CDFC_MIN_EXCLUSIVE || restrictionCode == CDFC_MAX_INCLUSIVE) {
+					boundaryZoneOffset = CDataLiteralDateTimeValue::MAXIMUM_TIME_ZONE_OFFSET;
+				} else {
+					return nullptr;
+				}
+				if (dateTimeValue->getTimeZoneOffset() == boundaryZoneOffset) {
+					return nullptr;
+				}
+				CDataLiteralDateTimeValue* boundaryValue = CObjectAllocator<CDataLiteralDateTimeValue>::allocateAndConstruct(mMemMan);
+				boundaryValue->initValueFromDataTime(dateTimeValue->getDateTimeValue(),boundaryZoneOffset);
+				CDataLiteral* boundaryDataLiteral = CObjectParameterizingAllocator<CDataLiteral, CContext*>::allocateAndConstructAndParameterize(mMemMan, mBoxContext);
+				boundaryDataLiteral->initDataLiteral(dataLiteral->getLexicalDataLiteralValueString(),dataLiteral->getDatatype());
+				boundaryDataLiteral->setDataLiteralValue(boundaryValue);
+				return boundaryDataLiteral;
 			}
 
 
@@ -637,21 +678,30 @@ namespace Konclude {
 						}
 					}
 
-					QDateTime dateTime = QDateTime::fromString(dateTimeValueString,Qt::ISODate);
-					if (dateTime.isValid()) {
-						QDate tmpDate(dateTime.date());
-						QTime tmpTime(dateTime.time());
-						QDateTime tmpDateTime(tmpDate,tmpTime,Qt::UTC);
+					// the offset is kept in minutes, the unit of the value space ordering and of its value counting
+					cint64 timeZoneOffset = 0;
+					bool validTimeZoneOffset = true;
+					if (!timeZoneOffsetValueString.isEmpty()) {
+						QStringList offsetParts = timeZoneOffsetValueString.split(":");
+						bool hoursOk = false, minutesOk = false;
+						cint64 hours = offsetParts.value(0).toLongLong(&hoursOk);
+						cint64 minutes = offsetParts.value(1).toLongLong(&minutesOk);
+						validTimeZoneOffset = offsetParts.size() == 2 && hoursOk && minutesOk && hours*60+minutes <= CDataLiteralDateTimeValue::MAXIMUM_TIME_ZONE_OFFSET;
+						timeZoneOffset = hours*60+minutes;
+						if (valueString.at(valueString.length()-timeZoneOffsetValueString.length()-1) == '-') {
+							timeZoneOffset = -timeZoneOffset;
+						}
+					}
 
-						if (dateTime.timeSpec() == Qt::LocalTime) {
-							dateTime = tmpDateTime;
-						}
-						cuint64 timeZoneOffset = 0;
+					QDateTime dateTime = QDateTime::fromString(dateTimeValueString,Qt::ISODate);
+					if (dateTime.isValid() && validTimeZoneOffset) {
+						// the wall-clock time of the lexical form, as UTC; a "Z" form is already UTC
+						QDateTime wallDateTime(dateTime.date(),dateTime.time(),Qt::UTC);
 						if (dateTime.timeSpec() == Qt::OffsetFromUTC) {
-							QDateTime utcDateTime = dateTime.toUTC();
-							timeZoneOffset = utcDateTime.secsTo(tmpDateTime);
-							dateTime = utcDateTime;
+							timeZoneOffset = dateTime.offsetFromUtc()/60;
 						}
+						// the time instant is the wall-clock time minus the offset
+						dateTime = wallDateTime.addSecs(-timeZoneOffset*60);
 
 						CDataLiteralDateTimeValue* dataLitDateTimeValue = CObjectAllocator<CDataLiteralDateTimeValue>::allocateAndConstruct(mMemMan);
 						dataLitDateTimeValue->initValueFromDataTime(dateTime,timeZoneOffset);
