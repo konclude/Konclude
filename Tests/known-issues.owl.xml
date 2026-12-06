@@ -141,7 +141,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>Keys are not enforced: HasKey axioms are dropped by every parser, so New-Feature-Keys-002 is reported consistent. New-Feature-DisjointDataProperties-001 passes since disjoint data properties are enforced (see kt:issue-w3c-disjoint-data-properties). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
+    <Literal>Keys are not enforced: every parser drops HasKey axioms, so New-Feature-Keys-002 is reported consistent instead of inconsistent. This is the only remaining W3C new-feature failure; it has the same cause as kt:issue-owlxml-has-key-unsupported.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -303,7 +303,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <Literal>The OWL/XML parser maps HasKey to the unsupported-node handler, so key axioms are silently ignored.</Literal>
+    <Literal>HasKey is not supported: the OWL/XML parser maps it to the unsupported-node handler and the functional-syntax grammar returns no axiom for it, so key axioms are silently ignored and an ontology that is only inconsistent because of a key is reported consistent. The same cause makes the W3C test New-Feature-Keys-002 fail (kt:issue-w3c-new-features).</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
