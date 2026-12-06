@@ -23,6 +23,7 @@
 
 // Libraries includes
 #include <QString>
+#include <cmath>
 
 
 // Namespace includes

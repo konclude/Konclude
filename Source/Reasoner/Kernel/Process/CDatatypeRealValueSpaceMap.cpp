@@ -999,7 +999,7 @@ namespace Konclude {
 						}
 					}
 					if (mAbsoluteMaximumExclusionValue) {
-						if (mAbsoluteMaximumExclusionValue->getValue()->isGreaterThan(value)) {
+						if (mAbsoluteMaximumExclusionValue->getValue()->isLessThan(value)) {
 							return false;
 						}
 						if (mAbsoluteMaximumExclusionValue->getValue()->isEqualTo(value)) {
@@ -1527,13 +1527,12 @@ namespace Konclude {
 						}
 						lastValue = mAbsoluteMinimumExclusionValue->getValue();
 						if (!isDataValueExcluded(mAbsoluteMinimumExclusionValue,nullptr)) {
-							if (lastValue->hasFlag(CDataLiteralRealValue::DLRV_INTEGER_FLAG)) {
-								if (lastValue->isInfinite()) {
-									return false;
-								} else {
-									nextValue->initValue(lastValue);
-									return true;
-								}
+							// the minimum itself is a possible value, also if it is not an integer
+							if (lastValue->isInfinite()) {
+								return false;
+							} else {
+								nextValue->initValue(lastValue);
+								return true;
 							}
 						}
 					}
@@ -1595,10 +1594,10 @@ namespace Konclude {
 									}
 								}
 							} else if (!isDataValueExcluded(nextValueData,nullptr)) {
-								nextValue->initRationalValueFromNextIntegerValue(lastValue);
-								if (nextValue->isEqualTo(nextValueData->getValue())) {
-									return true;
-								}
+								// the interval in between is excluded, so the next possible value is the next data value
+								// itself, which need not be an integer (e.g. a decimal or rational of a DataOneOf)
+								nextValue->initValue(nextValueData->getValue());
+								return true;
 							}
 						} else {
 							if (!isRightDataIntervalExcluded(itValueData,nullptr) || !itValueData->getRightExclusionData()->areOnlyIntegerValuesAllowed()) {

@@ -155,6 +155,7 @@ namespace Konclude {
 				mRebuildingExpFunctionJumpHash.insert((cint64)CSubDataPropertyOfExpression::BETSUBDATAPROPERTYOF, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseSubDataPropertyOfStart, &CConcreteOntologyRebuildingBuilder::parseSubDataPropertyOfEnd));
 				mRebuildingExpFunctionJumpHash.insert((cint64)CDataPropertyDomainExpression::BETDATAPROPERTYDOMAIN, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseDataPropertyDomainStart, &CConcreteOntologyRebuildingBuilder::parseDataPropertyDomainEnd));
 				mRebuildingExpFunctionJumpHash.insert((cint64)CDataPropertyRangeExpression::BETDATAPROPERTYRANGE, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseDataPropertyRangeStart, &CConcreteOntologyRebuildingBuilder::parseDataPropertyRangeEnd));
+				mRebuildingExpFunctionJumpHash.insert((cint64)CDatatypeDefinitionExpression::BETDATATYPEDEFINITION, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseDatatypeDefinitionStart, &CConcreteOntologyRebuildingBuilder::parseDatatypeDefinitionEnd));
 
 				mRebuildingExpFunctionJumpHash.insert((cint64)CDataPropertyAssertionExpression::BETDATAPROPERTYASSERTION, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseDataPropertyAssertionStart, &CConcreteOntologyRebuildingBuilder::parseDataPropertyAssertionEnd));
 				mRebuildingExpFunctionJumpHash.insert((cint64)CNegativeDataPropertyAssertionExpression::BETNEGATIVEDATAPROPERTYASSERTION, CRebuildingExpressionFunctionPair(&CConcreteOntologyRebuildingBuilder::parseNegativeDataPropertyAssertionStart, &CConcreteOntologyRebuildingBuilder::parseNegativeDataPropertyAssertionEnd));
@@ -510,6 +511,12 @@ namespace Konclude {
 				addExpressions(rebuildingStackObj,expression->getDataRangeTermExpression());
 			}
 
+			void CConcreteOntologyRebuildingBuilder::parseDatatypeDefinitionStart(CRebuildingExpressionStackObject* rebuildingStackObj) {
+				CDatatypeDefinitionExpression* expression = (CDatatypeDefinitionExpression*)rebuildingStackObj->mExpression;
+				addExpressions(rebuildingStackObj,expression->getDatatypeExpression());
+				addExpressions(rebuildingStackObj,expression->getDataRangeTermExpression());
+			}
+
 
 			void CConcreteOntologyRebuildingBuilder::parseDataPropertyAssertionStart(CRebuildingExpressionStackObject* rebuildingStackObj) {
 				CDataPropertyAssertionExpression* expression = (CDataPropertyAssertionExpression*)rebuildingStackObj->mExpression;
@@ -860,6 +867,10 @@ namespace Konclude {
 			void CConcreteOntologyRebuildingBuilder::parseDataPropertyRangeEnd(CRebuildingExpressionStackObject* rebuildingStackObj) {
 				CDataPropertyRangeExpression* expression = (CDataPropertyRangeExpression*)rebuildingStackObj->mExpression;
 				rebuildingStackObj->mReplaceExpression = getDataPropertyRangeExpression(*rebuildingStackObj->getReplacedExpressions());
+			}
+
+			void CConcreteOntologyRebuildingBuilder::parseDatatypeDefinitionEnd(CRebuildingExpressionStackObject* rebuildingStackObj) {
+				rebuildingStackObj->mReplaceExpression = getDatatypeDefinition(*rebuildingStackObj->getReplacedExpressions());
 			}
 
 

@@ -52,6 +52,7 @@
 #include "Parser/Expressions/CDatatypeExpression.h"
 #include "Parser/Expressions/CDataPropertyAxiomExpression.h"
 #include "Parser/Expressions/CDataLexicalValueExpression.h"
+#include "Parser/Expressions/CDatatypeDefinitionExpression.h"
 
 #include "Reasoner/Generator/CExpressionHasher.h"
 
@@ -129,6 +130,9 @@ namespace Konclude {
 
 					CBUILDSET< QPair<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*> >* getDataPropertyTermDataPropertyAxiomSet();
 					CBUILDHASH<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*>* getDataPropertyTermDataPropertyAxiomHash();
+
+					//! the told DatatypeDefinition axioms of each defined datatype (several values if a datatype is defined more than once)
+					CBUILDHASH<CDatatypeExpression*,CDatatypeDefinitionExpression*>* getDatatypeDatatypeDefinitionHash();
 
 
 					CBUILDSET< QPair<CIndividualTermExpression*,CAssertionAxiomExpression*> >* getIndividualTermAssertionAxiomSet();
@@ -246,6 +250,8 @@ namespace Konclude {
 
 					CBUILDSET< QPair<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*> >* mDataPropTermDataPropAxiomSet;
 					CBUILDHASH<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*>* mDataPropTermDataPropAxiomHash;
+
+					CBUILDHASH<CDatatypeExpression*,CDatatypeDefinitionExpression*>* mDatatypeDatatypeDefinitionHash;
 
 
 					CBUILDSET< QPair<CIndividualTermExpression*,CAssertionAxiomExpression*> >* mIndiTermAssertionAxiomSet;

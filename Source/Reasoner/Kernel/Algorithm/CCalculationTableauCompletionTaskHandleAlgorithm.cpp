@@ -6933,6 +6933,10 @@ namespace Konclude {
 									depTypeString = QString("FUNCTIONAL");
 									break;
 								}
+								case CDependencyNode::DNTDISJOINTDATADEPENDENCY: {
+									depTypeString = QString("DISJOINTDATA");
+									break;
+								}
 								case CDependencyNode::DNTNOMINALDEPENDENCY: {
 									depTypeString = QString("NOMINAL");
 									break;
@@ -8491,6 +8495,10 @@ namespace Konclude {
 									depTypeString = QString("FUNCTIONAL");
 									break;
 																			   }
+								case CDependencyNode::DNTDISJOINTDATADEPENDENCY: {
+									depTypeString = QString("DISJOINTDATA");
+									break;
+								}
 								case CDependencyNode::DNTNOMINALDEPENDENCY: {
 									depTypeString = QString("NOMINAL");
 									break;
@@ -10330,6 +10338,15 @@ namespace Konclude {
 					CMERGEDIndividualDependencyNode* depNode = nullptr;
 					if (mConfBuildDependencies) {
 						depNode = calcAlgContext->getUsedDependencyFactory()->createMERGEDINDIVIDUALDependency(mergedIndividualContinueDepTrackPoint,processIndi,mergePrevDepTrackPoint,individualPrevDepTrackPoint,calcAlgContext);
+					}
+					return depNode;
+				}
+
+
+				CDISJOINTDATADependencyNode* CCalculationTableauCompletionTaskHandleAlgorithm::createDISJOINTDATADependency(CDependencyTrackPoint*& disjointDataContinueDepTrackPoint, CIndividualProcessNode*& processIndi, CDependencyTrackPoint* prevLink1DependencyTrackPoint, CDependencyTrackPoint* prevLink2DependencyTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CDISJOINTDATADependencyNode* depNode = nullptr;
+					if (mConfBuildDependencies) {
+						depNode = calcAlgContext->getUsedDependencyFactory()->createDISJOINTDATADependency(disjointDataContinueDepTrackPoint,processIndi,prevLink1DependencyTrackPoint,prevLink2DependencyTrackPoint,calcAlgContext);
 					}
 					return depNode;
 				}
@@ -22787,6 +22804,37 @@ namespace Konclude {
 
 
 
+				void CCalculationTableauCompletionTaskHandleAlgorithm::createDataSuccessorDisjointRolesDistinct(CIndividualProcessNode*& sourceIndi, CIndividualProcessNode*& destinationIndi, CIndividualLinkEdge* individualLink, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// two data successors that are reached over disjoint data roles must not denote the same value:
+					// they are made distinct, the datatype handler then clashes if both are forced to the same value
+					if (!destinationIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCONCRETEDATAINDINODE)) {
+						return;
+					}
+					CRole* role = individualLink->getLinkRole();
+					for (CSortedNegLinker<CRole*>* disRoleIt = role->getDisjointRoleList(); disRoleIt; disRoleIt = disRoleIt->getNext()) {
+						CRoleSuccessorLinkIterator otherLinkIt = sourceIndi->getRoleSuccessorLinkIterator(disRoleIt->getData());
+						while (otherLinkIt.hasNext()) {
+							CIndividualLinkEdge* otherLink = otherLinkIt.next();
+							CIndividualProcessNode* otherIndi = getSuccessorIndividual(sourceIndi, otherLink, calcAlgContext);
+							if (otherIndi && otherIndi->getIndividualNodeID() != destinationIndi->getIndividualNodeID() && otherIndi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFCONCRETEDATAINDINODE)) {
+								CIndividualProcessNode* locIndi1 = getLocalizedIndividual(destinationIndi->getIndividualNodeID(), calcAlgContext);
+								CIndividualProcessNode* locIndi2 = getLocalizedIndividual(otherIndi->getIndividualNodeID(), calcAlgContext);
+								if (!locIndi1->getDistinctHash(true)->isIndividualDistinct(locIndi2->getIndividualNodeID())) {
+									CDependencyTrackPoint* distinctDepTrackPoint = nullptr;
+									createDISJOINTDATADependency(distinctDepTrackPoint, sourceIndi, individualLink->getDependencyTrackPoint(), otherLink->getDependencyTrackPoint(), calcAlgContext);
+									createIndividualsDistinct(locIndi1, locIndi2, distinctDepTrackPoint, calcAlgContext);
+									if (mDatatypeHandler && mConfDatatypeReasoning) {
+										mDatatypeHandler->notifyDistinctChanges(locIndi1, calcAlgContext);
+										mDatatypeHandler->notifyDistinctChanges(locIndi2, calcAlgContext);
+									}
+								}
+							}
+						}
+					}
+				}
+
+
+
 				void CCalculationTableauCompletionTaskHandleAlgorithm::installIndividualNodeRoleLink(CIndividualProcessNode*& sourceIndi, CIndividualProcessNode*& destinationIndi, CIndividualLinkEdge* individualLink, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CNegationDisjointEdge* negDisEdge = nullptr;
 					CDisjointSuccessorRoleHash* disSuccRoleHash = sourceIndi->getDisjointSuccessorRoleHash(false);
@@ -22800,6 +22848,7 @@ namespace Konclude {
 						}
 					}
 					cint64 succLinkCount = sourceIndi->installIndividualLink(individualLink);
+					createDataSuccessorDisjointRolesDistinct(sourceIndi, destinationIndi, individualLink, calcAlgContext);
 					markIndividualNodeBackendSynchronisationRetestDueLinkAddition(sourceIndi, calcAlgContext);
 
 					if (mConfOccurrenceStatisticsCollecting && mOptCollectOccurrenceStatistics) {
@@ -22823,6 +22872,7 @@ namespace Konclude {
 						}
 					}
 					cint64 succLinkCount = sourceIndi->installIndividualLink(individualLink,&reapplyIterator);
+					createDataSuccessorDisjointRolesDistinct(sourceIndi, destinationIndi, individualLink, calcAlgContext);
 					markIndividualNodeBackendSynchronisationRetestDueLinkAddition(sourceIndi, calcAlgContext);
 
 					if (mConfOccurrenceStatisticsCollecting && mOptCollectOccurrenceStatistics) {

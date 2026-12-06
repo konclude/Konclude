@@ -625,6 +625,7 @@ HEADERS += \
    ./Source/Parser/Expressions/CDatatypeRestrictionExpression.h \
    ./Source/Parser/Expressions/CDatatypeExpressionAssociator.h \
    ./Source/Parser/Expressions/CDatatypeExpression.h \
+   ./Source/Parser/Expressions/CDatatypeDefinitionExpression.h \
    ./Source/Parser/Expressions/CDataSomeValuesFromExpression.h \
    ./Source/Parser/Expressions/CDataRangeTermExpressionAssociator.h \
    ./Source/Parser/Expressions/CDataRangeTermExpression.h \
@@ -1353,6 +1354,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHashData.h \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHash.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHashData.h \
+   ./Source/Reasoner/Kernel/Process/CSaturationATMOSTMergingReservation.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHash.h \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingData.h \
    ./Source/Reasoner/Kernel/Process/CRoleSuccessorLinkIterator.h \
@@ -1681,6 +1683,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/Dependency/CIndependentBaseDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CIMPLICATIONDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CFUNCTIONALDependencyNode.h \
+   ./Source/Reasoner/Kernel/Process/Dependency/CDISJOINTDATADependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CEXPANDEDDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CDISTINCTDependencyNode.h \
    ./Source/Reasoner/Kernel/Process/Dependency/CDeterministicDependencyNode.h \
@@ -3308,6 +3311,7 @@ SOURCES += \
    ./Source/Parser/Expressions/CDatatypeRestrictionExpression.cpp \
    ./Source/Parser/Expressions/CDatatypeExpressionAssociator.cpp \
    ./Source/Parser/Expressions/CDatatypeExpression.cpp \
+   ./Source/Parser/Expressions/CDatatypeDefinitionExpression.cpp \
    ./Source/Parser/Expressions/CDataSomeValuesFromExpression.cpp \
    ./Source/Parser/Expressions/CDataRangeTermExpressionAssociator.cpp \
    ./Source/Parser/Expressions/CDataRangeTermExpression.cpp \
@@ -4017,6 +4021,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHashData.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationDisjunctCommonConceptCountHash.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHashData.cpp \
+   ./Source/Reasoner/Kernel/Process/CSaturationATMOSTMergingReservation.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingHash.cpp \
    ./Source/Reasoner/Kernel/Process/CSaturationATMOSTSuccessorMergingData.cpp \
    ./Source/Reasoner/Kernel/Process/CRoleSuccessorLinkIterator.cpp \
@@ -4343,6 +4348,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/Dependency/CIndependentBaseDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CIMPLICATIONDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CFUNCTIONALDependencyNode.cpp \
+   ./Source/Reasoner/Kernel/Process/Dependency/CDISJOINTDATADependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CEXPANDEDDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CDISTINCTDependencyNode.cpp \
    ./Source/Reasoner/Kernel/Process/Dependency/CDeterministicDependencyNode.cpp \

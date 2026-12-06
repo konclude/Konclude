@@ -229,6 +229,10 @@ namespace Konclude {
 					virtual CDataUnionOfExpression* getDataUnionOf(const CEXPRESSIONLIST<CDataRangeTermExpression*>& expressions);
 					virtual CDataComplementOfExpression* getDataComplementOf(CDataRangeTermExpression* expressions);
 					virtual CDatatypeRestrictionExpression* getDatatypeRestriction(CDatatypeExpression* datatypeExpression, const CEXPRESSIONLIST<CDataFacetRestrictionExpression*>& expressions);
+
+					virtual CDatatypeDefinitionExpression* getDatatypeDefinition(const CEXPRESSIONLIST<CBuildExpression*>& expressions);
+					virtual CDatatypeDefinitionExpression* getDatatypeDefinition(CBuildExpression* expression1, CBuildExpression* expression2);
+					virtual CDatatypeDefinitionExpression* getDatatypeDefinition(CDatatypeExpression* datatypeExpression, CDataRangeTermExpression* dataRangeExpression);
 					
 					virtual CDataMaxCardinalityExpression* getDataMaxCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality);
 					virtual CDataMinCardinalityExpression* getDataMinCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality);

@@ -404,6 +404,7 @@ namespace Konclude {
 				CDisjointDataPropertiesExpression* parseDisjointDataPropertiesNode(CStreamParseStackObject* parseStackObj);
 				CDataPropertyDomainExpression* parseDataPropertyDomainNode(CStreamParseStackObject* parseStackObj);
 				CDataPropertyRangeExpression* parseDataPropertyRangeNode(CStreamParseStackObject* parseStackObj);
+				CDatatypeDefinitionExpression* parseDatatypeDefinitionNode(CStreamParseStackObject* parseStackObj);
 				CFunctionalDataPropertyExpression* parseFunctionalDataPropertyNode(CStreamParseStackObject* parseStackObj);
 
 
@@ -429,6 +430,7 @@ namespace Konclude {
 				void jumpFunctionParseDisjointDataPropertiesNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseDataPropertyDomainNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseDataPropertyRangeNode(CStreamParseStackObject* parseStackObj);
+				void jumpFunctionParseDatatypeDefinitionNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseFunctionalDataPropertyNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseDataFacetRestrictionNode(CStreamParseStackObject* parseStackObj);
 

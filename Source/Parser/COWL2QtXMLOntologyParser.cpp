@@ -355,6 +355,8 @@ namespace Konclude {
 			mParseFunctionJumpHash.insert("owl:DataPropertyDomain",&COWL2QtXMLOntologyParser::jumpFunctionParseDataPropertyDomainNode);
 			mParseFunctionJumpHash.insert("DataPropertyRange",&COWL2QtXMLOntologyParser::jumpFunctionParseDataPropertyRangeNode);
 			mParseFunctionJumpHash.insert("owl:DataPropertyRange",&COWL2QtXMLOntologyParser::jumpFunctionParseDataPropertyRangeNode);
+			mParseFunctionJumpHash.insert("DatatypeDefinition",&COWL2QtXMLOntologyParser::jumpFunctionParseDatatypeDefinitionNode);
+			mParseFunctionJumpHash.insert("owl:DatatypeDefinition",&COWL2QtXMLOntologyParser::jumpFunctionParseDatatypeDefinitionNode);
 			mParseFunctionJumpHash.insert("FunctionalDataProperty",&COWL2QtXMLOntologyParser::jumpFunctionParseFunctionalDataPropertyNode);
 			mParseFunctionJumpHash.insert("owl:FunctionalDataProperty",&COWL2QtXMLOntologyParser::jumpFunctionParseFunctionalDataPropertyNode);
 			mParseFunctionJumpHash.insert("FacetRestriction",&COWL2QtXMLOntologyParser::jumpFunctionParseDataFacetRestrictionNode);
@@ -839,6 +841,8 @@ namespace Konclude {
 				expression = jumpFunctionParseDataPropertyDomainNode(node);
 			} else if (nodeString == "DataPropertyRange" || nodeString == "owl:DataPropertyRange") {
 				expression = jumpFunctionParseDataPropertyRangeNode(node);
+			} else if (nodeString == "DatatypeDefinition" || nodeString == "owl:DatatypeDefinition") {
+				expression = jumpFunctionParseDatatypeDefinitionNode(node);
 			} else if (nodeString == "FunctionalDataProperty" || nodeString == "owl:FunctionalDataProperty") {
 				expression = jumpFunctionParseFunctionalDataPropertyNode(node);
 
@@ -1582,6 +1586,15 @@ namespace Konclude {
 			return exp;
 		}
 
+		CDatatypeDefinitionExpression* COWL2QtXMLOntologyParser::parseDatatypeDefinitionNode(QDomElement* node) {
+			CDatatypeDefinitionExpression* exp = nullptr;
+			QList<CBuildExpression*> builds = parseChildNodes(node);
+			if (mOntoBuilder) {
+				exp = mOntoBuilder->getDatatypeDefinition(builds);
+			}
+			return exp;
+		}
+
 		CFunctionalDataPropertyExpression* COWL2QtXMLOntologyParser::parseFunctionalDataPropertyNode(QDomElement* node) {
 			CFunctionalDataPropertyExpression* exp = nullptr;
 			QList<CBuildExpression*> builds = parseChildNodes(node);
@@ -1696,6 +1709,10 @@ namespace Konclude {
 
 		CBuildExpression* COWL2QtXMLOntologyParser::jumpFunctionParseDataPropertyRangeNode(QDomElement* node) {
 			return parseDataPropertyRangeNode(node);
+		}
+
+		CBuildExpression* COWL2QtXMLOntologyParser::jumpFunctionParseDatatypeDefinitionNode(QDomElement* node) {
+			return parseDatatypeDefinitionNode(node);
 		}
 
 		CBuildExpression* COWL2QtXMLOntologyParser::jumpFunctionParseFunctionalDataPropertyNode(QDomElement* node) {

@@ -586,6 +586,25 @@ namespace Konclude {
 			}
 
 
+			CDatatypeDefinitionExpression* CConcreteOntologyBuildDataUpdater::getDatatypeDefinition(const CEXPRESSIONLIST<CBuildExpression*>& expressions) {
+				CDatatypeDefinitionExpression* expression = nullptr;
+				// the defined datatype is also a data range, so both operands are in the data range list in their original order
+				CExpressionSplitter expSplitter(expressions);
+				if (expSplitter.testForExpressionComposition(0,0,0,2) && (expSplitter.getFirstDataRangeTermExpression()->getExpressionKindFlags() & CBuildExpression::EKFDATATYPE)) {
+					CDatatypeExpression* datatypeExpression = static_cast<CDatatypeExpression*>(expSplitter.getFirstDataRangeTermExpression());
+					expression = getDatatypeDefinition(datatypeExpression,expSplitter.getSecondDataRangeTermExpression());
+				} else {
+					LOG(ERROR,"::Konclude::Reasoner::Generator::ConcretOntologyUpdateBuilder",logTr("Couldn't match parameters for 'DatatypeDefinition'-Expression."),this);
+				}
+				return expression;
+			}
+
+
+			CDatatypeDefinitionExpression* CConcreteOntologyBuildDataUpdater::getDatatypeDefinition(CBuildExpression* expression1, CBuildExpression* expression2) {
+				return getDatatypeDefinition(CEXPRESSIONLIST<CBuildExpression*>() << expression1 << expression2);
+			}
+
+
 
 
 			CDataMaxCardinalityExpression* CConcreteOntologyBuildDataUpdater::getDataMaxCardinality(const CEXPRESSIONLIST<CBuildExpression*>& expressions, int cardinality) {
@@ -1888,6 +1907,19 @@ namespace Konclude {
 					mBuildDataRangeSet->insert(expression);
 					mBuildDataRangeList->append(expression);
 					mBuildExpCounter->incBuildExpressionCount(CBuildExpression::BETDATAFACETRESTRICION);
+				}
+				return expression;
+			}
+
+
+			CDatatypeDefinitionExpression* CConcreteOntologyBuildDataUpdater::getDatatypeDefinition(CDatatypeExpression* datatypeExpression, CDataRangeTermExpression* dataRangeExpression) {
+				CDatatypeDefinitionExpression* expression = nullptr;
+				CDatatypeDefinitionExpression tmpExpression(datatypeExpression, dataRangeExpression);
+				expression = (CDatatypeDefinitionExpression*)getHashedExpression(&tmpExpression);
+				if (!expression) {
+					expression = new CDatatypeDefinitionExpression(datatypeExpression, dataRangeExpression);
+					addHashedExpression(expression);
+					mBuildExpCounter->incBuildExpressionCount(CBuildExpression::BETDATATYPEDEFINITION);
 				}
 				return expression;
 			}

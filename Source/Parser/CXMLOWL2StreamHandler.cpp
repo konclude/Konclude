@@ -572,7 +572,7 @@ namespace Konclude {
 
 
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("HasKey"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedDatatypeNode));
-			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("DatatypeDefinition"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedDatatypeNode));
+			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("DatatypeDefinition"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseDatatypeDefinitionNode));
 
 
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("Ontology"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionTellOntologyAxiomNode));
@@ -1350,6 +1350,14 @@ namespace Konclude {
 			return exp;
 		}
 
+		CDatatypeDefinitionExpression* CXMLOWL2StreamHandler::parseDatatypeDefinitionNode(CStreamParseStackObject* parseStackObj) {
+			CDatatypeDefinitionExpression* exp = nullptr;
+			if (mOntoBuilder && parseStackObj->hasExpressions()) {
+				exp = mOntoBuilder->getDatatypeDefinition(*parseStackObj->getExpressions());
+			}
+			return exp;
+		}
+
 		CFunctionalDataPropertyExpression *CXMLOWL2StreamHandler::parseFunctionalDataPropertyNode(CStreamParseStackObject* parseStackObj) {
 			CFunctionalDataPropertyExpression* exp = nullptr;
 			if (mOntoBuilder && parseStackObj->hasExpressions()) {
@@ -1690,6 +1698,10 @@ namespace Konclude {
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseDataPropertyRangeNode(CStreamParseStackObject* parseStackObj) {
 			addTemporaryBuildExpression(parseDataPropertyRangeNode(parseStackObj));
+		}
+
+		void CXMLOWL2StreamHandler::jumpFunctionParseDatatypeDefinitionNode(CStreamParseStackObject* parseStackObj) {
+			addTemporaryBuildExpression(parseDatatypeDefinitionNode(parseStackObj));
 		}
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseFunctionalDataPropertyNode(CStreamParseStackObject* parseStackObj) {

@@ -144,6 +144,11 @@ namespace Konclude {
 
 						bool seachNextPossibleDataValue(CIndividualProcessNode* indiProcNode, CDataLiteralValue*& nextValue, CDatatypeValueSpaceType*& nextValueSpaceType, CDataLiteralValue* lastValue, CDatatypeValueTestingCollection* valueTestingCollection, CCalculationAlgorithmContext* calcAlgContext);
 
+						//! Searches distinct values for all given nodes with chronological backtracking, returns false if no assignment exists.
+						bool searchDistinctNodeValues(CPROCESSINGMAP<cint64,CIndividualProcessNode*>* sortedDistinctNodeMap, CCalculationAlgorithmContext* calcAlgContext);
+						//! Marks the values of the already assigned distinct neighbours with a smaller node id as used.
+						void addAssignedDistinctNeighbourValues(CIndividualProcessNode* indiProcNode, CPROCESSINGHASH<cint64,CDataLiteralValue*>* nodeValueHash, CPROCESSINGHASH<cint64,CDatatypeValueSpaceType*>* nodeValueTypeHash, CDatatypeValueTestingCollection* valueTestingCollection);
+
 						bool addDistinctDependencies(CIndividualProcessNode* indiProcNode, CDatatypeValueSpaceDependencyCollector* depCollection, CCalculationAlgorithmContext* calcAlgContext);
 
 

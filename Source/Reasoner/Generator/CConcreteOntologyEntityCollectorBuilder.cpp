@@ -411,6 +411,18 @@ namespace Konclude {
 				return nullptr;
 			}
 
+			CDatatypeDefinitionExpression* CConcreteOntologyEntityCollectorBuilder::getDatatypeDefinition(const CEXPRESSIONLIST<CBuildExpression*>& expressions) {
+				return nullptr;
+			}
+
+			CDatatypeDefinitionExpression* CConcreteOntologyEntityCollectorBuilder::getDatatypeDefinition(CBuildExpression* expression1, CBuildExpression* expression2) {
+				return nullptr;
+			}
+
+			CDatatypeDefinitionExpression* CConcreteOntologyEntityCollectorBuilder::getDatatypeDefinition(CDatatypeExpression* datatypeExpression, CDataRangeTermExpression* dataRangeExpression) {
+				return nullptr;
+			}
+
 
 			CDataMaxCardinalityExpression* CConcreteOntologyEntityCollectorBuilder::getDataMaxCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality) {
 				return nullptr;

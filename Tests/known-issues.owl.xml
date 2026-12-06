@@ -15,6 +15,41 @@
           ontologyIRI="http://konclude.test/known-issues">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
 
+  <!-- issue-datetime-time-zone-offsets: 1 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>fixed</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>https://www.w3.org/TR/owl2-syntax/#Time_Instants</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>Fixed. xsd:dateTime literals for the same time instant with different time zone offsets are equal but not identical data values, and the facets compare time instants only (OWL 2 Structural Specification, section 4.7). The parser dropped the offset of the lexical form (10:00+01:00 became 10:00Z) and kept offsets in seconds while the value space counts minutes; CDatatypeDateTimeValueSpaceMap::getIntervalValueCount overwrote its offset count. The facet values are now replaced by the value of their instant with the lowest or highest offset (CDataLiteralNormalizerPreProcess::getDateTimeFacetBoundaryDataLiteral), so a facet covers all offsets of its instant. Guards: kt:dv-g9-datetime-gap-offsets and the kt:dv-o*-datetime tests.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <NamedIndividual abbreviatedIRI="kt:dv-g9-datetime-gap-offsets"/>
+  </ObjectPropertyAssertion>
+
   <!-- issue-w3c-webont-description-logic: 6 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
@@ -29,7 +64,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -41,7 +76,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>Legacy OWL 1 description-logic tests whose current result differs. Not yet triaged; some cases may reflect OWL 1/RDF-based semantics rather than a defect.</Literal>
+    <Literal>Fixed. All six tests have an existential restriction over a role s that is a sub-role of two functional roles (or at-most restrictions) whose other successors are incompatible, so the s-successor has to be merged with both of them. The saturation represented the s-successor by the shared node of its filler (owl:Thing or the qualification), which the critical at-most test does not count because it can be merged into any counted successor; each restriction was tested alone, so neither test marked the individual insufficient and the consistency was decided without the tableau completion. The critical at-most tests of a node (CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient) now reserve the necessary merges of such representative successors, identified by node and creation role, and a later test of the same node counts the successor as a further one if it would have to be merged outside of its reserved group. Guards: the kt:dl-shared-* tests in Tests/cases/dl.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -80,90 +115,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-rdf-semantics-idioms: 9 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-  </ClassAssertion>
-
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:CorpusLimitation"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-  </ClassAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:tracker"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>https://www.w3.org/TR/owl2-test/</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:description"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <Literal>RDF-based equality/disjointness and negative-assertion idioms whose direct-semantics form is not unique. To be triaged.</Literal>
-  </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-eqdis-different-irrflxv"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldifferent-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldifferent-fw-distinctmembers"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldisjointclasses-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-ndis-alldisjointproperties-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-npa-dat-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-npa-ind-fw"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-restrict-maxcard-inst-obj-zero"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-rdf-semantics-idioms"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-rdfbased-sem-restrict-maxqcr-inst-obj-zero"/>
-  </ObjectPropertyAssertion>
-
-  <!-- issue-w3c-new-features: 6 test(s) -->
+  <!-- issue-w3c-new-features: 1 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
@@ -189,43 +141,13 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>OWL 2 features that are not handled or not handled correctly: the bottom data property, keys, owl:rational, disjoint data properties and negative assertions. The bottom object property is handled since the trivial consistency check treats a reference to it as problematic (w3c-new-feature-bottomobjectproperty-001 passes).</Literal>
+    <Literal>Keys are not enforced: HasKey axioms are dropped by every parser, so New-Feature-Keys-002 is reported consistent. New-Feature-DisjointDataProperties-001 passes since disjoint data properties are enforced (see kt:issue-w3c-disjoint-data-properties). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-bottomdataproperty-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
     <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-keys-002"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-negativedatapropertyassertion-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-negativeobjectpropertyassertion-001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-rational-002"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-datatypes: 3 test(s); kt:w3c-datatype-datacomplementof-001
@@ -246,7 +168,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -258,7 +180,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>Datatype value-space differences: datatype complements, float discreteness, infinities, signed zero and integer/real equality.</Literal>
+    <Literal>Fixed. Float and double value spaces were treated as dense and +0.0/-0.0 as one value: a single data node was never checked for an empty value range (CDatatypeIndividualProcessNodeHandler::checkSatisfiability), the compare value space returned values beyond the range maximum, the first node was dropped from the distinct-value map, and the literal comparison used IEEE equality. An excluded value of a negative data property assertion was dropped when the maximum of the value space was already set, because the maximum guard of excludeValue compared in the wrong direction. The search for the next possible real value only stepped to integers, so a DataOneOf of two non-integer values (New-Feature-Rational-003) had only one usable value. Guards: Datatype-Float-Discrete-001, Plus and Minus Zero are Distinct, Minus Infinity is not in owl:real, and the tests of Tests/cases/datatype-values.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -279,7 +201,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-disjoint-data-properties: 1 test(s) -->
+  <!-- issue-w3c-disjoint-data-properties: 2 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
@@ -293,7 +215,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -305,13 +227,19 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>Disjoint data properties are not enforced, so the test is reported consistent instead of inconsistent.</Literal>
+    <Literal>Fixed. Disjoint data properties were not enforced: the data successors of two disjoint data roles of one individual could take the same value, so the tests were reported consistent. The completion now adds a distinct edge between the data successors of disjoint data roles when a role link is installed (CCalculationTableauCompletionTaskHandleAlgorithm::createDataSuccessorDisjointRolesDistinct), with the dependencies of both links, and the value search of CDatatypeIndividualProcessNodeHandler::checkSatisfiability backtracks over all involved value nodes instead of only over the first one, so independent value choices of several disjoint data properties are found. The compare value space stops its next-value loop when the value does not grow. Guards: the two W3C tests and Tests/cases/disjoint-data-properties.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
     <NamedIndividual abbreviatedIRI="kt:w3c-inconsistent-disjoint-dataproperties"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
+    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-disjointdataproperties-001"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-xmlliteral: 1 test(s) -->
@@ -328,7 +256,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -340,7 +268,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>rdf:XMLLiteral whitespace semantics differ from the expected result.</Literal>
+    <Literal>rdf:XMLLiteral values were compared as trimmed strings, and a literal whose lexical form is a fragment with several top-level nodes (as in WebOnt-miscellaneous-203) failed to parse and was dropped. Fixed: the lexical form is parsed as an XML fragment and its value is a canonical serialisation in which text and whitespace are significant and the attribute order is not.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>

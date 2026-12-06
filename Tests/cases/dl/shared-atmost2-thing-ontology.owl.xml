@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/shared-atmost2-thing">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+
+  <Declaration><Class IRI="#A"/></Declaration>
+  <Declaration><Class IRI="#B"/></Declaration>
+  <Declaration><Class IRI="#C"/></Declaration>
+  <Declaration><Class IRI="#D"/></Declaration>
+  <Declaration><ObjectProperty IRI="#f"/></Declaration>
+  <Declaration><ObjectProperty IRI="#g"/></Declaration>
+  <Declaration><ObjectProperty IRI="#s"/></Declaration>
+  <Declaration><NamedIndividual IRI="#a"/></Declaration>
+  <DisjointClasses><Class IRI="#A"/><Class IRI="#B"/></DisjointClasses>
+  <DisjointClasses><Class IRI="#C"/><Class IRI="#D"/></DisjointClasses>
+  <SubClassOf><ObjectUnionOf><Class IRI="#C"/><Class IRI="#D"/></ObjectUnionOf><ObjectIntersectionOf><ObjectComplementOf><Class IRI="#A"/></ObjectComplementOf><ObjectComplementOf><Class IRI="#B"/></ObjectComplementOf></ObjectIntersectionOf></SubClassOf>
+  <ClassAssertion><ObjectIntersectionOf><ObjectSomeValuesFrom><ObjectProperty IRI="#f"/><Class IRI="#A"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#f"/><Class IRI="#B"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class abbreviatedIRI="owl:Thing"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#g"/><Class IRI="#C"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#g"/><Class IRI="#D"/></ObjectSomeValuesFrom><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#f"/></ObjectMaxCardinality><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#g"/></ObjectMaxCardinality></ObjectIntersectionOf><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubObjectPropertyOf><ObjectProperty IRI="#s"/><ObjectProperty IRI="#f"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty IRI="#s"/><ObjectProperty IRI="#g"/></SubObjectPropertyOf>
+</Ontology>

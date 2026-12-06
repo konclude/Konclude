@@ -227,6 +227,7 @@ namespace Konclude {
 					void parseSubDataPropertyOfStart(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyDomainStart(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyRangeStart(CRebuildingExpressionStackObject* rebuildingStackObj);
+					void parseDatatypeDefinitionStart(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyAssertionStart(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseNegativeDataPropertyAssertionStart(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDatatypeRestrictionStart(CRebuildingExpressionStackObject* rebuildingStackObj);
@@ -297,6 +298,7 @@ namespace Konclude {
 					void parseSubDataPropertyOfEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyDomainEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyRangeEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
+					void parseDatatypeDefinitionEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDataPropertyAssertionEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseNegativeDataPropertyAssertionEnd(CRebuildingExpressionStackObject* rebuildingStackObj);
 					void parseDatatypeRestrictionEnd(CRebuildingExpressionStackObject* rebuildingStackObj);

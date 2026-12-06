@@ -293,6 +293,12 @@ namespace Konclude {
 						datatypeRestrictionConcept->setParameter(CDFC_MAX_EXCLUSIVE);
 						datatypeRestrictionConcept->setDataLiteral(dataLiteral);
 						datatypeRestrictionNormalized = true;
+					} else if (datatype && datatype->getBasicDatatypeType() == CDatatype::DBT_DATETIME) {
+						CDataLiteral* dataLiteral = datatypeRestrictionConcept->getDataLiteral();
+						CDataLiteral* boundaryDataLiteral = getDateTimeFacetBoundaryDataLiteral(datatype,dataLiteral,restrictionCode);
+						if (boundaryDataLiteral) {
+							datatypeRestrictionConcept->setDataLiteral(boundaryDataLiteral);
+						}
 					}
 				}
 				return datatypeRestrictionNormalized;
@@ -385,6 +391,41 @@ namespace Konclude {
 
 				}
 				return adaptedDataLiteral;
+			}
+
+
+
+			/*! The dateTime values are ordered by time instant and then by time zone offset, since literals of one instant with
+			 *  different offsets are equal but not identical data values (OWL 2 Structural Specification, section 4.7). The
+			 *  facets compare time instants only, so the facet value is replaced by the value of its instant with the offset
+			 *  that covers all offsets of the instant: the lowest one for minInclusive and maxExclusive, the highest one for
+			 *  minExclusive and maxInclusive. The boundary is the same for a negated facet.
+			 */
+			CDataLiteral* CDataLiteralNormalizerPreProcess::getDateTimeFacetBoundaryDataLiteral(CDatatype* datatype, CDataLiteral* dataLiteral, cint64 restrictionCode) {
+				if (!dataLiteral) {
+					return nullptr;
+				}
+				CDataLiteralDateTimeValue* dateTimeValue = dynamic_cast<CDataLiteralDateTimeValue*>(dataLiteral->getDataLiteralValue());
+				if (!dateTimeValue || dateTimeValue->isFirstDateTime() || dateTimeValue->isLastDateTime()) {
+					return nullptr;
+				}
+				cint64 boundaryZoneOffset = 0;
+				if (restrictionCode == CDFC_MIN_INCLUSIVE || restrictionCode == CDFC_MAX_EXCLUSIVE) {
+					boundaryZoneOffset = CDataLiteralDateTimeValue::MINIMUM_TIME_ZONE_OFFSET;
+				} else if (restrictionCode == CDFC_MIN_EXCLUSIVE || restrictionCode == CDFC_MAX_INCLUSIVE) {
+					boundaryZoneOffset = CDataLiteralDateTimeValue::MAXIMUM_TIME_ZONE_OFFSET;
+				} else {
+					return nullptr;
+				}
+				if (dateTimeValue->getTimeZoneOffset() == boundaryZoneOffset) {
+					return nullptr;
+				}
+				CDataLiteralDateTimeValue* boundaryValue = CObjectAllocator<CDataLiteralDateTimeValue>::allocateAndConstruct(mMemMan);
+				boundaryValue->initValueFromDataTime(dateTimeValue->getDateTimeValue(),boundaryZoneOffset);
+				CDataLiteral* boundaryDataLiteral = CObjectParameterizingAllocator<CDataLiteral, CContext*>::allocateAndConstructAndParameterize(mMemMan, mBoxContext);
+				boundaryDataLiteral->initDataLiteral(dataLiteral->getLexicalDataLiteralValueString(),dataLiteral->getDatatype());
+				boundaryDataLiteral->setDataLiteralValue(boundaryValue);
+				return boundaryDataLiteral;
 			}
 
 
@@ -637,21 +678,30 @@ namespace Konclude {
 						}
 					}
 
-					QDateTime dateTime = QDateTime::fromString(dateTimeValueString,Qt::ISODate);
-					if (dateTime.isValid()) {
-						QDate tmpDate(dateTime.date());
-						QTime tmpTime(dateTime.time());
-						QDateTime tmpDateTime(tmpDate,tmpTime,Qt::UTC);
+					// the offset is kept in minutes, the unit of the value space ordering and of its value counting
+					cint64 timeZoneOffset = 0;
+					bool validTimeZoneOffset = true;
+					if (!timeZoneOffsetValueString.isEmpty()) {
+						QStringList offsetParts = timeZoneOffsetValueString.split(":");
+						bool hoursOk = false, minutesOk = false;
+						cint64 hours = offsetParts.value(0).toLongLong(&hoursOk);
+						cint64 minutes = offsetParts.value(1).toLongLong(&minutesOk);
+						validTimeZoneOffset = offsetParts.size() == 2 && hoursOk && minutesOk && hours*60+minutes <= CDataLiteralDateTimeValue::MAXIMUM_TIME_ZONE_OFFSET;
+						timeZoneOffset = hours*60+minutes;
+						if (valueString.at(valueString.length()-timeZoneOffsetValueString.length()-1) == '-') {
+							timeZoneOffset = -timeZoneOffset;
+						}
+					}
 
-						if (dateTime.timeSpec() == Qt::LocalTime) {
-							dateTime = tmpDateTime;
-						}
-						cuint64 timeZoneOffset = 0;
+					QDateTime dateTime = QDateTime::fromString(dateTimeValueString,Qt::ISODate);
+					if (dateTime.isValid() && validTimeZoneOffset) {
+						// the wall-clock time of the lexical form, as UTC; a "Z" form is already UTC
+						QDateTime wallDateTime(dateTime.date(),dateTime.time(),Qt::UTC);
 						if (dateTime.timeSpec() == Qt::OffsetFromUTC) {
-							QDateTime utcDateTime = dateTime.toUTC();
-							timeZoneOffset = utcDateTime.secsTo(tmpDateTime);
-							dateTime = utcDateTime;
+							timeZoneOffset = dateTime.offsetFromUtc()/60;
 						}
+						// the time instant is the wall-clock time minus the offset
+						dateTime = wallDateTime.addSecs(-timeZoneOffset*60);
 
 						CDataLiteralDateTimeValue* dataLitDateTimeValue = CObjectAllocator<CDataLiteralDateTimeValue>::allocateAndConstruct(mMemMan);
 						dataLitDateTimeValue->initValueFromDataTime(dateTime,timeZoneOffset);
@@ -679,19 +729,61 @@ namespace Konclude {
 			CDataLiteralValue* CDataLiteralNormalizerPreProcess::parseXMLValue(const QString& valueString, CPreProcessContext* context) {
 				CDataLiteralValue* dataLiteralValue = nullptr;
 				if (!dataLiteralValue) {
-					QDomDocument domDocument;
-					if (domDocument.setContent(valueString,true)) {
-						QString xmlValueString = domDocument.toString();
-						if (!xmlValueString.isEmpty()) {
-							CDataLiteralXMLValue* dataLitXMLValue = CObjectAllocator<CDataLiteralXMLValue>::allocateAndConstruct(mMemMan);
-							dataLitXMLValue->initValueFromXMLString(valueString.trimmed());
-							dataLiteralValue = dataLitXMLValue;
-						}
+					QString canonicalXMLString;
+					if (getCanonicalXMLFragmentString(valueString,canonicalXMLString)) {
+						CDataLiteralXMLValue* dataLitXMLValue = CObjectAllocator<CDataLiteralXMLValue>::allocateAndConstruct(mMemMan);
+						dataLitXMLValue->initValueFromXMLString(canonicalXMLString);
+						dataLiteralValue = dataLitXMLValue;
 					}
 				}
 				return dataLiteralValue;
 			}
 
+
+
+			/*! The value of an rdf:XMLLiteral is the parsed XML fragment (RDF 1.1, section 5.1): text and whitespace
+			 *  nodes are significant, the order of the attributes is not. The canonical string serialises the parsed
+			 *  fragment with sorted attributes and namespace declarations, so that equal values get equal strings.
+			 *  shortcut: CDATA sections and text are not distinguished, comments and processing instructions are
+			 *  kept, upgrade to a full DOM comparison if a test needs exact DOM node equality.
+			 */
+			bool CDataLiteralNormalizerPreProcess::getCanonicalXMLFragmentString(const QString& fragmentString, QString& canonicalString) {
+				// a fragment may have several top-level elements and top-level text, wrap it into one element to parse it as a document
+				QXmlStreamReader xmlReader(QString("<konclude-xml-literal-fragment>%1</konclude-xml-literal-fragment>").arg(fragmentString));
+				canonicalString.clear();
+				cint64 depth = 0;
+				while (!xmlReader.atEnd()) {
+					QXmlStreamReader::TokenType tokenType = xmlReader.readNext();
+					if (tokenType == QXmlStreamReader::StartElement) {
+						if (depth++ > 0) {
+							QStringList attributeStrings;
+							for (const QXmlStreamNamespaceDeclaration& namespaceDeclaration : xmlReader.namespaceDeclarations()) {
+								QString prefixString = namespaceDeclaration.prefix().isEmpty() ? QString() : QString(":%1").arg(namespaceDeclaration.prefix().toString());
+								attributeStrings.append(QString(" xmlns%1=\"%2\"").arg(prefixString).arg(namespaceDeclaration.namespaceUri().toString().toHtmlEscaped()));
+							}
+							for (const QXmlStreamAttribute& attribute : xmlReader.attributes()) {
+								attributeStrings.append(QString(" %1=\"%2\"").arg(attribute.qualifiedName().toString()).arg(attribute.value().toString().toHtmlEscaped()));
+							}
+							attributeStrings.sort();
+							canonicalString += QString("<%1%2>").arg(xmlReader.qualifiedName().toString()).arg(attributeStrings.join(QString()));
+						}
+					} else if (tokenType == QXmlStreamReader::EndElement) {
+						if (--depth > 0) {
+							canonicalString += QString("</%1>").arg(xmlReader.qualifiedName().toString());
+						}
+					} else if (tokenType == QXmlStreamReader::Characters) {
+						canonicalString += xmlReader.text().toString().toHtmlEscaped();
+					} else if (tokenType == QXmlStreamReader::Comment) {
+						canonicalString += QString("<!--%1-->").arg(xmlReader.text().toString());
+					} else if (tokenType == QXmlStreamReader::ProcessingInstruction) {
+						canonicalString += QString("<?%1 %2?>").arg(xmlReader.processingInstructionTarget().toString()).arg(xmlReader.processingInstructionData().toString());
+					} else if (tokenType == QXmlStreamReader::DTD || tokenType == QXmlStreamReader::EntityReference) {
+						// a fragment cannot contain a document type declaration and there is no DTD that defines entities
+						return false;
+					}
+				}
+				return !xmlReader.hasError();
+			}
 
 
 			cint64 CDataLiteralNormalizerPreProcess::getBinaryFromHex(QChar character) {
@@ -732,7 +824,7 @@ namespace Konclude {
 							byteParts[currentBytePart++] = dataBytePart;
 							if (currentBytePart >= 2) {
 								currentBytePart = 0;
-								cint64 nextDataByte = byteParts[0]<<4 + byteParts[1];
+								cint64 nextDataByte = (byteParts[0]<<4) | byteParts[1];
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte;
 							}
 						}
@@ -778,32 +870,26 @@ namespace Konclude {
 							byteParts[currentBytePart++] = dataBytePart;
 							if (currentBytePart >= 4) {
 								currentBytePart = 0;
-								cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
+								// four 6 bit groups give three bytes
+								cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-								cint64 nextDataByte2 = byteParts[1]<<4 + byteParts[2]>>2;
+								cint64 nextDataByte2 = ((byteParts[1]&0xF)<<4) | (byteParts[2]>>2);
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-								cint64 nextDataByte3 = byteParts[2]<<6 + byteParts[3];
+								cint64 nextDataByte3 = ((byteParts[2]&0x3)<<6) | byteParts[3];
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte3;
 							}
 						}
 					}
 
+					// a padded final group of three or two characters carries two or one byte
 					if (currentBytePart == 3) {
-						cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
+						cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-						cint64 nextDataByte2 = byteParts[1]<<4 + byteParts[2]>>2;
+						cint64 nextDataByte2 = ((byteParts[1]&0xF)<<4) | (byteParts[2]>>2);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-						cint64 nextDataByte3 = byteParts[2]<<6;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte3;
 					}
 					if (currentBytePart == 2) {
-						cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-						cint64 nextDataByte2 = byteParts[1]<<4;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-					}
-					if (currentBytePart == 1) {
-						cint64 nextDataByte1 = byteParts[0]<<2;
+						cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
 					}
 

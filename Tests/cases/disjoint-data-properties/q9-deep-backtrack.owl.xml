@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration>
+    <DataProperty IRI="http://example.org/x1"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/x2"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/y1"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/y2"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/z"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <DisjointDataProperties>
+    <DataProperty IRI="http://example.org/x1"/>
+    <DataProperty IRI="http://example.org/x2"/>
+    <DataProperty IRI="http://example.org/y1"/>
+    <DataProperty IRI="http://example.org/y2"/>
+  </DisjointDataProperties>
+  <ClassAssertion>
+    <DataSomeValuesFrom>
+      <DataProperty IRI="http://example.org/x1"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataSomeValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataSomeValuesFrom>
+      <DataProperty IRI="http://example.org/x2"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataSomeValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataSomeValuesFrom>
+      <DataProperty IRI="http://example.org/y1"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataSomeValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataSomeValuesFrom>
+      <DataProperty IRI="http://example.org/y2"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataSomeValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataAllValuesFrom>
+      <DataProperty IRI="http://example.org/x1"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataAllValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataAllValuesFrom>
+      <DataProperty IRI="http://example.org/x2"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataAllValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+</Ontology>

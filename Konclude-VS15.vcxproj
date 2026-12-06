@@ -1120,6 +1120,7 @@
     <ClCompile Include="Source\Parser\Expressions\CDataRangeTermExpressionAssociator.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDataSomeValuesFromExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeExpression.cpp" />
+    <ClCompile Include="Source\Parser\Expressions\CDatatypeDefinitionExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeExpressionAssociator.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDatatypeRestrictionExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CDataUnionOfExpression.cpp" />
@@ -2330,6 +2331,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\CRoleSuccessorIterator.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CRoleSuccessorLinkIterator.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingData.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTMergingReservation.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHash.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHashData.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CSaturationDisjunctCommonConceptCountHash.cpp" />
@@ -2456,6 +2458,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CDISTINCTDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CEXPANDEDDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CFUNCTIONALDependencyNode.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CDISJOINTDATADependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CIMPLICATIONDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CIndependentBaseDependencyNode.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\Dependency\CMERGEDCONCEPTDependencyNode.cpp" />
@@ -4246,6 +4249,7 @@
     <ClInclude Include="Source\Parser\Expressions\CDataRangeTermExpressionAssociator.h" />
     <ClInclude Include="Source\Parser\Expressions\CDataSomeValuesFromExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeExpression.h" />
+    <ClInclude Include="Source\Parser\Expressions\CDatatypeDefinitionExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeExpressionAssociator.h" />
     <ClInclude Include="Source\Parser\Expressions\CDatatypeRestrictionExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CDataUnionOfExpression.h" />
@@ -5289,6 +5293,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\CRoleSuccessorIterator.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CRoleSuccessorLinkIterator.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingData.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTMergingReservation.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHash.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationATMOSTSuccessorMergingHashData.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CSaturationDisjunctCommonConceptCountHash.h" />
@@ -5381,6 +5386,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CDISTINCTDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CEXPANDEDDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CFUNCTIONALDependencyNode.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CDISJOINTDATADependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CIMPLICATIONDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CIndependentBaseDependencyNode.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\Dependency\CMERGEDCONCEPTDependencyNode.h" />

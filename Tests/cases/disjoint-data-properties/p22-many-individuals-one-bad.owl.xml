@@ -1,0 +1,3037 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration>
+    <Class IRI="http://example.org/A"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="http://example.org/B"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/d2"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/d3"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/ds"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <DisjointDataProperties>
+    <DataProperty IRI="http://example.org/dp"/>
+    <DataProperty IRI="http://example.org/d2"/>
+  </DisjointDataProperties>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i1"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1001</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i10"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1010</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i100"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1100</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i101"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1101</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i102"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1102</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i103"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1103</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i104"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1104</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i105"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1105</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i106"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1106</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i107"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1107</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i108"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1108</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i109"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1109</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i11"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1011</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i110"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1110</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i111"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1111</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i112"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1112</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i113"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1113</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i114"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1114</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i115"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1115</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i116"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1116</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i117"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1117</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i118"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1118</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i119"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1119</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i12"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1012</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i120"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1120</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i121"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1121</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i122"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1122</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i123"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1123</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i124"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1124</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i125"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1125</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i126"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1126</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i127"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1127</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i128"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1128</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i129"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1129</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i13"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1013</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i130"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1130</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i131"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1131</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i132"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1132</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i133"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1133</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i134"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1134</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i135"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1135</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i136"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1136</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i137"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1137</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i138"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1138</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i139"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1139</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i14"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1014</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i140"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1140</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i141"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1141</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i142"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1142</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i143"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1143</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i144"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1144</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i145"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1145</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i146"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1146</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i147"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1147</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i148"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1148</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i149"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1149</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i15"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1015</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i150"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1150</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i150"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">150</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i151"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1151</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i152"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1152</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i153"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1153</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i154"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1154</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i155"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1155</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i156"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1156</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i157"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1157</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i158"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1158</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i159"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1159</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i16"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1016</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i160"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1160</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i161"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1161</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i162"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1162</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i163"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1163</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i164"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1164</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i165"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1165</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i166"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1166</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i167"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1167</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i168"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1168</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i169"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1169</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i17"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1017</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i170"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1170</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i171"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1171</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i172"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1172</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i173"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1173</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i174"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1174</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i175"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1175</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i176"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1176</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i177"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1177</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i178"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1178</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i179"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1179</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i18"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1018</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i180"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1180</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i181"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1181</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i182"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1182</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i183"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1183</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i184"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1184</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i185"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1185</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i186"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1186</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i187"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1187</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i188"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1188</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i189"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1189</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i19"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1019</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i190"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1190</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i191"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1191</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i192"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1192</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i193"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1193</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i194"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1194</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i195"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1195</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i196"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1196</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i197"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1197</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i198"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1198</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i199"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1199</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i2"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1002</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i20"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1020</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i200"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1200</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i201"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1201</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i202"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1202</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i203"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1203</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i204"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1204</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i205"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1205</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i206"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1206</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i207"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1207</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i208"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1208</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i209"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1209</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i21"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1021</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i210"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1210</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i211"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1211</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i212"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1212</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i213"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1213</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i214"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1214</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i215"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1215</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i216"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1216</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i217"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1217</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i218"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1218</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i219"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1219</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i22"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1022</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i220"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1220</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i221"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1221</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i222"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1222</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i223"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1223</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i224"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1224</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i225"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1225</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i226"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1226</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i227"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1227</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i228"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1228</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i229"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1229</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i23"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1023</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i230"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1230</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i231"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1231</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i232"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1232</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i233"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1233</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i234"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1234</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i235"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1235</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i236"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1236</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i237"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1237</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i238"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1238</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i239"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1239</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i24"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1024</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i240"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1240</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i241"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1241</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i242"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1242</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i243"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1243</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i244"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1244</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i245"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1245</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i246"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1246</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i247"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1247</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i248"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1248</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i249"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1249</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i25"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1025</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i250"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1250</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i251"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1251</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i252"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1252</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i253"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1253</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i254"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1254</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i255"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1255</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i256"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1256</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i257"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1257</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i258"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1258</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i259"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1259</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i26"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1026</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i260"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1260</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i261"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1261</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i262"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1262</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i263"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1263</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i264"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1264</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i265"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1265</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i266"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1266</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i267"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1267</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i268"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1268</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i269"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1269</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i27"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1027</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i270"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1270</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i271"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1271</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i272"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1272</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i273"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1273</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i274"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1274</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i275"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1275</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i276"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1276</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i277"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1277</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i278"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1278</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i279"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1279</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i28"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1028</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i280"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1280</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i281"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1281</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i282"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1282</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i283"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1283</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i284"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1284</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i285"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1285</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i286"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1286</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i287"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1287</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i288"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1288</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i289"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1289</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i29"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1029</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i290"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1290</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i291"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1291</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i292"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1292</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i293"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1293</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i294"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1294</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i295"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1295</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i296"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1296</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i297"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1297</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i298"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1298</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i299"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1299</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i3"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1003</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i30"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1030</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i300"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1300</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i31"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1031</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i32"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1032</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i33"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1033</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i34"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1034</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i35"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1035</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i36"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1036</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i37"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1037</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i38"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1038</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i39"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1039</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i4"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1004</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i40"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1040</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i41"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1041</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i42"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1042</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i43"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1043</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i44"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1044</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i45"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1045</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i46"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1046</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i47"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1047</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i48"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1048</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i49"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1049</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i5"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1005</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i50"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1050</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i51"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1051</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i52"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1052</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i53"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1053</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i54"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1054</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i55"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1055</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i56"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1056</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i57"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1057</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i58"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1058</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i59"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1059</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i6"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1006</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i60"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1060</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i61"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1061</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i62"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1062</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i63"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1063</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i64"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1064</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i65"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1065</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i66"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1066</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i67"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1067</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i68"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1068</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i69"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1069</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i7"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1007</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i70"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1070</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i71"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1071</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i72"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1072</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i73"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1073</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i74"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1074</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i75"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1075</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i76"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1076</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i77"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1077</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i78"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1078</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i79"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1079</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i8"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1008</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i80"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1080</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i81"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1081</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i82"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1082</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i83"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1083</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i84"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1084</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i85"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1085</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i86"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1086</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i87"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1087</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i88"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1088</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i89"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1089</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i9"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1009</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i90"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1090</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i91"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1091</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i92"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1092</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i93"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1093</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i94"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1094</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i95"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1095</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i96"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1096</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i97"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1097</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i98"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1098</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/d2"/>
+    <NamedIndividual IRI="http://example.org/i99"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1099</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i1"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i10"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i100"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">100</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i101"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">101</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i102"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">102</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i103"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">103</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i104"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">104</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i105"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">105</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i106"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">106</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i107"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">107</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i108"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">108</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i109"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">109</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i11"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">11</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i110"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">110</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i111"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">111</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i112"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">112</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i113"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">113</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i114"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">114</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i115"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">115</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i116"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">116</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i117"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">117</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i118"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">118</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i119"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">119</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i12"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">12</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i120"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">120</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i121"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">121</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i122"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">122</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i123"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">123</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i124"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">124</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i125"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">125</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i126"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">126</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i127"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">127</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i128"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">128</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i129"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">129</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i13"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">13</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i130"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">130</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i131"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">131</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i132"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">132</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i133"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">133</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i134"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">134</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i135"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">135</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i136"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">136</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i137"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">137</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i138"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">138</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i139"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">139</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i14"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">14</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i140"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">140</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i141"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">141</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i142"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">142</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i143"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">143</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i144"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">144</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i145"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">145</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i146"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">146</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i147"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">147</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i148"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">148</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i149"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">149</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i15"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">15</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i150"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">150</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i151"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">151</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i152"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">152</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i153"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">153</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i154"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">154</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i155"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">155</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i156"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">156</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i157"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">157</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i158"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">158</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i159"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">159</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i16"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">16</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i160"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">160</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i161"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">161</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i162"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">162</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i163"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">163</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i164"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">164</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i165"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">165</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i166"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">166</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i167"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">167</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i168"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">168</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i169"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">169</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i17"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">17</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i170"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">170</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i171"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">171</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i172"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">172</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i173"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">173</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i174"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">174</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i175"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">175</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i176"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">176</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i177"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">177</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i178"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">178</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i179"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">179</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i18"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">18</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i180"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">180</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i181"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">181</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i182"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">182</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i183"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">183</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i184"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">184</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i185"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">185</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i186"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">186</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i187"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">187</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i188"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">188</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i189"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">189</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i19"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">19</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i190"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">190</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i191"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">191</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i192"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">192</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i193"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">193</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i194"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">194</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i195"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">195</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i196"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">196</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i197"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">197</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i198"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">198</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i199"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">199</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i2"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i20"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">20</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i200"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">200</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i201"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">201</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i202"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">202</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i203"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">203</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i204"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">204</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i205"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">205</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i206"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">206</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i207"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">207</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i208"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">208</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i209"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">209</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i21"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">21</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i210"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">210</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i211"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">211</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i212"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">212</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i213"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">213</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i214"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">214</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i215"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">215</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i216"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">216</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i217"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">217</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i218"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">218</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i219"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">219</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i22"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">22</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i220"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">220</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i221"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">221</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i222"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">222</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i223"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">223</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i224"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">224</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i225"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">225</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i226"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">226</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i227"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">227</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i228"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">228</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i229"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">229</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i23"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">23</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i230"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">230</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i231"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">231</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i232"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">232</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i233"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">233</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i234"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">234</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i235"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">235</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i236"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">236</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i237"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">237</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i238"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">238</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i239"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">239</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i24"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">24</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i240"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">240</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i241"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">241</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i242"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">242</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i243"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">243</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i244"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">244</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i245"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">245</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i246"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">246</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i247"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">247</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i248"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">248</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i249"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">249</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i25"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">25</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i250"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">250</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i251"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">251</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i252"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">252</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i253"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">253</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i254"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">254</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i255"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">255</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i256"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">256</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i257"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">257</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i258"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">258</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i259"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">259</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i26"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">26</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i260"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">260</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i261"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">261</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i262"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">262</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i263"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">263</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i264"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">264</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i265"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">265</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i266"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">266</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i267"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">267</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i268"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">268</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i269"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">269</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i27"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">27</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i270"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">270</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i271"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">271</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i272"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">272</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i273"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">273</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i274"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">274</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i275"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">275</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i276"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">276</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i277"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">277</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i278"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">278</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i279"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">279</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i28"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">28</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i280"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">280</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i281"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">281</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i282"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">282</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i283"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">283</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i284"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">284</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i285"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">285</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i286"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">286</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i287"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">287</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i288"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">288</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i289"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">289</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i29"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">29</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i290"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">290</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i291"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">291</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i292"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">292</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i293"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">293</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i294"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">294</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i295"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">295</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i296"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">296</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i297"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">297</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i298"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">298</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i299"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">299</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i3"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i30"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">30</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i300"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">300</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i31"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">31</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i32"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">32</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i33"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">33</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i34"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">34</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i35"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">35</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i36"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">36</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i37"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">37</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i38"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">38</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i39"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">39</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i4"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i40"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">40</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i41"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">41</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i42"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">42</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i43"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">43</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i44"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">44</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i45"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">45</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i46"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">46</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i47"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">47</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i48"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">48</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i49"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">49</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i5"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">5</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i50"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">50</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i51"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">51</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i52"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">52</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i53"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">53</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i54"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">54</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i55"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">55</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i56"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">56</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i57"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">57</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i58"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">58</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i59"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">59</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i6"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">6</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i60"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">60</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i61"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">61</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i62"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">62</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i63"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">63</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i64"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">64</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i65"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">65</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i66"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">66</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i67"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">67</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i68"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">68</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i69"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">69</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i7"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">7</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i70"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">70</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i71"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">71</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i72"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">72</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i73"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">73</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i74"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">74</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i75"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">75</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i76"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">76</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i77"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">77</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i78"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">78</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i79"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">79</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i8"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">8</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i80"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">80</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i81"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">81</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i82"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">82</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i83"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">83</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i84"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">84</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i85"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">85</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i86"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">86</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i87"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">87</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i88"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">88</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i89"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">89</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i9"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">9</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i90"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">90</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i91"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">91</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i92"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">92</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i93"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">93</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i94"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">94</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i95"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">95</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i96"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">96</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i97"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">97</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i98"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">98</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/i99"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">99</Literal>
+  </DataPropertyAssertion>
+</Ontology>

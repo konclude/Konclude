@@ -64,6 +64,8 @@ namespace Konclude {
 				mDataPropTermDataPropAxiomSet = CObjectParameterizingAllocator< CBUILDSET< QPair<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*> >,CContext* >::allocateAndConstructAndParameterize(memAllocMan,mOntoContext);
 				mDataPropTermDataPropAxiomHash = CObjectParameterizingAllocator< CBUILDHASH<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*>,CContext* >::allocateAndConstructAndParameterize(memAllocMan,mOntoContext);
 
+				mDatatypeDatatypeDefinitionHash = CObjectParameterizingAllocator< CBUILDHASH<CDatatypeExpression*,CDatatypeDefinitionExpression*>,CContext* >::allocateAndConstructAndParameterize(memAllocMan,mOntoContext);
+
 				mIndiTermAssertionAxiomSet = CObjectParameterizingAllocator< CBUILDSET< QPair<CIndividualTermExpression*,CAssertionAxiomExpression*> >,CContext* >::allocateAndConstructAndParameterize(memAllocMan,mOntoContext);
 				mIndiTermAssertionAxiomHash = CObjectParameterizingAllocator< CBUILDHASH<CIndividualTermExpression*,CAssertionAxiomExpression*>,CContext* >::allocateAndConstructAndParameterize(memAllocMan,mOntoContext);
 
@@ -145,6 +147,7 @@ namespace Konclude {
 
 				COPADestroyAndRelease(mDataPropTermDataPropAxiomSet,memAllocMan);
 				COPADestroyAndRelease(mDataPropTermDataPropAxiomHash,memAllocMan);
+				COPADestroyAndRelease(mDatatypeDatatypeDefinitionHash,memAllocMan);
 
 				COPADestroyAndRelease(mIndiTermAssertionAxiomSet,memAllocMan);
 				COPADestroyAndRelease(mIndiTermAssertionAxiomHash,memAllocMan);
@@ -212,6 +215,7 @@ namespace Konclude {
 
 				*mDataPropTermDataPropAxiomSet = *dataBoxMapping->mDataPropTermDataPropAxiomSet;
 				*mDataPropTermDataPropAxiomHash = *dataBoxMapping->mDataPropTermDataPropAxiomHash;
+				*mDatatypeDatatypeDefinitionHash = *dataBoxMapping->mDatatypeDatatypeDefinitionHash;
 
 				*mIndiTermAssertionAxiomSet = *dataBoxMapping->mIndiTermAssertionAxiomSet;
 				*mIndiTermAssertionAxiomHash = *dataBoxMapping->mIndiTermAssertionAxiomHash;
@@ -383,6 +387,10 @@ namespace Konclude {
 
 			CBUILDHASH<CDataPropertyTermExpression*,CDataPropertyAxiomExpression*>* CExpressionDataBoxMapping::getDataPropertyTermDataPropertyAxiomHash() {
 				return mDataPropTermDataPropAxiomHash;
+			}
+
+			CBUILDHASH<CDatatypeExpression*,CDatatypeDefinitionExpression*>* CExpressionDataBoxMapping::getDatatypeDatatypeDefinitionHash() {
+				return mDatatypeDatatypeDefinitionHash;
 			}
 
 

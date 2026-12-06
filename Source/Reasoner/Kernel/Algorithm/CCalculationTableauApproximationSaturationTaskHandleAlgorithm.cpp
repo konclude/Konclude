@@ -3326,6 +3326,9 @@ namespace Konclude {
 						CCriticalSaturationConceptTypeQueues::CRITICALSATURATIONCONCEPTQUEUETYPE conceptType = CCriticalSaturationConceptTypeQueues::CCT_ATMOST;
 						CCriticalSaturationConceptQueue* criticalConTypeQueue = criticalConceptQueues->getCriticalSaturationConceptQueue(conceptType,false);
 						if (criticalConTypeQueue) {
+							// the at-most tests of this node share the successor merges they rely on, since a successor
+							// can be counted for several restricted roles and each test alone would merge it differently
+							CSaturationATMOSTMergingReservation* atmostMergingReservation = nullptr;
 							while (criticalConTypeQueue->hasCriticalConceptDescriptorLinker() && !indirectFlags->hasInsufficientFlag()) {
 								CConceptSaturationProcessLinker* criticalConProcDes = criticalConTypeQueue->takeNextCriticalConceptDescriptor();
 								CConceptSaturationDescriptor* criticalConDes = criticalConProcDes->getConceptSaturationDescriptor();
@@ -3336,7 +3339,10 @@ namespace Konclude {
 									CIndividualSaturationProcessNode* functionallyRestrictedSuccessorNode = nullptr;
 									CXNegLinker<CRole*>* functionallyRestrictedSuccessorCreationRoleLinker = nullptr;
 									STATINC(SATURATIONCRITICALTESTCOUNT,calcAlgContext);
-									if (isCriticalATMOSTConceptDescriptorInsufficient(criticalConDes,ancestorPossiblyInsufficient,functionallyRestrictedSuccessorNode,functionallyRestrictedSuccessorCreationRoleLinker,indiProcSatNode,calcAlgContext)) {
+									if (!atmostMergingReservation) {
+										atmostMergingReservation = CObjectParameterizingAllocator< CSaturationATMOSTMergingReservation,CContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedTemporaryMemoryAllocationManager(),calcAlgContext->getTaskProcessorContext());
+									}
+									if (isCriticalATMOSTConceptDescriptorInsufficient(criticalConDes,ancestorPossiblyInsufficient,functionallyRestrictedSuccessorNode,functionallyRestrictedSuccessorCreationRoleLinker,indiProcSatNode,atmostMergingReservation,calcAlgContext)) {
 										if (mConfDelayedMergingCriticalATMOSTConcepts && indiProcSatNode->getMaxAtleastCardinalityCandidate() > mConfDelayedMergingCriticalATMOSTConceptsCardinalitySize) {
 											if (!indirectFlags->hasInsufficientFlag() && !indirectFlags->hasClashedFlag()) {
 												CSaturationATMOSTSuccessorMergingData* atmostSuccMergData = indiProcSatNode->getATMOSTSuccessorMergingData(true);
@@ -3922,7 +3928,7 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient(CConceptSaturationDescriptor* conDes, bool& ancestorPossiblyCriticalFlag, CIndividualSaturationProcessNode*& functionallyRestrictedSuccessorNode, CXNegLinker<CRole*>*& functionallyRestrictedSuccessorCreationRoleLinker, CIndividualSaturationProcessNode*& indiProcSatNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient(CConceptSaturationDescriptor* conDes, bool& ancestorPossiblyCriticalFlag, CIndividualSaturationProcessNode*& functionallyRestrictedSuccessorNode, CXNegLinker<CRole*>*& functionallyRestrictedSuccessorCreationRoleLinker, CIndividualSaturationProcessNode*& indiProcSatNode, CSaturationATMOSTMergingReservation* mergingReservation, CCalculationAlgorithmContextBase* calcAlgContext) {
 					STATINC(SATURATIONCRITICALATMOSTCOUNT,calcAlgContext);
 					CConcept* concept = conDes->getConcept();
 					bool conceptNegation = conDes->isNegated();
@@ -3977,7 +3983,11 @@ namespace Konclude {
 									CIndividualSaturationProcessNode* lastSuccessorNode = nullptr;
 									CXNegLinker<CRole*>* lastSuccessorCreationRoleLinker = nullptr;
 
-									foundCardinality += collectATMOSTConceptRelevantSuccessors(conDes,indiProcSatNode,succData,mergingSuccDataLinker,lastSuccessorNode,lastSuccessorCreationRoleLinker,minCardinality,calcAlgContext);
+									CIndividualSaturationSuccessorLinkDataLinker* representativeSuccDataLinker = nullptr;
+									foundCardinality += collectATMOSTConceptRelevantSuccessors(conDes,indiProcSatNode,succData,mergingSuccDataLinker,lastSuccessorNode,lastSuccessorCreationRoleLinker,minCardinality,calcAlgContext,mergingReservation ? &representativeSuccDataLinker : nullptr);
+									if (mergingReservation) {
+										mergingReservation->beginTestMergings();
+									}
 
 
 									cint64 mergeableCardinality = 0;
@@ -4036,11 +4046,23 @@ namespace Konclude {
 											}
 
 										}
-										if (mergingSuccDataLinker) {
-											releaseIndividualSaturationSuccessorLinkDataLinker(mergingSuccDataLinker,calcAlgContext);
-										}
 									}
 
+									if (mergingReservation) {
+										reserveRepresentativeSuccessorMergings(mergingReservation,representativeSuccDataLinker,mergingSuccDataLinker,foundCardinality-mergeableCardinality,allowedCardinality,foundCardinality);
+										// the merges are only reserved if the test passes, a failing test hands the node to the completion
+										if (minCardinality <= allowedCardinality && foundCardinality-mergeableCardinality <= allowedCardinality) {
+											mergingReservation->commitTestMergings();
+										} else {
+											mergingReservation->beginTestMergings();
+										}
+									}
+									if (mergingSuccDataLinker) {
+										releaseIndividualSaturationSuccessorLinkDataLinker(mergingSuccDataLinker,calcAlgContext);
+									}
+									if (representativeSuccDataLinker) {
+										releaseIndividualSaturationSuccessorLinkDataLinker(representativeSuccDataLinker,calcAlgContext);
+									}
 
 									if (minCardinality > allowedCardinality) {
 										// the saturation already has a lower bound of successors that exceeds the
@@ -4082,7 +4104,7 @@ namespace Konclude {
 
 
 
-				cint64 CCalculationTableauApproximationSaturationTaskHandleAlgorithm::collectATMOSTConceptRelevantSuccessors(CConceptSaturationDescriptor* conDes, CIndividualSaturationProcessNode*& indiProcSatNode, CLinkedRoleSaturationSuccessorData* succData, CIndividualSaturationSuccessorLinkDataLinker*& mergingSuccDataLinker, CIndividualSaturationProcessNode*& lastSuccessorNode, CXNegLinker<CRole*>*& lastSuccessorCreationRoleLinker, cint64& minCardinality, CCalculationAlgorithmContextBase* calcAlgContext) {
+				cint64 CCalculationTableauApproximationSaturationTaskHandleAlgorithm::collectATMOSTConceptRelevantSuccessors(CConceptSaturationDescriptor* conDes, CIndividualSaturationProcessNode*& indiProcSatNode, CLinkedRoleSaturationSuccessorData* succData, CIndividualSaturationSuccessorLinkDataLinker*& mergingSuccDataLinker, CIndividualSaturationProcessNode*& lastSuccessorNode, CXNegLinker<CRole*>*& lastSuccessorCreationRoleLinker, cint64& minCardinality, CCalculationAlgorithmContextBase* calcAlgContext, CIndividualSaturationSuccessorLinkDataLinker** representativeSuccDataLinker) {
 
 					CConcept* concept = conDes->getConcept();
 					bool conceptNegation = conDes->isNegated();
@@ -4256,6 +4278,10 @@ namespace Konclude {
 									CIndividualSaturationSuccessorLinkDataLinker* newMergingSuccDataLinker = createIndividualSaturationSuccessorLinkDataLinker(calcAlgContext);
 									newMergingSuccDataLinker->initSuccessorLinkDataLinker(succRoleData);
 									mergingSuccDataLinker = newMergingSuccDataLinker->append(mergingSuccDataLinker);
+								} else if (representativeSuccDataLinker) {
+									CIndividualSaturationSuccessorLinkDataLinker* newRepSuccDataLinker = createIndividualSaturationSuccessorLinkDataLinker(calcAlgContext);
+									newRepSuccDataLinker->initSuccessorLinkDataLinker(succRoleData);
+									*representativeSuccDataLinker = newRepSuccDataLinker->append(*representativeSuccDataLinker);
 								}
 							}
 
@@ -4773,6 +4799,46 @@ namespace Konclude {
 
 
 
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isReservedSuccessorLinkMergingBlocked(CSaturationATMOSTMergingReservation* mergingReservation, CSaturationSuccessorData* indiSuccData1, CSaturationSuccessorData* indiSuccData2) {
+					return mergingReservation && mergingReservation->isMergingBlocked(indiSuccData1->mSuccIndiNode,getSuccessorLinkCreationRole(indiSuccData1),indiSuccData2->mSuccIndiNode,getSuccessorLinkCreationRole(indiSuccData2));
+				}
+
+
+				CRole* CCalculationTableauApproximationSaturationTaskHandleAlgorithm::getSuccessorLinkCreationRole(CSaturationSuccessorData* indiSuccData) {
+					for (CXNegLinker<CRole*>* creationRoleIt = indiSuccData->mCreationRoleLinker; creationRoleIt; creationRoleIt = creationRoleIt->getNext()) {
+						if (!creationRoleIt->isNegated()) {
+							return creationRoleIt->getData();
+						}
+					}
+					return nullptr;
+				}
+
+
+				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::reserveRepresentativeSuccessorMergings(CSaturationATMOSTMergingReservation* mergingReservation, CIndividualSaturationSuccessorLinkDataLinker* representativeSuccDataLinker, CIndividualSaturationSuccessorLinkDataLinker* countedSuccDataLinker, cint64 remainingCardinality, cint64 allowedCardinality, cint64& foundCardinality) {
+					// A representative successor is not counted, since it can be merged into any counted successor. If no
+					// free place remains, it has to be merged into one, and that merge must fit to the merges of the other
+					// at-most tests of the node. If it cannot be merged into any counted successor, it is a further one.
+					if (remainingCardinality < allowedCardinality || !countedSuccDataLinker) {
+						return;
+					}
+					for (CIndividualSaturationSuccessorLinkDataLinker* repSuccDataLinkerIt = representativeSuccDataLinker; repSuccDataLinkerIt; repSuccDataLinkerIt = repSuccDataLinkerIt->getNext()) {
+						CSaturationSuccessorData* repSuccLinkData = repSuccDataLinkerIt->getData();
+						bool mergeable = false;
+						for (CIndividualSaturationSuccessorLinkDataLinker* countedSuccDataLinkerIt = countedSuccDataLinker; countedSuccDataLinkerIt; countedSuccDataLinkerIt = countedSuccDataLinkerIt->getNext()) {
+							CSaturationSuccessorData* countedSuccLinkData = countedSuccDataLinkerIt->getData();
+							if (!isReservedSuccessorLinkMergingBlocked(mergingReservation,repSuccLinkData,countedSuccLinkData)) {
+								// the test does not choose the target, so the successor is reserved for every possible one
+								mergeable = true;
+								mergingReservation->addRequiredTestMerging(repSuccLinkData->mSuccIndiNode,getSuccessorLinkCreationRole(repSuccLinkData),countedSuccLinkData->mSuccIndiNode,getSuccessorLinkCreationRole(countedSuccLinkData));
+							}
+						}
+						if (!mergeable) {
+							foundCardinality += repSuccLinkData->mSuccCount;
+						}
+					}
+				}
 
 
 				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isIndividualSuccessorLinkCardinalityMergeable(CSaturationSuccessorData* subsetIndiSuccData, CSaturationSuccessorData* superIndiSuccData, CCalculationAlgorithmContextBase* calcAlgContext) {

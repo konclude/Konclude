@@ -64,9 +64,10 @@ namespace Konclude {
 				clearValue();
 				if (mByteDataArraySize < length) {
 					mByteDataArraySize = length;
-					mByteDataLength = length;
 					mByteDataArray = CObjectAllocator<unsigned char>::allocateArray(CContext::getMemoryAllocationManager(mContext),mByteDataArraySize);
 				}
+				// a reused array is long enough, but the length of the data has to be set in either case
+				mByteDataLength = length;
 				for (cint64 i = 0; i < mByteDataLength; ++i) {
 					mByteDataArray[i] = data[i];
 				}
@@ -82,9 +83,9 @@ namespace Konclude {
 					if (value->mByteDataLength > 0) {
 						if (mByteDataArraySize < value->mByteDataLength) {
 							mByteDataArraySize = value->mByteDataLength;
-							mByteDataLength = value->mByteDataLength;
 							mByteDataArray = CObjectAllocator<unsigned char>::allocateArray(CContext::getMemoryAllocationManager(mContext),mByteDataArraySize);
 						}
+						mByteDataLength = value->mByteDataLength;
 						for (cint64 i = 0; i < mByteDataLength; ++i) {
 							mByteDataArray[i] = value->mByteDataArray[i];
 						}

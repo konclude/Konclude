@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DatatypeDefinition told and retracted after the first query (GitHub issue #50). Expected, in response order: false, true, false. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/datatype-definitions-incremental"/>
+  <Tell kb="http://konclude.test/kb/datatype-definitions-incremental">
+    <owl:Declaration><owl:Class IRI="http://example.org/datatype-definitions#A"/></owl:Declaration>
+    <owl:Declaration><owl:DataProperty IRI="http://example.org/datatype-definitions#p"/></owl:Declaration>
+    <owl:Declaration><owl:Datatype IRI="http://example.org/datatype-definitions#DA"/></owl:Declaration>
+    <owl:Declaration><owl:Class IRI="http://example.org/datatype-definitions#B"/></owl:Declaration>
+    <owl:Declaration><owl:Datatype IRI="http://example.org/datatype-definitions#DB"/></owl:Declaration>
+    <owl:EquivalentClasses><owl:Class IRI="http://example.org/datatype-definitions#A"/><owl:DataSomeValuesFrom><owl:DataProperty IRI="http://example.org/datatype-definitions#p"/><owl:Datatype IRI="http://example.org/datatype-definitions#DA"/></owl:DataSomeValuesFrom></owl:EquivalentClasses>
+    <owl:EquivalentClasses><owl:Class IRI="http://example.org/datatype-definitions#B"/><owl:DataSomeValuesFrom><owl:DataProperty IRI="http://example.org/datatype-definitions#p"/><owl:Datatype IRI="http://example.org/datatype-definitions#DB"/></owl:DataSomeValuesFrom></owl:EquivalentClasses>
+  </Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/datatype-definitions-incremental"><owl:Class IRI="http://example.org/datatype-definitions#A"/><owl:Class IRI="http://example.org/datatype-definitions#B"/></IsClassSubsumedBy>
+  <Tell kb="http://konclude.test/kb/datatype-definitions-incremental">
+    <owl:DatatypeDefinition><owl:Datatype IRI="http://example.org/datatype-definitions#DA"/><owl:Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeDefinition>
+    <owl:DatatypeDefinition><owl:Datatype IRI="http://example.org/datatype-definitions#DB"/><owl:Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeDefinition>
+  </Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/datatype-definitions-incremental"><owl:Class IRI="http://example.org/datatype-definitions#A"/><owl:Class IRI="http://example.org/datatype-definitions#B"/></IsClassSubsumedBy>
+  <Retract kb="http://konclude.test/kb/datatype-definitions-incremental">
+    <owl:DatatypeDefinition><owl:Datatype IRI="http://example.org/datatype-definitions#DB"/><owl:Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeDefinition>
+  </Retract>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/datatype-definitions-incremental"><owl:Class IRI="http://example.org/datatype-definitions#A"/><owl:Class IRI="http://example.org/datatype-definitions#B"/></IsClassSubsumedBy>
+</RequestMessage>

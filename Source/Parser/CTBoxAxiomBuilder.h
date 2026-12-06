@@ -64,6 +64,7 @@
 #include "Parser/Expressions/CDataMinCardinalityExpression.h"
 #include "Parser/Expressions/CDataExactCardinalityExpression.h"
 #include "Parser/Expressions/CDataHasValueExpression.h"
+#include "Parser/Expressions/CDatatypeDefinitionExpression.h"
 
 #include "Parser/Expressions/CClassVariableExpression.h"
 
@@ -172,6 +173,12 @@ namespace Konclude {
 				virtual CDataMaxCardinalityExpression* getDataMaxCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality) = 0;
 				virtual CDataMinCardinalityExpression* getDataMinCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality) = 0;
 				virtual CDataExactCardinalityExpression* getDataExactCardinality(CDataPropertyTermExpression* expression1, CDataRangeTermExpression* expression2, int cardinality) = 0;
+
+
+				//! DatatypeDefinition(DT DR): the first expression is the defined datatype DT, the second its data range DR
+				virtual CDatatypeDefinitionExpression* getDatatypeDefinition(const CEXPRESSIONLIST<CBuildExpression*>& expressions) = 0;
+				virtual CDatatypeDefinitionExpression* getDatatypeDefinition(CBuildExpression* expression1, CBuildExpression* expression2) = 0;
+				virtual CDatatypeDefinitionExpression* getDatatypeDefinition(CDatatypeExpression* datatypeExpression, CDataRangeTermExpression* dataRangeExpression) = 0;
 
 
 				virtual CDataRangeTermExpression* getTopDataRange() = 0;
