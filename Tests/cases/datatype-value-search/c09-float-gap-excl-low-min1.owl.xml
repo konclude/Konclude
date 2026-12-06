@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <ClassAssertion>
+    <DataAllValuesFrom>
+      <DataProperty IRI="http://example.org/dp"/>
+      <DataComplementOf>
+        <DatatypeRestriction>
+          <Datatype IRI="http://www.w3.org/2001/XMLSchema#float"/>
+          <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minExclusive">
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">1.0</Literal>
+          </FacetRestriction>
+          <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxExclusive">
+            <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">3.0</Literal>
+          </FacetRestriction>
+        </DatatypeRestriction>
+      </DataComplementOf>
+    </DataAllValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataAllValuesFrom>
+      <DataProperty IRI="http://example.org/dp"/>
+      <DatatypeRestriction>
+        <Datatype IRI="http://www.w3.org/2001/XMLSchema#float"/>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#minInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">1.0</Literal>
+        </FacetRestriction>
+        <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxInclusive">
+          <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">3.0</Literal>
+        </FacetRestriction>
+      </DatatypeRestriction>
+    </DataAllValuesFrom>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="1">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#float"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+  <NegativeDataPropertyAssertion>
+    <DataProperty IRI="http://example.org/dp"/>
+    <NamedIndividual IRI="http://example.org/a"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#float">1.0</Literal>
+  </NegativeDataPropertyAssertion>
+</Ontology>

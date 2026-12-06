@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <DataOneOf>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2020-01-01T00:00:00Z</Literal>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2021-01-01T00:00:00Z</Literal>
+      </DataOneOf>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+</Ontology>
