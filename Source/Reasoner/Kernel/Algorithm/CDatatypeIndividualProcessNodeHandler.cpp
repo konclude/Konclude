@@ -452,7 +452,7 @@ namespace Konclude {
 
 					indiProcNode->getDatatypesValueSpaceData(true)->setValueSpaceSatisfiabilityCheckingQueued(false);
 
-					if (distinctIndividualNodeSet->size() > 1) {
+					if (distinctIndividualNodeSet->size() >= 1) {
 
 						CTaskProcessorContext* taskProcessorContext = calcAlgContext->getUsedTaskProcessorContext();
 						CIndividualProcessNodeVector* indiNodeVector = calcAlgContext->getProcessingDataBox()->getIndividualProcessNodeVector();
@@ -525,7 +525,7 @@ namespace Konclude {
 										CDistinctIterator distinctIterator = distinctHash->getDistinctIterator();
 										while (distinctIterator.hasNext()) {
 											cint64 distinctIndiID = distinctIterator.nextDistinctIndividualID();
-											if (distinctIndiID < indiNodeID && sortedDistinctNodeMap->contains(distinctIndiID)) {
+											if (distinctIndiID < indiNodeID && (distinctIndiID == firstIndiNodeID || sortedDistinctNodeMap->contains(distinctIndiID))) {
 												CDataLiteralValue* distinctValue = nodeValueAssociationHash->value(distinctIndiID);
 												CDatatypeValueSpaceType* distinctValueSpaceType = nodeValueTypeAssociationHash->value(distinctIndiID);
 												valueTestingCollection.addDataLiteralValueUse(distinctValue,distinctValueSpaceType);

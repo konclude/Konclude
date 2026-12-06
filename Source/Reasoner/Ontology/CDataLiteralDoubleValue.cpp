@@ -136,7 +136,7 @@ namespace Konclude {
 			}
 
 			bool CDataLiteralDoubleValue::isEqualTo(CDataLiteralDoubleValue* doubleValue) {
-				return mDouble == doubleValue->mDouble;
+				return mDouble == doubleValue->mDouble && std::signbit(mDouble) == std::signbit(doubleValue->mDouble);
 			}
 
 			bool CDataLiteralDoubleValue::isGreaterEqualThan(CDataLiteralDoubleValue* doubleValue) {
@@ -170,7 +170,7 @@ namespace Konclude {
 
 
 			bool CDataLiteralDoubleValue::isLessThan(CDataLiteralDoubleValue* doubleValue) {
-				if (mDouble < doubleValue->mDouble) {
+				if (mDouble < doubleValue->mDouble || (mDouble == doubleValue->mDouble && std::signbit(mDouble) && !std::signbit(doubleValue->mDouble))) {
 					return true;
 				} else {
 					return false;

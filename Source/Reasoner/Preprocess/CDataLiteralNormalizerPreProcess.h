@@ -23,7 +23,7 @@
 
 // Libraries includes
 #include <QSet>
-#include <QDomDocument>
+#include <QXmlStreamReader>
 
 // Namespace includes
 #include "CConcreteOntologyContinuablePreProcess.h"
@@ -99,6 +99,7 @@ namespace Konclude {
 					CDataLiteralValue* parseFloatValue(const QString& valueString, CPreProcessContext* context);
 					CDataLiteralValue* parseIRIValue(const QString& valueString, CPreProcessContext* context);
 					CDataLiteralValue* parseXMLValue(const QString& valueString, CPreProcessContext* context);
+					bool getCanonicalXMLFragmentString(const QString& fragmentString, QString& canonicalString);
 					CDataLiteralValue* parseBinaryHexValue(const QString& valueString, CPreProcessContext* context);
 					CDataLiteralValue* parseBinaryBase64Value(const QString& valueString, CPreProcessContext* context);
 

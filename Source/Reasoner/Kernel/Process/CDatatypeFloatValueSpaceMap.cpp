@@ -75,7 +75,7 @@ namespace Konclude {
 						} else if (!positive && magnitude == 0) {
 							// The successor of -0 is +0
 							newPositive = true;
-							newMagnitude = 1; // skip +0 for now
+							newMagnitude = 0;
 						} else { // if (!positive && magnitude != 0)
 							newPositive = false;
 							newMagnitude = magnitude-1;
@@ -125,7 +125,7 @@ namespace Konclude {
 
 						// the number of values from +0 to 'upperBoundExclusive'
 						int plusZeroToEnd = magnitudeUpperBoundExclusive;
-						valueCount = startToMinusZero+plusZeroToEnd  -1; // extra -1 to count +0/-0 only once for now
+						valueCount = startToMinusZero+plusZeroToEnd;
 					}
 
 					return valueCount;

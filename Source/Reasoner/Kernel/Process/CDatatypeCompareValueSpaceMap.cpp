@@ -712,7 +712,7 @@ namespace Konclude {
 						}
 					}
 					if (mAbsoluteMaximumExclusionValue) {
-						if (mAbsoluteMaximumExclusionValue->getValue()->isGreaterThan(value)) {
+						if (mAbsoluteMaximumExclusionValue->getValue()->isLessThan(value)) {
 							return false;
 						}
 						if (mAbsoluteMaximumExclusionValue->getValue()->isEqualTo(value)) {
@@ -1177,11 +1177,10 @@ namespace Konclude {
 								}
 							}
 						} else {
-							if (!isRightDataIntervalExcluded(itValueData)) {
+							if (isRightDataIntervalExcluded(itValueData)) {
 								return false;
 							} else {
-								getValueNext(nextValue,lastValue);
-								return true;
+								return getValueNext(nextValue,lastValue);
 							}
 						}
 

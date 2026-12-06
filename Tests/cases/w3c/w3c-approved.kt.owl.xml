@@ -92,7 +92,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-float-discrete-001"/><Literal>ontologies/datatype-float-discrete-001.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-float-discrete-001"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-float-discrete-001"/><Literal>Datatype-Float-Discrete-001</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-float-discrete-001"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-restriction-min-max-inconsistency"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-datatype-restriction-min-max-inconsistency"/><Literal>The individual a is supposed to have an integer dp-successor &gt;= 18, but all dp-successors must be &lt;= 10, which is impossible.</Literal></DataPropertyAssertion>
@@ -206,7 +205,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-minus-infinity-is-not-in-owl-real"/><Literal>ontologies/minus-infinity-is-not-in-owl-real.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-minus-infinity-is-not-in-owl-real"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-minus-infinity-is-not-in-owl-real"/><Literal>Minus Infinity is not in owl:real</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-minus-infinity-is-not-in-owl-real"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-annotationannotations-001"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-new-feature-annotationannotations-001"/><Literal>Demonstrates annotation of an annotation. Adapted from an example in the Mapping to RDF Graphs document.</Literal></DataPropertyAssertion>
@@ -556,7 +554,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/><Literal>ontologies/plus-and-minus-zero-are-distinct.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/><Literal>Plus and Minus Zero are Distinct</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-plus-and-minus-zero-are-distinct"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-qualified-cardinality-boolean"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-qualified-cardinality-boolean"/><Literal>According to qualified cardinality restriction individual a should have two boolean values. Since there are only two boolean values, the data property assertions can be entailed.</Literal></DataPropertyAssertion>
@@ -2351,7 +2348,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/><Literal>ontologies/webont-miscellaneous-203.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:sourceCase"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/><Literal>WebOnt-miscellaneous-203</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/><NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-204"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-204"/><Literal>This shows a simple inconsistency depending on the datatype rdf:XMLLiteral. This file is inconsistent with a datatype map which supports rdf:XMLLiteral, and consistent otherwise.</Literal></DataPropertyAssertion>

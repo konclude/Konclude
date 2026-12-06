@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xml:base="http://ex.org/t" ontologyIRI="http://ex.org/t">
+  <Prefix name="" IRI="http://ex.org/t#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+  <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Declaration>
+    <ObjectProperty IRI="http://ex.org/t#p"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://ex.org/t#d2"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://ex.org/t#dp"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://ex.org/t#a"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://ex.org/t#b"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://ex.org/t#c"/>
+  </Declaration>
+  <ClassAssertion>
+    <DataSomeValuesFrom>
+      <DataProperty IRI="http://ex.org/t#dp"/>
+      <DataOneOf>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+      </DataOneOf>
+    </DataSomeValuesFrom>
+    <NamedIndividual IRI="http://ex.org/t#a"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataAllValuesFrom>
+      <DataProperty IRI="http://ex.org/t#dp"/>
+      <DataOneOf>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+      </DataOneOf>
+    </DataAllValuesFrom>
+    <NamedIndividual IRI="http://ex.org/t#a"/>
+  </ClassAssertion>
+  <NegativeDataPropertyAssertion>
+    <DataProperty IRI="http://ex.org/t#dp"/>
+    <NamedIndividual IRI="http://ex.org/t#a"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#unsignedInt">1</Literal>
+  </NegativeDataPropertyAssertion>
+</Ontology>

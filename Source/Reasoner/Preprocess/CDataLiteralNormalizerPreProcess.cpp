@@ -679,19 +679,61 @@ namespace Konclude {
 			CDataLiteralValue* CDataLiteralNormalizerPreProcess::parseXMLValue(const QString& valueString, CPreProcessContext* context) {
 				CDataLiteralValue* dataLiteralValue = nullptr;
 				if (!dataLiteralValue) {
-					QDomDocument domDocument;
-					if (domDocument.setContent(valueString,true)) {
-						QString xmlValueString = domDocument.toString();
-						if (!xmlValueString.isEmpty()) {
-							CDataLiteralXMLValue* dataLitXMLValue = CObjectAllocator<CDataLiteralXMLValue>::allocateAndConstruct(mMemMan);
-							dataLitXMLValue->initValueFromXMLString(valueString.trimmed());
-							dataLiteralValue = dataLitXMLValue;
-						}
+					QString canonicalXMLString;
+					if (getCanonicalXMLFragmentString(valueString,canonicalXMLString)) {
+						CDataLiteralXMLValue* dataLitXMLValue = CObjectAllocator<CDataLiteralXMLValue>::allocateAndConstruct(mMemMan);
+						dataLitXMLValue->initValueFromXMLString(canonicalXMLString);
+						dataLiteralValue = dataLitXMLValue;
 					}
 				}
 				return dataLiteralValue;
 			}
 
+
+
+			/*! The value of an rdf:XMLLiteral is the parsed XML fragment (RDF 1.1, section 5.1): text and whitespace
+			 *  nodes are significant, the order of the attributes is not. The canonical string serialises the parsed
+			 *  fragment with sorted attributes and namespace declarations, so that equal values get equal strings.
+			 *  shortcut: CDATA sections and text are not distinguished, comments and processing instructions are
+			 *  kept, upgrade to a full DOM comparison if a test needs exact DOM node equality.
+			 */
+			bool CDataLiteralNormalizerPreProcess::getCanonicalXMLFragmentString(const QString& fragmentString, QString& canonicalString) {
+				// a fragment may have several top-level elements and top-level text, wrap it into one element to parse it as a document
+				QXmlStreamReader xmlReader(QString("<konclude-xml-literal-fragment>%1</konclude-xml-literal-fragment>").arg(fragmentString));
+				canonicalString.clear();
+				cint64 depth = 0;
+				while (!xmlReader.atEnd()) {
+					QXmlStreamReader::TokenType tokenType = xmlReader.readNext();
+					if (tokenType == QXmlStreamReader::StartElement) {
+						if (depth++ > 0) {
+							QStringList attributeStrings;
+							for (const QXmlStreamNamespaceDeclaration& namespaceDeclaration : xmlReader.namespaceDeclarations()) {
+								QString prefixString = namespaceDeclaration.prefix().isEmpty() ? QString() : QString(":%1").arg(namespaceDeclaration.prefix().toString());
+								attributeStrings.append(QString(" xmlns%1=\"%2\"").arg(prefixString).arg(namespaceDeclaration.namespaceUri().toString().toHtmlEscaped()));
+							}
+							for (const QXmlStreamAttribute& attribute : xmlReader.attributes()) {
+								attributeStrings.append(QString(" %1=\"%2\"").arg(attribute.qualifiedName().toString()).arg(attribute.value().toString().toHtmlEscaped()));
+							}
+							attributeStrings.sort();
+							canonicalString += QString("<%1%2>").arg(xmlReader.qualifiedName().toString()).arg(attributeStrings.join(QString()));
+						}
+					} else if (tokenType == QXmlStreamReader::EndElement) {
+						if (--depth > 0) {
+							canonicalString += QString("</%1>").arg(xmlReader.qualifiedName().toString());
+						}
+					} else if (tokenType == QXmlStreamReader::Characters) {
+						canonicalString += xmlReader.text().toString().toHtmlEscaped();
+					} else if (tokenType == QXmlStreamReader::Comment) {
+						canonicalString += QString("<!--%1-->").arg(xmlReader.text().toString());
+					} else if (tokenType == QXmlStreamReader::ProcessingInstruction) {
+						canonicalString += QString("<?%1 %2?>").arg(xmlReader.processingInstructionTarget().toString()).arg(xmlReader.processingInstructionData().toString());
+					} else if (tokenType == QXmlStreamReader::DTD || tokenType == QXmlStreamReader::EntityReference) {
+						// a fragment cannot contain a document type declaration and there is no DTD that defines entities
+						return false;
+					}
+				}
+				return !xmlReader.hasError();
+			}
 
 
 			cint64 CDataLiteralNormalizerPreProcess::getBinaryFromHex(QChar character) {

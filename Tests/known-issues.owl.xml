@@ -246,7 +246,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -258,7 +258,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>Datatype value-space differences: datatype complements, float discreteness, infinities, signed zero and integer/real equality.</Literal>
+    <Literal>Fixed. Float and double value spaces were treated as dense and +0.0/-0.0 as one value: a single data node was never checked for an empty value range (CDatatypeIndividualProcessNodeHandler::checkSatisfiability), the compare value space returned values beyond the range maximum, the first node was dropped from the distinct-value map, and the literal comparison used IEEE equality. An excluded value of a negative data property assertion was dropped when the maximum of the value space was already set, because the maximum guard of excludeValue compared in the wrong direction. The search for the next possible real value only stepped to integers, so a DataOneOf of two non-integer values (New-Feature-Rational-003) had only one usable value. Guards: Datatype-Float-Discrete-001, Plus and Minus Zero are Distinct, Minus Infinity is not in owl:real, and the tests of Tests/cases/datatype-values.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -328,7 +328,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -340,7 +340,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>rdf:XMLLiteral whitespace semantics differ from the expected result.</Literal>
+    <Literal>rdf:XMLLiteral values were compared as trimmed strings, and a literal whose lexical form is a fragment with several top-level nodes (as in WebOnt-miscellaneous-203) failed to parse and was dropped. Fixed: the lexical form is parsed as an XML fragment and its value is a canonical serialisation in which text and whitespace are significant and the attribute order is not.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
