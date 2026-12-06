@@ -909,7 +909,7 @@ namespace Konclude {
 						}
 					}
 					if (mAbsoluteMaximumExclusionValue) {
-						if (mAbsoluteMaximumExclusionValue->getValue()->isGreaterThan(value)) {
+						if (mAbsoluteMaximumExclusionValue->getValue()->isLessThan(value)) {
 							return false;
 						}
 						if (mAbsoluteMaximumExclusionValue->getValue()->isEqualTo(value)) {

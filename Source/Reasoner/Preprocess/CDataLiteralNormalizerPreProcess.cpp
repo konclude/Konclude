@@ -774,7 +774,7 @@ namespace Konclude {
 							byteParts[currentBytePart++] = dataBytePart;
 							if (currentBytePart >= 2) {
 								currentBytePart = 0;
-								cint64 nextDataByte = byteParts[0]<<4 + byteParts[1];
+								cint64 nextDataByte = (byteParts[0]<<4) | byteParts[1];
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte;
 							}
 						}
@@ -820,32 +820,26 @@ namespace Konclude {
 							byteParts[currentBytePart++] = dataBytePart;
 							if (currentBytePart >= 4) {
 								currentBytePart = 0;
-								cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
+								// four 6 bit groups give three bytes
+								cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-								cint64 nextDataByte2 = byteParts[1]<<4 + byteParts[2]>>2;
+								cint64 nextDataByte2 = ((byteParts[1]&0xF)<<4) | (byteParts[2]>>2);
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-								cint64 nextDataByte3 = byteParts[2]<<6 + byteParts[3];
+								cint64 nextDataByte3 = ((byteParts[2]&0x3)<<6) | byteParts[3];
 								tmpByteData[byteDataLength++] = (unsigned char)nextDataByte3;
 							}
 						}
 					}
 
+					// a padded final group of three or two characters carries two or one byte
 					if (currentBytePart == 3) {
-						cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
+						cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-						cint64 nextDataByte2 = byteParts[1]<<4 + byteParts[2]>>2;
+						cint64 nextDataByte2 = ((byteParts[1]&0xF)<<4) | (byteParts[2]>>2);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-						cint64 nextDataByte3 = byteParts[2]<<6;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte3;
 					}
 					if (currentBytePart == 2) {
-						cint64 nextDataByte1 = byteParts[0]<<2 + byteParts[1]>>4;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
-						cint64 nextDataByte2 = byteParts[1]<<4;
-						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte2;
-					}
-					if (currentBytePart == 1) {
-						cint64 nextDataByte1 = byteParts[0]<<2;
+						cint64 nextDataByte1 = (byteParts[0]<<2) | (byteParts[1]>>4);
 						tmpByteData[byteDataLength++] = (unsigned char)nextDataByte1;
 					}
 

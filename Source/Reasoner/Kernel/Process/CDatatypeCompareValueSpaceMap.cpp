@@ -1171,10 +1171,10 @@ namespace Konclude {
 									}
 								}
 							} else if (!isDataValueExcluded(nextValueData)) {
-								getValueNext(nextValue,lastValue);
-								if (nextValue->isEqualTo(nextValueData->getValue())) {
-									return true;
-								}
+								// the interval in between is excluded, so the next possible value is the next data value
+								// itself, which need not be the direct successor of the last value (e.g. a DataOneOf)
+								getValueCopy(nextValue,nextValueData->getValue());
+								return true;
 							}
 						} else {
 							if (isRightDataIntervalExcluded(itValueData)) {

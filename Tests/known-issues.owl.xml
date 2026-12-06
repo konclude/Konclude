@@ -15,6 +15,41 @@
           ontologyIRI="http://konclude.test/known-issues">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
 
+  <!-- issue-datetime-time-zone-offsets: 1 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>https://www.w3.org/TR/owl2-syntax/#Time_Instants</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <Literal>xsd:dateTime literals for the same time instant with different time zone offsets are equal but not identical data values, and the facets minInclusive, maxInclusive, minExclusive and maxExclusive compare time instants only (OWL 2 Structural Specification, section 4.7). The dateTime value space orders the values by instant and offset, so an exclusive facet at an instant also removes the other offsets of that instant and an inclusive facet keeps only one of them; CDatatypeDateTimeValueSpaceMap::getIntervalValueCount also overwrites the offset count it computes. A range that only keeps the two end instants therefore has two values instead of one per offset (kt:dv-g9-datetime-gap-offsets).</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
+    <NamedIndividual abbreviatedIRI="kt:dv-g9-datetime-gap-offsets"/>
+  </ObjectPropertyAssertion>
+
   <!-- issue-w3c-webont-description-logic: 6 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
