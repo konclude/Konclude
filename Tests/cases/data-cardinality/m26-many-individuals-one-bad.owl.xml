@@ -1,0 +1,727 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration>
+    <Class IRI="http://example.org/A"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dq"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i1"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i10"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i100"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i11"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i12"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i13"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i14"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i15"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i16"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i17"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i18"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i19"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i2"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i20"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i21"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i22"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i23"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i24"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i25"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i26"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i27"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i28"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i29"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i3"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i30"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i31"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i32"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i33"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i34"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i35"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i36"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i37"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i38"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i39"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i4"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i40"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i41"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i42"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i43"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i44"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i45"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i46"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i47"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i48"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i49"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i5"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i50"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i51"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i52"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i53"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i54"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i55"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i56"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i57"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i58"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i59"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i6"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i60"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i61"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i62"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i63"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i64"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i65"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i66"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i67"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i68"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i69"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i7"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i70"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i71"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i72"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i73"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i74"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i75"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i76"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i77"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i78"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i79"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i8"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i80"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i81"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i82"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i83"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i84"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i85"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i86"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i87"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i88"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i89"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i9"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i90"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i91"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i92"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i93"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i94"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i95"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i96"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i97"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i98"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://www.w3.org/2001/XMLSchema#integer"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i99"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <DataOneOf>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">7</Literal>
+      </DataOneOf>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/i50"/>
+  </ClassAssertion>
+</Ontology>

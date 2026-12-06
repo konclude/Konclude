@@ -246,6 +246,9 @@ namespace Konclude {
 						void markInsufficientForOutsideBatchUniversalSuccessor(CIndividualSaturationProcessNode* processIndi, CConcept* allConcept, bool allNegation, CRole* allRole, CCalculationAlgorithmContextBase* calcAlgContext);
 						void applyATMOSTRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						void applyATLEASTRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
+						bool getDataValueCountBound(CIndividualSaturationProcessNode* indiNode, cint64& valueCountBound, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isMultipleCardinalityExcluded(CIndividualSaturationProcessNode* indiNode, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext);
+						void updateMultipleCardinalityAncestorNodesStatusFlags(CIndividualSaturationProcessNode* indiNode, cint64 flags, CCalculationAlgorithmContextBase* calcAlgContext);
 						void applyIMPLICATIONRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						void applyEQCANDRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
 						void applyBOTTOMRule(CIndividualSaturationProcessNode*& processIndi, CConceptSaturationProcessLinker* conProLinker);
