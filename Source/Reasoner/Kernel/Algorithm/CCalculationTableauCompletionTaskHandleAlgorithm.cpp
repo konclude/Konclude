@@ -9126,16 +9126,20 @@ namespace Konclude {
 
 						CDependencyTrackPoint* depTrackPoint = calcAlgContext->getBaseDependencyNode()->getContinueDependencyTrackPoint();
 
-						for (CConceptAssertionLinker* assertionConceptLinkerIt = assertionConceptLinker; assertionConceptLinkerIt; assertionConceptLinkerIt = assertionConceptLinkerIt->getNext()) {
-							CConcept* assertionConcept = assertionConceptLinkerIt->getData();
-							bool assertionConceptNegation = assertionConceptLinkerIt->isNegated();
-							if (assertionConcept->getOperatorCode() != CCNOMINAL) {
-								assInitSignature.addConceptSignature(assertionConcept, assertionConceptNegation);
-								assInitSignatureBuilded = true;
-							}
-						}
-
 						if (mOptIncrementalCompatibleExpansion || !indiProcNode->isNominalIndividualRepresentativeBackendDataLoaded()) {
+
+							// the signature is only built for labels that are initialised from the assertions; a label loaded
+							// from the representative backend cache may contain further concepts (e.g., of merged same
+							// individuals), such that equal signatures would no longer imply comparable labels and the
+							// nominal delaying candidates would have to be scanned without a hit
+							for (CConceptAssertionLinker* assertionConceptLinkerIt = assertionConceptLinker; assertionConceptLinkerIt; assertionConceptLinkerIt = assertionConceptLinkerIt->getNext()) {
+								CConcept* assertionConcept = assertionConceptLinkerIt->getData();
+								bool assertionConceptNegation = assertionConceptLinkerIt->isNegated();
+								if (assertionConcept->getOperatorCode() != CCNOMINAL) {
+									assInitSignature.addConceptSignature(assertionConcept, assertionConceptNegation);
+									assInitSignatureBuilded = true;
+								}
+							}
 
 							addConceptsToIndividual(assertionConceptLinker,false,indiProcNode,depTrackPoint,allowPreprocess,true,nullptr,calcAlgContext);
 
@@ -9277,8 +9281,18 @@ namespace Konclude {
 						}
 					}
 
-					if (assInitSignatureBuilded && mOptDetExpPreporcessing) {
-						cint64 assInitSigValue = assInitSignature.getSignatureValue();
+					// nominal delaying candidates are found by the signature of the initial label: the signature of the
+					// representative backend cache label for nodes that are loaded from the backend cache (their labels are
+					// identical up to nominals if the cache label is shared), otherwise the signature of the assertions
+					cint64 assInitSigValue = 0;
+					bool assInitSigValueAvailable = false;
+					if (indiProcNode->isNominalIndividualRepresentativeBackendDataLoaded()) {
+						assInitSigValueAvailable = getBackendCacheConceptSetLabelSignature(indiProcNode, assInitSigValue, calcAlgContext);
+					} else if (assInitSignatureBuilded) {
+						assInitSigValue = assInitSignature.getSignatureValue();
+						assInitSigValueAvailable = true;
+					}
+					if (assInitSigValueAvailable && mOptDetExpPreporcessing) {
 						indiProcNode->setAssertionInitialisationSignatureValue(assInitSigValue);
 
 						STATINC(SIGNATURESAVINGCOUNT,calcAlgContext);
@@ -9700,6 +9714,23 @@ namespace Konclude {
 					return nominalBlockerIndividual;
 				}
 
+
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::getBackendCacheConceptSetLabelSignature(CIndividualProcessNode* indiProcNode, cint64& signature, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiProcNode->getIndividualBackendCacheSynchronisationData(false);
+					if (backendSyncData) {
+						CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = backendSyncData->getAssocitaionData();
+						if (indiAssData) {
+							CBackendRepresentativeMemoryLabelCacheItem* conceptSetLabelItem = indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+							if (conceptSetLabelItem) {
+								signature = conceptSetLabelItem->getSignature();
+								return true;
+							}
+						}
+					}
+					return false;
+				}
 
 
 

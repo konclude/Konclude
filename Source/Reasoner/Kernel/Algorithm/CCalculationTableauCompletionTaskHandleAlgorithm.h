@@ -872,6 +872,7 @@ namespace Konclude {
 
 
 						CIndividualProcessNode* getDelayProcessingBlockingNominalNode(CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool getBackendCacheConceptSetLabelSignature(CIndividualProcessNode* indiProcNode, cint64& signature, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool tryDelayNominalProcessing(CConceptProcessDescriptor* conProDes, CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool canDelayNominalProcessing(CConceptProcessDescriptor* conProDes, CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
