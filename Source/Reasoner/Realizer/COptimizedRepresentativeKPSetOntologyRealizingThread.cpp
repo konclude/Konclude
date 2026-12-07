@@ -65,7 +65,7 @@ namespace Konclude {
 
 				CRealization* realization = ontology->getRealization();
 				realization->setConceptRealization(item);
-				realization->setRoleRealization(item);
+				// the role realization is published by initializeRoleItems (users that find none request the initialization)
 				realization->setSameRealization(item);
 				realization->setDataLiteralRealization(item);
 
@@ -131,20 +131,23 @@ namespace Konclude {
 			bool COptimizedRepresentativeKPSetOntologyRealizingThread::initializeItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem) {
 				if (!reqConfPreCompItem->hasItemsInitialized()) {
 					reqConfPreCompItem->initConceptItemsFromHierarchy();
-					reqConfPreCompItem->initRoleItemsFromHierarchy();
-					reqConfPreCompItem->initComplexRolesStarterCandidates();
 
 					readCalculationConfig(reqConfPreCompItem->getCalculationConfiguration());
 
 					QTime timer;
 					timer.start();
 					initializeRepresentativeConceptSetCacheLabelItems(reqConfPreCompItem);
-					cint64 initConTime = timer.elapsed();
-					initializeRepresentativeRoleSetCacheLabelItems(reqConfPreCompItem);
-					cint64 initRoleTime = timer.elapsed() - initConTime;
+					cint64 initConTime = timer.restart();
 					initializeIndividualProcessingKPSetsFromConsistencyData(reqConfPreCompItem);
-					cint64 initIndiTime = timer.elapsed() - initRoleTime;
+					cint64 initIndiTime = timer.restart();
 					reqConfPreCompItem->setItemsInitialized(true);
+
+					// the realization of the types does not need the object property hierarchy, the role items are
+					// initialized here only if it is already available, otherwise when a role realization requires them
+					if (hasObjectPropertyHierarchy(reqConfPreCompItem)) {
+						initializeRoleItems(reqConfPreCompItem);
+					}
+					cint64 initRoleTime = timer.elapsed();
 
 
 					QList<COptimizedKPSetConceptInstancesItem*>* itemInstancesList = reqConfPreCompItem->getProcessingPossibleConceptInstancesItemList();
@@ -201,6 +204,49 @@ namespace Konclude {
 
 				}
 				return true;
+			}
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingThread::initializeRoleItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem) {
+				if (!reqConfPreCompItem->hasRoleItemsInitialized()) {
+					QTime timer;
+					timer.start();
+					reqConfPreCompItem->initRoleItemsFromHierarchy();
+					reqConfPreCompItem->initComplexRolesStarterCandidates();
+					initializeRepresentativeRoleSetCacheLabelItems(reqConfPreCompItem);
+					initializeIndividualRoleInstancesFromConsistencyData(reqConfPreCompItem);
+					reqConfPreCompItem->setRoleItemsInitialized(true);
+					reqConfPreCompItem->getOntology()->getRealization()->setRoleRealization(reqConfPreCompItem);
+					LOG(INFO, getDomain(), logTr("Realization role items initialized for ontology in %1 ms.").arg(timer.elapsed()), this);
+				}
+				return true;
+			}
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingThread::hasObjectPropertyHierarchy(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem) {
+				CClassification* classification = reqConfPreCompItem->getOntology()->getClassification();
+				return classification && classification->hasObjectPropertyRoleClassification() && classification->getObjectPropertyRoleClassification()->getRolePropertiesHierarchy();
+			}
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingThread::requiresRoleItems(COntologyProcessingRequirement* requirement) {
+				COntologyProcessingStepRequirement* stepRequirement = dynamic_cast<COntologyProcessingStepRequirement*>(requirement);
+				if (stepRequirement) {
+					return stepRequirement->getRequiredProcessingStep()->getOntologyProcessingType() == COntologyProcessingStep::OPSROLEREALIZE;
+				}
+				// the answering requests the initialized realization if the concept or the role realization is still missing
+				return dynamic_cast<COntologyProcessingRoleRealizationRequirement*>(requirement) != nullptr || dynamic_cast<COntologyProcessingInitializedRealizationRequirement*>(requirement) != nullptr;
+			}
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingThread::addOntologyRealizingRequirements(COntologyRealizingItem* item, COntologyProcessingRequirement* requirement, COntologyRealizingDynamicRequirmentProcessingData* procData) {
+				COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem = (COptimizedRepresentativeKPSetOntologyRealizingItem*)item;
+				// the role items are initialized as soon as the object property hierarchy is available (the queries that need
+				// the role realization require the object property classification), at the latest for the first role requirement
+				if (!reqConfPreCompItem->hasRoleItemsInitialized() && (hasObjectPropertyHierarchy(reqConfPreCompItem) || requiresRoleItems(requirement))) {
+					initializeRoleItems(reqConfPreCompItem);
+				}
+				return CRealizerThread::addOntologyRealizingRequirements(item, requirement, procData);
 			}
 
 			bool itemSortLessThan(COptimizedKPSetConceptInstancesItem* item1, COptimizedKPSetConceptInstancesItem* item2) {
@@ -1284,146 +1330,6 @@ namespace Konclude {
 
 
 
-					CRole* topPropertyRole = reqConfPreCompItem->getOntology()->getRBox()->getTopObjectRole();
-
-					QHash<CBackendRepresentativeMemoryLabelCacheItem*, COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData*>* repCacheCombNeighRoleSetLabelItemDataHash = reqConfPreCompItem->getRepresentativeCacheCombinedNeighbourRoleSetLabelItemDataHash();
-					for (QHash<CBackendRepresentativeMemoryLabelCacheItem*, COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData*>::const_iterator it = repCacheCombNeighRoleSetLabelItemDataHash->constBegin(), itEnd = repCacheCombNeighRoleSetLabelItemDataHash->constEnd(); it != itEnd; ++it) {
-						CBackendRepresentativeMemoryLabelCacheItem* repCombNeighRoleSetCacheLabelItem = it.key();
-						COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData* repCombNeighRoleSetCacheLabelItemData = it.value();
-						if (repCombNeighRoleSetCacheLabelItemData->hasPossibleInstances()) {
-
-							for (COptimizedKPSetRoleInstancesItem* roleInstItem : *repCombNeighRoleSetCacheLabelItemData->getPossibleInstancesItemSet(false)) {
-								COptimizedKPSetRoleInstancesCombinedNeighbourRoleSetCacheLabelHash* combinedNeigRoleSetLabelDataHash = roleInstItem->getCombinedNeighbourCacheLabelItemDataHash(false);
-								if (roleInstItem->getRole() != topPropertyRole && combinedNeigRoleSetLabelDataHash->hasPossibleInstances()) {
-									COptimizedKPSetRoleInstancesCombinedNeighbourRoleSetCacheLabelData* combinedNeigRoleSetLabelData = combinedNeigRoleSetLabelDataHash->value(repCombNeighRoleSetCacheLabelItem);
-									if (combinedNeigRoleSetLabelData && combinedNeigRoleSetLabelData->hasPossibleInstancesLabelItems()) {
-
-
-										reqConfPreCompItem->getBackendAssociationCacheReader()->visitLabelItemIndividualIdAssociations(repCombNeighRoleSetCacheLabelItem, [&](cint64 indiId, bool sameIndividualMerged)->bool {
-											if (!sameIndividualMerged) {
-												
-
-												CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
-
-												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(indiId);
-												COptimizedKPSetRoleNeighbourInstancesHash* roleNeighbourInstanceHash = individualItem->getKnownPossibleRoleNeighboursInstancesHash();
-												COptimizedKPSetRoleNeighbourInstancesHashData& roleNeighbourInstanceHashData = (*roleNeighbourInstanceHash)[roleInstItem];
-
-												roleNeighbourInstanceHashData.mRoleSuccessorInstancesInitializing = true;
-												roleNeighbourInstanceHashData.mRoleSuccessorInstancesInitialized = true;
-
-
-												CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = reqConfPreCompItem->getBackendAssociationCacheReader()->getIndividualAssociationData(indiId);
-												if (indiAssData) {
-													CBackendRepresentativeMemoryCacheIndividualRoleSetNeighbourArray* neighbourRoleArray = indiAssData->getRoleSetNeighbourArray();
-
-													for (COptimizedKPSetRoleInstancesSingleNeighbourRoleSetCacheLabelData* data : *combinedNeigRoleSetLabelData->getPossibleInstancesLabelItemDataHash()) {
-														neighbourRoleArray->at(data->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourIndiId)->bool {
-
-															COptimizedKPSetRoleInstancesHash* roleNeighbourSuccessorHash = roleNeighbourInstanceHashData.getRoleSuccessorInstancesHash(true);
-															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(neighbourIndiId);
-															if (precIndiItem->getIndividualId() == neighbourIndiId) {
-																COptimizedKPSetRoleInstancesHashData& roleNeighbourSuccessorHashData = (*roleNeighbourSuccessorHash)[neighbourIndiId];
-
-																if (!roleNeighbourSuccessorHashData.mInstanceItemData) {
-
-																	COptimizedKPSetRoleNeighbourInstancesHashData& precRoleNeighbourData = precIndiItem->getKnownPossibleRoleNeighboursInstancesHash()->operator[](roleInstItem);
-																	COptimizedKPSetRoleInstancesHash* precNeighbourHash = precRoleNeighbourData.getRolePredecessorInstancesHash(true);
-																	COptimizedKPSetRoleInstancesHashData& precHashData = (*precNeighbourHash)[indiId];
-
-																	// only correct as long as all individuals are initialized
-																	precRoleNeighbourData.mRolePredecessorInstancesInitializing = true;
-																	precRoleNeighbourData.mRolePredecessorInstancesInitialized = true;
-
-
-																	COptimizedKPSetRoleInstancesData* instanceData = new COptimizedKPSetRoleInstancesData();
-																	instanceData->mPossibleInstance = true;
-																	roleNeighbourSuccessorHashData.mInstanceItemData = instanceData;
-																	precHashData.mInstanceItemData = instanceData;
-																	precHashData.mNeighbourIndividualItem = individualItem;
-																	roleNeighbourSuccessorHashData.mNeighbourIndividualItem = precIndiItem;
-
-
-																	roleInstItem->addPossibleInstance(COptimizedKPSetIndividualItemPair(individualItem, precIndiItem), false);
-																	individualItem->incPossibleRoleInstantiatedCount();
-																	precIndiItem->incPossibleRoleInstantiatedCount();
-																	//if (roleInstItem->hasToProcessPossibleInstancesFlag()) {
-																	//	reqConfPreCompItem->addRoleInstanceItemToProcessPossibleInstances(roleInstItem);
-																	//}
-																}
-															}
-
-
-															return true;
-														});
-													}
-												}
-
-
-											}
-											return true;
-										}, true, true, false);
-
-									}
-								}
-							}
-
-
-						}
-					}
-
-
-
-					CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
-
-					function<void(COptimizedKPSetRoleInstancesItem* complexRoleInstItem, QSet<CBackendRepresentativeMemoryLabelCacheItem*>* labelCacheItemSet, QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash, QSet<CBackendRepresentativeMemoryLabelCacheItem*>& initLabelCacheItemSet)> individualComplexRoleInitHandlingFunction = [&](COptimizedKPSetRoleInstancesItem* complexRoleInstItem, QSet<CBackendRepresentativeMemoryLabelCacheItem*>* labelCacheItemSet, QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash, QSet<CBackendRepresentativeMemoryLabelCacheItem*>& initLabelCacheItemSet) {
-						for (CBackendRepresentativeMemoryLabelCacheItem* candLabelCacheItem : *labelCacheItemSet) {
-							if (!initLabelCacheItemSet.contains(candLabelCacheItem)) {
-								initLabelCacheItemSet.insert(candLabelCacheItem);
-								reqConfPreCompItem->getBackendAssociationCacheReader()->visitLabelItemIndividualIdAssociations(candLabelCacheItem, [&](cint64 indiId, bool sameIndividualMerged)->bool {
-									indiComplexRoleDataHash->insert(indiId, nullptr);
-									return true;
-								});
-							}
-						}
-					};
-
-
-					for (COptimizedKPSetRoleInstancesItem* complexRoleInstItem : *reqConfPreCompItem->getComplexRoleInstancesItemList()) {
-
-						QSet<CBackendRepresentativeMemoryLabelCacheItem*> initLabelCacheItemSet;
-
-						QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash = complexRoleInstItem->getIndividualIdComplexRoleDataHash();
-
-						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* existentialLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(false);
-						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* existentialInversedLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(true);
-
-						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* neighbourLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedNeighbourRoleLabelCacheItemSet(false);
-						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* neighbourInversedLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedNeighbourRoleLabelCacheItemSet(true);
-
-						bool initComplexInstanceCandidateData = false;
-						if (existentialLabelCacheItemSet->isEmpty() && existentialInversedLabelCacheItemSet->isEmpty() && complexRoleInstItem->hasOnlyTransitiveComplexRoleCandidates()) {
-
-							if (neighbourLabelCacheItemSet->intersects(*neighbourInversedLabelCacheItemSet)) {
-								initComplexInstanceCandidateData = true;
-							}
-
-						} else {
-							initComplexInstanceCandidateData = true;
-						}
-
-						if (initComplexInstanceCandidateData) {
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
-
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
-							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
-						}
-					}
-
-
-
-
 					reqConfPreCompItem->getBackendAssociationCacheReader()->visitLabelCacheEntries(CBackendRepresentativeMemoryLabelCacheItem::NONDETERMINISTIC_SAME_INDIVIDUAL_SET_LABEL, [&](CBackendRepresentativeMemoryLabelCacheItem* possSameIndiLabelCacheItem)->bool {
 						reqConfPreCompItem->setPotentiallySameIndividuals(true);
 
@@ -1477,6 +1383,154 @@ namespace Konclude {
 
 				}
 
+				return true;
+			}
+
+
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingThread::initializeIndividualRoleInstancesFromConsistencyData(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem) {
+				CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
+				if (indiVec) {
+					// the role items are initialized on demand, i.e., possibly after the realization has merged the items of same individuals,
+					// then an individual is represented by the item of another individual and the instances are registered for the ids of the items
+					bool sameIndividualItemsMerged = reqConfPreCompItem->hasSameIndividualItemsMerged();
+					CRole* topPropertyRole = reqConfPreCompItem->getOntology()->getRBox()->getTopObjectRole();
+
+					QHash<CBackendRepresentativeMemoryLabelCacheItem*, COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData*>* repCacheCombNeighRoleSetLabelItemDataHash = reqConfPreCompItem->getRepresentativeCacheCombinedNeighbourRoleSetLabelItemDataHash();
+					for (QHash<CBackendRepresentativeMemoryLabelCacheItem*, COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData*>::const_iterator it = repCacheCombNeighRoleSetLabelItemDataHash->constBegin(), itEnd = repCacheCombNeighRoleSetLabelItemDataHash->constEnd(); it != itEnd; ++it) {
+						CBackendRepresentativeMemoryLabelCacheItem* repCombNeighRoleSetCacheLabelItem = it.key();
+						COptimizedRepresentativeKPSetCombinedNeighbourRoleSetCacheLabelItemData* repCombNeighRoleSetCacheLabelItemData = it.value();
+						if (repCombNeighRoleSetCacheLabelItemData->hasPossibleInstances()) {
+
+							for (COptimizedKPSetRoleInstancesItem* roleInstItem : *repCombNeighRoleSetCacheLabelItemData->getPossibleInstancesItemSet(false)) {
+								COptimizedKPSetRoleInstancesCombinedNeighbourRoleSetCacheLabelHash* combinedNeigRoleSetLabelDataHash = roleInstItem->getCombinedNeighbourCacheLabelItemDataHash(false);
+								if (roleInstItem->getRole() != topPropertyRole && combinedNeigRoleSetLabelDataHash->hasPossibleInstances()) {
+									COptimizedKPSetRoleInstancesCombinedNeighbourRoleSetCacheLabelData* combinedNeigRoleSetLabelData = combinedNeigRoleSetLabelDataHash->value(repCombNeighRoleSetCacheLabelItem);
+									if (combinedNeigRoleSetLabelData && combinedNeigRoleSetLabelData->hasPossibleInstancesLabelItems()) {
+
+
+										reqConfPreCompItem->getBackendAssociationCacheReader()->visitLabelItemIndividualIdAssociations(repCombNeighRoleSetCacheLabelItem, [&](cint64 indiId, bool sameIndividualMerged)->bool {
+											if (!sameIndividualMerged) {
+												
+
+												CIndividualVector* indiVec = reqConfPreCompItem->getOntology()->getABox()->getIndividualVector(false);
+
+												COptimizedKPSetIndividualItem* individualItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(indiId);
+												cint64 individualItemId = sameIndividualItemsMerged ? individualItem->getIndividualId() : indiId;
+												COptimizedKPSetRoleNeighbourInstancesHash* roleNeighbourInstanceHash = individualItem->getKnownPossibleRoleNeighboursInstancesHash();
+												COptimizedKPSetRoleNeighbourInstancesHashData& roleNeighbourInstanceHashData = (*roleNeighbourInstanceHash)[roleInstItem];
+
+												roleNeighbourInstanceHashData.mRoleSuccessorInstancesInitializing = true;
+												roleNeighbourInstanceHashData.mRoleSuccessorInstancesInitialized = true;
+
+
+												CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = reqConfPreCompItem->getBackendAssociationCacheReader()->getIndividualAssociationData(indiId);
+												if (indiAssData) {
+													CBackendRepresentativeMemoryCacheIndividualRoleSetNeighbourArray* neighbourRoleArray = indiAssData->getRoleSetNeighbourArray();
+
+													for (COptimizedKPSetRoleInstancesSingleNeighbourRoleSetCacheLabelData* data : *combinedNeigRoleSetLabelData->getPossibleInstancesLabelItemDataHash()) {
+														neighbourRoleArray->at(data->getLabelArrayIndex()).visitNeighbourIndividualIds([&](cint64 neighbourIndiId)->bool {
+
+															COptimizedKPSetRoleInstancesHash* roleNeighbourSuccessorHash = roleNeighbourInstanceHashData.getRoleSuccessorInstancesHash(true);
+															COptimizedKPSetIndividualItem* precIndiItem = reqConfPreCompItem->getSameIndividualsInstantiatedItem(neighbourIndiId);
+															if (sameIndividualItemsMerged || precIndiItem->getIndividualId() == neighbourIndiId) {
+																COptimizedKPSetRoleInstancesHashData& roleNeighbourSuccessorHashData = (*roleNeighbourSuccessorHash)[precIndiItem->getIndividualId()];
+
+																if (!roleNeighbourSuccessorHashData.mInstanceItemData) {
+
+																	COptimizedKPSetRoleNeighbourInstancesHashData& precRoleNeighbourData = precIndiItem->getKnownPossibleRoleNeighboursInstancesHash()->operator[](roleInstItem);
+																	COptimizedKPSetRoleInstancesHash* precNeighbourHash = precRoleNeighbourData.getRolePredecessorInstancesHash(true);
+																	COptimizedKPSetRoleInstancesHashData& precHashData = (*precNeighbourHash)[individualItemId];
+
+																	// only correct as long as all individuals are initialized
+																	precRoleNeighbourData.mRolePredecessorInstancesInitializing = true;
+																	precRoleNeighbourData.mRolePredecessorInstancesInitialized = true;
+
+
+																	COptimizedKPSetRoleInstancesData* instanceData = new COptimizedKPSetRoleInstancesData();
+																	instanceData->mPossibleInstance = true;
+																	roleNeighbourSuccessorHashData.mInstanceItemData = instanceData;
+																	precHashData.mInstanceItemData = instanceData;
+																	precHashData.mNeighbourIndividualItem = individualItem;
+																	roleNeighbourSuccessorHashData.mNeighbourIndividualItem = precIndiItem;
+
+
+																	roleInstItem->addPossibleInstance(COptimizedKPSetIndividualItemPair(individualItem, precIndiItem), false);
+																	individualItem->incPossibleRoleInstantiatedCount();
+																	precIndiItem->incPossibleRoleInstantiatedCount();
+																	//if (roleInstItem->hasToProcessPossibleInstancesFlag()) {
+																	//	reqConfPreCompItem->addRoleInstanceItemToProcessPossibleInstances(roleInstItem);
+																	//}
+																}
+															}
+
+
+															return true;
+														});
+													}
+												}
+
+
+											}
+											return true;
+										}, true, true, false);
+
+									}
+								}
+							}
+
+
+						}
+					}
+
+
+
+
+					function<void(COptimizedKPSetRoleInstancesItem* complexRoleInstItem, QSet<CBackendRepresentativeMemoryLabelCacheItem*>* labelCacheItemSet, QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash, QSet<CBackendRepresentativeMemoryLabelCacheItem*>& initLabelCacheItemSet)> individualComplexRoleInitHandlingFunction = [&](COptimizedKPSetRoleInstancesItem* complexRoleInstItem, QSet<CBackendRepresentativeMemoryLabelCacheItem*>* labelCacheItemSet, QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash, QSet<CBackendRepresentativeMemoryLabelCacheItem*>& initLabelCacheItemSet) {
+						for (CBackendRepresentativeMemoryLabelCacheItem* candLabelCacheItem : *labelCacheItemSet) {
+							if (!initLabelCacheItemSet.contains(candLabelCacheItem)) {
+								initLabelCacheItemSet.insert(candLabelCacheItem);
+								reqConfPreCompItem->getBackendAssociationCacheReader()->visitLabelItemIndividualIdAssociations(candLabelCacheItem, [&](cint64 indiId, bool sameIndividualMerged)->bool {
+									indiComplexRoleDataHash->insert(indiId, nullptr);
+									return true;
+								});
+							}
+						}
+					};
+
+
+					for (COptimizedKPSetRoleInstancesItem* complexRoleInstItem : *reqConfPreCompItem->getComplexRoleInstancesItemList()) {
+
+						QSet<CBackendRepresentativeMemoryLabelCacheItem*> initLabelCacheItemSet;
+
+						QHash<cint64, COptimizedKPSetIndividualComplexRoleData*>* indiComplexRoleDataHash = complexRoleInstItem->getIndividualIdComplexRoleDataHash();
+
+						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* existentialLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(false);
+						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* existentialInversedLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedExistentialRoleLabelCacheItemSet(true);
+
+						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* neighbourLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedNeighbourRoleLabelCacheItemSet(false);
+						QSet<CBackendRepresentativeMemoryLabelCacheItem*>* neighbourInversedLabelCacheItemSet = complexRoleInstItem->getComplexStarterCandidateCombinedNeighbourRoleLabelCacheItemSet(true);
+
+						bool initComplexInstanceCandidateData = false;
+						if (existentialLabelCacheItemSet->isEmpty() && existentialInversedLabelCacheItemSet->isEmpty() && complexRoleInstItem->hasOnlyTransitiveComplexRoleCandidates()) {
+
+							if (neighbourLabelCacheItemSet->intersects(*neighbourInversedLabelCacheItemSet)) {
+								initComplexInstanceCandidateData = true;
+							}
+
+						} else {
+							initComplexInstanceCandidateData = true;
+						}
+
+						if (initComplexInstanceCandidateData) {
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, neighbourInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+							individualComplexRoleInitHandlingFunction(complexRoleInstItem, existentialInversedLabelCacheItemSet, indiComplexRoleDataHash, initLabelCacheItemSet);
+						}
+					}
+				}
 				return true;
 			}
 
@@ -2143,7 +2197,9 @@ namespace Konclude {
 							if (!assData) {
 								mergeable = false;
 							} else {
-								visitRepresentativeCacheNeighbours(reqConfPreCompItem, role, assData, [&](cint64 neighbourIndiId, CBackendRepresentativeMemoryCacheIndividualAssociationData* neighbourAssData, bool deterministicNeighbour)->bool {
+								// the cached neighbours are visited through the role items, without them (not yet initialized, e.g.,
+								// if only the types are realized) they cannot be counted and the merging is not decided here
+								bool cachedNeighboursVisited = visitRepresentativeCacheNeighbours(reqConfPreCompItem, role, assData, [&](cint64 neighbourIndiId, CBackendRepresentativeMemoryCacheIndividualAssociationData* neighbourAssData, bool deterministicNeighbour)->bool {
 									if (!linkedNeighbourIdSet.contains(-neighbourIndiId)) {
 										// as for the cache based merging, a neighbour that can take the negation of the qualification is ignored
 										bool ignorable = false;
@@ -2159,7 +2215,7 @@ namespace Konclude {
 									}
 									return linkedNeighbourCount + cachedNeighbourCount <= cardinality;
 								});
-								if (linkedNeighbourCount + cachedNeighbourCount > cardinality) {
+								if (!cachedNeighboursVisited || linkedNeighbourCount + cachedNeighbourCount > cardinality) {
 									mergeable = false;
 								}
 							}
@@ -5073,6 +5129,7 @@ namespace Konclude {
 					mergingInstantiatedItem = instantiatedItem1;
 				}
 				mergingInstantiatedItem->setItemSameIndividualMerged(mergedIntoInstantiatedItem);
+				reqConfPreCompItem->setSameIndividualItemsMerged(true);
 				COptimizedKPSetIndividualInstantiatedItemMultiHash* indiInstantiatedItemHash = reqConfPreCompItem->getIndividualInstantiatedItemHash();
 				QSet<CIndividualReference>* individualSet = mergingInstantiatedItem->getKnownSameIndividualSet();
 				for (QSet<CIndividualReference>::const_iterator it = individualSet->constBegin(), itEnd = individualSet->constEnd(); it != itEnd; ++it) {

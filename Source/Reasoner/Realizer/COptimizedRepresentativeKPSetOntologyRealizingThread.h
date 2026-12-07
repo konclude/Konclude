@@ -228,6 +228,7 @@ namespace Konclude {
 
 
 					virtual COntologyRealizingItem* initializeOntologyRealizingItem(CConcreteOntology* ontology, CConfigurationBase* config);
+					virtual bool addOntologyRealizingRequirements(COntologyRealizingItem* item, COntologyProcessingRequirement* requirement, COntologyRealizingDynamicRequirmentProcessingData* procData);
 					virtual void readCalculationConfig(CConfigurationBase *config);
 
 					virtual bool createNextTest();
@@ -275,6 +276,10 @@ namespace Konclude {
 					bool initializeSamePossibleIndividuals(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem, COptimizedKPSetIndividualItem* individualItem, const QList<CIndividualReference>& possibleSameIndividualList);
 
 					bool initializeItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
+					bool initializeRoleItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
+					bool hasObjectPropertyHierarchy(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
+					bool requiresRoleItems(COntologyProcessingRequirement* requirement);
+					bool initializeIndividualRoleInstancesFromConsistencyData(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
 					bool initializeRepresentativeRoleSetCacheLabelItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
 					bool initializeRepresentativeConceptSetCacheLabelItems(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem);
 					bool addRepresentativeCacheLabelItemToConceptInstancesItem(COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem, CBackendRepresentativeMemoryLabelCacheItem* labelCacheItem, COptimizedRepresentativeKPSetConceptSetCacheLabelItemData* labelCacheItemData, COptimizedKPSetConceptInstancesItem* instancesItem, bool knownInstancesItem);

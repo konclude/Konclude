@@ -118,8 +118,8 @@ namespace Konclude {
 
 
 				COntologyProcessingStep* initRealize = new COntologyProcessingStep(COntologyProcessingStep::OPSINITREALIZE, mPrStCount, COntologyProcessingStep::OPREALIZER);
+				// the object property hierarchy is only needed for the role realization, the realizer initializes its role items on demand
 				initRealize->addProcessingRequirement(new COntologyProcessingStepRequirement(stepClassify, COntologyProcessingStatus::PSCOMPLETELYYPROCESSED, 0, COntologyProcessingStatus::PSSUCESSFULL, 0));
-				initRealize->addProcessingRequirement(new COntologyProcessingStepRequirement(stepObjPropClassify, COntologyProcessingStatus::PSCOMPLETELYYPROCESSED, 0, COntologyProcessingStatus::PSSUCESSFULL, 0));
 				addProcessingSteps(initRealize);
 
 				COntologyProcessingStep* stepRealizeConcepts = new COntologyProcessingStep(COntologyProcessingStep::OPSCONCEPTREALIZE,mPrStCount,COntologyProcessingStep::OPREALIZER);
@@ -128,6 +128,7 @@ namespace Konclude {
 
 				COntologyProcessingStep* stepRealizeRoles = new COntologyProcessingStep(COntologyProcessingStep::OPSROLEREALIZE,mPrStCount,COntologyProcessingStep::OPREALIZER);
 				stepRealizeRoles->addProcessingRequirement(new COntologyProcessingStepRequirement(initRealize, COntologyProcessingStatus::PSCOMPLETELYYPROCESSED, 0, COntologyProcessingStatus::PSSUCESSFULL, 0));
+				stepRealizeRoles->addProcessingRequirement(new COntologyProcessingStepRequirement(stepObjPropClassify, COntologyProcessingStatus::PSCOMPLETELYYPROCESSED, 0, COntologyProcessingStatus::PSSUCESSFULL, 0));
 				addProcessingSteps(stepRealizeRoles);
 
 				COntologyProcessingStep* stepRealizeSameIndividuals = new COntologyProcessingStep(COntologyProcessingStep::OPSSAMEINDIVIDUALSREALIZE,mPrStCount,COntologyProcessingStep::OPREALIZER);
