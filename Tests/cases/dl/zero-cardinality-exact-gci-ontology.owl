@@ -1,0 +1,11 @@
+Prefix(:=<http://konclude.test/dl/zero-cardinality-exact-gci#>)
+Ontology(<http://konclude.test/dl/zero-cardinality-exact-gci>
+Declaration(Class(:Hu))
+Declaration(Class(:H))
+Declaration(Class(:A))
+Declaration(ObjectProperty(:has))
+SubClassOf(ObjectExactCardinality(0 :has :H) :Hu)
+SubClassOf(ObjectSomeValuesFrom(:has :H) :Hu)
+SubClassOf(:Hu ObjectSomeValuesFrom(:has :A))
+DisjointClasses(:A :Hu)
+)

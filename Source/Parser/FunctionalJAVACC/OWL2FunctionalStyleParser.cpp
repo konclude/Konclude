@@ -3425,6 +3425,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::hasKey() {if (!hasError) {
     jj_consume_token(CLOSE_BRACKET);
     }
     
+skipUnsupportedAxiom(UAT_HASKEY);
 return nullptr;
 assert(false);
   }

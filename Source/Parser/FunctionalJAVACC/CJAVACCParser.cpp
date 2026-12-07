@@ -28,6 +28,19 @@ namespace Konclude {
 		namespace FunctionalJAVACC {
 
 			CJAVACCParser::CJAVACCParser() {
+				mSkippedHasKeyAxiomCount = 0;
+			}
+
+
+			cint64 CJAVACCParser::getSkippedHasKeyAxiomCount() const {
+				return mSkippedHasKeyAxiomCount;
+			}
+
+
+			void CJAVACCParser::skipUnsupportedAxiom(UNSUPPORTEDAXIOMTYPE axiomType) {
+				if (axiomType == UAT_HASKEY) {
+					++mSkippedHasKeyAxiomCount;
+				}
 			}
 
 		}; // end namespace FunctionalJAVACC

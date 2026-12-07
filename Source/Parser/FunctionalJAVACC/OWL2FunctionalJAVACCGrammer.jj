@@ -1585,6 +1585,7 @@ CBuildExpressionPtr hasKey():
 		<OPEN_BRACKET> ( objectPropertyExpression() )* <CLOSE_BRACKET>
 		<OPEN_BRACKET> ( objectPropertyExpression() )* <CLOSE_BRACKET>
 	<CLOSE_BRACKET> {
+		skipUnsupportedAxiom(UAT_HASKEY);
 		return nullptr;
 	}
 }

@@ -371,6 +371,7 @@ namespace Konclude {
 				void jumpFunctionParseIgnoredNode(CStreamParseStackObject* parseStackObj);
 
 				void jumpFunctionUnsupportedDatatypeNode(CStreamParseStackObject* parseStackObj);
+				void jumpFunctionUnsupportedHasKeyNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionUnsupportedRDFNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionUnsupportedImportNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionUnsupportedAnnotationNode(const QXmlStreamAttributes& attributes);
@@ -512,6 +513,7 @@ namespace Konclude {
 
 
 				cint64 mDataTypeReportErrorCount;
+				cint64 mSkippedHasKeyAxiomCount;
 				cint64 mAnnotationReportErrorCount;
 
 				bool mUnsupportedImportError;

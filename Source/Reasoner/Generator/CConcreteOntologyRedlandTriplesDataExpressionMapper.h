@@ -235,6 +235,7 @@ namespace Konclude {
 					CConcreteOntologyRedlandTriplesDataExpressionMapper* buildDeclarations();
 
 					CConcreteOntologyRedlandTriplesDataExpressionMapper* buildDatatypeBasedAxioms();
+					CConcreteOntologyRedlandTriplesDataExpressionMapper* reportUnsupportedAxioms();
 					CConcreteOntologyRedlandTriplesDataExpressionMapper* buildClassBasedAxioms();
 					CConcreteOntologyRedlandTriplesDataExpressionMapper* buildObjectPropertyBasedAxioms();
 					CConcreteOntologyRedlandTriplesDataExpressionMapper* buildDataPropertyBasedAxioms();
@@ -493,6 +494,7 @@ namespace Konclude {
 					librdf_statement* mPartialFilteringStatementForOWLEquivalentClassesSuccessors = nullptr;
 					librdf_statement* mPartialFilteringStatementForOWLDisjointClassesSuccessors = nullptr;
 					librdf_statement* mPartialFilteringStatementForOWLDisjointUnionSuccessors = nullptr;
+					librdf_statement* mPartialFilteringStatementForOWLHasKey = nullptr;
 
 
 

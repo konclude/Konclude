@@ -291,6 +291,7 @@ namespace Konclude {
 				void jumpFunctionParseInverseFunctionalObjectPropertyNode(CParseStackObject* parseStackObj);
 
 				void jumpFunctionParseIgnoredNode(CParseStackObject* parseStackObj);
+				void jumpFunctionUnsupportedHasKeyNode(CParseStackObject* parseStackObj);
 
 				bool initializeAnnotationNodeSet();
 
@@ -322,6 +323,7 @@ namespace Konclude {
 				bool mIgnoreParsingSubElements;
 				cint64 mParseIgnoreDepth;
 				bool mUnsupportedAnnotationError;
+				cint64 mSkippedHasKeyAxiomCount;
 
 				QList<CBuildExpression*> mRuleExpContainer;
 

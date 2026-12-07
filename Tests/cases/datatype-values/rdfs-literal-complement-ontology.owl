@@ -1,0 +1,9 @@
+Prefix(:=<http://konclude.test/datatype-values/rdfs-literal-complement#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(<http://konclude.test/datatype-values/rdfs-literal-complement>
+Declaration(DataProperty(:v))
+Declaration(NamedIndividual(:a))
+ClassAssertion(DataAllValuesFrom(:v DataComplementOf(rdfs:Literal)) :a)
+DataPropertyAssertion(:v :a "5"^^xsd:integer)
+)

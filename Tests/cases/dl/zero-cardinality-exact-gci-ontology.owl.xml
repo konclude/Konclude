@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OWL/XML version of zero-cardinality-exact-gci-ontology.owl (kon1206 K1). -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/zero-cardinality-exact-gci-xml">
+  <Prefix name="" IRI="http://konclude.test/dl/zero-cardinality-exact-gci-xml#"/>
+  <Declaration><Class abbreviatedIRI=":Hu"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":H"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":has"/></Declaration>
+  <SubClassOf>
+    <ObjectExactCardinality cardinality="0"><ObjectProperty abbreviatedIRI=":has"/><Class abbreviatedIRI=":H"/></ObjectExactCardinality>
+    <Class abbreviatedIRI=":Hu"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":has"/><Class abbreviatedIRI=":H"/></ObjectSomeValuesFrom>
+    <Class abbreviatedIRI=":Hu"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class abbreviatedIRI=":Hu"/>
+    <ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":has"/><Class abbreviatedIRI=":A"/></ObjectSomeValuesFrom>
+  </SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":A"/><Class abbreviatedIRI=":Hu"/></DisjointClasses>
+</Ontology>

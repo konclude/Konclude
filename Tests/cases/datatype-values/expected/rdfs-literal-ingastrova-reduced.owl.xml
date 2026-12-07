@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2002/07/owl#" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#EnumerationRangeMapping"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#EnumerationRangeMapping"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </ClassAssertion>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#DatatypePropertyMapping"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#DatatypePropertyMapping"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </ClassAssertion>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonForeignKeyAttribute"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonForeignKeyAttribute"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </ClassAssertion>
+    <Declaration>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </ClassAssertion>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonKeyAttribute"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonKeyAttribute"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#timeAssigned"/>
+    </ClassAssertion>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#salary"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#DatatypePropertyMapping"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#salary"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonForeignKeyAttribute"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#salary"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#salary"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#NonKeyAttribute"/>
+        <NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-ingastrova-reduced#salary"/>
+    </ClassAssertion>
+</Ontology>

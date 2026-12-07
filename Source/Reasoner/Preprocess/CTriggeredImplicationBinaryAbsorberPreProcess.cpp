@@ -4372,7 +4372,8 @@ namespace Konclude {
 				if ((conOpCode == CCSUB || conOpCode == CCATOM || conOpCode == CCIMPLTRIG) && !negated) {
 					branchingTrigger = CObjectAllocator< CConceptRoleBranchingTrigger >::allocateAndConstruct(mMemMan);
 					branchingTrigger->initConceptBranchingTrigger(concept,false);
-				} else if (conOpCode == CCALL && !negated || conOpCode == CCSOME && negated || conOpCode == CCATMOST && !negated || conOpCode == CCATLEAST && negated && conOpCount > 0) {
+				} else if (conOpCode == CCALL && !negated || conOpCode == CCSOME && negated || conOpCode == CCATMOST && !negated || conOpCode == CCATLEAST && negated && conOpCount > 0 && concept->getParameter() >= 1) {
+					// the negated at-least restriction with cardinality 0 is bottom and must not become a role trigger
 					CRole* role = concept->getRole();
 					CRole* locatedRole = CConceptRoleIndividualLocator::getLocatedRole(role,mOnto);
 					CConcept* triggerConcept = getRoleDomainTriggerConcept(locatedRole);

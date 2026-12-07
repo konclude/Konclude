@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2002/07/owl#" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#OnlyLiterals"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#OnlyLiterals"/>
+    </EquivalentClasses>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#NoLiteral"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#NoLiteral"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeLiteral"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeLiteral"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#NotSomeLiteral"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#NotSomeLiteral"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#NoLiteral"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#HasValueX"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#HasValueX"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeLiteral"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeInteger"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeInteger"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeLiteral"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#AtLeastTwoLiterals"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#AtLeastTwoLiterals"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#SomeLiteral"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#OneAndTwo"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#OneAndTwo"/>
+        <Class IRI="http://konclude.test/datatype-values/rdfs-literal-classification#AtLeastTwoLiterals"/>
+    </SubClassOf>
+</Ontology>
