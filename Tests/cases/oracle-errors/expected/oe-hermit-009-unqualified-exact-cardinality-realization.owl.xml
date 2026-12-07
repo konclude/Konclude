@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-009-unqualified-exact-cardinality.owl.xml: Konclude, confirmed by FaCT++, Openllet and Pellet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-009#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-009#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-009#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/hermit-009#C"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-009#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/hermit-009#B"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-009#b"/></ClassAssertion>
+</Ontology>

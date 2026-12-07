@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-elk-002-object-one-of-ignored.owl.xml: Konclude, confirmed by HermiT, FaCT++, Openllet and Pellet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/elk-002#A"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/elk-002#B"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/elk-002#C"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/elk-002#D"/><NamedIndividual IRI="http://konclude.test/oracle/elk-002#x"/></ClassAssertion>
+</Ontology>
