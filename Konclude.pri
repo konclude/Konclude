@@ -1311,6 +1311,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/CSuccessorIterator.h \
    ./Source/Reasoner/Kernel/Process/CSuccessorIndividualATMOSTReactivationData.h \
    ./Source/Reasoner/Kernel/Process/CSuccessorConnectedNominalSet.h \
+   ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityData.h \
    ./Source/Reasoner/Kernel/Process/CSignatureIterator.h \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewSet.h \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewDataIterator.h \
@@ -3978,6 +3979,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/CSuccessorIterator.cpp \
    ./Source/Reasoner/Kernel/Process/CSuccessorIndividualATMOSTReactivationData.cpp \
    ./Source/Reasoner/Kernel/Process/CSuccessorConnectedNominalSet.cpp \
+   ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityData.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureIterator.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewSet.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewDataIterator.cpp \

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/basic" ontologyIRI="http://konclude.test/multiplicity/basic">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#D"/></ObjectMinCardinality></SubClassOf>
+</Ontology>

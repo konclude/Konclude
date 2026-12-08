@@ -206,6 +206,7 @@ namespace Konclude {
 					mUseIndividualMergingHash = nullptr;
 					mRoleAssertionCreationID = 0;
 					mLastMergedIntoIndividualNode = nullptr;
+					mMultiplicityData.clearMultiplicityData();
 
 					mLocSuccIndiATMOSTReactivationData = nullptr;
 					mUseSuccIndiATMOSTReactivationData = nullptr;
@@ -339,6 +340,7 @@ namespace Konclude {
 					mBlockerIndiNode = prevIndividual->mBlockerIndiNode;
 					mFollowingIndiNode = prevIndividual->mFollowingIndiNode;
 					mLastMergedIntoIndividualNode = prevIndividual->mLastMergedIntoIndividualNode;
+					mMultiplicityData = prevIndividual->mMultiplicityData;
 					return this;
 				}
 
@@ -368,6 +370,7 @@ namespace Konclude {
 					mDebugBlockerLastConceptDes = prevIndividual->mDebugBlockerLastConceptDes;
 					mCachingLossNodeReactivationInstalled = prevIndividual->mCachingLossNodeReactivationInstalled;
 					mLastMergedIntoIndividualNode = prevIndividual->mLastMergedIntoIndividualNode;
+					mMultiplicityData = prevIndividual->mMultiplicityData;
 
 					if (adobtConceptLabels) {
 						mPrevReapplyConLabelSet = prevIndividual->mUseReapplyConLabelSet;
@@ -2112,6 +2115,15 @@ namespace Konclude {
 
 				CIndividualProcessNode* CIndividualProcessNode::getLastMergedIntoIndividualNode() {
 					return mLastMergedIntoIndividualNode;
+				}
+
+
+				CIndividualMultiplicityData* CIndividualProcessNode::getMultiplicityData() {
+					return &mMultiplicityData;
+				}
+
+				bool CIndividualProcessNode::hasMultiplicity() {
+					return mMultiplicityData.hasMultiplicity();
 				}
 
 				CIndividualProcessNode* CIndividualProcessNode::setLastMergedIntoIndividualNode(CIndividualProcessNode* indiNode) {
