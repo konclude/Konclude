@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/oracle/hermit-009">
+  <Prefix name="" IRI="http://konclude.test/oracle/hermit-009#"/>
+  <Declaration><Class abbreviatedIRI=":B"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x"/></Declaration>
+  <EquivalentClasses><Class abbreviatedIRI=":C"/><ObjectExactCardinality cardinality="3"><ObjectProperty abbreviatedIRI=":r"/></ObjectExactCardinality></EquivalentClasses>
+  <ClassAssertion><Class abbreviatedIRI=":C"/><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":r"/><NamedIndividual abbreviatedIRI=":a"/><NamedIndividual abbreviatedIRI=":b"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":r"/><NamedIndividual abbreviatedIRI=":a"/><NamedIndividual abbreviatedIRI=":x"/></ObjectPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":B"/><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+</Ontology>

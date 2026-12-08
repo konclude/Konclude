@@ -141,7 +141,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>Keys are not enforced: HasKey axioms are dropped by every parser, so New-Feature-Keys-002 is reported consistent. New-Feature-DisjointDataProperties-001 passes since disjoint data properties are enforced (see kt:issue-w3c-disjoint-data-properties). The tests for the bottom data property, owl:rational and negative property assertions pass since they are converted from their functional-syntax premise; the RDF/XML conversion had lost those axioms.</Literal>
+    <Literal>Keys are not enforced: every parser skips HasKey axioms (with a warning), so New-Feature-Keys-002 is reported consistent instead of inconsistent. This is the only remaining W3C new-feature failure; it has the same cause as kt:issue-owlxml-has-key-unsupported.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -277,7 +277,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-owlxml-has-key-unsupported: 1 test(s) -->
+  <!-- issue-owlxml-has-key-unsupported: 4 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
@@ -303,13 +303,60 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <Literal>The OWL/XML parser maps HasKey to the unsupported-node handler, so key axioms are silently ignored.</Literal>
+    <Literal>Keys (HasKey) are not supported: every parser (functional, OWL/XML stream, SAX and DOM, Redland RDF) skips key axioms and logs a warning with their number, so an ontology that is only inconsistent because of a key is reported consistent and entailments that need a key are missed (ORE 2014 ysanddolls, kon1206 K3). The same cause makes the W3C test New-Feature-Keys-002 fail (kt:issue-w3c-new-features).</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
     <NamedIndividual abbreviatedIRI="kt:consistency-keys"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:consistency-keys-functional"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:redland-keys"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-redland-data-universal-max-restrictions: 1 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
+    <Literal>The Redland RDF mapper loses data-property owl:allValuesFrom and data-property max cardinality restrictions (also qualified with owl:onDataRange): a Turtle ontology with a :v "5"^^xsd:integer value and the type (all v.xsd:string) or (max 0 v) is answered consistent. Object-property restrictions and data-property owl:someValuesFrom are mapped correctly; the functional and OWL/XML parsers are not affected. Found with the kon1206 rdfs:Literal tests (2026-12-07), also present in older Redland builds.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
+    <NamedIndividual abbreviatedIRI="kt:redland-rdfs-literal-complement"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-sparql-optional-empty: 1 test(s) -->

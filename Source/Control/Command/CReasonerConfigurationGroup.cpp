@@ -378,6 +378,10 @@ namespace Konclude {
 					"Determines the threshold of (possible) same individuals where the dynamic backend reuse is activated.",
 					new CIntegerConfigType(1)),
 					new CIntegerConfigType(1));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.NominalProcessingDelayingCandidateTestLimit",
+					"Determines how many candidate nominals (with the same initialisation signature) are at most tested for delaying the processing of a nominal, 0 for no limit.",
+					new CIntegerConfigType(32)),
+					new CIntegerConfigType(32));
 
 
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.BackendCriticalNeighbourExpansionReusing",

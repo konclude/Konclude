@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/oracle/hermit-011">
+  <Prefix name="" IRI="http://konclude.test/oracle/hermit-011#"/>
+  <Declaration><Class abbreviatedIRI=":C"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":ri"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":si"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":ti"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":u"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":v"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":y"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":z"/></Declaration>
+  <EquivalentClasses><Class abbreviatedIRI=":C"/><ObjectHasValue><ObjectProperty abbreviatedIRI=":r"/><NamedIndividual abbreviatedIRI=":a"/></ObjectHasValue></EquivalentClasses>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":ri"/><ObjectProperty abbreviatedIRI=":r"/></InverseObjectProperties>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":si"/><ObjectProperty abbreviatedIRI=":s"/></InverseObjectProperties>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":ti"/><ObjectProperty abbreviatedIRI=":t"/></InverseObjectProperties>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":z"/><NamedIndividual abbreviatedIRI=":y"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":u"/><NamedIndividual abbreviatedIRI=":z"/><NamedIndividual abbreviatedIRI=":x"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":t"/><NamedIndividual abbreviatedIRI=":b"/><NamedIndividual abbreviatedIRI=":x"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":u"/><NamedIndividual abbreviatedIRI=":a"/><NamedIndividual abbreviatedIRI=":y"/></ObjectPropertyAssertion>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":u"/><ObjectProperty abbreviatedIRI=":ri"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":ri"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":u"/><ObjectProperty abbreviatedIRI=":ti"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":v"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":si"/><ObjectProperty abbreviatedIRI=":ri"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":ri"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectProperty abbreviatedIRI=":v"/><ObjectProperty abbreviatedIRI=":t"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":ri"/></SubObjectPropertyOf>
+</Ontology>

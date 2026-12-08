@@ -66,11 +66,20 @@ namespace Konclude {
 					//! Constructor
 					CJAVACCParser();
 
+					//! Axiom types that are parsed but not supported, i.e., they are skipped
+					enum UNSUPPORTEDAXIOMTYPE { UAT_HASKEY };
+
+					//! Number of skipped HasKey axioms
+					cint64 getSkippedHasKeyAxiomCount() const;
+
 				// protected methods
 				protected:
+					//! Records that a parsed axiom of the given type is not supported and skipped
+					void skipUnsupportedAxiom(UNSUPPORTEDAXIOMTYPE axiomType);
 
 				// protected variables
 				protected:
+					cint64 mSkippedHasKeyAxiomCount;
 
 				// private methods
 				private:

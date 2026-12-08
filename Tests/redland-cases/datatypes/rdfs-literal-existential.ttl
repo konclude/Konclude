@@ -1,0 +1,11 @@
+@prefix : <http://konclude.test/redland/rdfs-literal-existential#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://konclude.test/redland/rdfs-literal-existential> a owl:Ontology .
+:E a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( [ a owl:Restriction ; owl:onProperty :v ; owl:someValuesFrom rdfs:Literal ] :M ) ] .
+:M a owl:Class .
+:v a owl:DatatypeProperty .
+:a a owl:NamedIndividual , :M , [ a owl:Class ; owl:complementOf :E ] ; :v "P"^^xsd:string .

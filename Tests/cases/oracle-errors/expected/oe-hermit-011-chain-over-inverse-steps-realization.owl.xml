@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-011-chain-over-inverse-steps.owl.xml: Konclude, confirmed by FaCT++. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#y"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#z"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/hermit-011#C"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-011#x"/></ClassAssertion>
+</Ontology>

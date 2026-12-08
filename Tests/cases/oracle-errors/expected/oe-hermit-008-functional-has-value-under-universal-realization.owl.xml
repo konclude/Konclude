@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-hermit-008-functional-has-value-under-universal.owl.xml: Konclude, confirmed by FaCT++, Openllet and Pellet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#c"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#d"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#e"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#x"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#y"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/hermit-008#B"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/hermit-008#A"/><NamedIndividual IRI="http://konclude.test/oracle/hermit-008#b"/></ClassAssertion>
+</Ontology>

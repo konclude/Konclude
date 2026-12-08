@@ -211,6 +211,14 @@ namespace Konclude {
 					bool hasItemsInitialized();
 					COptimizedRepresentativeKPSetOntologyRealizingItem* setItemsInitialized(bool initialized);
 
+					// the role items need the object property hierarchy, hence they are only initialized when the role
+					// realization requires them or when the hierarchy is already available
+					bool hasRoleItemsInitialized();
+					COptimizedRepresentativeKPSetOntologyRealizingItem* setRoleItemsInitialized(bool initialized);
+
+					bool hasSameIndividualItemsMerged();
+					COptimizedRepresentativeKPSetOntologyRealizingItem* setSameIndividualItemsMerged(bool merged);
+
 					bool hasRealizationSameIndividualsInitialized();
 					COptimizedRepresentativeKPSetOntologyRealizingItem* setRealizationSameIndividualsInitialized(bool initialized);
 
@@ -736,6 +744,8 @@ namespace Konclude {
 					CCalculationConfigurationExtension* mCalculationConfig;
 
 					bool mItemsInitialized;
+					bool mRoleItemsInitialized;
+					bool mSameIndividualItemsMerged;
 					bool mRealizationSameIndividualsInitialized;
 					bool mRealizationConceptsInitialized;
 					bool mRealizationRolesInitialized;

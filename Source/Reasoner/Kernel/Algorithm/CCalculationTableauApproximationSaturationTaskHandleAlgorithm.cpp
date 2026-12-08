@@ -2129,9 +2129,10 @@ namespace Konclude {
 							if (mParallelMode) resolvedIndiNode->unlockParallel();
 										}
 										// the extension node stands for several successors if the cardinality is greater than one, as the successor of the
-										// existential rule does: a nominal in it means a clash (it is registered for nominals that are integrated later)
+										// existential rule does: a nominal or a data node with fewer values in it means a clash (it is registered for
+										// nominals and data values that are applied later)
 										if (requiredSuccCard > 1 && resolvedIndiNode != lastResolvedIndiNode) {
-											if (resolvedIndiNode->hasNominalIntegrated()) {
+											if (isMultipleCardinalityExcluded(resolvedIndiNode, requiredSuccCard, calcAlgContext)) {
 												updateDirectAddingIndividualStatusFlags(indiProcSatNode,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,calcAlgContext);
 											} else {
 												CXLinker<CIndividualSaturationProcessNode*>* multipleCardinalityAncestorNodesLinker = CObjectAllocator< CXLinker<CIndividualSaturationProcessNode*> >::allocateAndConstruct(calcAlgContext->getUsedProcessTaskMemoryAllocationManager());
@@ -6193,6 +6194,12 @@ namespace Konclude {
 							}
 
 							appliedDatatypeData->setAppliedDatatype(datatype);
+							cint64 valueCountBound = 0;
+							if (processIndi->hasMultipleCardinalityAncestorNodesLinker() && getDataValueCountBound(processIndi, valueCountBound, mCalcAlgContext)) {
+								// the cardinalities of the predecessors are not stored with them, so the completion has to count the values
+								updateMultipleCardinalityAncestorNodesStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT, mCalcAlgContext);
+								setInsufficientNodeOccured(mCalcAlgContext);
+							}
 						} else if (datatype != appliedDatatypeData->getAppliedDatatype()) {
 							updateDirectAddingIndividualStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT, mCalcAlgContext);
 							setInsufficientNodeOccured(mCalcAlgContext);
@@ -6432,6 +6439,8 @@ namespace Konclude {
 					if (!appliedDatatypeData->getAppliedDataLiteral()) {
 						processIndi->setDataValueApplied(true);
 						appliedDatatypeData->setAppliedDataLiteral(dataLiteral);
+						// the node now has a single value, so a predecessor for which it stands for several successors clashes
+						updateMultipleCardinalityAncestorNodesStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED, calcAlgContext);
 
 						CDataLiteralValue* dataLitValue = dataLiteral->getDataLiteralValue();
 
@@ -6732,6 +6741,44 @@ namespace Konclude {
 							// the label requires more distinct successors than the at-most restriction allows
 							updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,mCalcAlgContext);
 						}
+					}
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::getDataValueCountBound(CIndividualSaturationProcessNode* indiNode, cint64& valueCountBound, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A data node with a data literal has one value (a second, different literal makes the node unsatisfiable or
+					// insufficient) and a node of xsd:boolean at most two values; for other data nodes the saturation knows no bound.
+					CSaturationIndividualNodeDatatypeData* appliedDatatypeData = indiNode->getAppliedDatatypeData(false);
+					if (!appliedDatatypeData) {
+						return false;
+					}
+					if (appliedDatatypeData->getAppliedDataLiteral()) {
+						valueCountBound = 1;
+						return true;
+					}
+					CDatatype* datatype = appliedDatatypeData->getAppliedDatatype();
+					if (datatype && datatype->getDatatypeType() == CDatatype::DT_BOOLEAN) {
+						valueCountBound = 2;
+						return true;
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isMultipleCardinalityExcluded(CIndividualSaturationProcessNode* indiNode, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// the node stands for cardinality many distinct successors, which a nominal (one individual) cannot be and
+					// a data node cannot be if it has fewer values
+					if (indiNode->hasNominalIntegrated()) {
+						return true;
+					}
+					cint64 valueCountBound = 0;
+					return getDataValueCountBound(indiNode, valueCountBound, calcAlgContext) && cardinality > valueCountBound;
+				}
+
+
+				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::updateMultipleCardinalityAncestorNodesStatusFlags(CIndividualSaturationProcessNode* indiNode, cint64 flags, CCalculationAlgorithmContextBase* calcAlgContext) {
+					for (CXLinker<CIndividualSaturationProcessNode*>* ancestorNodeLinkerIt = indiNode->getMultipleCardinalityAncestorNodesLinker(); ancestorNodeLinkerIt; ancestorNodeLinkerIt = ancestorNodeLinkerIt->getNext()) {
+						updateDirectAddingIndividualStatusFlags(ancestorNodeLinkerIt->getData(), flags, calcAlgContext);
 					}
 				}
 
@@ -7447,10 +7494,7 @@ namespace Konclude {
 						updateAddingSuccessorConnectedNominal(processIndi,nominalID,mCalcAlgContext);
 
 
-						for (CXLinker<CIndividualSaturationProcessNode*>* multipleCardinalityAncestorNodesLinkerIt = processIndi->getMultipleCardinalityAncestorNodesLinker(); multipleCardinalityAncestorNodesLinkerIt; multipleCardinalityAncestorNodesLinkerIt = multipleCardinalityAncestorNodesLinkerIt->getNext()) {
-							CIndividualSaturationProcessNode* multipleCardinalityAncestorNode = multipleCardinalityAncestorNodesLinkerIt->getData();
-							updateDirectAddingIndividualStatusFlags(multipleCardinalityAncestorNode,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,mCalcAlgContext);
-						}
+						updateMultipleCardinalityAncestorNodesStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED, mCalcAlgContext);
 
 
 						CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = nullptr;
@@ -7733,7 +7777,7 @@ namespace Konclude {
 
 						CMemoryAllocationManager* taskMemMan = mCalcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 						if (cardinality > 1) {
-							if (existIndiNode->hasNominalIntegrated()) {
+							if (isMultipleCardinalityExcluded(existIndiNode, cardinality, calcAlgContext)) {
 								updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,calcAlgContext);
 							} else {
 								CXLinker<CIndividualSaturationProcessNode*>* multipleCardinalityAncestorNodesLinker = CObjectAllocator< CXLinker<CIndividualSaturationProcessNode*> >::allocateAndConstruct(taskMemMan);

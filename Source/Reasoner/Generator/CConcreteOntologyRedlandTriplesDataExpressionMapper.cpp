@@ -82,6 +82,7 @@ namespace Konclude {
 						buildObjectPropertyBasedAxioms();
 						buildDataPropertyBasedAxioms();
 						buildDatatypeBasedAxioms();
+						reportUnsupportedAxioms();
 
 						buildSeparateNodeBasedAxioms();
 
@@ -586,6 +587,20 @@ namespace Konclude {
 					buildAxioms(&mDatatypeNodeHandlingList, [&](CRedlandNodeProcessingData* processingData, QList<CAxiomExpression*>& axiomExpressions) { collectDatatypeBasedAxiomExpressionsBySuccessorRetrieval(processingData, axiomExpressions); });
 				} else {
 					buildAxioms(&mDatatypeNodeHandlingList, [&](CRedlandNodeProcessingData* processingData, QList<CAxiomExpression*>& axiomExpressions) { collectDatatypeBasedAxiomExpressions(processingData, axiomExpressions); });
+				}
+				return this;
+			}
+
+
+
+			CConcreteOntologyRedlandTriplesDataExpressionMapper* CConcreteOntologyRedlandTriplesDataExpressionMapper::reportUnsupportedAxioms() {
+				// keys (owl:hasKey) are not supported, they are skipped with a warning
+				cint64 hasKeyAxiomCount = 0;
+				releaseRedlandTripleStreamWrapper(getPartialStatementFilteredTripleStream(mPartialFilteringStatementForOWLHasKey)->forEach([&](librdf_statement* statement) {
+					++hasKeyAxiomCount;
+				}));
+				if (hasKeyAxiomCount > 0) {
+					LOG(WARN,"::Konclude::Reasoner::Generator::RedlandTriplesDataExpressionMapper",logTr("Skipped %1 HasKey axiom(s), keys are not supported and reasoning results may be incomplete.").arg(hasKeyAxiomCount),this);
 				}
 				return this;
 			}
@@ -2414,6 +2429,7 @@ namespace Konclude {
 				initPartialFilteringStatement(nullptr, PREFIX_OWL_EQUIVALENT_CLASS, nullptr, mPartialFilteringStatementForOWLEquivalentClassesSuccessors);
 				initPartialFilteringStatement(nullptr, PREFIX_OWL_DISJOINT_WITH, nullptr, mPartialFilteringStatementForOWLDisjointClassesSuccessors);
 				initPartialFilteringStatement(nullptr, PREFIX_OWL_DISJOINT_UNION_OF, nullptr, mPartialFilteringStatementForOWLDisjointUnionSuccessors);
+				initPartialFilteringStatement(nullptr, PREFIX_OWL_HAS_KEY, nullptr, mPartialFilteringStatementForOWLHasKey);
 
 
 
@@ -2532,6 +2548,7 @@ namespace Konclude {
 
 
 				initDatatypeMapping(redlandTriplesData, PREFIX_OWL_TOP_DATATYPE);
+				initDatatypeMapping(redlandTriplesData, PREFIX_RDFS_LITERAL_DATATYPE);
 				initDatatypeMapping(redlandTriplesData, PREFIX_OWL_BOTTOM_DATATYPE);
 				initDatatypeMapping(redlandTriplesData, PREFIX_OWL_REAL_DATATYPE);
 				initDatatypeMapping(redlandTriplesData, PREFIX_OWL_RATIONAL_DATATYPE);
@@ -2576,6 +2593,7 @@ namespace Konclude {
 				addBaseNodeExpression(PREFIX_OWL_TOPDATAPROPERTY, mOntologyBuilder->getTopObjectProberty(), mDataPropertyNodeIdentifierDataHash, mDataPropertyNodeHandlingList, redlandTriplesData);
 				addBaseNodeExpression(PREFIX_OWL_BOTTOMDATAPROPERTY, mOntologyBuilder->getTopObjectProberty(), mDataPropertyNodeIdentifierDataHash, mDataPropertyNodeHandlingList, redlandTriplesData);
 				addBaseNodeExpression(PREFIX_OWL_TOP_DATATYPE, mOntologyBuilder->getTopDataRange(), mDatatypeNodeIdentifierDataHash, mDatatypeNodeHandlingList, redlandTriplesData);
+				addBaseNodeExpression(PREFIX_RDFS_LITERAL_DATATYPE, mOntologyBuilder->getTopDataRange(), mDatatypeNodeIdentifierDataHash, mDatatypeNodeHandlingList, redlandTriplesData);
 				addBaseNodeExpression(PREFIX_OWL_BOTTOM_DATATYPE, mOntologyBuilder->getBottomDataRange(), mDatatypeNodeIdentifierDataHash, mDatatypeNodeHandlingList, redlandTriplesData);
 
 				return this;
@@ -2647,6 +2665,7 @@ namespace Konclude {
 				clearPartialFilteringStatement(mPartialFilteringStatementForOWLEquivalentClassesSuccessors);
 				clearPartialFilteringStatement(mPartialFilteringStatementForOWLDisjointClassesSuccessors);
 				clearPartialFilteringStatement(mPartialFilteringStatementForOWLDisjointUnionSuccessors);
+				clearPartialFilteringStatement(mPartialFilteringStatementForOWLHasKey);
 
 				clearPartialFilteringStatement(mPartialFilteringStatementForOWLMembers);
 				clearPartialFilteringStatement(mPartialFilteringStatementForOWLDistinctMembers);

@@ -204,6 +204,7 @@ namespace Konclude {
 
 
 			#define PREFIX_OWL_TOP_DATATYPE							"http://www.w3.org/2002/07/owl#topDatatype"
+			#define PREFIX_RDFS_LITERAL_DATATYPE					"http://www.w3.org/2000/01/rdf-schema#Literal"
 			#define PREFIX_OWL_BOTTOM_DATATYPE						"http://www.w3.org/2002/07/owl#bottomDatatype"
 			#define PREFIX_OWL_REAL_DATATYPE						"http://www.w3.org/2002/07/owl#real"
 			#define PREFIX_OWL_RATIONAL_DATATYPE					"http://www.w3.org/2002/07/owl#rational"
@@ -364,6 +365,7 @@ namespace Konclude {
 #define PREFIX_OWL_EQUIVALENT_CLASS "http://www.w3.org/2002/07/owl#equivalentClass"
 #define PREFIX_OWL_DISJOINT_WITH "http://www.w3.org/2002/07/owl#disjointWith"
 #define PREFIX_OWL_DISJOINT_UNION_OF "http://www.w3.org/2002/07/owl#disjointUnionOf"
+#define PREFIX_OWL_HAS_KEY "http://www.w3.org/2002/07/owl#hasKey"
 
 #define PREFIX_RDFS_SUBPROPERTY_OF "http://www.w3.org/2000/01/rdf-schema#subPropertyOf"
 #define PREFIX_OWL_PROPERTY_CHAIN_AXIOM "http://www.w3.org/2002/07/owl#propertyChainAxiom"

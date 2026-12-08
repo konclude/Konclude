@@ -211,7 +211,9 @@ namespace Konclude {
 							branchingTrigger->initConceptBranchingTrigger(disCon,!disNeg);
 							++mStatConceptBranchTriggers;
 						}
-					} else if (disConOpCode == CCALL && !disNeg || disConOpCode == CCSOME && disNeg || disConOpCode == CCATMOST && !disNeg || disConOpCode == CCATLEAST && disNeg && conOpCount > 0) {
+					} else if (disConOpCode == CCALL && !disNeg || disConOpCode == CCSOME && disNeg || disConOpCode == CCATMOST && !disNeg || disConOpCode == CCATLEAST && disNeg && conOpCount > 0 && disCon->getParameter() >= 1) {
+						// a role trigger requires a disjunct that holds for a node without role successors,
+						// which is not the case for the negated at-least restriction with cardinality 0 (it is bottom)
 						CRole* role = disCon->getRole();
 						CConcept* triggerDomConcept = getRoleDomainTriggerConcept(role, false);
 						bool roleLocated = mRoleVector->hasLocalData(role->getRoleTag());

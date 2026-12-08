@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <Prefix name="" IRI="http://example.org/"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+  <Declaration>
+    <Class IRI="http://example.org/A"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dp"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="http://example.org/dq"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </Declaration>
+  <Declaration>
+    <Datatype IRI="http://example.org/DT"/>
+  </Declaration>
+  <DatatypeDefinition>
+    <Datatype IRI="http://example.org/DT"/>
+    <DataOneOf>
+      <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+    </DataOneOf>
+  </DatatypeDefinition>
+  <ClassAssertion>
+    <DataMinCardinality cardinality="2">
+      <DataProperty IRI="http://example.org/dp"/>
+      <Datatype IRI="http://example.org/DT"/>
+    </DataMinCardinality>
+    <NamedIndividual IRI="http://example.org/a"/>
+  </ClassAssertion>
+</Ontology>

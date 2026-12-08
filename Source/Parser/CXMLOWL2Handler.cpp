@@ -35,6 +35,7 @@ namespace Konclude {
 			mIgnoreParsingSubElements = false;
 			mParseIgnoreDepth = 0;
 			mUnsupportedAnnotationError = false;
+			mSkippedHasKeyAxiomCount = 0;
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
 			initializeParseFunctionJumpHash();
@@ -49,6 +50,7 @@ namespace Konclude {
 				mIgnoreParsingSubElements = false;
 				mParseIgnoreDepth = 0;
 				mUnsupportedAnnotationError = false;
+				mSkippedHasKeyAxiomCount = 0;
 				LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
 				initializeParseFunctionJumpHash();
@@ -347,6 +349,8 @@ namespace Konclude {
 
 			mParseFunctionJumpHash.insert("DLSafeRule",&CXMLOWL2Handler::jumpFunctionParseRuleNode);
 			mParseFunctionJumpHash.insert(mOWLPrefixString+":DLSafeRule",&CXMLOWL2Handler::jumpFunctionParseRuleNode);
+			mParseFunctionJumpHash.insert("HasKey",&CXMLOWL2Handler::jumpFunctionUnsupportedHasKeyNode);
+			mParseFunctionJumpHash.insert(mOWLPrefixString+":HasKey",&CXMLOWL2Handler::jumpFunctionUnsupportedHasKeyNode);
 
 			mParseFunctionJumpHash.insert("Head",&CXMLOWL2Handler::jumpFunctionParseRuleAtomHeadNode);
 			mParseFunctionJumpHash.insert(mOWLPrefixString+":Head",&CXMLOWL2Handler::jumpFunctionParseRuleAtomHeadNode);
@@ -1368,6 +1372,12 @@ namespace Konclude {
 		}
 
 		void CXMLOWL2Handler::jumpFunctionParseIgnoredNode(CParseStackObject* parseStackObj) {
+		}
+
+		void CXMLOWL2Handler::jumpFunctionUnsupportedHasKeyNode(CParseStackObject* parseStackObj) {
+			if (mSkippedHasKeyAxiomCount++ == 0) {
+				LOG(WARN,getLogDomain(),logTr("Skipped HasKey axiom, keys are not supported and reasoning results may be incomplete."),this);
+			}
 		}
 
 

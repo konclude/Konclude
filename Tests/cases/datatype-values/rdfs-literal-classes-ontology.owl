@@ -1,0 +1,12 @@
+Prefix(:=<http://konclude.test/datatype-values/rdfs-literal-classes#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Ontology(<http://konclude.test/datatype-values/rdfs-literal-classes>
+Declaration(Class(:ValueWithoutLiteral))
+Declaration(Class(:NoLiteral))
+Declaration(Class(:SomeLiteral))
+Declaration(DataProperty(:v))
+EquivalentClasses(:ValueWithoutLiteral ObjectIntersectionOf(DataHasValue(:v "P"^^xsd:string) ObjectComplementOf(DataSomeValuesFrom(:v rdfs:Literal))))
+EquivalentClasses(:NoLiteral ObjectComplementOf(DataSomeValuesFrom(:v rdfs:Literal)))
+EquivalentClasses(:SomeLiteral DataSomeValuesFrom(:v rdfs:Literal))
+)

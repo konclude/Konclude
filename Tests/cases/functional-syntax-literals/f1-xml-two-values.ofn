@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Ontology(
+Declaration(DataProperty(:dp))
+Declaration(NamedIndividual(:a))
+FunctionalDataProperty(:dp) DataPropertyAssertion(:dp :a "<b x=\"1\"/>"^^rdf:XMLLiteral) DataPropertyAssertion(:dp :a "<b x=\"2\"/>"^^rdf:XMLLiteral)
+)

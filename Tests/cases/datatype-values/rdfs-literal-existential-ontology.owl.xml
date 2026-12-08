@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OWL/XML version of rdfs-literal-existential-ontology.owl (kon1206 K2). -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/datatype-values/rdfs-literal-existential-xml">
+  <Prefix name="" IRI="http://konclude.test/datatype-values/rdfs-literal-existential-xml#"/>
+  <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Declaration><Class abbreviatedIRI=":E"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":M"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI=":v"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":E"/>
+    <ObjectIntersectionOf>
+      <DataSomeValuesFrom><DataProperty abbreviatedIRI=":v"/><Datatype abbreviatedIRI="rdfs:Literal"/></DataSomeValuesFrom>
+      <Class abbreviatedIRI=":M"/>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+  <ClassAssertion><Class abbreviatedIRI=":M"/><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI=":v"/><NamedIndividual abbreviatedIRI=":a"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">P</Literal></DataPropertyAssertion>
+  <ClassAssertion><ObjectComplementOf><Class abbreviatedIRI=":E"/></ObjectComplementOf><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+</Ontology>

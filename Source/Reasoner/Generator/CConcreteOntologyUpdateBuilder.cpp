@@ -1157,7 +1157,11 @@ namespace Konclude {
 									setConceptRoleFromDataPropertyTerm(concept,opDataPropExp);
 									cint64 cardinality = dataExp->getCardinality();
 									CDataRangeTermExpression* opDataRangeTermExp = dataExp->getDataRangeTermExpression();
-									if (cardinality == 1) {
+									if (cardinality <= 0) {
+										// an at-least restriction with cardinality 0 is satisfied by every element
+										setConceptOperandsFromClassTerms(concept,mTopClassExpression);
+										concept->setOperatorCode(CCAND);
+									} else if (cardinality == 1) {
 										if (opDataRangeTermExp == nullptr) {
 											opDataRangeTermExp = mTopDataRangeExpression;
 										}
@@ -1199,8 +1203,13 @@ namespace Konclude {
 									CDataRangeTermExpression* opDataRangeTermExp = dataExp->getDataRangeTermExpression();
 									cint64 cardinality = dataExp->getCardinality();
 									CDataMaxCardinalityExpression* maxCardExp = getDataMaxCardinality(opDataPropExp,opDataRangeTermExp,cardinality);
-									CDataMinCardinalityExpression* minCardExp = getDataMinCardinality(opDataPropExp,opDataRangeTermExp,cardinality);
-									CObjectIntersectionOfExpression* maxMinIntersect = getObjectIntersectionOf(CEXPRESSIONLIST<CClassTermExpression*>()<<maxCardExp<<minCardExp);
+									CEXPRESSIONLIST<CClassTermExpression*> maxMinList;
+									maxMinList<<maxCardExp;
+									if (cardinality > 0) {
+										// the at-least part of an exact cardinality 0 is satisfied by every element and is left out
+										maxMinList<<getDataMinCardinality(opDataPropExp,opDataRangeTermExp,cardinality);
+									}
+									CObjectIntersectionOfExpression* maxMinIntersect = getObjectIntersectionOf(maxMinList);
 									setConceptRoleFromDataPropertyTerm(concept,opDataPropExp);
 									setConceptOperandsFromClassTerms(concept,maxMinIntersect);
 									concept->setParameter(cardinality);
@@ -1225,7 +1234,11 @@ namespace Konclude {
 									setConceptRoleFromObjectPropertyTerm(concept,opObjPropExp);
 									cint64 cardinality = objExp->getCardinality();
 									CClassTermExpression* opClassExp = objExp->getClassTermExpression();
-									if (cardinality == 1) {
+									if (cardinality <= 0) {
+										// an at-least restriction with cardinality 0 is satisfied by every element
+										setConceptOperandsFromClassTerms(concept,mTopClassExpression);
+										concept->setOperatorCode(CCAND);
+									} else if (cardinality == 1) {
 										if (opClassExp == nullptr) {
 											opClassExp = mTopClassExpression;
 										}
@@ -1267,8 +1280,13 @@ namespace Konclude {
 									CClassTermExpression* opClassExp = objExp->getClassTermExpression();
 									cint64 cardinality = objExp->getCardinality();
 									CObjectMaxCardinalityExpression* maxCardExp = getObjectMaxCardinality(opObjPropExp,opClassExp,cardinality);
-									CObjectMinCardinalityExpression* minCardExp = getObjectMinCardinality(opObjPropExp,opClassExp,cardinality);
-									CObjectIntersectionOfExpression* maxMinIntersect = getObjectIntersectionOf(CEXPRESSIONLIST<CClassTermExpression*>()<<maxCardExp<<minCardExp);
+									CEXPRESSIONLIST<CClassTermExpression*> maxMinList;
+									maxMinList<<maxCardExp;
+									if (cardinality > 0) {
+										// the at-least part of an exact cardinality 0 is satisfied by every element and is left out
+										maxMinList<<getObjectMinCardinality(opObjPropExp,opClassExp,cardinality);
+									}
+									CObjectIntersectionOfExpression* maxMinIntersect = getObjectIntersectionOf(maxMinList);
 									setConceptRoleFromObjectPropertyTerm(concept,opObjPropExp);
 									setConceptOperandsFromClassTerms(concept,maxMinIntersect);
 									concept->setParameter(cardinality);

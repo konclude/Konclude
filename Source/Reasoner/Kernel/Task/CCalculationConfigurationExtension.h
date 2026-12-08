@@ -206,6 +206,7 @@ namespace Konclude {
 						cint64 getDefaultIndividualPrecomputationCount();
 
 						cint64 getBackendExpansionReuseActivationSameIndividualCount();
+						cint64 getNominalProcessingDelayingCandidateTestLimit();
 						cint64 getBackendExpansionReuseActivationNeighbourIndividualCount();
 
 						bool isBackendExpandDeterministicallyMergedHandledNeighboursActivated();
@@ -366,6 +367,8 @@ namespace Konclude {
 						cint64 mBackendExpansionReuseActivationNeighbourIndividualCount;
 						bool mBackendExpansionReuseActivationSameIndividualCountChecked;
 						cint64 mBackendExpansionReuseActivationSameIndividualCount;
+						bool mNominalProcessingDelayingCandidateTestLimitChecked;
+						cint64 mNominalProcessingDelayingCandidateTestLimit;
 
 
 

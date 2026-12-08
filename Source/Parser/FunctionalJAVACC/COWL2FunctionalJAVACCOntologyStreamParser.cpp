@@ -61,6 +61,10 @@ namespace Konclude {
 					mError = mParsingError = true;
 					mErrorString = mParsingErrorString = QString("Lexical error encountered");
 				}
+				cint64 skippedHasKeyAxiomCount = mParser->getSkippedHasKeyAxiomCount();
+				if (skippedHasKeyAxiomCount > 0 && !mParsingError) {
+					LOG(WARN,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped %1 HasKey axiom(s), keys are not supported and reasoning results may be incomplete.").arg(skippedHasKeyAxiomCount),this);
+				}
 				delete mParser;
 				return !mParsingError;
 			}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realisation result of rdfs-literal-realization (declarations and order are ignored). -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/datatype-values/expected/rdfs-literal-realization">
+    <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-realization#a"/></ClassAssertion>
+    <ClassAssertion><Class IRI="http://konclude.test/datatype-values/rdfs-literal-realization#M"/><NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-realization#a"/></ClassAssertion>
+    <ClassAssertion><Class IRI="http://konclude.test/datatype-values/rdfs-literal-realization#E"/><NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-realization#a"/></ClassAssertion>
+    <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-realization#b"/></ClassAssertion>
+    <ClassAssertion><Class IRI="http://konclude.test/datatype-values/rdfs-literal-realization#M"/><NamedIndividual IRI="http://konclude.test/datatype-values/rdfs-literal-realization#b"/></ClassAssertion>
+</Ontology>

@@ -491,6 +491,7 @@ namespace Konclude {
 
 					mConfBackendExpansionNeighbourIndividualCountReuseActivation = 1;
 					mConfBackendExpansionSameIndividualCountReuseActivation = 1;
+					mConfNominalProcessingDelayingCandidateTestLimit = 32;
 				}
 
 				CCalculationTableauCompletionTaskHandleAlgorithm::~CCalculationTableauCompletionTaskHandleAlgorithm() {
@@ -603,6 +604,7 @@ namespace Konclude {
 
 							mConfBackendExpansionNeighbourIndividualCountReuseActivation = config->getBackendExpansionReuseActivationNeighbourIndividualCount();
 							mConfBackendExpansionSameIndividualCountReuseActivation = config->getBackendExpansionReuseActivationSameIndividualCount();
+							mConfNominalProcessingDelayingCandidateTestLimit = config->getNominalProcessingDelayingCandidateTestLimit();
 
 
 							mConfExpandDeterministicMergedHandledNeighbours = config->isBackendExpandDeterministicallyMergedHandledNeighboursActivated();
@@ -700,6 +702,7 @@ namespace Konclude {
 
 							mConfBackendExpansionNeighbourIndividualCountReuseActivation = 1;
 							mConfBackendExpansionSameIndividualCountReuseActivation = 1;
+							mConfNominalProcessingDelayingCandidateTestLimit = 32;
 
 							mConfExpandDeterministicMergedHandledNeighbours = true;
 							mConfCardinalityNeighbourExpansionRepresentativeCounting = false;
@@ -9126,16 +9129,20 @@ namespace Konclude {
 
 						CDependencyTrackPoint* depTrackPoint = calcAlgContext->getBaseDependencyNode()->getContinueDependencyTrackPoint();
 
-						for (CConceptAssertionLinker* assertionConceptLinkerIt = assertionConceptLinker; assertionConceptLinkerIt; assertionConceptLinkerIt = assertionConceptLinkerIt->getNext()) {
-							CConcept* assertionConcept = assertionConceptLinkerIt->getData();
-							bool assertionConceptNegation = assertionConceptLinkerIt->isNegated();
-							if (assertionConcept->getOperatorCode() != CCNOMINAL) {
-								assInitSignature.addConceptSignature(assertionConcept, assertionConceptNegation);
-								assInitSignatureBuilded = true;
-							}
-						}
-
 						if (mOptIncrementalCompatibleExpansion || !indiProcNode->isNominalIndividualRepresentativeBackendDataLoaded()) {
+
+							// the signature is only built for labels that are initialised from the assertions; a label loaded
+							// from the representative backend cache may contain further concepts (e.g., of merged same
+							// individuals), such that equal signatures would no longer imply comparable labels and the
+							// nominal delaying candidates would have to be scanned without a hit
+							for (CConceptAssertionLinker* assertionConceptLinkerIt = assertionConceptLinker; assertionConceptLinkerIt; assertionConceptLinkerIt = assertionConceptLinkerIt->getNext()) {
+								CConcept* assertionConcept = assertionConceptLinkerIt->getData();
+								bool assertionConceptNegation = assertionConceptLinkerIt->isNegated();
+								if (assertionConcept->getOperatorCode() != CCNOMINAL) {
+									assInitSignature.addConceptSignature(assertionConcept, assertionConceptNegation);
+									assInitSignatureBuilded = true;
+								}
+							}
 
 							addConceptsToIndividual(assertionConceptLinker,false,indiProcNode,depTrackPoint,allowPreprocess,true,nullptr,calcAlgContext);
 
@@ -9277,8 +9284,18 @@ namespace Konclude {
 						}
 					}
 
-					if (assInitSignatureBuilded && mOptDetExpPreporcessing) {
-						cint64 assInitSigValue = assInitSignature.getSignatureValue();
+					// nominal delaying candidates are found by the signature of the initial label: the signature of the
+					// representative backend cache label for nodes that are loaded from the backend cache (their labels are
+					// identical up to nominals if the cache label is shared), otherwise the signature of the assertions
+					cint64 assInitSigValue = 0;
+					bool assInitSigValueAvailable = false;
+					if (indiProcNode->isNominalIndividualRepresentativeBackendDataLoaded()) {
+						assInitSigValueAvailable = getBackendCacheConceptSetLabelSignature(indiProcNode, assInitSigValue, calcAlgContext);
+					} else if (assInitSignatureBuilded) {
+						assInitSigValue = assInitSignature.getSignatureValue();
+						assInitSigValueAvailable = true;
+					}
+					if (assInitSigValueAvailable && mOptDetExpPreporcessing) {
 						indiProcNode->setAssertionInitialisationSignatureValue(assInitSigValue);
 
 						STATINC(SIGNATURESAVINGCOUNT,calcAlgContext);
@@ -9684,9 +9701,13 @@ namespace Konclude {
 					if (conSet && sigNomDelCandHash) {					
 						cint64 assConSig = testIndi->getAssertionInitialisationSignatureValue();
 						CSignatureBlockingCandidateIterator candIt(sigNomDelCandHash->getBlockingCandidatesIterator(assConSig));
-						while (!nominalBlockerIndividual && candIt.hasNext()) {
+						// delaying is only an optimisation and a bucket may contain thousands of nominals with the same signature, of
+						// which none may be suitable, so only a limited number of candidates is tested (0 for no limit)
+						cint64 testedCandidateCount = 0;
+						while (!nominalBlockerIndividual && candIt.hasNext() && (mConfNominalProcessingDelayingCandidateTestLimit <= 0 || testedCandidateCount < mConfNominalProcessingDelayingCandidateTestLimit)) {
 							cint64 candIndiID = candIt.next(true);
 							if (candIndiID != testIndi->getIndividualNodeID()) {
+								++testedCandidateCount;
 								CIndividualProcessNode* candIndiNode = getUpToDateIndividual(candIndiID,calcAlgContext);
 								if (candIndiNode->isNominalIndividualNode() && candIndiNode->getNominalIndividual() && !candIndiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED)) {
 									CReapplyConceptLabelSet* blockerConSet = candIndiNode->getReapplyConceptLabelSet(false);
@@ -9700,6 +9721,23 @@ namespace Konclude {
 					return nominalBlockerIndividual;
 				}
 
+
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::getBackendCacheConceptSetLabelSignature(CIndividualProcessNode* indiProcNode, cint64& signature, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiProcNode->getIndividualBackendCacheSynchronisationData(false);
+					if (backendSyncData) {
+						CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = backendSyncData->getAssocitaionData();
+						if (indiAssData) {
+							CBackendRepresentativeMemoryLabelCacheItem* conceptSetLabelItem = indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+							if (conceptSetLabelItem) {
+								signature = conceptSetLabelItem->getSignature();
+								return true;
+							}
+						}
+					}
+					return false;
+				}
 
 
 

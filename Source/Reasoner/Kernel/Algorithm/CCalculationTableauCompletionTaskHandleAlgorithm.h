@@ -872,6 +872,7 @@ namespace Konclude {
 
 
 						CIndividualProcessNode* getDelayProcessingBlockingNominalNode(CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool getBackendCacheConceptSetLabelSignature(CIndividualProcessNode* indiProcNode, cint64& signature, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool tryDelayNominalProcessing(CConceptProcessDescriptor* conProDes, CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool canDelayNominalProcessing(CConceptProcessDescriptor* conProDes, CIndividualProcessNode* testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -1379,6 +1380,7 @@ namespace Konclude {
 						bool mConfBackendExpansionLimitReachedReuseActivation;
 						bool mConfBackendExpansionLateDynamicReuseActivation;
 						cint64 mConfBackendExpansionSameIndividualCountReuseActivation;
+						cint64 mConfNominalProcessingDelayingCandidateTestLimit;
 						cint64 mConfBackendExpansionNeighbourIndividualCountReuseActivation;
 						bool mConfLimitBackendNeighbourExpansion;
 						bool mConfAllProblematicBackendNeighbourDirectExpansion;

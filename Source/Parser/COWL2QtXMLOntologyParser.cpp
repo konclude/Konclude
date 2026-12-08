@@ -35,6 +35,7 @@ namespace Konclude {
 
 			mReportErrorCount = 100;
 			mUnsupportedAnnotationError = false;
+			mSkippedHasKeyAxiomCount = 0;
 
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
@@ -52,6 +53,7 @@ namespace Konclude {
 
 			mReportErrorCount = 100;
 			mUnsupportedAnnotationError = false;
+			mSkippedHasKeyAxiomCount = 0;
 
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
@@ -395,6 +397,9 @@ namespace Konclude {
 
 			mParseFunctionJumpHash.insert("DLSafeRule",&COWL2QtXMLOntologyParser::jumpFunctionParseIgnoredNode);
 			mParseFunctionJumpHash.insert("owl:DLSafeRule",&COWL2QtXMLOntologyParser::jumpFunctionParseIgnoredNode);
+
+			mParseFunctionJumpHash.insert("HasKey",&COWL2QtXMLOntologyParser::jumpFunctionUnsupportedHasKeyNode);
+			mParseFunctionJumpHash.insert("owl:HasKey",&COWL2QtXMLOntologyParser::jumpFunctionUnsupportedHasKeyNode);
 
 			mParseFunctionJumpHash.insert("AnnotationProperty",&COWL2QtXMLOntologyParser::jumpFunctionUnsupportedAnnotationNode);
 			mParseFunctionJumpHash.insert("owl:AnnotationProperty",&COWL2QtXMLOntologyParser::jumpFunctionUnsupportedAnnotationNode);
@@ -1925,6 +1930,14 @@ namespace Konclude {
 		}
 
 		CBuildExpression* COWL2QtXMLOntologyParser::jumpFunctionParseIgnoredNode(QDomElement* node) {
+			return nullptr;
+		}
+
+
+		CBuildExpression* COWL2QtXMLOntologyParser::jumpFunctionUnsupportedHasKeyNode(QDomElement* node) {
+			if (mSkippedHasKeyAxiomCount++ == 0) {
+				LOG(WARN,getLogDomain(),logTr("Skipped HasKey axiom, keys are not supported and reasoning results may be incomplete."),this);
+			}
 			return nullptr;
 		}
 

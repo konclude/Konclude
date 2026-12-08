@@ -493,7 +493,10 @@ namespace Konclude {
 						QList<COntologyProcessingRequirement*> reqList;
 						if (realQuery->isDynamicRealisationRequired()) {
 							reqList.append(mRequirementExpander->getCompletedDefaultOntologyProcessingStepRequirement(COntologyProcessingStep::OPSCLASSCLASSIFY));
-							reqList.append(mRequirementExpander->getCompletedDefaultOntologyProcessingStepRequirement(COntologyProcessingStep::OPSOBJECTROPERTYCLASSIFY));
+							// the role items of the realization need the object property hierarchy (types do not)
+							if (realQuery->isRoleRealisationRequired()) {
+								reqList.append(mRequirementExpander->getCompletedDefaultOntologyProcessingStepRequirement(COntologyProcessingStep::OPSOBJECTROPERTYCLASSIFY));
+							}
 							if (realQuery->isDataRoleClassificationRequired()) {
 								reqList.append(mRequirementExpander->getCompletedDefaultOntologyProcessingStepRequirement(COntologyProcessingStep::OPSDATAROPERTYCLASSIFY));
 							}

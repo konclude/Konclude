@@ -42,6 +42,7 @@ namespace Konclude {
 			mCurrentXMLNamespaceValidDepth = 0;
 
 			mDataTypeReportErrorCount = 100;
+			mSkippedHasKeyAxiomCount = 0;
 			mAnnotationReportErrorCount = 100;
 
 			mUnsupportedAnnotationError = false;
@@ -71,6 +72,7 @@ namespace Konclude {
 			mCurrentXMLNamespaceValidDepth = 0;
 
 			mDataTypeReportErrorCount = 100;
+			mSkippedHasKeyAxiomCount = 0;
 			mAnnotationReportErrorCount = 100;
 
 			mUnsupportedAnnotationError = false;
@@ -571,7 +573,7 @@ namespace Konclude {
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("FacetRestriction"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseDataFacetRestrictionNode,CStreamParseFunctionData::EPF_FACET_IRI));
 
 
-			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("HasKey"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedDatatypeNode));
+			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("HasKey"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedHasKeyNode));
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("DatatypeDefinition"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseDatatypeDefinitionNode));
 
 
@@ -1819,6 +1821,12 @@ namespace Konclude {
 			} else if (mDataTypeReportErrorCount == 0) {
 				--mDataTypeReportErrorCount;
 				LOG(ERROR,getLogDomain(),logTr("Remaining not supported datatype expressions/axioms are ignored."),this);
+			}
+		}
+
+		void CXMLOWL2StreamHandler::jumpFunctionUnsupportedHasKeyNode(CStreamParseStackObject* parseStackObj) {
+			if (mSkippedHasKeyAxiomCount++ == 0) {
+				LOG(WARN,getLogDomain(),logTr("Skipped HasKey axiom, keys are not supported and reasoning results may be incomplete."),this);
 			}
 		}
 

@@ -388,6 +388,8 @@ namespace Konclude {
 
 				CDatatypeExpression* topDatatypeExpression = mDatatypeBuildHash->value(CStringRefStringHasher(PREFIX_OWL_TOP_DATATYPE));
 				mOntoBuild->setTopDataRangeExpression(topDatatypeExpression);
+				// rdfs:Literal is the top datatype of OWL 2, owl:topDatatype remains the internal name
+				mDatatypeBuildHash->insert(CStringRefStringHasher(QString(PREFIX_RDFS_LITERAL_DATATYPE)), topDatatypeExpression);
 
 				CDatatypeExpression* bottomDatatypeExpression = mDatatypeBuildHash->value(CStringRefStringHasher(PREFIX_OWL_BOTTOM_DATATYPE));
 				mOntoBuild->setBottomDataRangeExpression(bottomDatatypeExpression);

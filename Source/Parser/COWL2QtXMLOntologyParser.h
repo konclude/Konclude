@@ -228,6 +228,7 @@ namespace Konclude {
 				CBuildExpression* jumpFunctionParseInverseFunctionalObjectPropertyNode(QDomElement* node);
 
 				CBuildExpression* jumpFunctionParseIgnoredNode(QDomElement* node);
+				CBuildExpression* jumpFunctionUnsupportedHasKeyNode(QDomElement* node);
 				CBuildExpression* jumpFunctionParseImportNode(QDomElement* node);
 				CBuildExpression* jumpFunctionUnsupportedAnnotationNode(QDomElement* node);
 
@@ -306,6 +307,7 @@ namespace Konclude {
 				cint64 mReportErrorCount;
 
 				bool mUnsupportedAnnotationError;
+				cint64 mSkippedHasKeyAxiomCount;
 
 
 				CCommandRecordRouter recordRouter;

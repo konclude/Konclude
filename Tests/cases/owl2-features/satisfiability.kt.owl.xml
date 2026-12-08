@@ -165,4 +165,12 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:sat-nothing"/><Literal>http://www.w3.org/2002/07/owl#Nothing</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:sat-nothing"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
 
+  <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>ORE 2014 ysanddolls reduced (kon1206 K3): the key makes lenore and minnie equal, the functional score makes famous and mostFamous equal, so FamousDoll is subsumed by MostFamousDoll. Keys are not supported (skipped with a warning).</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>satisfiability-keys-dolls.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>http://konclude.test/features/keys-dolls#FamousNotMostFamous</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
 </Ontology>

@@ -91,6 +91,8 @@ namespace Konclude {
 				mRealizeSameIndividualsProcessingStep = new CRealizingTestingStep(CRealizingTestingStep::REALIZESAMEINDIVIDUALSPROCESSINGSTEP,ontProStepDataVec->getProcessingStepData(COntologyProcessingStep::OPSSAMEINDIVIDUALSREALIZE),this);
 				mProcessingSteps.append(mRealizeSameIndividualsProcessingStep);
 				mItemsInitialized = false;
+				mRoleItemsInitialized = false;
+				mSameIndividualItemsMerged = false;
 				mRealizationSameIndividualsInitialized = false;
 				mRealizationConceptsInitialized = false;
 				mTestedPossibleConceptInstancesCount = 0;
@@ -649,6 +651,24 @@ namespace Konclude {
 
 			COptimizedRepresentativeKPSetOntologyRealizingItem* COptimizedRepresentativeKPSetOntologyRealizingItem::setItemsInitialized(bool initialized) {
 				mItemsInitialized = initialized;
+				return this;
+			}
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingItem::hasRoleItemsInitialized() {
+				return mRoleItemsInitialized;
+			}
+
+			COptimizedRepresentativeKPSetOntologyRealizingItem* COptimizedRepresentativeKPSetOntologyRealizingItem::setRoleItemsInitialized(bool initialized) {
+				mRoleItemsInitialized = initialized;
+				return this;
+			}
+
+			bool COptimizedRepresentativeKPSetOntologyRealizingItem::hasSameIndividualItemsMerged() {
+				return mSameIndividualItemsMerged;
+			}
+
+			COptimizedRepresentativeKPSetOntologyRealizingItem* COptimizedRepresentativeKPSetOntologyRealizingItem::setSameIndividualItemsMerged(bool merged) {
+				mSameIndividualItemsMerged = merged;
 				return this;
 			}
 
