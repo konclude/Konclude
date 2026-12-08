@@ -491,6 +491,7 @@ namespace Konclude {
 
 					mConfBackendExpansionNeighbourIndividualCountReuseActivation = 1;
 					mConfBackendExpansionSameIndividualCountReuseActivation = 1;
+					mConfNominalProcessingDelayingCandidateTestLimit = 32;
 				}
 
 				CCalculationTableauCompletionTaskHandleAlgorithm::~CCalculationTableauCompletionTaskHandleAlgorithm() {
@@ -603,6 +604,7 @@ namespace Konclude {
 
 							mConfBackendExpansionNeighbourIndividualCountReuseActivation = config->getBackendExpansionReuseActivationNeighbourIndividualCount();
 							mConfBackendExpansionSameIndividualCountReuseActivation = config->getBackendExpansionReuseActivationSameIndividualCount();
+							mConfNominalProcessingDelayingCandidateTestLimit = config->getNominalProcessingDelayingCandidateTestLimit();
 
 
 							mConfExpandDeterministicMergedHandledNeighbours = config->isBackendExpandDeterministicallyMergedHandledNeighboursActivated();
@@ -700,6 +702,7 @@ namespace Konclude {
 
 							mConfBackendExpansionNeighbourIndividualCountReuseActivation = 1;
 							mConfBackendExpansionSameIndividualCountReuseActivation = 1;
+							mConfNominalProcessingDelayingCandidateTestLimit = 32;
 
 							mConfExpandDeterministicMergedHandledNeighbours = true;
 							mConfCardinalityNeighbourExpansionRepresentativeCounting = false;
@@ -9698,9 +9701,13 @@ namespace Konclude {
 					if (conSet && sigNomDelCandHash) {					
 						cint64 assConSig = testIndi->getAssertionInitialisationSignatureValue();
 						CSignatureBlockingCandidateIterator candIt(sigNomDelCandHash->getBlockingCandidatesIterator(assConSig));
-						while (!nominalBlockerIndividual && candIt.hasNext()) {
+						// delaying is only an optimisation and a bucket may contain thousands of nominals with the same signature, of
+						// which none may be suitable, so only a limited number of candidates is tested (0 for no limit)
+						cint64 testedCandidateCount = 0;
+						while (!nominalBlockerIndividual && candIt.hasNext() && (mConfNominalProcessingDelayingCandidateTestLimit <= 0 || testedCandidateCount < mConfNominalProcessingDelayingCandidateTestLimit)) {
 							cint64 candIndiID = candIt.next(true);
 							if (candIndiID != testIndi->getIndividualNodeID()) {
+								++testedCandidateCount;
 								CIndividualProcessNode* candIndiNode = getUpToDateIndividual(candIndiID,calcAlgContext);
 								if (candIndiNode->isNominalIndividualNode() && candIndiNode->getNominalIndividual() && !candIndiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED)) {
 									CReapplyConceptLabelSet* blockerConSet = candIndiNode->getReapplyConceptLabelSet(false);

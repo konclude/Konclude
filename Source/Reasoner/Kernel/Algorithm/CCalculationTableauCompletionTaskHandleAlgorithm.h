@@ -1380,6 +1380,7 @@ namespace Konclude {
 						bool mConfBackendExpansionLimitReachedReuseActivation;
 						bool mConfBackendExpansionLateDynamicReuseActivation;
 						cint64 mConfBackendExpansionSameIndividualCountReuseActivation;
+						cint64 mConfNominalProcessingDelayingCandidateTestLimit;
 						cint64 mConfBackendExpansionNeighbourIndividualCountReuseActivation;
 						bool mConfLimitBackendNeighbourExpansion;
 						bool mConfAllProblematicBackendNeighbourDirectExpansion;

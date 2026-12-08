@@ -142,6 +142,7 @@ namespace Konclude {
 					mBackendCriticalNeighbourExpansionRolesBatchSizeChecked = false;
 					mBackendExpansionReuseActivationNeighbourIndividualCountChecked = false;
 					mBackendExpansionReuseActivationSameIndividualCountChecked = false;
+					mNominalProcessingDelayingCandidateTestLimitChecked = false;
 					mBackendDelayedSameInitializationCopyingChecked = false;
 					mDefaultIndividualPrecomputationCountChecked = false;
 
@@ -1102,6 +1103,15 @@ namespace Konclude {
 						mBackendExpansionReuseActivationSameIndividualCountChecked = true;
 					}
 					return mBackendExpansionReuseActivationSameIndividualCount;
+				}
+
+
+				cint64 CCalculationConfigurationExtension::getNominalProcessingDelayingCandidateTestLimit() {
+					if (!mNominalProcessingDelayingCandidateTestLimitChecked) {
+						mNominalProcessingDelayingCandidateTestLimit = CConfigDataReader::readConfigInteger(this, "Konclude.Calculation.Optimization.NominalProcessingDelayingCandidateTestLimit", 32);
+						mNominalProcessingDelayingCandidateTestLimitChecked = true;
+					}
+					return mNominalProcessingDelayingCandidateTestLimit;
 				}
 
 
