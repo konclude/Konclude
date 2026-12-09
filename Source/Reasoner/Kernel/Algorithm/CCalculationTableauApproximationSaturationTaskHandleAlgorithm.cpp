@@ -143,6 +143,24 @@ namespace Konclude {
 						return false;
 					}
 
+
+					cint64 getCreationRoleSuccessorCardinality(CLinkedRoleSaturationSuccessorHash* linkedSuccHash, CRole* creationRole, CSaturationSuccessorData* superRoleLinkData) {
+						// the link of a super role is shared by the successors of all its sub-roles and keeps the largest count of them
+						// (e.g. 3 for '>= 3 r1' and '>= 1 r2' with r1, r2 sub-roles of r), so the number of successors that a single
+						// creation role stands for has to be read from the link of the creation role itself
+						CLinkedRoleSaturationSuccessorData* creationRoleSuccData = nullptr;
+						if (linkedSuccHash) {
+							creationRoleSuccData = linkedSuccHash->getLinkedRoleSuccessorHash()->value(creationRole, nullptr);
+						}
+						if (creationRoleSuccData) {
+							CSaturationSuccessorData** creationRoleLinkData = nullptr;
+							if (creationRoleSuccData->mSuccNodeDataMap.tryGetValuePointer(superRoleLinkData->mSuccIndiNode->getIndividualID(), creationRoleLinkData) && creationRoleLinkData && *creationRoleLinkData) {
+								return qMin((*creationRoleLinkData)->mSuccCount, superRoleLinkData->mSuccCount);
+							}
+						}
+						return superRoleLinkData->mSuccCount;
+					}
+
 				}
 
 
@@ -1133,7 +1151,7 @@ namespace Konclude {
 										
 										bool conceptsForSuccIndiNodeModified = false;
 
-										conceptsForSuccIndiNodeModified |= allConSuccExtData->addRequiredSuccessorCardinality(linkLinkerIt->mSuccCount);
+										conceptsForSuccIndiNodeModified |= allConSuccExtData->addRequiredSuccessorCardinality(getCreationRoleSuccessorCardinality(indiProcSatNode->getLinkedRoleSuccessorHash(false), creationRole, linkLinkerIt));
 
 										bool continueIterateALLReapConDes = true;
 										for (CBackwardSaturationPropagationReapplyDescriptor* backReapplyIt = backwardPropData.mReapplyLinker; backReapplyIt && continueIterateALLReapConDes; ) {

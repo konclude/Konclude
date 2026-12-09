@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/subrole-count-seed420008">
+  <Prefix name="" IRI="http://konclude.test/dl/subrole-count-seed420008#"/>
+  <Declaration><Class abbreviatedIRI=":A0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":A4"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T4"/></Declaration>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":r1"/><ObjectProperty abbreviatedIRI=":r"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":r2"/><ObjectProperty abbreviatedIRI=":r"/></SubObjectPropertyOf>
+  <SubClassOf><Class abbreviatedIRI=":A0"/><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r2"/></ObjectInverseOf><ObjectUnionOf><Class abbreviatedIRI=":A1"/><ObjectComplementOf><Class abbreviatedIRI=":A0"/></ObjectComplementOf></ObjectUnionOf></ObjectMaxCardinality></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":A0"/><ObjectMinCardinality cardinality="3"><ObjectProperty abbreviatedIRI=":r1"/></ObjectMinCardinality></SubClassOf>
+  <EquivalentClasses><Class abbreviatedIRI=":T4"/><ObjectIntersectionOf><ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":A0"/></ObjectAllValuesFrom><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r1"/><ObjectMaxCardinality cardinality="3"><ObjectProperty abbreviatedIRI=":r2"/><Class abbreviatedIRI=":A2"/></ObjectMaxCardinality></ObjectSomeValuesFrom><Class abbreviatedIRI=":A0"/><ObjectExactCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":r2"/></ObjectExactCardinality></ObjectIntersectionOf></EquivalentClasses>
+</Ontology>
