@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/two-atmost-three-pools-clash" ontologyIRI="http://konclude.test/multiplicity/two-atmost-three-pools-clash">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#P1"/></ObjectMinCardinality><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#P2"/></ObjectMinCardinality><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#P3"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="8"><ObjectProperty IRI="#r"/></ObjectMaxCardinality><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r"/><ObjectIntersectionOf><Class IRI="#P2"/><Class IRI="#P1"/></ObjectIntersectionOf></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

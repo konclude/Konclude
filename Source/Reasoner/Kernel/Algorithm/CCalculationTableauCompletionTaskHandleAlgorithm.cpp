@@ -23327,6 +23327,11 @@ namespace Konclude {
 						remainingCount -= copyCount;
 						STATINC(MULTIPLICITYINDINODESPLITCOUNT,calcAlgContext);
 						CIndividualProcessNode* copyIndi = createNewIndividual(locMultiplicityIndi->getDependencyTrackPoint(),false,calcAlgContext);
+						// Every copied concept, link and distinct edge gets a new dependency in this task that refers to the original and to the
+						// node, like a merge does. A clash that is traced back to the branch point of an ancestor task can then only keep the
+						// original descriptors. A copy with the original dependency would be kept in that clash and still be referenced by the
+						// other branches when the memory of this task is already released.
+						CDependencyTrackPoint* splitDepTrackPoint = locMultiplicityIndi->getDependencyTrackPoint();
 
 						// the links between the ancestor and the node, in both directions
 						CIndividualLinkEdge* ancLink = nullptr;
@@ -23339,7 +23344,9 @@ namespace Konclude {
 								if (link->isCreatorIndividualID(locMultiplicityIndi)) {
 									creatorIndi = copyIndi;
 								}
-								CIndividualLinkEdge* copyLink = createNewIndividualsLinkReapplyed(creatorIndi,locAncIndi,copyIndi,role,link->getDependencyTrackPoint(),calcAlgContext);
+								CDependencyTrackPoint* copyLinkDepTrackPoint = nullptr;
+								createMERGEDLINKDependency(copyLinkDepTrackPoint,copyIndi,splitDepTrackPoint,link->getDependencyTrackPoint(),calcAlgContext);
+								CIndividualLinkEdge* copyLink = createNewIndividualsLinkReapplyed(creatorIndi,locAncIndi,copyIndi,role,copyLinkDepTrackPoint,calcAlgContext);
 								if (!ancLink || role == ancLinkRole) {
 									ancLink = copyLink;
 								}
@@ -23354,7 +23361,9 @@ namespace Konclude {
 								if (link->isCreatorIndividualID(locMultiplicityIndi)) {
 									creatorIndi = copyIndi;
 								}
-								createNewIndividualsLinkReapplyed(creatorIndi,copyIndi,locAncIndi,role,link->getDependencyTrackPoint(),calcAlgContext);
+								CDependencyTrackPoint* copyLinkDepTrackPoint = nullptr;
+								createMERGEDLINKDependency(copyLinkDepTrackPoint,copyIndi,splitDepTrackPoint,link->getDependencyTrackPoint(),calcAlgContext);
+								createNewIndividualsLinkReapplyed(creatorIndi,copyIndi,locAncIndi,role,copyLinkDepTrackPoint,calcAlgContext);
 							}
 						}
 						copyIndi->setAncestorLink(ancLink);
@@ -23376,7 +23385,9 @@ namespace Konclude {
 							while (conSetIt.hasNext()) {
 								CConceptDescriptor* conDes = conSetIt.getConceptDescriptor();
 								if (conDes) {
-									addConceptToIndividual(conDes->getConcept(),conDes->getNegation(),copyIndi,conSetIt.getDependencyTrackPoint(),false,true,calcAlgContext);
+									CDependencyTrackPoint* copyConDepTrackPoint = nullptr;
+									createMERGEDCONCEPTDependency(copyConDepTrackPoint,copyIndi,conDes,splitDepTrackPoint,conSetIt.getDependencyTrackPoint(),calcAlgContext);
+									addConceptToIndividual(conDes->getConcept(),conDes->getNegation(),copyIndi,copyConDepTrackPoint,false,true,calcAlgContext);
 								}
 								conSetIt.moveNext();
 							}
@@ -23390,7 +23401,9 @@ namespace Konclude {
 								CDependencyTrackPoint* disDepTrackPoint = nullptr;
 								cint64 disIndiID = disIt.nextDistinctIndividualID(disDepTrackPoint);
 								CIndividualProcessNode* locDisIndi = getLocalizedIndividual(disIndiID,calcAlgContext);
-								createIndividualsDistinct(copyIndi,locDisIndi,disDepTrackPoint,calcAlgContext);
+								CDependencyTrackPoint* copyDisDepTrackPoint = nullptr;
+								createMERGEDLINKDependency(copyDisDepTrackPoint,copyIndi,splitDepTrackPoint,disDepTrackPoint,calcAlgContext);
+								createIndividualsDistinct(copyIndi,locDisIndi,copyDisDepTrackPoint,calcAlgContext);
 							}
 						}
 						createIndividualsDistinct(locMultiplicityIndi,copyIndi,locMultiplicityIndi->getDependencyTrackPoint(),calcAlgContext);
