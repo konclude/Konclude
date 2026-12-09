@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/qualified-late-undecided-ok" ontologyIRI="http://konclude.test/multiplicity/qualified-late-undecided-ok">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#D"/></ObjectMinCardinality><ObjectSomeValuesFrom><ObjectProperty IRI="#t"/><Class IRI="#Z"/></ObjectSomeValuesFrom></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><Class IRI="#D"/><ObjectUnionOf><Class IRI="#E"/><Class IRI="#F"/></ObjectUnionOf></SubClassOf>
+  <SubClassOf><Class IRI="#Z"/><ObjectAllValuesFrom><ObjectInverseOf><ObjectProperty IRI="#t"/></ObjectInverseOf><ObjectMaxCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#E"/></ObjectMaxCardinality></ObjectAllValuesFrom></SubClassOf>
+</Ontology>

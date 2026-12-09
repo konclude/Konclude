@@ -2126,6 +2126,13 @@ namespace Konclude {
 					return mMultiplicityData.hasMultiplicity();
 				}
 
+				cint64 CIndividualProcessNode::getRepresentedIndividualCount() {
+					if (mMultiplicityData.hasMultiplicity()) {
+						return mMultiplicityData.getMultiplicity();
+					}
+					return 1;
+				}
+
 				CIndividualProcessNode* CIndividualProcessNode::setLastMergedIntoIndividualNode(CIndividualProcessNode* indiNode) {
 					mLastMergedIntoIndividualNode = indiNode;
 					return this;

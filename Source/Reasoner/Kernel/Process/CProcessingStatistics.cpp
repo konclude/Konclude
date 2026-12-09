@@ -111,6 +111,9 @@ namespace Konclude {
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODECREATIONCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"created-multiplicity-individual-node-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODEMATERIALISATIONCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"materialised-multiplicity-individual-node-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODEUNRESOLVEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"unresolved-multiplicity-individual-node-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODESPLITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"split-multiplicity-individual-node-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTCLASHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-clash-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTSATISFIEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-satisfied-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCOUNTEDREFUSEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-counted-refused-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCONCEPTEXPANSIONCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-concept-expansion-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCANDIDATEREGARDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-candidate-regarded-count");

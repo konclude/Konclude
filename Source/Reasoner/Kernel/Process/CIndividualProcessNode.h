@@ -552,6 +552,8 @@ namespace Konclude {
 						//! The multiplicity data, which says whether the node stands for several pairwise distinct individuals
 						CIndividualMultiplicityData* getMultiplicityData();
 						bool hasMultiplicity();
+						//! The number of individuals the node stands for, i.e., the multiplicity of a multiplicity node and 1 for every other node
+						cint64 getRepresentedIndividualCount();
 
 
 
