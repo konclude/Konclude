@@ -39,6 +39,7 @@ namespace Konclude {
 					mMultiplicity = multiplicity;
 					mOriginConcept = originConcept;
 					mOriginConceptNegated = originConceptNegated;
+					mMergedPieces = false;
 					return this;
 				}
 
@@ -47,6 +48,7 @@ namespace Konclude {
 					mMultiplicity = 0;
 					mOriginConcept = nullptr;
 					mOriginConceptNegated = false;
+					mMergedPieces = false;
 					return this;
 				}
 
@@ -68,6 +70,17 @@ namespace Konclude {
 
 				bool CIndividualMultiplicityData::isOriginConceptNegated() {
 					return mOriginConceptNegated;
+				}
+
+
+				bool CIndividualMultiplicityData::hasMergedPieces() {
+					return mMergedPieces;
+				}
+
+
+				CIndividualMultiplicityData* CIndividualMultiplicityData::setMergedPieces(bool mergedPieces) {
+					mMergedPieces = mergedPieces;
+					return this;
 				}
 
 

@@ -114,6 +114,7 @@ namespace Konclude {
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODESPLITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"split-multiplicity-individual-node-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTCLASHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-clash-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTSATISFIEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-satisfied-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYCOUNTEDMERGEBRANCHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-counted-merge-branch-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCOUNTEDREFUSEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-counted-refused-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCONCEPTEXPANSIONCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-concept-expansion-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCANDIDATEREGARDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-candidate-regarded-count");

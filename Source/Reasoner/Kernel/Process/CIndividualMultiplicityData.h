@@ -79,6 +79,11 @@ namespace Konclude {
 						CConcept* getOriginConcept();
 						bool isOriginConceptNegated();
 
+						//! Whether the node is the result of merging several multiplicity nodes piece by piece, i.e., its label cannot be derived again
+						//! from the origin concept
+						bool hasMergedPieces();
+						CIndividualMultiplicityData* setMergedPieces(bool mergedPieces);
+
 					// protected methods
 					protected:
 
@@ -87,6 +92,7 @@ namespace Konclude {
 						cint64 mMultiplicity;
 						CConcept* mOriginConcept;
 						bool mOriginConceptNegated;
+						bool mMergedPieces;
 
 					// private methods
 					private:

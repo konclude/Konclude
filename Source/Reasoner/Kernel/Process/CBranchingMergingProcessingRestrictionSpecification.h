@@ -152,6 +152,14 @@ namespace Konclude {
 						CXLinker<CIndividualLinkEdge*>* getLastCheckedSuccessorChoiceTriggerLinker();
 						CBranchingMergingProcessingRestrictionSpecification* setLastCheckedSuccessorChoiceTriggerLinker(CXLinker<CIndividualLinkEdge*>* indiLinker);
 
+						//! The range for the number of individuals of a multiplicity candidate that are merged into the individuals of a slot node,
+						//! chosen by a branch, the candidate is taken again in the branch and the range restricts its next merging step
+						CBranchingMergingProcessingRestrictionSpecification* setMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID, cint64 minCount, cint64 maxCount);
+						CBranchingMergingProcessingRestrictionSpecification* clearMultiplicityMergingCountRange();
+						bool hasMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID);
+						cint64 getMultiplicityMergingMinimumCount();
+						cint64 getMultiplicityMergingMaximumCount();
+
 
 					// protected methods
 					protected:
@@ -186,6 +194,12 @@ namespace Konclude {
 						bool mSuccChoiceTriggeringInstalled;
 						cint64 mSuccChoiceTriggeringInstalledCount;
 						CXLinker<CIndividualLinkEdge*>* mLastCheckedSuccChoiceTriggerLinker;
+
+						bool mHasMultiplicityMergingCountRange;
+						cint64 mMultiplicityMergingCandidateNodeID;
+						cint64 mMultiplicityMergingSlotNodeID;
+						cint64 mMultiplicityMergingMinCount;
+						cint64 mMultiplicityMergingMaxCount;
 
 
 

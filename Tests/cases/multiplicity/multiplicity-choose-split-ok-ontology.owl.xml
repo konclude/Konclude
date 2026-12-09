@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/choose-split-ok" ontologyIRI="http://konclude.test/multiplicity/choose-split-ok">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#B1"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#r"/><Class IRI="#C1"/></ObjectMaxCardinality><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectUnionOf><Class IRI="#C1"/><Class IRI="#D1"/></ObjectUnionOf></ObjectAllValuesFrom><ObjectMaxCardinality cardinality="3"><ObjectProperty IRI="#r"/><Class IRI="#D1"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

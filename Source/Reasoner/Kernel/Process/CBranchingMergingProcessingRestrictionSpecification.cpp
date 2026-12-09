@@ -57,6 +57,7 @@ namespace Konclude {
 					mSuccChoiceTriggeringInstalled = false;
 					mSuccChoiceTriggeringInstalledCount = 0;
 					mLastCheckedSuccChoiceTriggerLinker = nullptr;
+					clearMultiplicityMergingCountRange();
 
 					//mList.clear();
 					//mList.append(QString(""));
@@ -96,9 +97,15 @@ namespace Konclude {
 						mSuccChoiceTriggeringInstalled = prevRest->mSuccChoiceTriggeringInstalled;
 						mSuccChoiceTriggeringInstalledCount = prevRest->mSuccChoiceTriggeringInstalledCount;
 						mLastCheckedSuccChoiceTriggerLinker = prevRest->mLastCheckedSuccChoiceTriggerLinker;
+						mHasMultiplicityMergingCountRange = prevRest->mHasMultiplicityMergingCountRange;
+						mMultiplicityMergingCandidateNodeID = prevRest->mMultiplicityMergingCandidateNodeID;
+						mMultiplicityMergingSlotNodeID = prevRest->mMultiplicityMergingSlotNodeID;
+						mMultiplicityMergingMinCount = prevRest->mMultiplicityMergingMinCount;
+						mMultiplicityMergingMaxCount = prevRest->mMultiplicityMergingMaxCount;
 
 						//mList = prevRest->mList;
 					} else {
+						clearMultiplicityMergingCountRange();
 						mLastCheckedSuccChoiceTriggerLinker = nullptr;
 						mSuccChoiceTriggeringInstalledCount = 0;
 						mSuccChoiceTriggeringInstalled = false;
@@ -449,6 +456,41 @@ namespace Konclude {
 				CBranchingMergingProcessingRestrictionSpecification* CBranchingMergingProcessingRestrictionSpecification::setLastCheckedSuccessorChoiceTriggerLinker(CXLinker<CIndividualLinkEdge*>* indiLinker) {
 					mLastCheckedSuccChoiceTriggerLinker = indiLinker;
 					return this;
+				}
+
+
+				CBranchingMergingProcessingRestrictionSpecification* CBranchingMergingProcessingRestrictionSpecification::setMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID, cint64 minCount, cint64 maxCount) {
+					mHasMultiplicityMergingCountRange = true;
+					mMultiplicityMergingCandidateNodeID = candidateNodeID;
+					mMultiplicityMergingSlotNodeID = slotNodeID;
+					mMultiplicityMergingMinCount = minCount;
+					mMultiplicityMergingMaxCount = maxCount;
+					return this;
+				}
+
+
+				CBranchingMergingProcessingRestrictionSpecification* CBranchingMergingProcessingRestrictionSpecification::clearMultiplicityMergingCountRange() {
+					mHasMultiplicityMergingCountRange = false;
+					mMultiplicityMergingCandidateNodeID = 0;
+					mMultiplicityMergingSlotNodeID = 0;
+					mMultiplicityMergingMinCount = 0;
+					mMultiplicityMergingMaxCount = 0;
+					return this;
+				}
+
+
+				bool CBranchingMergingProcessingRestrictionSpecification::hasMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID) {
+					return mHasMultiplicityMergingCountRange && mMultiplicityMergingCandidateNodeID == candidateNodeID && mMultiplicityMergingSlotNodeID == slotNodeID;
+				}
+
+
+				cint64 CBranchingMergingProcessingRestrictionSpecification::getMultiplicityMergingMinimumCount() {
+					return mMultiplicityMergingMinCount;
+				}
+
+
+				cint64 CBranchingMergingProcessingRestrictionSpecification::getMultiplicityMergingMaximumCount() {
+					return mMultiplicityMergingMaxCount;
 				}
 
 
