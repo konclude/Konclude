@@ -3339,12 +3339,13 @@ namespace Konclude {
 									bool ancestorPossiblyInsufficient = false;
 									CIndividualSaturationProcessNode* functionallyRestrictedSuccessorNode = nullptr;
 									CXNegLinker<CRole*>* functionallyRestrictedSuccessorCreationRoleLinker = nullptr;
+									bool delayedMergingExcluded = false;
 									STATINC(SATURATIONCRITICALTESTCOUNT,calcAlgContext);
 									if (!atmostMergingReservation) {
 										atmostMergingReservation = CObjectParameterizingAllocator< CSaturationATMOSTMergingReservation,CContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedTemporaryMemoryAllocationManager(),calcAlgContext->getTaskProcessorContext());
 									}
-									if (isCriticalATMOSTConceptDescriptorInsufficient(criticalConDes,ancestorPossiblyInsufficient,functionallyRestrictedSuccessorNode,functionallyRestrictedSuccessorCreationRoleLinker,indiProcSatNode,atmostMergingReservation,calcAlgContext)) {
-										if (mConfDelayedMergingCriticalATMOSTConcepts && indiProcSatNode->getMaxAtleastCardinalityCandidate() > mConfDelayedMergingCriticalATMOSTConceptsCardinalitySize) {
+									if (isCriticalATMOSTConceptDescriptorInsufficient(criticalConDes,ancestorPossiblyInsufficient,functionallyRestrictedSuccessorNode,functionallyRestrictedSuccessorCreationRoleLinker,indiProcSatNode,atmostMergingReservation,delayedMergingExcluded,calcAlgContext)) {
+										if (!delayedMergingExcluded && mConfDelayedMergingCriticalATMOSTConcepts && indiProcSatNode->getMaxAtleastCardinalityCandidate() > mConfDelayedMergingCriticalATMOSTConceptsCardinalitySize) {
 											if (!indirectFlags->hasInsufficientFlag() && !indirectFlags->hasClashedFlag()) {
 												CSaturationATMOSTSuccessorMergingData* atmostSuccMergData = indiProcSatNode->getATMOSTSuccessorMergingData(true);
 												if (!atmostSuccMergData->isMergingProcessingQueued()) {
@@ -3929,8 +3930,9 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient(CConceptSaturationDescriptor* conDes, bool& ancestorPossiblyCriticalFlag, CIndividualSaturationProcessNode*& functionallyRestrictedSuccessorNode, CXNegLinker<CRole*>*& functionallyRestrictedSuccessorCreationRoleLinker, CIndividualSaturationProcessNode*& indiProcSatNode, CSaturationATMOSTMergingReservation* mergingReservation, CCalculationAlgorithmContextBase* calcAlgContext) {
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isCriticalATMOSTConceptDescriptorInsufficient(CConceptSaturationDescriptor* conDes, bool& ancestorPossiblyCriticalFlag, CIndividualSaturationProcessNode*& functionallyRestrictedSuccessorNode, CXNegLinker<CRole*>*& functionallyRestrictedSuccessorCreationRoleLinker, CIndividualSaturationProcessNode*& indiProcSatNode, CSaturationATMOSTMergingReservation* mergingReservation, bool& delayedMergingExcluded, CCalculationAlgorithmContextBase* calcAlgContext) {
 					STATINC(SATURATIONCRITICALATMOSTCOUNT,calcAlgContext);
+					delayedMergingExcluded = false;
 					CConcept* concept = conDes->getConcept();
 					bool conceptNegation = conDes->isNegated();
 					CRole* role = concept->getRole();
@@ -3986,6 +3988,13 @@ namespace Konclude {
 
 									CIndividualSaturationSuccessorLinkDataLinker* representativeSuccDataLinker = nullptr;
 									foundCardinality += collectATMOSTConceptRelevantSuccessors(conDes,indiProcSatNode,succData,mergingSuccDataLinker,lastSuccessorNode,lastSuccessorCreationRoleLinker,minCardinality,calcAlgContext,mergingReservation ? &representativeSuccDataLinker : nullptr);
+									// the delayed merging rebuilds the successors from the label of the node, so it knows neither the representative
+									// successors with the merges the other at-most tests reserve for them nor the extension successors that earlier
+									// merges added to the successor hash of the node; a failing test with such successors is left to the completion
+									delayedMergingExcluded = representativeSuccDataLinker != nullptr;
+									for (CIndividualSaturationSuccessorLinkDataLinker* succDataLinkerIt = mergingSuccDataLinker; succDataLinkerIt && !delayedMergingExcluded; succDataLinkerIt = succDataLinkerIt->getNext()) {
+										delayedMergingExcluded = succDataLinkerIt->getData()->mExtension;
+									}
 									if (mergingReservation) {
 										mergingReservation->beginTestMergings();
 									}
