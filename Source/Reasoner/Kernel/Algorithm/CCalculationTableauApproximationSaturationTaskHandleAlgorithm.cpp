@@ -4706,6 +4706,7 @@ namespace Konclude {
 									bool nodeExpansionRequired = false;
 									while (mergingSuccDataLinker && foundCardinality-mergeableCardinality >= allowedCardinality && !nodeExpansionRequired) {
 
+										CIndividualSaturationSuccessorLinkDataLinker* headMergingSuccDataLinker = mergingSuccDataLinker;
 										CSaturationSuccessorData* succLinkData = mergingSuccDataLinker->getData();
 										if (succLinkData->mSuccCount >= 1) {
 											cint64 succRemainingCardinality = remainMergeableCardHash->value(succLinkData,succLinkData->mSuccCount);
@@ -4759,7 +4760,12 @@ namespace Konclude {
 											}
 										}
 
-
+										if (mergingSuccDataLinker == headMergingSuccDataLinker && !nodeExpansionRequired) {
+											// The successor was paired with all following ones and merged with none of them, i.e., the next one
+											// continues (a merge adds the merged successor in front of the list, which continues with it). Without
+											// this step, a successor that cannot be merged stays first and the loop does not end.
+											mergingSuccDataLinker = mergingSuccDataLinker->getNext();
+										}
 									}
 
 
