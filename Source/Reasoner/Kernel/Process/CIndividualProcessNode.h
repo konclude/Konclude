@@ -78,6 +78,7 @@
 #include "CProcessAssertedDataLiteralLinker.h"
 #include "CIndividualMergingHash.h"
 #include "CIndividualMultiplicityData.h"
+#include "CIndividualMultiplicityGroupData.h"
 
 // Other includes
 #include "Reasoner/Ontology/CConcept.h"
@@ -552,6 +553,10 @@ namespace Konclude {
 						//! The multiplicity data, which says whether the node stands for several pairwise distinct individuals
 						CIndividualMultiplicityData* getMultiplicityData();
 						bool hasMultiplicity();
+
+						//! The number restrictions of this node that constrain the numbers of individuals of its multiplicity neighbours, the newest first
+						CIndividualMultiplicityGroupData* getMultiplicityGroupLinker();
+						CIndividualProcessNode* setMultiplicityGroupLinker(CIndividualMultiplicityGroupData* groupLinker);
 						//! The number of individuals the node stands for, i.e., the multiplicity of a multiplicity node and 1 for every other node
 						cint64 getRepresentedIndividualCount();
 
@@ -855,6 +860,7 @@ namespace Konclude {
 						CDependencyTrackPoint* mMergedDepTrackPoint;
 						CIndividualProcessNode* mLastMergedIntoIndividualNode;
 						CIndividualMultiplicityData mMultiplicityData;
+						CIndividualMultiplicityGroupData* mMultiplicityGroupLinker;
 
 					// private methods
 					private:

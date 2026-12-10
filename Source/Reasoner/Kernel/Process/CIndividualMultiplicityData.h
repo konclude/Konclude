@@ -71,9 +71,16 @@ namespace Konclude {
 						CIndividualMultiplicityData* initMultiplicityData(cint64 multiplicity, CConcept* originConcept, bool originConceptNegated);
 						CIndividualMultiplicityData* clearMultiplicityData();
 
-						//! Number of pairwise distinct individuals represented by the node, at least two, 0 for an ordinary node
+						//! Number of pairwise distinct individuals represented by the node, at least two, 0 for an ordinary node; for a variable
+						//! node the current value (at least one) that satisfies the number restrictions of its predecessor
 						cint64 getMultiplicity();
 						bool hasMultiplicity();
+						CIndividualMultiplicityData* setMultiplicity(cint64 multiplicity);
+
+						//! Whether the number of individuals is not fixed, i.e., it is chosen by the multiplicity shift check of the predecessor
+						//! among the values that satisfy its number restrictions, and it can be 1
+						bool isVariableMultiplicity();
+						CIndividualMultiplicityData* setVariableMultiplicity(bool variable);
 
 						//! The at-least restriction (possibly a negated at-most restriction) of the ancestor that created the node
 						CConcept* getOriginConcept();
@@ -93,6 +100,7 @@ namespace Konclude {
 						CConcept* mOriginConcept;
 						bool mOriginConceptNegated;
 						bool mMergedPieces;
+						bool mVariableMultiplicity;
 
 					// private methods
 					private:

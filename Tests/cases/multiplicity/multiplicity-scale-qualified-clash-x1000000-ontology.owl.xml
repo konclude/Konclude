@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/scale-qualified-clash-x1000000" ontologyIRI="http://konclude.test/multiplicity/scale-qualified-clash-x1000000">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="3000000"><ObjectProperty IRI="#r"/><Class IRI="#A"/></ObjectMinCardinality><ObjectMinCardinality cardinality="3000000"><ObjectProperty IRI="#r"/><Class IRI="#B"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="4000000"><ObjectProperty IRI="#r"/></ObjectMaxCardinality><ObjectMaxCardinality cardinality="1999999"><ObjectProperty IRI="#r"/><ObjectIntersectionOf><Class IRI="#A"/><Class IRI="#B"/></ObjectIntersectionOf></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

@@ -64,6 +64,7 @@ namespace Konclude {
 					mConfLazyNewNominalCreationChecked = false;
 					mConfMultiplicityIndividualNodesChecked = false;
 					mConfMultiplicityIndividualNodesMinimumCardinalityChecked = false;
+					mConfMultiplicityShiftCheckChecked = false;
 					mConfConsistenceRestrictedNonStictProcessingChecked = false;
 					mConfUniqueNameAssumptionChecked = false;
 
@@ -436,6 +437,15 @@ namespace Konclude {
 						mConfMultiplicityIndividualNodesMinimumCardinalityChecked = true;
 					}
 					return mConfMultiplicityIndividualNodesMinimumCardinality;
+				}
+
+
+				bool CCalculationConfigurationExtension::isMultiplicityShiftCheckActivated() {
+					if (!mConfMultiplicityShiftCheckChecked) {
+						mConfMultiplicityShiftCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.MultiplicityShiftCheck",true);
+						mConfMultiplicityShiftCheckChecked = true;
+					}
+					return mConfMultiplicityShiftCheckActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isConsistenceRestrictedNonStictProcessingActivated() {

@@ -102,6 +102,7 @@ namespace Konclude {
 						mMultiplicityMergingSlotNodeID = prevRest->mMultiplicityMergingSlotNodeID;
 						mMultiplicityMergingMinCount = prevRest->mMultiplicityMergingMinCount;
 						mMultiplicityMergingMaxCount = prevRest->mMultiplicityMergingMaxCount;
+						mMultiplicityMergingStructure = prevRest->mMultiplicityMergingStructure;
 
 						//mList = prevRest->mList;
 					} else {
@@ -475,7 +476,26 @@ namespace Konclude {
 					mMultiplicityMergingSlotNodeID = 0;
 					mMultiplicityMergingMinCount = 0;
 					mMultiplicityMergingMaxCount = 0;
+					mMultiplicityMergingStructure = MMSNONE;
 					return this;
+				}
+
+
+				CBranchingMergingProcessingRestrictionSpecification* CBranchingMergingProcessingRestrictionSpecification::setMultiplicityMergingStructure(cint64 candidateNodeID, cint64 slotNodeID, MULTIPLICITYMERGINGSTRUCTURE structure) {
+					mMultiplicityMergingCandidateNodeID = candidateNodeID;
+					mMultiplicityMergingSlotNodeID = slotNodeID;
+					mMultiplicityMergingStructure = structure;
+					return this;
+				}
+
+
+				bool CBranchingMergingProcessingRestrictionSpecification::hasMultiplicityMergingStructure(cint64 candidateNodeID, cint64 slotNodeID) {
+					return mMultiplicityMergingStructure != MMSNONE && mMultiplicityMergingCandidateNodeID == candidateNodeID && mMultiplicityMergingSlotNodeID == slotNodeID;
+				}
+
+
+				CBranchingMergingProcessingRestrictionSpecification::MULTIPLICITYMERGINGSTRUCTURE CBranchingMergingProcessingRestrictionSpecification::getMultiplicityMergingStructure() {
+					return mMultiplicityMergingStructure;
 				}
 
 

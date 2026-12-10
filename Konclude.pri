@@ -1110,6 +1110,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationTableauApproximationSaturationTaskHandleAlgorithm.h \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationStopProcessingException.h \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationErrorProcessingException.h \
+   ./Source/Reasoner/Kernel/Algorithm/CIndividualMultiplicityShiftChecker.h \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationClashProcessingException.h \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationChooseTaskHandleAlgorithm.h \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationAlgorithmContextBase.h \
@@ -1312,6 +1313,7 @@ HEADERS += \
    ./Source/Reasoner/Kernel/Process/CSuccessorIndividualATMOSTReactivationData.h \
    ./Source/Reasoner/Kernel/Process/CSuccessorConnectedNominalSet.h \
    ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityData.h \
+   ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityGroupData.h \
    ./Source/Reasoner/Kernel/Process/CSignatureIterator.h \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewSet.h \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewDataIterator.h \
@@ -3782,6 +3784,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationTableauApproximationSaturationTaskHandleAlgorithm.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationStopProcessingException.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationErrorProcessingException.cpp \
+   ./Source/Reasoner/Kernel/Algorithm/CIndividualMultiplicityShiftChecker.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationClashProcessingException.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationChooseTaskHandleAlgorithm.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CCalculationAlgorithmContextBase.cpp \
@@ -3980,6 +3983,7 @@ SOURCES += \
    ./Source/Reasoner/Kernel/Process/CSuccessorIndividualATMOSTReactivationData.cpp \
    ./Source/Reasoner/Kernel/Process/CSuccessorConnectedNominalSet.cpp \
    ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityData.cpp \
+   ./Source/Reasoner/Kernel/Process/CIndividualMultiplicityGroupData.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureIterator.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewSet.cpp \
    ./Source/Reasoner/Kernel/Process/CSignatureBlockingReviewDataIterator.cpp \

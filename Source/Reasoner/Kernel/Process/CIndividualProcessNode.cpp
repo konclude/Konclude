@@ -207,6 +207,7 @@ namespace Konclude {
 					mRoleAssertionCreationID = 0;
 					mLastMergedIntoIndividualNode = nullptr;
 					mMultiplicityData.clearMultiplicityData();
+					mMultiplicityGroupLinker = nullptr;
 
 					mLocSuccIndiATMOSTReactivationData = nullptr;
 					mUseSuccIndiATMOSTReactivationData = nullptr;
@@ -341,6 +342,7 @@ namespace Konclude {
 					mFollowingIndiNode = prevIndividual->mFollowingIndiNode;
 					mLastMergedIntoIndividualNode = prevIndividual->mLastMergedIntoIndividualNode;
 					mMultiplicityData = prevIndividual->mMultiplicityData;
+					mMultiplicityGroupLinker = prevIndividual->mMultiplicityGroupLinker;
 					return this;
 				}
 
@@ -371,6 +373,7 @@ namespace Konclude {
 					mCachingLossNodeReactivationInstalled = prevIndividual->mCachingLossNodeReactivationInstalled;
 					mLastMergedIntoIndividualNode = prevIndividual->mLastMergedIntoIndividualNode;
 					mMultiplicityData = prevIndividual->mMultiplicityData;
+					mMultiplicityGroupLinker = prevIndividual->mMultiplicityGroupLinker;
 
 					if (adobtConceptLabels) {
 						mPrevReapplyConLabelSet = prevIndividual->mUseReapplyConLabelSet;
@@ -2124,6 +2127,15 @@ namespace Konclude {
 
 				bool CIndividualProcessNode::hasMultiplicity() {
 					return mMultiplicityData.hasMultiplicity();
+				}
+
+				CIndividualMultiplicityGroupData* CIndividualProcessNode::getMultiplicityGroupLinker() {
+					return mMultiplicityGroupLinker;
+				}
+
+				CIndividualProcessNode* CIndividualProcessNode::setMultiplicityGroupLinker(CIndividualMultiplicityGroupData* groupLinker) {
+					mMultiplicityGroupLinker = groupLinker;
+					return this;
 				}
 
 				cint64 CIndividualProcessNode::getRepresentedIndividualCount() {
