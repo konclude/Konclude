@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2002/07/owl#" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#P1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#P1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#B1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#B1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#F1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#F1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#T1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#T1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#G1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#G1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#R1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#R1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#C1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#C1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#N1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#N1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#U1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#U1"/>
+        <Class IRI="http://www.w3.org/2002/07/owl#Thing"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#A1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#A1"/>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#B1"/>
+    </SubClassOf>
+    <Declaration>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#S1"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#S1"/>
+        <Class IRI="http://konclude.test/dl/saturation-delayed-merging-loop#G1"/>
+    </SubClassOf>
+</Ontology>
