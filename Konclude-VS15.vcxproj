@@ -1693,6 +1693,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CDependencyFactory.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIncrementalCompletionGraphCompatibleExpansionHandler.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIndexedIndividualAssertionConvertionVisitor.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIndividualMultiplicityShiftChecker.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIndividualNodeBackendCacheHandler.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIndividualNodeManager.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Algorithm\CIndividualProcessNodeBinaryBase64DataValueSpaceHandler.cpp" />
@@ -2104,6 +2105,8 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualLinkEdge.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualMergingHash.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualMergingHashData.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualMultiplicityData.cpp" />
+    <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualMultiplicityGroupData.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualNodeAnalizedConceptExpansionData.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualNodeBackendCacheSynchronisationData.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Process\CIndividualNodeBlockData.cpp" />
@@ -4804,6 +4807,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CDependencyFactory.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIncrementalCompletionGraphCompatibleExpansionHandler.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIndexedIndividualAssertionConvertionVisitor.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIndividualMultiplicityShiftChecker.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIndividualNodeBackendCacheHandler.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIndividualNodeManager.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Algorithm\CIndividualProcessNodeBinaryBase64DataValueSpaceHandler.h" />
@@ -5167,6 +5171,8 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualLinkEdge.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualMergingHash.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualMergingHashData.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualMultiplicityData.h" />
+    <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualMultiplicityGroupData.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualNodeAnalizedConceptExpansionData.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualNodeBackendCacheSynchronisationData.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Process\CIndividualNodeBlockData.h" />
