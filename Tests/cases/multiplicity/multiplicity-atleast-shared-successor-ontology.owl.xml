@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/multiplicity-atleast-shared-successor" ontologyIRI="http://konclude.test/multiplicity/multiplicity-atleast-shared-successor">
+  <Declaration><Class IRI="#Atom"/></Declaration><Declaration><Class IRI="#A3"/></Declaration><Declaration><Class IRI="#A5"/></Declaration><Declaration><Class IRI="#A8"/></Declaration><Declaration><Class IRI="#A13"/></Declaration><Declaration><Class IRI="#A21"/></Declaration><Declaration><Class IRI="#A34"/></Declaration><Declaration><Class IRI="#A55"/></Declaration><Declaration><Class IRI="#Q"/></Declaration><Declaration><Class IRI="#U"/></Declaration><Declaration><Class IRI="#D"/></Declaration><Declaration><ObjectProperty IRI="#r"/></Declaration><Declaration><ObjectProperty IRI="#s"/></Declaration><Declaration><NamedIndividual IRI="#a"/></Declaration>
+  <EquivalentClasses><Class IRI="#A3"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="3"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A5"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A8"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="8"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A13"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="13"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A21"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="21"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A34"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="34"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <EquivalentClasses><Class IRI="#A55"/><ObjectIntersectionOf><ObjectExactCardinality cardinality="55"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectExactCardinality><Class IRI="#Atom"/></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class IRI="#A3"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A5"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A8"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A13"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A21"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A34"/><Class IRI="#Atom"/></SubClassOf>
+  <SubClassOf><Class IRI="#A55"/><Class IRI="#Atom"/></SubClassOf>
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#A55"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+</Ontology>
