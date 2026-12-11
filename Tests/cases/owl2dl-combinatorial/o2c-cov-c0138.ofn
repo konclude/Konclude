@@ -1,0 +1,27 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier coverage, ontology c0138; premise of the tests cov-c0138-consistent, cov-c0138-A_sat, cov-c0138-A_sub_B, cov-c0138-B_sat, cov-c0138-B_sub_A, cov-c0138-Top_sub_A, cov-c0138-Top_sub_B, cov-c0138-a_in_A, cov-c0138-a_in_B, cov-c0138-b_in_A, cov-c0138-b_in_B
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/coverage/c0138/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:smallscope:case:138>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	EquivalentClasses(ObjectHasValue(owl:bottomObjectProperty :b) ObjectSomeValuesFrom(:r owl:Nothing))
+	ObjectPropertyRange(owl:topObjectProperty ObjectIntersectionOf(ObjectHasValue(ObjectInverseOf(:r) :b) ObjectHasValue(owl:topObjectProperty :b)))
+	InverseFunctionalObjectProperty(ObjectInverseOf(:r))
+	HasKey(ObjectAllValuesFrom(ObjectInverseOf(:r) ObjectExactCardinality(1 ObjectInverseOf(:r) :B)) (:s) ())
+	HasKey(ObjectExactCardinality(0 :r ObjectExactCardinality(2 :r DataHasValue(:d "1"^^xsd:integer))) (ObjectInverseOf(:s)) ())
+	HasKey(ObjectMaxCardinality(2 :r DataMaxCardinality(0 owl:bottomDataProperty xsd:integer)) (:r) ())
+)

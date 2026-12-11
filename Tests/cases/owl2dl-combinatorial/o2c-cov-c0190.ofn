@@ -1,0 +1,27 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier coverage, ontology c0190; premise of the tests cov-c0190-consistent, cov-c0190-A_sat, cov-c0190-A_sub_B, cov-c0190-B_sat, cov-c0190-B_sub_A, cov-c0190-Top_sub_A, cov-c0190-Top_sub_B, cov-c0190-a_in_A, cov-c0190-a_in_B, cov-c0190-b_in_A, cov-c0190-b_in_B
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/coverage/c0190/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:smallscope:case:190>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(Datatype(:dt))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	DisjointUnion(:A DataAllValuesFrom(:d DatatypeRestriction(xsd:integer xsd:minInclusive "1"^^xsd:integer)) DataHasValue(owl:bottomDataProperty "1"^^xsd:integer))
+	ObjectPropertyDomain(owl:topObjectProperty ObjectMinCardinality(2 ObjectInverseOf(:r) ObjectMaxCardinality(1 :r ObjectHasValue(owl:bottomObjectProperty :b))))
+	DatatypeDefinition(:dt DataIntersectionOf(DataOneOf("1"^^xsd:integer) DatatypeRestriction(xsd:integer xsd:maxInclusive "0"^^xsd:integer)))
+	HasKey(ObjectMinCardinality(2 ObjectInverseOf(:r) DataExactCardinality(0 owl:bottomDataProperty DatatypeRestriction(xsd:integer xsd:minInclusive "1"^^xsd:integer))) () (:d))
+	NegativeObjectPropertyAssertion(:s :b :b)
+)

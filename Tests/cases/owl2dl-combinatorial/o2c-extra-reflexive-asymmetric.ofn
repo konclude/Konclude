@@ -1,0 +1,13 @@
+# Konclude test, derived from the reflexive cases of owl2dl-combinatorial-tests
+#   (https://github.com/Krarilotus/owl2dl-combinatorial-tests, triple tier, e.g. ontology c2949):
+#   ReflexiveObjectProperty(s) contradicts AsymmetricObjectProperty(s) in every non-empty model.
+
+Prefix(:=<http://konclude.test/owl2dl-combinatorial/extra#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+Ontology(<http://konclude.test/owl2dl-combinatorial/extra/reflexive-asymmetric>
+	Declaration(ObjectProperty(:s))
+	Declaration(NamedIndividual(:a))
+	ReflexiveObjectProperty(:s)
+	AsymmetricObjectProperty(:s)
+)

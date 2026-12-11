@@ -1142,4 +1142,3579 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:status"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>fixed</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>The role realization misses instances of a complex (transitive or chain super) role whose target is a named individual that is reached only through anonymous elements, e.g. r transitive and a : some r.(some r.{b}) entail r(a,b), but the targets of r for a are empty (also with s o s below r). Types and consistency are right; one step (a : some r.{b}) is answered. Found by the role-chain fuzz campaign (seed 200513). Fixed in d113909d: the complex role data were initialized from the neighbour label set twice and never from the existential label set, and the transitive shortcut (links between individuals only) is no longer used when nominals occur and the role has existential starters.</Literal></DataPropertyAssertion>
 
+  <!-- issue-owlxml-has-key-unsupported: tests of the owl2dl-combinatorial suite -->
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0054"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0072"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0094"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0168"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0354"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0390"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0424"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0460"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0461"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0462"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0492"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0523"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0524"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0542"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0551"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0587"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0588"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0589"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0590"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0668"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0669"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0670"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0671"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0755"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0756"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0757"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0779"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0793"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0825"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0826"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0850"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0851"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0855"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0875"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0883"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0903"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0980"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0981"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0984"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1014"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1029"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1138"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1140"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1141"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1142"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1143"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1144"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1145"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1146"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1147"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1148"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1165"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1179"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1180"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1195"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1216"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1228"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1244"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1246"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1247"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1248"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1249"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1250"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1285"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1286"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1287"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1288"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1312"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1313"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1314"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1315"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1316"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1317"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1318"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1319"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1320"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1352"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1374"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1375"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1382"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1401"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1407"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1408"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1417"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1437"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1440"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1467"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1479"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1482"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1496"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1497"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1518"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1526"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1527"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1558"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1577"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1578"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1595"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1596"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1597"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1598"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1599"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1619"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1620"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1637"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1638"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1680"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1682"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1683"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1684"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1685"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1688"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1689"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1713"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1714"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1715"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1716"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1740"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1741"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1750"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1751"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1753"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1754"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1755"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1756"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1757"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1758"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1759"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1760"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1761"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1771"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1780"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1781"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1801"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1802"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1804"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1805"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1820"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1821"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1858"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1859"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1867"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1924"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1925"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1937"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1938"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1939"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1940"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1941"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1942"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1943"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1944"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1957"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1958"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1977"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1978"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1979"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1980"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1988"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1996"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2008"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2014"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2015"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2029"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2030"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2036"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2060"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2061"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2062"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2063"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2064"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2065"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2066"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2067"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2068"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2076"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2077"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2078"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2079"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2080"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2081"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2091"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2092"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2097"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2098"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2099"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2100"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2101"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2172"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2212"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2213"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2273"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2274"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2314"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2315"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2316"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2317"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2318"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2319"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2320"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2321"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2331"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2332"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2333"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2334"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2343"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2344"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0120"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1386"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1860"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1971"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2001"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2643"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c3299"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-universal-role-class-expression: 26 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <Literal>The universal object property owl:topObjectProperty (U) inside a class expression does not connect all elements: ClassAssertion(ObjectAllValuesFrom(U A) a) or SubClassOf(ObjectSomeValuesFrom(U ObjectOneOf(a)) A) entail SubClassOf(owl:Thing A), and SubClassOf(ObjectHasValue(U a) ObjectComplementOf(A)) makes A unsatisfiable, but Konclude derives neither the subsumptions nor the types of the other individuals (only the individual that carries the restriction). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0005"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0006"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0048"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0049"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0080"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0086"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0097"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0109"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0112"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0131"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0142"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0178"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0189"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0209"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0506"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0538"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0684"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0685"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0698"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0718"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1049"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1094"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1095"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1890"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1891"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0909"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-universal-role-sub-property: 180 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <Literal>A named object property r that the ontology makes universal (SubObjectPropertyOf(owl:topObjectProperty r), EquivalentObjectProperties(r owl:topObjectProperty) or InverseObjectProperties(r owl:topObjectProperty)) is still treated as an ordinary property: every element must be r-connected to every element, so DisjointClasses(ObjectHasValue(r a) ObjectHasValue(r b)) is inconsistent and ClassAssertion(ObjectAllValuesFrom(r A) a) entails SubClassOf(owl:Thing A), but Konclude answers consistent and misses the subsumptions. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0184"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0243"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0287"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0329"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0412"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0491"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0537"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0687"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0770"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0788"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0882"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0926"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1028"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1048"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1137"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1388"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1457"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1517"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1580"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1609"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1677"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1843"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1844"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1868"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1930"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1931"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1955"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1982"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1983"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1984"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1999"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2039"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2040"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2083"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2088"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2096"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2146"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2147"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2190"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2214"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2215"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2216"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2224"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2225"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2230"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2231"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2232"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2233"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2234"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2237"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2247"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2248"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2250"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2251"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2256"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2257"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2260"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2263"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2264"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2265"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2270"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2271"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2272"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2276"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2277"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2279"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2284"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2291"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2294"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2298"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2299"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2303"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2304"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2305"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2306"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2309"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2310"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2335"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2336"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2337"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2338"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2345"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2346"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2349"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2350"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2351"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2355"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2356"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2362"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2363"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2364"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2368"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2369"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2374"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2375"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2376"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2377"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2378"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2379"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2380"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2381"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2384"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2385"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2390"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2391"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2392"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2393"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2396"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2397"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2398"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2399"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2400"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2401"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2402"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2403"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2404"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2405"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2406"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2407"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2408"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2411"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2412"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2413"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2414"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2417"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2418"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2419"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2420"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2421"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2422"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2423"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2424"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2427"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2428"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2429"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2430"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2431"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2432"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2433"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2434"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2435"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2436"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2437"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2438"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2439"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2440"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2445"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2446"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2447"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2448"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2449"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2450"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2451"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2454"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2456"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2457"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2460"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2461"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2463"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2464"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2466"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2467"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2468"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2469"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2470"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2472"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2473"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2475"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2476"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2477"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2478"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2480"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2481"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2482"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2483"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2484"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2485"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2488"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2489"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2490"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-universal-role-chain: 80 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <Literal>A property chain of the universal property, SubObjectPropertyOf(ObjectPropertyChain(owl:topObjectProperty owl:topObjectProperty) r), makes r universal, so ObjectPropertyRange(r A) entails SubClassOf(owl:Thing A) and ObjectPropertyRange(r owl:Nothing) is inconsistent; Konclude ignores the consequence (consistent, no subsumption). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1163"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1194"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1456"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1481"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1702"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1730"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1817"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1818"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1916"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1917"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1918"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1932"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1965"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1966"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2107"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2108"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2112"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2113"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2152"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2171"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2180"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2181"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2182"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2183"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2204"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2205"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2206"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2207"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2223"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2235"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2236"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2240"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2241"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2246"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2249"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2275"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2278"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2282"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2283"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2295"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2313"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2327"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2339"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2340"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2341"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2342"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2357"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2358"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2359"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2372"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2373"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2382"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2383"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2386"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2387"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2388"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2389"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2394"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2395"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2409"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2410"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2415"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2416"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2425"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2426"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2441"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2442"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2443"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2444"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2452"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2453"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2455"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2462"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2465"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2471"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2474"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2479"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2486"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2487"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2491"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-reflexive-asymmetric-individuals: 6 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <Literal>A reflexive object property s gives every element an s self loop, which contradicts AsymmetricObjectProperty(s), AsymmetricObjectProperty(ObjectInverseOf(s)) and DisjointObjectProperties(s ObjectInverseOf(s)). Konclude finds the contradiction when the ontology has no individual, but as soon as one named individual is declared (even without an assertion) it answers consistent: the reflexive self loop of an individual is not checked against asymmetry or property disjointness (irreflexivity and ObjectComplementOf(ObjectHasSelf(s)) are found). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), triple tier; the plain shape is guard o2c-extra-reflexive-asymmetric.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1495"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1732"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2378"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2949"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c3324"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-extra-reflexive-asymmetric"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-self-exact-cardinality-hang: 22 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:PerformanceIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <Literal>Konclude does not terminate on a consistent ontology that requires ObjectExactCardinality(2 r ObjectHasSelf(r)) (or ObjectExactCardinality(2 r ObjectHasValue(owl:topObjectProperty a)), or the same over ObjectInverseOf(r)) of an element that already has an r self loop (ReflexiveObjectProperty(r) or ObjectPropertyAssertion(r a a)), through a domain or range axiom; the consistency check does not finish within minutes. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests); the tests use a 10 s limit.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0500"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0530"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0722"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0761"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1155"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1157"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1184"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1186"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1234"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1258"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1359"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1379"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1410"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1442"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1698"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1719"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1745"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1764"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1886"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1887"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1906"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1908"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-universal-role-data-disjoint-union-hang: 5 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:PerformanceIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <Literal>Konclude does not terminate on DisjointUnion(A D ObjectHasValue(owl:topObjectProperty a)) where D is a data restriction (DataMaxCardinality/DataExactCardinality over DataOneOf, or DataAllValuesFrom with an integer facet); the ontology is consistent and entails SubClassOf(owl:Thing A). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier; the tests use a 10 s limit.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1544"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1545"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1610"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2000"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2001"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-owl2dl-combinatorial-hang: 11 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:PerformanceIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <Literal>Konclude does not terminate within 10 s on these consistent ontologies of the triple tier of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), which mix cardinality restrictions over inverse properties, ObjectHasSelf, nominals, the universal property and data restrictions; they have not been reduced yet and may share the cause of kt:issue-self-exact-cardinality-hang.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0190"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0451"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0672"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0725"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1148"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1221"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2332"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2366"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2487"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2508"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2862"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-universal-role-crash: 13 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:tracker"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <Literal>https://github.com/Krarilotus/owl2dl-combinatorial-tests</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <Literal>Konclude crashes with a segmentation fault on these ontologies, all of which use owl:topObjectProperty in a class expression, a property axiom or a key (for example EquivalentClasses(ObjectOneOf(a) ObjectSomeValuesFrom(owl:topObjectProperty DataHasValue(d 0))) with the consistency check, or SameIndividual(a b) with EquivalentObjectProperties(s owl:topObjectProperty) in an entailment query after a correct consistency answer). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests).</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1027"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0068"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0138"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0159"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0329"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1549"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1553"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2049"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2288"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2656"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2846"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2900"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c3057"/>
+  </ObjectPropertyAssertion>
+
 </Ontology>

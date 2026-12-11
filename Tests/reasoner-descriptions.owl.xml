@@ -17,6 +17,7 @@
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></Declaration>
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></Declaration>
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/></Declaration>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>HermiT</Literal></DataPropertyAssertion>
@@ -47,4 +48,8 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>2.4.0</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet 2.4.0 (pellet-owlapi-ignazio1977, OWL API 4.5.29); the fifth opinion of the reasoner comparison for disagreements between the oracles (it shares its code base with Openllet).</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>Vampire</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>5.1.2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>The first-order prover Vampire 5.1.2 on the TPTP translation of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests): a refutation proves an entailment or an inconsistency, a finite model (-sa fmb) disproves it; the suite re-checks every printed model against the OWL 2 direct semantics with an independent evaluator.</Literal></DataPropertyAssertion>
 </Ontology>
