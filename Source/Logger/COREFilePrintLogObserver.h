@@ -27,6 +27,8 @@
 #include <QStringList>
 #include <QFile>
 #include <QDir>
+#include <QMutex>
+#include <QMutexLocker>
 
 // Namespace includes
 #include "CAbstractLogObserver.h"
@@ -50,7 +52,8 @@ namespace Konclude {
 		*		\class		COREFilePrintLogObserver
 		*		\author		Andreas Steigmiller
 		*		\version	0.1
-		*		\brief		TODO
+		*		\brief		Writes the log messages to a file, which is closed after each message. The logger thread writes the
+		*					messages and the ORE batch loader closes the file from its own thread, i.e., the file is guarded by a mutex.
 		*
 		*/
 		class COREFilePrintLogObserver : public CAbstractLogObserver {
@@ -67,6 +70,9 @@ namespace Konclude {
 
 
 			private:
+				void closeOutputFileUnlocked();
+
+				QMutex mOutputFileMutex;
 				QString mOutputFileString;
 				QFile mOutputFile;
 				bool mOutputFileOpened;
