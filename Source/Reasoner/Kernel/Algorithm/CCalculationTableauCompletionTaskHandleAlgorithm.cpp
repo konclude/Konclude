@@ -15986,6 +15986,10 @@ namespace Konclude {
 						// cardinality while other restrictions change them
 						addMultiplicityGroup(processIndi,conDes,branchingMergingProcRest->getDependencyTrackPoint(),false,cardinality,calcAlgContext);
 						checkMultiplicityShifting(processIndi,nullptr,nullptr,0,false,nullptr,branchingMergingProcRest->getDependencyTrackPoint(),true,calcAlgContext);
+					} else if (isMultiplicityShiftMerging(processIndi) && processIndi->getMultiplicityGroupLinker()) {
+						// an at-least group counts the other neighbours with the qualification as distinct individuals, the merging of such
+						// neighbours (also without variable numbers of individuals) can reduce the distinct members below the cardinality
+						checkMultiplicityShifting(processIndi,nullptr,nullptr,0,false,nullptr,branchingMergingProcRest->getDependencyTrackPoint(),true,calcAlgContext);
 					}
 					return false;
 				}
@@ -16633,6 +16637,18 @@ namespace Konclude {
 
 						if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForSuccessorGeneration(conProDes,processIndi)) {
 							testIndividualNodeUnsatisfiableCached(processIndi,calcAlgContext);
+						}
+
+						if (isMultiplicityShiftMerging(processIndi) && hasVariableMultiplicityNeighbour(processIndi,role,calcAlgContext) && hasSameOriginVariableMultiplicityNeighbour(processIndi,role,conceptOpLinkerIt,calcAlgContext)) {
+							// The individuals of a multiplicity neighbour are distinct, i.e., if the numbers of individuals of the neighbours can be
+							// chosen such that the neighbours with the qualification are enough, the restriction becomes an at-least group that keeps
+							// them at the cardinality and no successor is created (otherwise, each such restriction adds a further variable).
+							// If the numbers cannot be chosen, the group remains, but it is also satisfied by the created successors.
+							addMultiplicityGroup(processIndi,conDes,depTrackPoint,true,cardinality,calcAlgContext);
+							if (checkMultiplicityShifting(processIndi,nullptr,nullptr,0,false,nullptr,depTrackPoint,false,calcAlgContext)) {
+								STATINC(MULTIPLICITYATLEASTSATISFIEDCOUNT,calcAlgContext);
+								return;
+							}
 						}
 
 						++mAppliedATLEASTRuleCount;
@@ -23372,6 +23388,24 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSameOriginVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// a successor with a variable number of individuals that an at-least restriction with the same role and qualification has created
+					// has the label that a new successor of the restriction would get
+					CRoleSuccessorLinkIterator roleSuccIt(processIndi->getRoleSuccessorLinkIterator(role));
+					while (roleSuccIt.hasNext()) {
+						CIndividualLinkEdge* link = roleSuccIt.next();
+						CIndividualProcessNode* neighbourIndi = getSuccessorIndividual(processIndi,link,calcAlgContext);
+						if (isVariableMultiplicityNeighbour(processIndi,neighbourIndi)) {
+							CConcept* originConcept = neighbourIndi->getMultiplicityData()->getOriginConcept();
+							if (originConcept && originConcept->getRole() == role && hasIdenticalConceptOperands(originConcept->getOperandList(),qualification)) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// a successor with a fixed number of several individuals is merged by counting them, i.e., the merging over the structure is only
 					// used if all multiplicity successors have variable numbers of individuals
@@ -23559,10 +23593,14 @@ namespace Konclude {
 						}
 					}
 
-					if (variableIndiVec.isEmpty()) {
+					if (variableIndiVec.isEmpty() && !constantViolation) {
 						// nothing can be shifted, the counting of the rules decides
 						return true;
 					}
+					// A group without variables can still be violated: an at-least group counts the other neighbours with the qualification
+					// as distinct individuals, which allows a smaller number of individuals for the multiplicity successor, and a merge of a
+					// piece of it into such a neighbour later reduces the distinct members below the cardinality. No rule counts the at-least
+					// restriction again (the successors of an at-least restriction are distinct otherwise), i.e., the group causes the clash.
 
 					STATINC(MULTIPLICITYSHIFTCHECKCOUNT,calcAlgContext);
 					CIndividualMultiplicityShiftChecker::CHECKRESULT result = CIndividualMultiplicityShiftChecker::INFEASIBLE;

@@ -931,6 +931,7 @@ namespace Konclude {
 						bool hasMultiplicityIndividualNodeNegatedQualification(CIndividualProcessNode* indi, CSortedNegLinker<CConcept*>* conceptOpLinkerIt);
 						bool isVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CIndividualProcessNode* neighbourIndi);
 						bool hasVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool hasSameOriginVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* setMultiplicityWitness(CIndividualProcessNode* indi, cint64 multiplicity, CCalculationAlgorithmContextBase* calcAlgContext);
 						void addMultiplicityGroup(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* depTrackPoint, bool atLeast, cint64 bound, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool checkMultiplicityShifting(CIndividualProcessNode*& processIndi, CConceptDescriptor* processingConDes, CPROCESSSET<cint64>* processingSlots, cint64 processingBound, bool boundEachProcessingMember, CClashedDependencyDescriptor* clashDescriptors, CDependencyTrackPoint* processingDepTrackPoint, bool throwClash, CCalculationAlgorithmContextBase* calcAlgContext);

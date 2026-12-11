@@ -114,6 +114,7 @@ namespace Konclude {
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYINDINODESPLITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"split-multiplicity-individual-node-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTCLASHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-clash-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATMOSTSATISFIEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-most-satisfied-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYATLEASTSATISFIEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-at-least-satisfied-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYCOUNTEDMERGEBRANCHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-counted-merge-branch-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYSTRUCTUREMERGEBRANCHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-structure-merge-branch-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYSHIFTCHECKCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-shift-check-count");
