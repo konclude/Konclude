@@ -19317,7 +19317,9 @@ namespace Konclude {
 										while (succIt.hasNext() && blocked) {
 											CIndividualLinkEdge* succLink = succIt.next();
 											CIndividualProcessNode* succIndiNode = getSuccessorIndividual(wPredNode,succLink,calcAlgContext);
-											// a Self loop of the blocker is copied as a loop of the blocked node and counts for its at-most restrictions
+											// A Self loop of the blocker is copied as a loop of the blocked node and counts for its at-most restrictions,
+											// e.g., with an s loop and "<= 1 inverse(s)", the loop and the s-predecessor of the blocked node are already two
+											// inverse s-neighbours, so the blocker must not block (the label comparison does not see the loop).
 											if (succIndiNode->isNominalIndividualNode() || succIndiNode->getNominalIndividual() || succIndiNode->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth() || succIndiNode->getIndividualNodeID() == wPredNode->getIndividualNodeID()) {
 												// a multiplicity successor stands for several distinct successors of the blocker
 												if (!opLinker) {
@@ -19659,13 +19661,6 @@ namespace Konclude {
 						}
 					}
 
-					// The deterministic expansion only postpones the processing of a node with a blocker, the blocking is tested again
-					// afterwards, when the blocker's at-most restrictions have merged its neighbours; counting them earlier refuses every
-					// blocker and the deterministic rules create successors without end.
-					if (blockingConcepts && !testProcessingBlocking && hasBlockerSelfLinkForAtMostRestriction(testIndi, blockingIndi, calcAlgContext)) {
-						blockingConcepts = false;
-					}
-
 					bool blockingPropBindings = false;
 					if (blockingConcepts) {
 						if (mOptAnalogousPropagationPathBlocking) {
@@ -19679,123 +19674,6 @@ namespace Konclude {
 				}
 
 
-
-
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::isPredecessorNeighbourForRole(CIndividualProcessNode* indi, CRole* role) {
-					// The predecessor is a neighbour of the node over the inverse of the role of the ancestor link and over its super roles.
-					// A negated entry of the super role list stands for the inverse of the listed role, e.g., the list of the inverse of r
-					// can contain r negated, which is the inverse of r itself and not r.
-					CIndividualLinkEdge* ancLink = indi->getAncestorLink();
-					if (!ancLink) {
-						return true;
-					}
-					CRole* predecessorRole = ancLink->getLinkRole()->getInverseRole();
-					if (!predecessorRole) {
-						return true;
-					}
-					for (CSortedNegLinker<CRole*>* superRoleIt = predecessorRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
-						if (!superRoleIt->isNegated() && superRoleIt->getData() == role) {
-							return true;
-						}
-					}
-					return false;
-				}
-
-
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
-					// The blocked node stands for a copy of its blocker, also of the blocker's Self loops, i.e., such a loop is a further
-					// neighbour of the blocked node next to its predecessor. The label comparison does not see it, so an at-most restriction
-					// of the blocked node over the loop's role (in either direction, a loop is its own inverse) could be violated by the
-					// copy although the blocker satisfies it, e.g., the loop and an s-predecessor are two inverse s-neighbours for an
-					// at-most restriction "<= 1 inverse(s)". The blocker is refused if the neighbours of the copy exceed the bound.
-					CSuccessorRoleHash* succRoleHash = blockingIndi->getSuccessorRoleHash(false);
-					if (!succRoleHash) {
-						return false;
-					}
-					cint64 blockingIndiId = blockingIndi->getIndividualNodeID();
-					if (!succRoleHash->getSuccessorRoleIterator(blockingIndiId).hasNext()) {
-						return false;
-					}
-					CReapplyConceptLabelSet* testConSet = testIndi->getReapplyConceptLabelSet(false);
-					if (!testConSet) {
-						return false;
-					}
-					for (CConceptDescriptor* conDesIt = testConSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
-						CConcept* concept = conDesIt->getConcept();
-						bool negated = conDesIt->getNegation();
-						cint64 opCode = concept->getOperatorCode();
-						if ((!negated && opCode == CCATMOST) || (negated && opCode == CCATLEAST)) {
-							CRole* role = concept->getRole();
-							if (!isPredecessorNeighbourForRole(testIndi, role)) {
-								continue;
-							}
-							if (!hasSelfLinkForRole(succRoleHash, blockingIndiId, role)) {
-								continue;
-							}
-							cint64 cardinality = concept->getParameter();
-							if (negated) {
-								--cardinality;
-							}
-							if (countBlockedCopyNeighbours(testIndi, blockingIndi, role, concept->getOperandList(), calcAlgContext) > cardinality) {
-								return true;
-							}
-						}
-					}
-					return false;
-				}
-
-
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSelfLinkForRole(CSuccessorRoleHash* succRoleHash, cint64 indiId, CRole* role) {
-					CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(indiId);
-					while (succRoleIt.hasNext()) {
-						CIndividualLinkEdge* link = succRoleIt.next(true);
-						CRole* linkRole = link->getLinkRole();
-						if (linkRole == role || linkRole->getInverseRole() == role) {
-							return true;
-						}
-					}
-					return false;
-				}
-
-
-				cint64 CCalculationTableauCompletionTaskHandleAlgorithm::countBlockedCopyNeighbours(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext) {
-					// The copy of the blocker that the blocked node stands for has the blocker's Self loops, the copies of the blocker's
-					// deeper successors and nominal neighbours, and the predecessor of the blocked node instead of the predecessor of the
-					// blocker. Only these neighbours count for an at-most restriction of the copy.
-					cint64 count = 0;
-					CIndividualProcessNode* predIndi = getAncestorIndividual(testIndi, calcAlgContext);
-					if (predIndi && isPossiblyQualifiedNeighbour(predIndi, qualification)) {
-						// each individual of a successor of a multiplicity node has one of the represented individuals as predecessor
-						++count;
-					}
-					CReapplyRoleSuccessorHash* blockerSuccHash = blockingIndi->getReapplyRoleSuccessorHash(false);
-					if (!blockerSuccHash) {
-						return count;
-					}
-					CRoleSuccessorLinkIterator succIt = blockerSuccHash->getRoleSuccessorLinkIterator(role);
-					while (succIt.hasNext()) {
-						CIndividualLinkEdge* link = succIt.next();
-						CIndividualProcessNode* succIndi = getSuccessorIndividual(blockingIndi, link, calcAlgContext);
-						bool copied = succIndi->isNominalIndividualNode() || succIndi->getNominalIndividual() || succIndi->getIndividualAncestorDepth() > blockingIndi->getIndividualAncestorDepth() || succIndi->getIndividualNodeID() == blockingIndi->getIndividualNodeID();
-						if (copied && isPossiblyQualifiedNeighbour(succIndi, qualification)) {
-							count += (succIndi->getIndividualNodeID() == blockingIndi->getIndividualNodeID() ? 1 : succIndi->getRepresentedIndividualCount());
-						}
-					}
-					return count;
-				}
-
-
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::isPossiblyQualifiedNeighbour(CIndividualProcessNode* neighbourIndi, CSortedNegLinker<CConcept*>* qualification) {
-					// A neighbour without the qualification can still get it by the choose rule, it only surely does not count if its label
-					// contains the negation of a qualification concept.
-					CReapplyConceptLabelSet* conLabelSet = neighbourIndi->getReapplyConceptLabelSet(false);
-					for (CSortedNegLinker<CConcept*>* qualIt = qualification; qualIt && conLabelSet; qualIt = qualIt->getNext()) {
-						if (conLabelSet->containsConcept(qualIt->getData(), !qualIt->isNegated())) {
-							return false;
-						}
-					}
-					return true;
-				}
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::detectIndividualNodeBlockedStatus(CIndividualProcessNode*& testIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
