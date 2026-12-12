@@ -19314,7 +19314,8 @@ namespace Konclude {
 										while (succIt.hasNext() && blocked) {
 											CIndividualLinkEdge* succLink = succIt.next();
 											CIndividualProcessNode* succIndiNode = getSuccessorIndividual(wPredNode,succLink,calcAlgContext);
-											if (succIndiNode->isNominalIndividualNode() || succIndiNode->getNominalIndividual() || succIndiNode->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth()) {
+											// a Self loop of the blocker is copied as a loop of the blocked node and counts for its at-most restrictions
+											if (succIndiNode->isNominalIndividualNode() || succIndiNode->getNominalIndividual() || succIndiNode->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth() || succIndiNode->getIndividualNodeID() == wPredNode->getIndividualNodeID()) {
 												// a multiplicity successor stands for several distinct successors of the blocker
 												if (!opLinker) {
 													minRoleCardinality += succIndiNode->getRepresentedIndividualCount();
@@ -19408,7 +19409,8 @@ namespace Konclude {
 										while (succIt.hasNext()) {
 											CIndividualLinkEdge* link = succIt.next();
 											CIndividualProcessNode* succIndi = getSuccessorIndividual(wPredNode,link,calcAlgContext);
-											if (succIndi->isNominalIndividualNode() || succIndi->getNominalIndividual() || succIndi->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth()) {
+											// a Self loop of the blocker is copied as a loop of the blocked node, i.e., it is also a successor of the copy
+											if (succIndi->isNominalIndividualNode() || succIndi->getNominalIndividual() || succIndi->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth() || succIndi->getIndividualNodeID() == wPredNode->getIndividualNodeID()) {
 												// a multiplicity successor stands for several distinct successors of the blocker
 												if (!opLinker) {
 													minRoleCardinality += succIndi->getRepresentedIndividualCount();
@@ -19673,6 +19675,27 @@ namespace Konclude {
 
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isPredecessorNeighbourForRole(CIndividualProcessNode* indi, CRole* role) {
+					// The predecessor is a neighbour of the node over the inverse of the role of the ancestor link and over its super roles.
+					// A negated entry of the super role list stands for the inverse of the listed role, e.g., the list of the inverse of r
+					// can contain r negated, which is the inverse of r itself and not r.
+					CIndividualLinkEdge* ancLink = indi->getAncestorLink();
+					if (!ancLink) {
+						return true;
+					}
+					CRole* predecessorRole = ancLink->getLinkRole()->getInverseRole();
+					if (!predecessorRole) {
+						return true;
+					}
+					for (CSortedNegLinker<CRole*>* superRoleIt = predecessorRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+						if (!superRoleIt->isNegated() && superRoleIt->getData() == role) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// The blocked node stands for a copy of its blocker, also of the blocker's Self loops, i.e., such a loop is a further
 					// neighbour of the blocked node next to its predecessor. The label comparison does not see it, so an at-most restriction
@@ -19697,6 +19720,9 @@ namespace Konclude {
 						cint64 opCode = concept->getOperatorCode();
 						if ((!negated && opCode == CCATMOST) || (negated && opCode == CCATLEAST)) {
 							CRole* role = concept->getRole();
+							if (!isPredecessorNeighbourForRole(testIndi, role)) {
+								continue;
+							}
 							CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(blockingIndiId);
 							while (succRoleIt.hasNext()) {
 								CIndividualLinkEdge* link = succRoleIt.next(true);
