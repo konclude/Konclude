@@ -2453,19 +2453,7 @@
   <ObjectPropertyAssertion>
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2001"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
     <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2643"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c3299"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-universal-role-class-expression: 0 test(s) -->
@@ -2555,7 +2543,7 @@
     <Literal>A property chain of the universal property, SubObjectPropertyOf(ObjectPropertyChain(owl:topObjectProperty owl:topObjectProperty) r), makes r universal, so ObjectPropertyRange(r A) entails SubClassOf(owl:Thing A) and ObjectPropertyRange(r owl:Nothing) is inconsistent; Konclude ignores the consequence (consistent, no subsumption). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier. Fixed: the role chain automaton keeps a chain element that is the universal role (or above it) as a transitive universal step, and a role with a chain of universal elements gets the universal connection individual like a super role of the universal role.</Literal>
   </DataPropertyAssertion>
 
-  <!-- issue-reflexive-asymmetric-individuals: 7 test(s) -->
+  <!-- issue-reflexive-asymmetric-individuals: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
@@ -2569,7 +2557,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -2581,50 +2569,8 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <Literal>A reflexive object property s gives every element an s self loop, which contradicts AsymmetricObjectProperty(s), AsymmetricObjectProperty(ObjectInverseOf(s)) and DisjointObjectProperties(s ObjectInverseOf(s)). Konclude finds the contradiction when the ontology has no individual, but as soon as one named individual is declared (even without an assertion) it answers consistent: the reflexive self loop of an individual is not checked against asymmetry or property disjointness (irreflexivity and ObjectComplementOf(ObjectHasSelf(s)) are found). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), triple tier; the plain shape is guard o2c-extra-reflexive-asymmetric. o2c-cov-c0909 (reflexive and asymmetric r with individuals, also using owl:topObjectProperty) belongs here too.</Literal>
+    <Literal>Fixed. A reflexive object property s gives every element an s self loop, which contradicts AsymmetricObjectProperty(s), AsymmetricObjectProperty(ObjectInverseOf(s)) and DisjointObjectProperties(s ObjectInverseOf(s)). Konclude found the contradiction when the ontology had no individual, but as soon as one named individual was declared (even without an assertion) it answered consistent. The loop of an individual exists only as a Self concept in the label of its saturation node: applySELFRule of the saturation adds the self-connected backward propagation links but never compared the loop with the role characteristics, and the individual was reported completely handled, so no completion graph was built for it. The saturation now marks a node with a positive Self concept as clashed when two roles of the loop (the role, its inverse and all their super roles) are disjoint (asymmetry is compiled into disjointness with the inverse role); a Self concept in a saturation label is derived deterministically, so the loop exists in every model. The check is driven by the Self concept in the label, not by features of the ontology. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), triple tier; the cases o2c-cov-c2001 and o2c-cov-c3299 are inconsistent because of this shape as well and no longer depend on the key support. Guards: o2c-extra-reflexive-asymmetric and the kt:self-reflexive-* tests (positive cases for asymmetry, inverse, disjoint and super roles, negative controls for unrelated, sub and unreached roles).</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0909"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1495"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1732"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2378"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2949"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c3324"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-extra-reflexive-asymmetric"/>
-  </ObjectPropertyAssertion>
 
   <!-- issue-self-exact-cardinality-hang: 0 test(s) -->
   <ClassAssertion>
