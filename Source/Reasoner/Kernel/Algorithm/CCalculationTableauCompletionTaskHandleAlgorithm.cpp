@@ -19318,13 +19318,13 @@ namespace Konclude {
 											if (succIndiNode->isNominalIndividualNode() || succIndiNode->getNominalIndividual() || succIndiNode->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth() || succIndiNode->getIndividualNodeID() == wPredNode->getIndividualNodeID()) {
 												// a multiplicity successor stands for several distinct successors of the blocker
 												if (!opLinker) {
-													minRoleCardinality += succIndiNode->getRepresentedIndividualCount();
+													minRoleCardinality += (succIndiNode->getIndividualNodeID() == wPredNode->getIndividualNodeID() ? 1 : succIndiNode->getRepresentedIndividualCount());
 													if (minRoleCardinality >= blockerMinSuccCardinality) {
 														blocked = false;
 													}
 												} else {
 													if (containsIndividualNodeConcepts(succIndiNode,opLinker,false,calcAlgContext)) {
-														minRoleCardinality += succIndiNode->getRepresentedIndividualCount();
+														minRoleCardinality += (succIndiNode->getIndividualNodeID() == wPredNode->getIndividualNodeID() ? 1 : succIndiNode->getRepresentedIndividualCount());
 														if (minRoleCardinality >= blockerMinSuccCardinality) {
 															blocked = false;
 														}
@@ -19413,10 +19413,10 @@ namespace Konclude {
 											if (succIndi->isNominalIndividualNode() || succIndi->getNominalIndividual() || succIndi->getIndividualAncestorDepth() > wPredNode->getIndividualAncestorDepth() || succIndi->getIndividualNodeID() == wPredNode->getIndividualNodeID()) {
 												// a multiplicity successor stands for several distinct successors of the blocker
 												if (!opLinker) {
-													minRoleCardinality += succIndi->getRepresentedIndividualCount();
+													minRoleCardinality += (succIndi->getIndividualNodeID() == wPredNode->getIndividualNodeID() ? 1 : succIndi->getRepresentedIndividualCount());
 												} else {
 													if (containsIndividualNodeConcepts(succIndi,opLinker,negateOps,calcAlgContext)) {
-														minRoleCardinality += succIndi->getRepresentedIndividualCount();
+														minRoleCardinality += (succIndi->getIndividualNodeID() == wPredNode->getIndividualNodeID() ? 1 : succIndi->getRepresentedIndividualCount());
 													}
 												}
 											}
@@ -19656,7 +19656,10 @@ namespace Konclude {
 						}
 					}
 
-					if (blockingConcepts && hasBlockerSelfLinkForAtMostRestriction(testIndi, blockingIndi, calcAlgContext)) {
+					// The deterministic expansion only postpones the processing of a node with a blocker, the blocking is tested again
+					// afterwards, when the blocker's at-most restrictions have merged its neighbours; counting them earlier refuses every
+					// blocker and the deterministic rules create successors without end.
+					if (blockingConcepts && !testProcessingBlocking && hasBlockerSelfLinkForAtMostRestriction(testIndi, blockingIndi, calcAlgContext)) {
 						blockingConcepts = false;
 					}
 
@@ -19701,7 +19704,7 @@ namespace Konclude {
 					// neighbour of the blocked node next to its predecessor. The label comparison does not see it, so an at-most restriction
 					// of the blocked node over the loop's role (in either direction, a loop is its own inverse) could be violated by the
 					// copy although the blocker satisfies it, e.g., the loop and an s-predecessor are two inverse s-neighbours for an
-					// at-most restriction "<= 1 inverse(s)".
+					// at-most restriction "<= 1 inverse(s)". The blocker is refused if the neighbours of the copy exceed the bound.
 					CSuccessorRoleHash* succRoleHash = blockingIndi->getSuccessorRoleHash(false);
 					if (!succRoleHash) {
 						return false;
@@ -19723,17 +19726,72 @@ namespace Konclude {
 							if (!isPredecessorNeighbourForRole(testIndi, role)) {
 								continue;
 							}
-							CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(blockingIndiId);
-							while (succRoleIt.hasNext()) {
-								CIndividualLinkEdge* link = succRoleIt.next(true);
-								CRole* linkRole = link->getLinkRole();
-								if (linkRole == role || linkRole->getInverseRole() == role) {
-									return true;
-								}
+							if (!hasSelfLinkForRole(succRoleHash, blockingIndiId, role)) {
+								continue;
+							}
+							cint64 cardinality = concept->getParameter();
+							if (negated) {
+								--cardinality;
+							}
+							if (countBlockedCopyNeighbours(testIndi, blockingIndi, role, concept->getOperandList(), calcAlgContext) > cardinality) {
+								return true;
 							}
 						}
 					}
 					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSelfLinkForRole(CSuccessorRoleHash* succRoleHash, cint64 indiId, CRole* role) {
+					CSuccessorRoleIterator succRoleIt = succRoleHash->getSuccessorRoleIterator(indiId);
+					while (succRoleIt.hasNext()) {
+						CIndividualLinkEdge* link = succRoleIt.next(true);
+						CRole* linkRole = link->getLinkRole();
+						if (linkRole == role || linkRole->getInverseRole() == role) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
+				cint64 CCalculationTableauCompletionTaskHandleAlgorithm::countBlockedCopyNeighbours(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The copy of the blocker that the blocked node stands for has the blocker's Self loops, the copies of the blocker's
+					// deeper successors and nominal neighbours, and the predecessor of the blocked node instead of the predecessor of the
+					// blocker. Only these neighbours count for an at-most restriction of the copy.
+					cint64 count = 0;
+					CIndividualProcessNode* predIndi = getAncestorIndividual(testIndi, calcAlgContext);
+					if (predIndi && isPossiblyQualifiedNeighbour(predIndi, qualification)) {
+						// each individual of a successor of a multiplicity node has one of the represented individuals as predecessor
+						++count;
+					}
+					CReapplyRoleSuccessorHash* blockerSuccHash = blockingIndi->getReapplyRoleSuccessorHash(false);
+					if (!blockerSuccHash) {
+						return count;
+					}
+					CRoleSuccessorLinkIterator succIt = blockerSuccHash->getRoleSuccessorLinkIterator(role);
+					while (succIt.hasNext()) {
+						CIndividualLinkEdge* link = succIt.next();
+						CIndividualProcessNode* succIndi = getSuccessorIndividual(blockingIndi, link, calcAlgContext);
+						bool copied = succIndi->isNominalIndividualNode() || succIndi->getNominalIndividual() || succIndi->getIndividualAncestorDepth() > blockingIndi->getIndividualAncestorDepth() || succIndi->getIndividualNodeID() == blockingIndi->getIndividualNodeID();
+						if (copied && isPossiblyQualifiedNeighbour(succIndi, qualification)) {
+							count += (succIndi->getIndividualNodeID() == blockingIndi->getIndividualNodeID() ? 1 : succIndi->getRepresentedIndividualCount());
+						}
+					}
+					return count;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isPossiblyQualifiedNeighbour(CIndividualProcessNode* neighbourIndi, CSortedNegLinker<CConcept*>* qualification) {
+					// A neighbour without the qualification can still get it by the choose rule, it only surely does not count if its label
+					// contains the negation of a qualification concept.
+					CReapplyConceptLabelSet* conLabelSet = neighbourIndi->getReapplyConceptLabelSet(false);
+					for (CSortedNegLinker<CConcept*>* qualIt = qualification; qualIt && conLabelSet; qualIt = qualIt->getNext()) {
+						if (conLabelSet->containsConcept(qualIt->getData(), !qualIt->isNegated())) {
+							return false;
+						}
+					}
+					return true;
 				}
 
 
@@ -23216,7 +23274,8 @@ namespace Konclude {
 					while (roleSuccIt.hasNext()) {
 						CIndividualLinkEdge* link = roleSuccIt.next();
 						CIndividualProcessNode* neighbourIndi = getSuccessorIndividual(processIndi,link,calcAlgContext);
-						if (neighbourIndi->hasMultiplicity() && (nominalNode || !processIndi->isIndividualAncestor(neighbourIndi))) {
+						// a Self loop of a multiplicity node relates each represented individual to itself, i.e., it is one neighbour
+						if (neighbourIndi->hasMultiplicity() && (nominalNode || !processIndi->isIndividualAncestor(neighbourIndi)) && neighbourIndi->getIndividualNodeID() != processIndi->getIndividualNodeID()) {
 							cint64 multiplicity = neighbourIndi->getMultiplicityData()->getMultiplicity();
 							if (!nominalNode && multiplicity > cardinality && hasMultiplicityIndividualNodeQualification(neighbourIndi,conceptOpLinkerIt)) {
 								// the represented individuals are distinct successors and all of them have the qualification, i.e., they cannot
@@ -23257,8 +23316,9 @@ namespace Konclude {
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::isLazilySplitMultiplicityMergingCandidate(CIndividualProcessNode* processIndi, CIndividualProcessNode* candidateIndi) {
-					// the ancestor of a blockable node is counted once, i.e., it is merged as a whole, and nominals count every individual
-					return mConfMultiplicityIndividualNodes && !mConfPairwiseMerging && candidateIndi->hasMultiplicity() && !processIndi->isNominalIndividualNode() && !processIndi->isIndividualAncestor(candidateIndi);
+					// the ancestor of a blockable node is counted once, i.e., it is merged as a whole, and nominals count every individual; the
+					// node itself is a neighbour by its Self loop, which relates each represented individual only to itself
+					return mConfMultiplicityIndividualNodes && !mConfPairwiseMerging && candidateIndi->hasMultiplicity() && !processIndi->isNominalIndividualNode() && !processIndi->isIndividualAncestor(candidateIndi) && candidateIndi->getIndividualNodeID() != processIndi->getIndividualNodeID();
 				}
 
 

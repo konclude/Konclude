@@ -818,6 +818,9 @@ namespace Konclude {
 
 						bool isIndividualNodeBlocking(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool isPredecessorNeighbourForRole(CIndividualProcessNode* indi, CRole* role);
+						bool hasSelfLinkForRole(CSuccessorRoleHash* succRoleHash, cint64 indiId, CRole* role);
+						cint64 countBlockedCopyNeighbours(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isPossiblyQualifiedNeighbour(CIndividualProcessNode* neighbourIndi, CSortedNegLinker<CConcept*>* qualification);
 						bool hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
