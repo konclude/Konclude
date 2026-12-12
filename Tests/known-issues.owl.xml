@@ -2783,7 +2783,7 @@
     <Literal>Konclude did not terminate when every element has an r loop (ReflexiveObjectProperty(r) or SubClassOf(owl:Thing ObjectHasSelf(r))) and cardinality restrictions over both r and the inverse of r, e.g., ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(3 r owl:Thing)) SubClassOf(owl:Thing ObjectMaxCardinality(2 ObjectInverseOf(r) owl:Thing)). The Self loop guard of the blocking test (hasBlockerSelfLinkForAtMostRestriction) refused every blocker with a loop under an at-most restriction whose role also relates the blocked node to its predecessor, although the loop, the predecessor and the blocker's deeper successors fit into the bound; the guard now counts these neighbours of the blocked copy. The deterministic expansion of the consistency test applied the guard before the blocker's at-most restrictions had merged its successors and therefore refused every blocker; the guard now only applies to the final blocking test. With multiplicity nodes, the at-most rule counted the Self loop of a multiplicity node once per represented individual, which made consistent ontologies such as SubClassOf(C ObjectMinCardinality(3 r B)) SubClassOf(B ObjectHasSelf(r)) SubClassOf(B ObjectMaxCardinality(2 ObjectInverseOf(r) owl:Thing)) inconsistent; a loop now counts once, also in the blocking tests.</Literal>
   </DataPropertyAssertion>
 
-  <!-- issue-reflexive-at-most-merging-hang: 4 test(s) -->
+  <!-- issue-reflexive-at-most-merging-hang: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
@@ -2797,37 +2797,13 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <Literal>Konclude does not terminate on ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(2 r B)) SubClassOf(owl:Thing ObjectMinCardinality(2 r ObjectComplementOf(B))) with SubClassOf(owl:Thing ObjectMaxCardinality(3 r owl:Thing)) (inconsistent: the loop and three further r-neighbours are needed) or with ObjectMaxCardinality(4 r owl:Thing) (consistent). Without the reflexive property both are answered at once. A stack sample shows the at-most rule merging (mergeMergingIndividualNodes) without end. Not reduced further yet; found with the probes of issue-reflexive-inverse-cardinality-hang.</Literal>
+    <Literal>Konclude did not terminate on ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(2 r B)) SubClassOf(owl:Thing ObjectMinCardinality(2 r ObjectComplementOf(B))) with SubClassOf(owl:Thing ObjectMaxCardinality(3 r owl:Thing)) (inconsistent) or ObjectMaxCardinality(4 r owl:Thing) (consistent). The at-most rule takes the node itself (its loop) as one of the candidates; with the minimized merging (mergeMergingIndividualNodes and createDistinctBranchingTask) a candidate that keeps its place is merged into a new empty node, which moved the node itself away: the new node became a successor of the node's predecessor and stayed in the node's distinct set, and the scan of the distinct nodes, which only advances over nodes that are still linked, did not end. A candidate that is the node itself now keeps its place.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-two-qualified-at-most-three"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-two-qualified-at-most-four"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-two-qualified-at-most-three-inverse"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-two-qualified-at-most-four-inverse"/>
-  </ObjectPropertyAssertion>
 
 </Ontology>
