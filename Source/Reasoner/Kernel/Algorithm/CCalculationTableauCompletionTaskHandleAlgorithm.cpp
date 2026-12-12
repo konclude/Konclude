@@ -27921,7 +27921,9 @@ namespace Konclude {
 
 									CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* mergedBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)locBackendSyncDataIndiNode->getIndividualBackendCacheSynchronisationData(false);
 									CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedAssocData = mergedBackendSyncData->getAssocitaionData();
-									if (mergedAssocData->isIndirectlyConnectedNominalIndividual()) {
+									// the individual of a merged node can have no cached data (e.g., the never cached universal connection
+									// individual), then the cache knows no indirect connections for it
+									if (mergedAssocData && mergedAssocData->isIndirectlyConnectedNominalIndividual()) {
 										indirectlyConnectedNominalIndividual = true;
 									}
 
