@@ -117,6 +117,17 @@ namespace Konclude {
 				aBox = mOntoData->getABox();
 				mBoxContext = mOntoData->getBoxContext();
 
+				// Every ontology version starts with the individual trigger concept and the top data range concept of the
+				// previous version, and its preprocessing adds unfoldings to them in place (the triggers of nominal schemas and
+				// data ranges). Each version therefore gets its own copies before the building refers to them (e.g. the
+				// individual trigger concept as assertion of every named individual); otherwise the preprocessing of a version
+				// for a question changes the concepts that the knowledge base keeps using for its next questions.
+				for (CConcept* sharedConcept : { tBox->getIndividualTriggerConcept(), tBox->getTopDataRangeConcept() }) {
+					if (sharedConcept) {
+						Preprocess::CConceptRoleIndividualLocator::getLocatedConcept(sharedConcept, mOnto);
+					}
+				}
+
 				mIndividualNameIndividualMapHash = nullptr;
 				mIndexedTriplesAssertionAccessor = mOnto->getOntologyTriplesData()->getTripleAssertionAccessor();
 				if (!mIndexedTriplesAssertionAccessor) {
