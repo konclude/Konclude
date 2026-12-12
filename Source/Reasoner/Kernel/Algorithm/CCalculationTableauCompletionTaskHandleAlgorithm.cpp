@@ -15858,7 +15858,9 @@ namespace Konclude {
 											distinctMergedSet = locDistinctMergedSet;
 										}
 										CNonDeterministicDependencyTrackPoint* mergeNonDetDepTrackPoint = createNonDeterministicDependencyTrackPointBranch(mergeDependencyNode,true,calcAlgContext);
-										if ((!mConfMinimizeMerging && !createNewNodesAsNominals) || mergingIndiNode->isNominalIndividualNode()) {
+										// a candidate that is the node itself (by a Self loop) keeps its place, merging it into an empty node would
+										// move the node away from its own restriction
+										if ((!mConfMinimizeMerging && !createNewNodesAsNominals) || mergingIndiNode->isNominalIndividualNode() || mergingIndiNode->getIndividualNodeID() == processIndi->getIndividualNodeID()) {
 											distinctMergedSet->insert(mergingIndiNode->getIndividualNodeID());
 
 											if (createNewNodesAsNominals) {
@@ -16034,7 +16036,8 @@ namespace Konclude {
 					CPROCESSSET<cint64>* locDistinctMergedSet = newBranchingMergingProcRest->getDistinctMergedNodesSet(true);
 
 
-					if ((mConfMinimizeMerging || createAsNominal) && !newLocDistinctIndiNode->isNominalIndividualNode()) {
+					// a node that is its own neighbour by a Self loop keeps its place (see mergeMergingIndividualNodes)
+					if ((mConfMinimizeMerging || createAsNominal) && !newLocDistinctIndiNode->isNominalIndividualNode() && newLocDistinctIndiNode->getIndividualNodeID() != processIndiNode->getIndividualNodeID()) {
 						if (createAsNominal) {
 							newBranchingMergingProcRest->decRemainingNominalCreationCount();
 						}
