@@ -7682,6 +7682,10 @@ namespace Konclude {
 					CRoleBackwardSaturationPropagationHash* backPropHash = nullptr;
 					CReapplyConceptSaturationLabelSet* conSet = nullptr;
 					CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList();
+					if (!conNegation && hasSelfLoopRoleCharacteristicClash(role)) {
+						// the Self concept is derived deterministically, so the loop exists in every model and two disjoint roles on it are a clash
+						updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,mCalcAlgContext);
+					}
 					if (!conNegation && hasSuperRoleAtmostRestriction(processIndi,role)) {
 						// the loop is a further successor for an at-most restriction of the node (see applyATMOSTRule)
 						updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT,mCalcAlgContext);
@@ -7726,6 +7730,48 @@ namespace Konclude {
 					}
 				}
 
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasSelfLoopRoleCharacteristicClash(CRole* role) {
+					// a loop of the role is a loop of its inverse and of all their super roles, so two disjoint roles among them
+					// are violated (asymmetry is compiled into disjointness with the inverse role)
+					CRole* startRoles[2] = { role, role->getInverseRole() };
+					for (CRole* startRole : startRoles) {
+						if (!startRole) {
+							continue;
+						}
+						if (hasDisjointSelfLoopRole(startRole, role)) {
+							return true;
+						}
+						for (CSortedNegLinker<CRole*>* superRoleIt = startRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+							if (hasDisjointSelfLoopRole(superRoleIt->getData(), role)) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasDisjointSelfLoopRole(CRole* loopRole, CRole* role) {
+					// tests the role against the role itself, its inverse and all their super roles, i.e., against every role of a loop over the role
+					CRole* startRoles[2] = { role, role->getInverseRole() };
+					for (CRole* startRole : startRoles) {
+						if (!startRole) {
+							continue;
+						}
+						if (loopRole->hasDisjointRole(startRole) || startRole->hasDisjointRole(loopRole)) {
+							return true;
+						}
+						for (CSortedNegLinker<CRole*>* superRoleIt = startRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+							CRole* superRole = superRoleIt->getData();
+							if (loopRole->hasDisjointRole(superRole) || superRole->hasDisjointRole(loopRole)) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
 
 
 				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasSuperRoleAtmostRestriction(CIndividualSaturationProcessNode* processIndi, CRole* role) {
