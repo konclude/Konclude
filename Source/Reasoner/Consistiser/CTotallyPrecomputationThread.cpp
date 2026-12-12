@@ -2159,6 +2159,12 @@ namespace Konclude {
 					CSaturationConceptDataItem* conTestItem = disjunctionCandidateAlternativeList.takeFirst();
 					QList<CSaturationConceptDataItem*> tempNewItems;
 					extendDisjunctionsCandidateAlternativesItems(totallyPreCompItem,conTestItem,&tempNewItems);
+					if (conTestItem->isDataRangeConcept()) {
+						// the disjuncts of a data range are data ranges, they must not be saturated as objects
+						for (QList<CSaturationConceptDataItem*>::const_iterator it = tempNewItems.constBegin(), itEnd = tempNewItems.constEnd(); it != itEnd; ++it) {
+							(*it)->setDataRangeConcept(true);
+						}
+					}
 					if (!tempNewItems.isEmpty()) {
 						disjunctionCandidateAlternativeList.append(tempNewItems);
 						allConItemList.append(tempNewItems);
