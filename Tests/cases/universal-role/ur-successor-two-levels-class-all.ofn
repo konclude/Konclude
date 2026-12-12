@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/universal-role#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/universal-role/successor-two-levels-class-all>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+SubClassOf(:B ObjectAllValuesFrom(owl:topObjectProperty :A)) ClassAssertion(ObjectSomeValuesFrom(:r ObjectSomeValuesFrom(:s :B)) :a)
+)

@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/universal-role#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/universal-role/super-role-all>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+SubObjectPropertyOf(owl:topObjectProperty :r) ClassAssertion(ObjectAllValuesFrom(:r :A) :a)
+)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Universal role: ur-chain-universal-elements. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/universal-role/chain-universal-elements"/>
+  <LoadOntologies kb="http://konclude.test/universal-role/chain-universal-elements"><OntologyIRI IRI="file:ur-chain-universal-elements.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/universal-role/chain-universal-elements"/>
+  <IsEntailed kb="http://konclude.test/universal-role/chain-universal-elements"><owl:SubClassOf><owl:Class IRI="http://www.w3.org/2002/07/owl#Thing"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/chain-universal-elements"><owl:SubClassOf><owl:Class IRI="http://konclude.test/universal-role#B"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/chain-universal-elements"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/universal-role#A"/><owl:NamedIndividual IRI="http://konclude.test/universal-role#a"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/chain-universal-elements"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/universal-role#A"/><owl:NamedIndividual IRI="http://konclude.test/universal-role#b"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/universal-role/chain-universal-elements"/>
+</RequestMessage>
