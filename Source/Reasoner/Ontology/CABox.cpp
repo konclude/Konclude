@@ -36,6 +36,7 @@ namespace Konclude {
 				mActiveIndividualSet = nullptr;
 				mUnivConnIndiID = 0;
 				mHasUnivConnIndiID = false;
+				mUnivConnIndiInfluenced = false;
 
 				mNextIndividualId = 0;
 			}
@@ -115,6 +116,15 @@ namespace Konclude {
 
 			CABox* CABox::setHasUniversalConnectionIndividual(bool hasUnivConnIndi) {
 				mHasUnivConnIndiID = hasUnivConnIndi;
+				return this;
+			}
+
+			bool CABox::isUniversalConnectionIndividualInfluenced() {
+				return mUnivConnIndiInfluenced;
+			}
+
+			CABox* CABox::setUniversalConnectionIndividualInfluenced(bool influenced) {
+				mUnivConnIndiInfluenced = influenced;
 				return this;
 			}
 

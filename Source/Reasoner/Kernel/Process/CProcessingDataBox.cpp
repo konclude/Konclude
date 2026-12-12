@@ -254,6 +254,7 @@ namespace Konclude {
 					mPossibleInstanceIndividualMergedCount = 0;
 					mPossibleInstanceIndividualCurrentMergingCount = 0;
 					mPossibleInstanceIndividualMergingStopped = false;
+					mUniversalConnectionIndividualExpanded = false;
 
 					mCurrentMergedPossibleInstanceIndividualLinkersLinker = nullptr;
 					mLastMergedPossibleInstanceIndividualLinker = nullptr;
@@ -358,6 +359,7 @@ namespace Konclude {
 					mBranchingInstruction = nullptr;
 					mRemainingPossibleInstanceIndividualMergingLimit = -1;
 					mPossibleInstanceIndividualMergingStopped = false;
+					mUniversalConnectionIndividualExpanded = false;
 					mPossibleInstanceIndividualMergingSize = 1;
 					mPossibleInstanceIndividualMergedCount = 0;
 					mPossibleInstanceIndividualCurrentMergingCount = 0;
@@ -371,6 +373,7 @@ namespace Konclude {
 					mRepresentativeNeighbourExpansionIndividualNodeLinker = nullptr;
 					if (processingDataBox) {
 						mPossibleInstanceIndividualMergingStopped = processingDataBox->mPossibleInstanceIndividualMergingStopped;
+						mUniversalConnectionIndividualExpanded = processingDataBox->mUniversalConnectionIndividualExpanded;
 						mPossibleInstanceIndividualMergingSize = processingDataBox->mPossibleInstanceIndividualMergingSize;
 						mPossibleInstanceIndividualMergedCount = processingDataBox->mPossibleInstanceIndividualMergedCount;
 						mPossibleInstanceIndividualCurrentMergingCount = processingDataBox->mPossibleInstanceIndividualCurrentMergingCount;
@@ -2390,6 +2393,15 @@ namespace Konclude {
 
 				CProcessingDataBox* CProcessingDataBox::setPossibleInstanceIndividualMergingStopped(bool stopped) {
 					mPossibleInstanceIndividualMergingStopped = stopped;
+					return this;
+				}
+
+				bool CProcessingDataBox::isUniversalConnectionIndividualExpanded() {
+					return mUniversalConnectionIndividualExpanded;
+				}
+
+				CProcessingDataBox* CProcessingDataBox::setUniversalConnectionIndividualExpanded(bool expanded) {
+					mUniversalConnectionIndividualExpanded = expanded;
 					return this;
 				}
 

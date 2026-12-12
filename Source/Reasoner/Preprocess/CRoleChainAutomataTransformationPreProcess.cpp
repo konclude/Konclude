@@ -1461,8 +1461,36 @@ namespace Konclude {
 						////}
 						lastConcept = propCon;
 					} else {
-						// error, not allowed construct
-						bool bug = true;
+						// The element is a super role of the chain's super role. The regularity of the hierarchy only allows this for the
+						// universal role and the roles above it (every role gets the universal role as super role). Such an element is not
+						// unfolded again, but it is still a step of the chain: a universal element relates all elements, i.e., it is
+						// followed over any number of links (transitive universal role), any other element over one link.
+						CRole* universalRole = mRoleVec->getData(mOntology->getRBox()->getTopObjectRole()->getRoleTag());
+						bool universalElement = subRole == universalRole;
+						for (CSortedNegLinker<CRole*>* superRoleIt = universalRole->getIndirectSuperRoleList(); superRoleIt && !universalElement; superRoleIt = superRoleIt->getNext()) {
+							if (mRoleVec->getData(superRoleIt->getData()->getRoleTag()) == subRole) {
+								universalElement = true;
+							}
+						}
+						CConcept* subBeginConcept = createStateConcept(transType);
+						CConcept* propCon = createTransitionConcept(universalElement ? universalRole : subRole,transType);
+						CConcept* subEndConcept = createStateConcept(transType);
+						if (universalElement) {
+							appendTransitionOperandConceptLinker(subEndConcept,createTransitionOperandConceptLinker(subBeginConcept,false));
+						}
+						if (!connectBeginCon) {
+							connectBeginCon = subBeginConcept;
+						}
+						if (connectEndCon) {
+							appendTransitionOperandConceptLinker(connectEndCon,createTransitionOperandConceptLinker(subBeginConcept,false));
+						}
+						connectEndCon = subEndConcept;
+						if (!firstConcept) {
+							firstConcept = propCon;
+						}
+						appendTransitionOperandConceptLinker(subBeginConcept,createTransitionOperandConceptLinker(propCon,false));
+						appendTransitionOperandConceptLinker(propCon,createTransitionOperandConceptLinker(subEndConcept,false));
+						lastConcept = propCon;
 					}
 
 					chainedRoleLinker = chainedRoleLinker->getNext();

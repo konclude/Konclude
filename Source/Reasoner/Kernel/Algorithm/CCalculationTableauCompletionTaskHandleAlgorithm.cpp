@@ -900,6 +900,8 @@ namespace Konclude {
 						}
 
 						readCalculationConfig(satCalcTask);
+						// only ontologies with the universal role have the universal connection individual, whose node has to be checked
+						mUniversalConnectionIndividualCheck = satCalcTask->getProcessingDataBox() && satCalcTask->getProcessingDataBox()->getOntology() && satCalcTask->getProcessingDataBox()->getOntology()->getABox()->hasUniversalConnectionIndividual();
 
 
 						mLastUnsatCacheTestedIndiNode = nullptr;
@@ -9836,6 +9838,10 @@ namespace Konclude {
 					CConcept* concept = conDes->getConcept();
 					cint64 conOpCode = concept->getOperatorCode();
 
+					if (mUniversalConnectionIndividualCheck) {
+						checkUniversalConnectionIndividualInfluence(indiProcNode, concept, conNeg, calcAlgContext);
+					}
+
 					++mCurrentRecProcDepth;
 
 
@@ -16969,6 +16975,113 @@ namespace Konclude {
 
 
 
+
+
+				CReapplyConceptSaturationLabelSet* CCalculationTableauCompletionTaskHandleAlgorithm::getSaturatedTopConceptLabelSet(CCalculationAlgorithmContextBase* calcAlgContext) {
+					CConcept* topConcept = calcAlgContext->getProcessingDataBox()->getOntology()->getTBox()->getTopConcept();
+					CConceptProcessData* topConProcData = (CConceptProcessData*)topConcept->getConceptData();
+					if (topConProcData && topConProcData->getConceptReferenceLinking()) {
+						CConceptSaturationReferenceLinkingData* topSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)topConProcData->getConceptReferenceLinking();
+						CSaturationConceptReferenceLinking* topSatCalcRefLinkData = topSatRefLinkingData->getConceptSaturationReferenceLinkingData(false);
+						if (topSatCalcRefLinkData) {
+							CIndividualSaturationProcessNode* topSatIndiNode = (CIndividualSaturationProcessNode*)topSatCalcRefLinkData->getIndividualProcessNodeForConcept();
+							if (topSatIndiNode) {
+								return topSatIndiNode->getReapplyConceptSaturationLabelSet(false);
+							}
+						}
+					}
+					return nullptr;
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::checkUniversalConnectionIndividualInfluence(CIndividualProcessNode* indiNode, CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The universal connection individual stands for all elements and every node reaches it over the universal role. A concept on
+					// its node that the saturated top concept does not contain was pushed there by some element (e.g., with a universal restriction
+					// over the universal role) and concerns all elements. The check is done here, where every concept of the node passes, since the
+					// pushing restriction does not always pass the ALL rule (e.g., a test initialised from a saturated label reapplies it directly).
+					CProcessingDataBox* procDataBox = calcAlgContext->getProcessingDataBox();
+					CABox* abox = procDataBox->getOntology()->getABox();
+					if (abox->isUniversalConnectionIndividualInfluenced()) {
+						// the completion graph contains all individuals, all connected to the universal connection individual
+						return;
+					}
+					CIndividual* nominalIndi = indiNode->getNominalIndividual();
+					cint64 univConnIndiId = abox->getUniversalConnectionIndividualID();
+					if (!nominalIndi || nominalIndi->getIndividualID() != univConnIndiId) {
+						return;
+					}
+					if (concept->getOperatorCode() == CCNOMINAL && concept->getNominalIndividual() && concept->getNominalIndividual()->getIndividualID() == univConnIndiId) {
+						return;
+					}
+					CSatisfiableCalculationTask* satCalcTask = calcAlgContext->getSatisfiableCalculationTask();
+					bool aboxTask = satCalcTask->getConsistenceAdapter() || satCalcTask->getSatisfiableRepresentativeBackendCacheUpdatingAdapter();
+					if (!aboxTask && procDataBox->isUniversalConnectionIndividualExpanded()) {
+						return;
+					}
+					CReapplyConceptSaturationLabelSet* topConSet = getSaturatedTopConceptLabelSet(calcAlgContext);
+					if (concept == procDataBox->getOntology()->getTBox()->getTopConcept() && !negation || topConSet && topConSet->containsConcept(concept, negation)) {
+						return;
+					}
+					if (aboxTask) {
+						// the cached data of the individuals misses what all elements get, i.e., the ABox has to be handled by the completion
+						// graph for all individuals
+						abox->setUniversalConnectionIndividualInfluenced(true);
+					}
+					expandAllIndividualsToUniversalConnectionIndividual(calcAlgContext);
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::expandAllIndividualsToUniversalConnectionIndividual(CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The universal connection individual stands for all elements; it is never cached and has no cached neighbours. Once something
+					// new is pushed into it, every ABox individual is integrated into the task (from the representative cache) and connected to it
+					// over the universal role, such that the reapplication of the pushed restrictions reaches them. The connection holds for every
+					// element and therefore depends only on the base of the task.
+					CProcessingDataBox* procDataBox = calcAlgContext->getProcessingDataBox();
+					if (procDataBox->isUniversalConnectionIndividualExpanded()) {
+						return;
+					}
+					procDataBox->setUniversalConnectionIndividualExpanded(true);
+					CConcreteOntology* ontology = procDataBox->getOntology();
+					CABox* abox = ontology->getABox();
+					CRole* universalRole = ontology->getRBox()->getTopObjectRole();
+					cint64 univConnIndiId = abox->getUniversalConnectionIndividualID();
+					CDependencyTrackPoint* baseDepTrackPoint = calcAlgContext->getBaseDependencyNode()->getContinueDependencyTrackPoint();
+					CBOXSET<CIndividual*>* activeIndiSet = abox->getActiveIndividualSet(false);
+					CIndividualVector* indiVec = abox->getIndividualVector(false);
+					cint64 indiCount = indiVec ? indiVec->getItemCount() : 0;
+					for (cint64 indiIdx = 0; indiIdx < indiCount; ++indiIdx) {
+						CIndividual* indi = indiVec->getData(indiIdx);
+						if (!indi || indi->getIndividualID() == univConnIndiId || indi->isTemporaryIndividual() || activeIndiSet && !activeIndiSet->contains(indi)) {
+							continue;
+						}
+						cint64 repIndiId = indi->getIndividualID();
+						if (mBackendCacheHandler) {
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* assData = mBackendCacheHandler->getIndividualAssociationData(repIndiId, calcAlgContext);
+							if (assData) {
+								repIndiId = assData->getRepresentativeSameIndividualId();
+							}
+						}
+						CIndividualProcessNode* locIndiNode = getLocalizedForcedBackendInitializedNominalIndividualNode(repIndiId, calcAlgContext);
+						CIndividualProcessNode* locUnivConnNode = getLocalizedForcedBackendInitializedNominalIndividualNode(univConnIndiId, calcAlgContext);
+						if (locIndiNode == locUnivConnNode) {
+							continue;
+						}
+						markIndividualNodeBackendNonConceptSetRelatedProcessing(locIndiNode, calcAlgContext);
+						if (!hasIndividualsLink(locIndiNode, locUnivConnNode, universalRole, true, calcAlgContext)) {
+							CDependencyTrackPoint* nominalConDepTrackPoint = nullptr;
+							if (-repIndiId != locIndiNode->getIndividualNodeID() && locIndiNode->getIndividualMergingHash(false)) {
+								nominalConDepTrackPoint = locIndiNode->getIndividualMergingHash(false)->value(repIndiId).getDependencyTrackPoint();
+							}
+							CDependencyTrackPoint* nextDepTrackPoint = nullptr;
+							createVALUEDependency(nextDepTrackPoint, locIndiNode, nullptr, baseDepTrackPoint, nominalConDepTrackPoint, calcAlgContext);
+							createNewIndividualsLinksReapplyed(locIndiNode, locUnivConnNode, universalRole->getIndirectSuperRoleList(), universalRole, nextDepTrackPoint, true, calcAlgContext);
+							propagateIndividualNodeModified(locIndiNode, calcAlgContext);
+							addIndividualToProcessingQueue(locIndiNode, calcAlgContext);
+							propagateIndividualNodeModified(locUnivConnNode, calcAlgContext);
+							addIndividualToProcessingQueue(locUnivConnNode, calcAlgContext);
+						}
+					}
+				}
 
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSaturatedClashedFlagForConcept(CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext) {
@@ -24480,7 +24593,7 @@ namespace Konclude {
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::loadIndividualNodeDataFromBackendCache(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CIndividual* individual = indiNode->getNominalIndividual();
-					if (mConfIndividualsBackendCacheLoading && mBackendCacheHandler && individual) {
+					if (mConfIndividualsBackendCacheLoading && mBackendCacheHandler && individual && !calcAlgContext->getProcessingDataBox()->getOntology()->getABox()->isUniversalConnectionIndividualInfluenced()) {
 
 
 						if (!indiNode->getIndividualBackendCacheSynchronisationData(false)) {

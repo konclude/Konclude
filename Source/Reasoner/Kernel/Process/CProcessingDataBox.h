@@ -518,6 +518,9 @@ namespace Konclude {
 						bool isPossibleInstanceIndividualMergingStopped();
 						CProcessingDataBox* setPossibleInstanceIndividualMergingStopped(bool stopped);
 
+						bool isUniversalConnectionIndividualExpanded();
+						CProcessingDataBox* setUniversalConnectionIndividualExpanded(bool expanded);
+
 
 						CXLinker<CIndividualProcessNode*>* getLastBackendCacheIntegratedIndividualNodeLinker();
 						CProcessingDataBox* setLastBackendCacheIntegratedIndividualNodeLinker(CXLinker<CIndividualProcessNode*>* indiLinker);
@@ -850,6 +853,7 @@ namespace Konclude {
 						cint64 mPossibleInstanceIndividualMergedCount;
 						cint64 mPossibleInstanceIndividualMergingSize;
 						bool mPossibleInstanceIndividualMergingStopped;
+						bool mUniversalConnectionIndividualExpanded;
 
 
 						CXLinker<CIndividualProcessNode*>* mLastBackendCacheIntegratedIndiNodeLinker;

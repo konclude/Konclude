@@ -3102,7 +3102,8 @@ namespace Konclude {
 
 									CBackendRepresentativeMemoryCacheIndividualAssociationData* neighbourAssociationData = ontologyData->getIndividualIdAssoiationDataVector()[neighbourIndiId];
 
-									if (!neighbourAssociationData->hasDeterministicSameIndividualMerging()) {
+									// neighbours without association data (e.g., the never cached universal connection individual) have nothing to complete
+									if (neighbourAssociationData && !neighbourAssociationData->hasDeterministicSameIndividualMerging()) {
 
 										CBackendRepresentativeMemoryCacheIndividualAssociationData* locNeighbourAssociationData = nullptr;
 										CBackendRepresentativeMemoryLabelCacheItem* sameNeighbourRoleSetLabelItem = nullptr;

@@ -54,6 +54,11 @@ namespace Konclude {
 							if (indStatFlags->hasClashedFlag()) {
 								foundClashedNode = true;
 							}
+							if (indStatFlags->hasFlags(CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGUNIVCONNINFLUENCED, false) || dirFlags->hasFlags(CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGUNIVCONNINFLUENCED, false)) {
+								// the individual (or something it reaches) pushes into the universal connection individual and thereby changes all
+								// individuals, also those of other saturation batches: the consistency check builds the completion graph for all
+								procDataBox->getOntology()->getABox()->setUniversalConnectionIndividualInfluenced(true);
+							}
 						}
 
 						CSaturationIndividualAnalysationObserver* satIndAnalObs = satIndiAnAdapter->getIndividualsAnalysationObserver();
