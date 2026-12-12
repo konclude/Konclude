@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/data-range-saturation#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/data-range-saturation/drs-top-some-two-integers-functional-individual>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+Declaration(NamedIndividual(:a)) FunctionalDataProperty(:d) SubClassOf(owl:Thing DataSomeValuesFrom(:d DataOneOf("0"^^xsd:integer "1"^^xsd:integer))) DataPropertyAssertion(:d :a "2"^^xsd:integer)
+)

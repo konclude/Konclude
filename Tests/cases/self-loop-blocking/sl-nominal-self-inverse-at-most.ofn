@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/self-loop-blocking#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/self-loop-blocking/sl-nominal-self-inverse-at-most>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) SubClassOf(ObjectOneOf(:a :b) ObjectMinCardinality(1 ObjectInverseOf(:s) ObjectHasSelf(:s))) ObjectPropertyDomain(owl:topObjectProperty ObjectMaxCardinality(2 ObjectInverseOf(:s) ObjectMaxCardinality(0 ObjectInverseOf(:r) ObjectHasSelf(ObjectInverseOf(:s)))))
+)

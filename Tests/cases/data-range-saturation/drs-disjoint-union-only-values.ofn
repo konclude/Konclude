@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/data-range-saturation#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/data-range-saturation/drs-disjoint-union-only-values>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+DisjointUnion(:A DataAllValuesFrom(:d DatatypeRestriction(xsd:integer xsd:minInclusive "1"^^xsd:integer)) DataHasValue(owl:bottomDataProperty "1"^^xsd:integer))
+)

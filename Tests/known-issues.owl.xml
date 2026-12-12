@@ -2626,7 +2626,7 @@
     <NamedIndividual abbreviatedIRI="kt:o2c-extra-reflexive-asymmetric"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-self-exact-cardinality-hang: 22 test(s) -->
+  <!-- issue-self-exact-cardinality-hang: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
@@ -2640,7 +2640,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -2652,142 +2652,10 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <Literal>Konclude does not terminate on a consistent ontology that requires ObjectExactCardinality(2 r ObjectHasSelf(r)) (or ObjectExactCardinality(2 r ObjectHasValue(owl:topObjectProperty a)), or the same over ObjectInverseOf(r)) of an element that already has an r self loop (ReflexiveObjectProperty(r) or ObjectPropertyAssertion(r a a)), through a domain or range axiom; the consistency check does not finish within minutes. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests); the tests use a 10 s limit.</Literal>
+    <Literal>Konclude did not terminate on a consistent ontology that requires ObjectExactCardinality(2 r ObjectHasSelf(r)) (or ObjectExactCardinality(2 r ObjectHasValue(owl:topObjectProperty a)), or the same over ObjectInverseOf(r)) of an element that already has an r self loop (ReflexiveObjectProperty(r) or ObjectPropertyAssertion(r a a)). Every new successor was a candidate blocker, but the optimized blocking test did not count the blocker's r loop as one of its r-successors for the at-least restriction, and the Self loop guard refused the blocker for the at-most restriction over r although the predecessor of the blocked node is only an inverse r-neighbour; so the completion graph grew without end. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests).</Literal>
   </DataPropertyAssertion>
 
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0500"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0530"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0722"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w0761"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1155"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1157"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1184"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1186"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1234"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1258"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1359"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1379"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1410"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1442"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1698"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1719"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1745"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1764"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1886"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1887"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1906"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1908"/>
-  </ObjectPropertyAssertion>
-
-  <!-- issue-universal-role-data-disjoint-union-hang: 5 test(s) -->
+  <!-- issue-universal-role-data-disjoint-union-hang: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
@@ -2801,7 +2669,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -2813,40 +2681,10 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <Literal>Konclude does not terminate on DisjointUnion(A D ObjectHasValue(owl:topObjectProperty a)) where D is a data restriction (DataMaxCardinality/DataExactCardinality over DataOneOf, or DataAllValuesFrom with an integer facet); the ontology is consistent and entails SubClassOf(owl:Thing A). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier; the tests use a 10 s limit.</Literal>
+    <Literal>Konclude did not terminate on DisjointUnion(A D ObjectHasValue(owl:topObjectProperty a)) where D is a data restriction (DataMaxCardinality/DataExactCardinality over DataOneOf, or DataAllValuesFrom with an integer facet); the ontology is consistent and entails SubClassOf(owl:Thing A). The DisjointUnion makes every element require a data value from a range with more than one value (the negation of D), which the precomputation saturates as a disjunction; its disjuncts were saturated as object nodes with the top concept and the completion copied that label into every new data value node, which then created the next data value node without end. The precomputation now passes the data range mark on to the disjunct items. Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), minimal tier; the tests use a 10 s limit.</Literal>
   </DataPropertyAssertion>
 
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1544"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1545"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w1610"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2000"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-ce-w2001"/>
-  </ObjectPropertyAssertion>
-
-  <!-- issue-owl2dl-combinatorial-hang: 11 test(s) -->
+  <!-- issue-owl2dl-combinatorial-hang: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
@@ -2860,7 +2698,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -2872,74 +2710,8 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <Literal>Konclude does not terminate within 10 s on these consistent ontologies of the triple tier of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests), which mix cardinality restrictions over inverse properties, ObjectHasSelf, nominals, the universal property and data restrictions; they have not been reduced yet and may share the cause of kt:issue-self-exact-cardinality-hang.</Literal>
+    <Literal>Konclude did not terminate within 10 s on these consistent ontologies of the triple tier of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests). Two causes. (1) A data range with more than one value that every element needs (SubClassOf(owl:Thing DataSomeValuesFrom(d DataOneOf(0 1))), also through a domain of owl:topObjectProperty, an equivalence with owl:Thing, a DisjointUnion or DataAllValuesFrom(d R) below owl:Nothing) is saturated as a disjunction; its disjuncts were saturated as object nodes with the top concept, i.e., with the existential restriction again, and the completion copied this label into every new data value node, which then created the next data value node without end. The precomputation now passes the data range mark on to the disjunct items (CTotallyPrecomputationThread). (2) A blocker with a Self loop (ReflexiveObjectProperty or ObjectHasSelf) under ObjectExactCardinality(2 r C) was never accepted: the loop was not counted as one of the blocker's r-successors in the optimized blocking test, and the Self loop guard of the blocking test refused the blocker also when the at-most restriction does not count the predecessor of the blocked node; both are corrected in CCalculationTableauCompletionTaskHandleAlgorithm.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0190"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0451"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0672"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0725"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1148"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1221"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2332"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2366"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2487"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2508"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c2862"/>
-  </ObjectPropertyAssertion>
 
   <!-- issue-universal-role-crash: 3 test(s) -->
   <ClassAssertion>
@@ -2986,6 +2758,59 @@
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
     <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1553"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-reflexive-inverse-cardinality-hang: 5 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:PerformanceIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <Literal>Konclude does not terminate when every element has an r loop (ReflexiveObjectProperty(r) or SubClassOf(owl:Thing ObjectHasSelf(r))) and cardinality restrictions over both r and the inverse of r, e.g., ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(3 r owl:Thing)) SubClassOf(owl:Thing ObjectMaxCardinality(2 ObjectInverseOf(r) owl:Thing)) (consistent) or SubClassOf(owl:Thing ObjectHasSelf(r)) SubClassOf(owl:Thing ObjectExactCardinality(2 r B)) SubClassOf(owl:Thing ObjectMaxCardinality(1 ObjectInverseOf(r) B)) (inconsistent). The completion graph grows without end because no blocker is accepted; the consistency check of these ontologies runs the deterministic expansion preprocessing, which uses the plain subset blocking test, and there the Self loop guard of the blocking test applies whenever the predecessor of the blocked node is an inverse r-neighbour. Not reduced further yet; found while checking the fix of the Self loop hangs of the owl2dl-combinatorial-tests suite.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-min-three-inverse-at-most-two"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-exact-two-inverse-exact-two"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:sl-reflexive-exact-three-inverse-at-most-two"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:sl-self-exact-two-inverse-at-most-one"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
+    <NamedIndividual abbreviatedIRI="kt:sl-self-exact-two-all-b-inverse-at-most-one"/>
   </ObjectPropertyAssertion>
 
 </Ontology>

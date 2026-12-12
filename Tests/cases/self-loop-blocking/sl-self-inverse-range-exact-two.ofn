@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/self-loop-blocking#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/self-loop-blocking/sl-self-inverse-range-exact-two>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+SubClassOf(DataExactCardinality(0 owl:bottomDataProperty xsd:integer) ObjectHasSelf(ObjectInverseOf(:s))) ObjectPropertyRange(owl:topObjectProperty ObjectExactCardinality(2 ObjectInverseOf(:s) ObjectMinCardinality(2 ObjectInverseOf(:r) ObjectHasSelf(ObjectInverseOf(:s)))))
+)
