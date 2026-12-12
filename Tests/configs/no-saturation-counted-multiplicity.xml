@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration of the counted merging of multiplicity nodes: like no-saturation.xml
+  (without the saturation-based approximations), and the merging of multiplicity nodes branches over the
+  numbers of shared individuals instead of choosing them by the multiplicity shift check.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.EquivalentAlternativesSaturationMerging'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Classification.SaturationSubsumerExtraction'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.ConceptSaturation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SuccessorConceptSaturationExpansion'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SaturationCaching'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SaturationSuccessorExtension'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.NominalSaturationCachingByNodeReactivation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.NominalSaturation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.MultiplicityShiftCheck'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

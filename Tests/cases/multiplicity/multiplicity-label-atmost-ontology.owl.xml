@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/label-atmost" ontologyIRI="http://konclude.test/multiplicity/label-atmost">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="#r"/><Class IRI="#D"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="4"><ObjectProperty IRI="#r"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

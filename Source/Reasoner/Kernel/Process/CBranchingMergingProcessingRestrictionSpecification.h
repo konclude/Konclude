@@ -62,6 +62,10 @@ namespace Konclude {
 				class CBranchingMergingProcessingRestrictionSpecification : public CProcessingRestrictionSpecification, public CDependencyTracker {
 					// public methods
 					public:
+						//! Which parts of a multiplicity candidate and a slot node share individuals: both whole, a piece of the candidate with the
+						//! whole slot, the whole candidate with a piece of the slot, a piece of each, or none (the candidate is distinct from the slot)
+						enum MULTIPLICITYMERGINGSTRUCTURE { MMSNONE = 0, MMSWHOLEWHOLE = 1, MMSCANDIDATEPIECESLOTWHOLE = 2, MMSCANDIDATEWHOLESLOTPIECE = 3, MMSPIECEPIECE = 4, MMSDISTINCT = 5 };
+
 						//! Constructor
 						CBranchingMergingProcessingRestrictionSpecification(CProcessContext* processContext = nullptr);
 
@@ -152,6 +156,20 @@ namespace Konclude {
 						CXLinker<CIndividualLinkEdge*>* getLastCheckedSuccessorChoiceTriggerLinker();
 						CBranchingMergingProcessingRestrictionSpecification* setLastCheckedSuccessorChoiceTriggerLinker(CXLinker<CIndividualLinkEdge*>* indiLinker);
 
+						//! The range for the number of individuals of a multiplicity candidate that are merged into the individuals of a slot node,
+						//! chosen by a branch, the candidate is taken again in the branch and the range restricts its next merging step
+						CBranchingMergingProcessingRestrictionSpecification* setMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID, cint64 minCount, cint64 maxCount);
+						CBranchingMergingProcessingRestrictionSpecification* clearMultiplicityMergingCountRange();
+						bool hasMultiplicityMergingCountRange(cint64 candidateNodeID, cint64 slotNodeID);
+						cint64 getMultiplicityMergingMinimumCount();
+						cint64 getMultiplicityMergingMaximumCount();
+
+						//! The structure chosen by a branch for a multiplicity candidate and a slot node, the candidate is taken again in the branch
+						//! and its next merging step builds this structure, the numbers of individuals are chosen by the multiplicity shift check
+						CBranchingMergingProcessingRestrictionSpecification* setMultiplicityMergingStructure(cint64 candidateNodeID, cint64 slotNodeID, MULTIPLICITYMERGINGSTRUCTURE structure);
+						bool hasMultiplicityMergingStructure(cint64 candidateNodeID, cint64 slotNodeID);
+						MULTIPLICITYMERGINGSTRUCTURE getMultiplicityMergingStructure();
+
 
 					// protected methods
 					protected:
@@ -186,6 +204,13 @@ namespace Konclude {
 						bool mSuccChoiceTriggeringInstalled;
 						cint64 mSuccChoiceTriggeringInstalledCount;
 						CXLinker<CIndividualLinkEdge*>* mLastCheckedSuccChoiceTriggerLinker;
+
+						bool mHasMultiplicityMergingCountRange;
+						cint64 mMultiplicityMergingCandidateNodeID;
+						cint64 mMultiplicityMergingSlotNodeID;
+						cint64 mMultiplicityMergingMinCount;
+						cint64 mMultiplicityMergingMaxCount;
+						MULTIPLICITYMERGINGSTRUCTURE mMultiplicityMergingStructure;
 
 
 

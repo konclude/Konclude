@@ -62,6 +62,9 @@ namespace Konclude {
 					mConfPropagateNodeProcessedChecked = false;
 					mConfDirectRulePreprocessingChecked = false;
 					mConfLazyNewNominalCreationChecked = false;
+					mConfMultiplicityIndividualNodesChecked = false;
+					mConfMultiplicityIndividualNodesMinimumCardinalityChecked = false;
+					mConfMultiplicityShiftCheckChecked = false;
 					mConfConsistenceRestrictedNonStictProcessingChecked = false;
 					mConfUniqueNameAssumptionChecked = false;
 
@@ -418,6 +421,31 @@ namespace Konclude {
 						mConfLazyNewNominalCreationChecked = true;
 					}
 					return mConfLazyNewNominalCreationActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isMultiplicityIndividualNodesActivated() {
+					if (!mConfMultiplicityIndividualNodesChecked) {
+						mConfMultiplicityIndividualNodesActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.MultiplicityIndividualNodes",true);
+						mConfMultiplicityIndividualNodesChecked = true;
+					}
+					return mConfMultiplicityIndividualNodesActivated;
+				}
+
+				cint64 CCalculationConfigurationExtension::getMultiplicityIndividualNodesMinimumCardinality() {
+					if (!mConfMultiplicityIndividualNodesMinimumCardinalityChecked) {
+						mConfMultiplicityIndividualNodesMinimumCardinality = CConfigDataReader::readConfigInteger(this,"Konclude.Calculation.Optimization.MultiplicityIndividualNodesMinimumCardinality",3);
+						mConfMultiplicityIndividualNodesMinimumCardinalityChecked = true;
+					}
+					return mConfMultiplicityIndividualNodesMinimumCardinality;
+				}
+
+
+				bool CCalculationConfigurationExtension::isMultiplicityShiftCheckActivated() {
+					if (!mConfMultiplicityShiftCheckChecked) {
+						mConfMultiplicityShiftCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.MultiplicityShiftCheck",true);
+						mConfMultiplicityShiftCheckChecked = true;
+					}
+					return mConfMultiplicityShiftCheckActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isConsistenceRestrictedNonStictProcessingActivated() {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/scale-overlap-x2" ontologyIRI="http://konclude.test/multiplicity/scale-overlap-x2">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#A"/></ObjectMinCardinality><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#B"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="6"><ObjectProperty IRI="#r"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/multiplicity-shift-atleast-constants-clash" ontologyIRI="http://konclude.test/multiplicity/multiplicity-shift-atleast-constants-clash">
+  <Declaration><Class IRI="#Proton"/></Declaration><Declaration><Class IRI="#Neutron"/></Declaration><Declaration><Class IRI="#Nucleon"/></Declaration><Declaration><Class IRI="#Baryon"/></Declaration><Declaration><Class IRI="#Hadron"/></Declaration><Declaration><Class IRI="#Q"/></Declaration><Declaration><Class IRI="#U"/></Declaration><Declaration><Class IRI="#D"/></Declaration><Declaration><ObjectProperty IRI="#r"/></Declaration><Declaration><ObjectProperty IRI="#s"/></Declaration><Declaration><NamedIndividual IRI="#a"/></Declaration>
+  <SubClassOf><Class IRI="#U"/><Class IRI="#Q"/></SubClassOf>
+  <SubClassOf><Class IRI="#D"/><Class IRI="#Q"/></SubClassOf>
+  <DisjointClasses><Class IRI="#U"/><Class IRI="#D"/></DisjointClasses>
+  <SubClassOf><Class IRI="#Proton"/><ObjectIntersectionOf><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectUnionOf><Class IRI="#D"/><Class IRI="#U"/></ObjectUnionOf></ObjectAllValuesFrom><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="#r"/><Class IRI="#D"/></ObjectMaxCardinality><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="#r"/><Class IRI="#U"/></ObjectMaxCardinality><ObjectMinCardinality cardinality="2"><ObjectProperty IRI="#r"/><Class IRI="#U"/></ObjectMinCardinality></ObjectIntersectionOf></SubClassOf>
+  <EquivalentClasses><Class IRI="#Baryon"/><ObjectMaxCardinality cardinality="3"><ObjectProperty IRI="#r"/><Class IRI="#Q"/></ObjectMaxCardinality></EquivalentClasses>
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><ObjectIntersectionOf><Class IRI="#Proton"/><ObjectComplementOf><Class IRI="#Baryon"/></ObjectComplementOf></ObjectIntersectionOf></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+</Ontology>

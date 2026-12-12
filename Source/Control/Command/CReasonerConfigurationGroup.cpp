@@ -259,6 +259,18 @@ namespace Konclude {
 						"Determines whether the reasoner generates new nominals with the NN-rule as late as possible to avoid superfluous branches.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.MultiplicityIndividualNodes",
+						"Determines whether the reasoner represents the successors of an at-least restriction by one node that stands for all of them as long as no at-most restriction, functionality or nominal counts them.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.MultiplicityIndividualNodesMinimumCardinality",
+						"Specifies the smallest cardinality of an at-least restriction for which the reasoner creates a multiplicity node.",
+						new CIntegerConfigType(3)),
+						new CIntegerConfigType(3));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.MultiplicityShiftCheck",
+						"Determines whether the numbers of individuals of multiplicity nodes are variables that are chosen by a check of the number restrictions of their predecessor, i.e., merging only decides which parts of the multiplicity nodes share individuals, otherwise the merging branches over the numbers of shared individuals.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.ConsistenceRestrictedNonStrictProcessing",
 						"Determines whether the reasoner generates the deterministic part of the consistence model with non strict individual node processing order.",
 						new CBooleanConfigType(true)),

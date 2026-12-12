@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/merge-all-clash-three-pools" ontologyIRI="http://konclude.test/multiplicity/merge-all-clash-three-pools">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#A1"/></ObjectMinCardinality><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#B1"/></ObjectMinCardinality><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="#r"/><Class IRI="#C1"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="8"><ObjectProperty IRI="#r"/></ObjectMaxCardinality><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectComplementOf><Class IRI="#ZA1B1"/></ObjectComplementOf></ObjectAllValuesFrom><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectComplementOf><Class IRI="#ZA1C1"/></ObjectComplementOf></ObjectAllValuesFrom><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectComplementOf><Class IRI="#ZB1C1"/></ObjectComplementOf></ObjectAllValuesFrom></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><ObjectIntersectionOf><Class IRI="#A1"/><Class IRI="#B1"/></ObjectIntersectionOf><Class IRI="#ZA1B1"/></SubClassOf>
+  <SubClassOf><ObjectIntersectionOf><Class IRI="#A1"/><Class IRI="#C1"/></ObjectIntersectionOf><Class IRI="#ZA1C1"/></SubClassOf>
+  <SubClassOf><ObjectIntersectionOf><Class IRI="#B1"/><Class IRI="#C1"/></ObjectIntersectionOf><Class IRI="#ZB1C1"/></SubClassOf>
+</Ontology>

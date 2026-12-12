@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dl/shared-functional-super-compatible-large-atleast">
+  <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+
+  <Declaration><Class IRI="#P"/></Declaration>
+  <Declaration><Class IRI="#Q"/></Declaration>
+  <Declaration><ObjectProperty IRI="#f"/></Declaration>
+  <Declaration><ObjectProperty IRI="#g"/></Declaration>
+  <Declaration><ObjectProperty IRI="#s"/></Declaration>
+  <Declaration><NamedIndividual IRI="#a"/></Declaration>
+  <ClassAssertion><ObjectIntersectionOf><ObjectSomeValuesFrom><ObjectProperty IRI="#f"/><Class IRI="#P"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class abbreviatedIRI="owl:Thing"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectProperty IRI="#g"/><Class IRI="#Q"/></ObjectSomeValuesFrom></ObjectIntersectionOf><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubObjectPropertyOf><ObjectProperty IRI="#s"/><ObjectProperty IRI="#f"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty IRI="#s"/><ObjectProperty IRI="#g"/></SubObjectPropertyOf>
+  <FunctionalObjectProperty><ObjectProperty IRI="#f"/></FunctionalObjectProperty>
+  <FunctionalObjectProperty><ObjectProperty IRI="#g"/></FunctionalObjectProperty>
+  <Declaration><ObjectProperty IRI="#q"/></Declaration>
+  <ClassAssertion><ObjectMinCardinality cardinality="101"><ObjectProperty IRI="#q"/></ObjectMinCardinality><NamedIndividual IRI="#a"/></ClassAssertion>
+</Ontology>

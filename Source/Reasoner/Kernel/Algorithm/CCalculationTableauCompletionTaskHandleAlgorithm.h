@@ -29,6 +29,7 @@
 #include "CCalculationAlgorithmContextBase.h"
 #include "CCalculationStopProcessingException.h"
 #include "CCalculationErrorProcessingException.h"
+#include "CIndividualMultiplicityShiftChecker.h"
 #include "CCalculationClashProcessingException.h"
 #include "CSatisfiableTaskConsistencyPreyingAnalyser.h"
 #include "CSatisfiableTaskIncrementalConsistencyPreyingAnalyser.h"
@@ -693,6 +694,9 @@ namespace Konclude {
 						bool mergeMergingIndividualNodesPairwise(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 linkCount, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						CSatisfiableCalculationTask* createMergeBranchingTask(CIndividualProcessNode*& processIndiNode, CConceptProcessDescriptor*& conProDes, CIndividualProcessNode*& distinctIndiNode, CIndividualProcessNode*& mergingIndiNode, CNonDeterministicDependencyNode* mergeDependencyNode, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						CSatisfiableCalculationTask* createDistinctBranchingTask(CIndividualProcessNode*& processIndiNode, CConceptProcessDescriptor*& conProDes, CIndividualProcessNode*& distinctIndiNode, bool createAsNominal, CNonDeterministicDependencyNode* mergeDependencyNode, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						void mergeCountedMultiplicityCandidate(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, cint64 cardinality, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CClashedDependencyDescriptor* clashDescriptors, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						void executeCountedMultiplicityMerge(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CIndividualProcessNode* slotIndiNode, cint64 mergeCount, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						CSatisfiableCalculationTask* createCountedMergeBranchingTask(CIndividualProcessNode*& processIndiNode, CConceptProcessDescriptor*& conProDes, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CIndividualProcessNode* slotIndiNode, cint64 minCount, cint64 maxCount, CNonDeterministicDependencyNode* mergeDependencyNode, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						
 
@@ -913,6 +917,28 @@ namespace Konclude {
 						CIndividualProcessNode* createSuccessorIndividual(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, CIndividualSaturationProcessNode* saturationIndiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* tryExtendFunctionalSuccessorIndividual(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, CIndividualSaturationProcessNode* saturationIndiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						void createDistinctSuccessorIndividuals(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CPROCESSINGLIST<CIndividualProcessNode*>& indiList, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, cint64 succCardCount, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isMultiplicityIndividualNodeCreationPossible(CIndividualProcessNode*& indi, CRole* role, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext);
+						CIndividualProcessNode* materializeMultiplicityIndividualNode(CIndividualProcessNode* multiplicityIndi, bool splitOnly, CCalculationAlgorithmContextBase* calcAlgContext);
+						CIndividualProcessNode* splitMultiplicityIndividualNode(CIndividualProcessNode* multiplicityIndi, cint64 keptCount, bool copyLabel, CCalculationAlgorithmContextBase* calcAlgContext, CDependencyTrackPoint* splitDepTrackPoint = nullptr);
+						CIndividualProcessNode* splitMultiplicityIndividualNodeByCopy(CIndividualProcessNode* locMultiplicityIndi, cint64 keptCount, bool keepVariable, CDependencyTrackPoint* splitDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool hasMultiplicityIndividualNodeQualification(CIndividualProcessNode* multiplicityIndi, CSortedNegLinker<CConcept*>* conceptOpLinkerIt);
+						bool isLazilySplitMultiplicityMergingCandidate(CIndividualProcessNode* processIndi, CIndividualProcessNode* candidateIndi);
+						cint64 getMergingCandidateMultiplicitySurplus(CIndividualProcessNode* processIndi, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						cint64 getRoleNeighbourIndividualCount(CIndividualProcessNode* processIndi, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
+						void addNewMergingCandidateIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, bool qualify, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						cint64 getDistinctSlotMultiplicitySurplus(CIndividualProcessNode* processIndi, CRole* role, CPROCESSSET<cint64>* distinctMergedSet, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isMultiplicityShiftMerging(CIndividualProcessNode* processIndi);
+						bool hasMultiplicityIndividualNodeNegatedQualification(CIndividualProcessNode* indi, CSortedNegLinker<CConcept*>* conceptOpLinkerIt);
+						bool isVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CIndividualProcessNode* neighbourIndi);
+						bool hasVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool hasSameOriginVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext);
+						CIndividualProcessNode* setMultiplicityWitness(CIndividualProcessNode* indi, cint64 multiplicity, CCalculationAlgorithmContextBase* calcAlgContext);
+						void addMultiplicityGroup(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* depTrackPoint, bool atLeast, cint64 bound, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool checkMultiplicityShifting(CIndividualProcessNode*& processIndi, CConceptDescriptor* processingConDes, CPROCESSSET<cint64>* processingSlots, cint64 processingBound, bool boundEachProcessingMember, CClashedDependencyDescriptor* clashDescriptors, CDependencyTrackPoint* processingDepTrackPoint, bool throwClash, CCalculationAlgorithmContextBase* calcAlgContext);
+						void mergeShiftedMultiplicityCandidate(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, cint64 cardinality, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CClashedDependencyDescriptor* clashDescriptors, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						void executeShiftedMultiplicityMerge(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CIndividualProcessNode* slotIndiNode, CBranchingMergingProcessingRestrictionSpecification::MULTIPLICITYMERGINGSTRUCTURE structure, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						CSatisfiableCalculationTask* createShiftedMergeBranchingTask(CIndividualProcessNode*& processIndiNode, CConceptProcessDescriptor*& conProDes, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CIndividualProcessNode* slotIndiNode, CBranchingMergingProcessingRestrictionSpecification::MULTIPLICITYMERGINGSTRUCTURE structure, CNonDeterministicDependencyNode* mergeDependencyNode, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						void materializeCountedMultiplicityNeighbours(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* depTrackPoint, cint64 cardinality, bool lazyMerging, CCalculationAlgorithmContextBase* calcAlgContext);
 						void createNominalsSuccessorIndividuals(CIndividualProcessNode*& indi, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, cint64 succCardCount, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualSaturationProcessNode* getCreationSuccessorSaturationNode(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualSaturationProcessNode* getSaturationResolvedIndividualNodeExtension(CSaturationIndividualNodeExtensionResolveData* resolveData, CPROCESSINGHASH<cint64, CConceptNegationPair>* conExtensionMap, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -1079,8 +1105,8 @@ namespace Konclude {
 						bool isIndividualNodesMergeableWithoutNewRuleApplications(CIndividualProcessNode* mergeIntoIndi1, CIndividualProcessNode* indi2, bool* mergingPossiblyRequiresRuleApplications, bool cancelOnPossiblyNewRuleApplications, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
-						CIndividualProcessNode* getMergedIndividualNodes(CIndividualProcessNode*& preferedMergeIntoIndividualNode, CIndividualProcessNode*& individual2, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
-						void mergeIndividualNodeInto(CIndividualProcessNode*& mergeIntoIndividualNode, CIndividualProcessNode*& individual, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
+						CIndividualProcessNode* getMergedIndividualNodes(CIndividualProcessNode*& preferedMergeIntoIndividualNode, CIndividualProcessNode*& individual2, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext, bool multiplicityPieces = false);
+						void mergeIndividualNodeInto(CIndividualProcessNode*& mergeIntoIndividualNode, CIndividualProcessNode*& individual, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext, bool multiplicityPieces = false);
 						CIndividualProcessNode* getIntoEmptyMergedIndividualNode(CIndividualProcessNode*& mergingIndividualNode, bool createAsNominal, CIndividualProcessNode* mergerNode, CDependencyTrackPoint* mergeDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
@@ -1235,6 +1261,10 @@ namespace Konclude {
 						bool mConfPropagateNodeProcessed;
 						bool mConfDirectRulePreprocessing;
 						bool mConfLazyNewNominalGeneration;
+						bool mConfMultiplicityIndividualNodes;
+						cint64 mConfMultiplicityIndividualNodesMinimumCardinality;
+						bool mConfMultiplicityShiftCheck;
+						CIndividualMultiplicityShiftChecker mMultiplicityShiftChecker;
 						bool mConfConsRestrictedNonStrictIndiNodeProcessing;
 						bool mConfUniqueNameAssumption;
 						bool mConfPairwiseMerging;

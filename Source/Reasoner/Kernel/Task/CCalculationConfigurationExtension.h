@@ -96,6 +96,9 @@ namespace Konclude {
 						bool isPropagateNodeProcessedActivated();
 						bool isDirectRulePreprocessingActivated();
 						bool isLazyNewNominalCreationActivated();
+						bool isMultiplicityIndividualNodesActivated();
+						cint64 getMultiplicityIndividualNodesMinimumCardinality();
+						bool isMultiplicityShiftCheckActivated();
 						bool isConsistenceRestrictedNonStictProcessingActivated();
 						bool isUniqueNameAssumptionActivated();
 
@@ -247,6 +250,9 @@ namespace Konclude {
 						bool mConfPropagateNodeProcessedActivated;
 						bool mConfDirectRulePreprocessingActivated;
 						bool mConfLazyNewNominalCreationActivated;
+						bool mConfMultiplicityIndividualNodesActivated;
+						cint64 mConfMultiplicityIndividualNodesMinimumCardinality;
+						bool mConfMultiplicityShiftCheckActivated;
 						bool mConfConsistenceRestrictedNonStictProcessingActivated;
 						bool mConfUniqueNameAssumptionActivated;
 
@@ -409,6 +415,9 @@ namespace Konclude {
 						bool mConfPropagateNodeProcessedChecked;
 						bool mConfDirectRulePreprocessingChecked;
 						bool mConfLazyNewNominalCreationChecked;
+						bool mConfMultiplicityIndividualNodesChecked;
+						bool mConfMultiplicityIndividualNodesMinimumCardinalityChecked;
+						bool mConfMultiplicityShiftCheckChecked;
 						bool mConfConsistenceRestrictedNonStictProcessingChecked;
 						bool mConfUniqueNameAssumptionChecked;
 

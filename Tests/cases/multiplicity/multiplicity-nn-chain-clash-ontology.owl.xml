@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/nn-chain-clash" ontologyIRI="http://konclude.test/multiplicity/nn-chain-clash">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectMinCardinality cardinality="3"><ObjectProperty IRI="#r"/><Class IRI="#D"/></ObjectMinCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#D"/><ObjectMinCardinality cardinality="3"><ObjectProperty IRI="#r"/><Class IRI="#E"/></ObjectMinCardinality></SubClassOf>
+  <SubClassOf><Class IRI="#E"/><ObjectIntersectionOf><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty IRI="#r"/></ObjectInverseOf></ObjectMaxCardinality><ObjectSomeValuesFrom><ObjectProperty IRI="#s2"/><ObjectOneOf><NamedIndividual IRI="#p"/></ObjectOneOf></ObjectSomeValuesFrom></ObjectIntersectionOf></SubClassOf>
+  <ClassAssertion><ObjectMaxCardinality cardinality="8"><ObjectInverseOf><ObjectProperty IRI="#s2"/></ObjectInverseOf></ObjectMaxCardinality><NamedIndividual IRI="#p"/></ClassAssertion>
+</Ontology>

@@ -42,13 +42,15 @@ namespace Konclude {
 		}
 
 		COREFilePrintLogObserver::~COREFilePrintLogObserver()	{
-			if (mOutputFileOpened) {
-				mOutputFile.close();
-				mOutputFileOpened = false;
-			}
+			closeOutputFile();
 		}
 
 		void COREFilePrintLogObserver::closeOutputFile() {
+			QMutexLocker locker(&mOutputFileMutex);
+			closeOutputFileUnlocked();
+		}
+
+		void COREFilePrintLogObserver::closeOutputFileUnlocked() {
 			if (mOutputFileOpened) {
 				mOutputFile.close();
 				mOutputFileOpened = false;
@@ -83,6 +85,7 @@ namespace Konclude {
 			}
 
 			if (printMessage) {
+				QMutexLocker locker(&mOutputFileMutex);
 				if (!mOutputFileOpened) {
 					forcedPathCreated(mOutputFileString);
 					mOutputFileOpened = true;
@@ -109,7 +112,7 @@ namespace Konclude {
 				messageString += QString("{%1} %2 [%3] >> %4\r\n").arg(logLevelString).arg(message->getTimeMSecString()).arg(domainString).arg(message->getMessage());
 
 				mOutputFile.write( messageString.toUtf8().data() );
-				closeOutputFile();
+				closeOutputFileUnlocked();
 			}
 		}
 

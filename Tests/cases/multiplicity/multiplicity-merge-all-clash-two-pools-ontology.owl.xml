@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/multiplicity/merge-all-clash-two-pools" ontologyIRI="http://konclude.test/multiplicity/merge-all-clash-two-pools">
+
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty IRI="#s"/><Class IRI="#X"/></ObjectSomeValuesFrom><NamedIndividual IRI="#a"/></ClassAssertion>
+  <SubClassOf><Class IRI="#X"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="6"><ObjectProperty IRI="#r"/><Class IRI="#A1"/></ObjectMinCardinality><ObjectMinCardinality cardinality="6"><ObjectProperty IRI="#r"/><Class IRI="#B1"/></ObjectMinCardinality><ObjectMaxCardinality cardinality="9"><ObjectProperty IRI="#r"/></ObjectMaxCardinality><ObjectAllValuesFrom><ObjectProperty IRI="#r"/><ObjectComplementOf><Class IRI="#ZA1B1"/></ObjectComplementOf></ObjectAllValuesFrom></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><ObjectIntersectionOf><Class IRI="#A1"/><Class IRI="#B1"/></ObjectIntersectionOf><Class IRI="#ZA1B1"/></SubClassOf>
+</Ontology>
