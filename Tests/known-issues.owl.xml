@@ -359,6 +359,47 @@
     <NamedIndividual abbreviatedIRI="kt:redland-rdfs-literal-complement"/>
   </ObjectPropertyAssertion>
 
+  <!-- issue-owllink-instance-of-complex-class-crash: 3 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+    <Literal>OWLlink IsInstanceOf with a complex class expression (for example ObjectSomeValuesFrom, ObjectComplementOf or ObjectIntersectionOf) crashes Konclude with a segmentation fault before any reasoning; IsInstanceOf with a named class works. The crash is in the query generation: CConcreteOntologyQueryBasicBuilder::getIndividualNameFromBuildExpression looks the individual term of the query up in the expression mapping of the ontology the query is built for, gets no individual for a query with a complex class and dereferences the null individual (getIndividualReferenceFromBuildExpression returns an empty reference for the same lookup, so the test job would not have the individual either). Found while testing universal-role queries (2026-12-12); present in 29effde7 as well.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:request-instance-of-existential"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:request-instance-of-complement"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
+    <NamedIndividual abbreviatedIRI="kt:request-instance-of-intersection"/>
+  </ObjectPropertyAssertion>
+
   <!-- issue-sparql-optional-empty: 1 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
