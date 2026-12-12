@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Universal role: ur-functional-merges-all-control. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/universal-role/functional-merges-all-control"/>
+  <LoadOntologies kb="http://konclude.test/universal-role/functional-merges-all-control"><OntologyIRI IRI="file:ur-functional-merges-all-control.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/universal-role/functional-merges-all-control"/>
+  <IsEntailed kb="http://konclude.test/universal-role/functional-merges-all-control"><owl:SubClassOf><owl:Class IRI="http://www.w3.org/2002/07/owl#Thing"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/functional-merges-all-control"><owl:SubClassOf><owl:Class IRI="http://konclude.test/universal-role#B"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/functional-merges-all-control"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/universal-role#A"/><owl:NamedIndividual IRI="http://konclude.test/universal-role#a"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/functional-merges-all-control"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/universal-role#A"/><owl:NamedIndividual IRI="http://konclude.test/universal-role#b"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/universal-role/functional-merges-all-control"/>
+</RequestMessage>

@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/universal-role#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/universal-role/functional-merges-all-consistent>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+EquivalentClasses(ObjectHasValue(owl:bottomObjectProperty :b) ObjectSomeValuesFrom(:r owl:Nothing)) ObjectPropertyRange(owl:topObjectProperty ObjectIntersectionOf(ObjectHasValue(ObjectInverseOf(:r) :b) ObjectHasValue(owl:topObjectProperty :b))) InverseFunctionalObjectProperty(ObjectInverseOf(:r))
+)

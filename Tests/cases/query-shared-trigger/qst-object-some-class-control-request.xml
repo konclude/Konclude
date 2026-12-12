@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Query-shared-trigger: qst-object-some-class-control. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/query-shared-trigger/object-some-class-control"/>
+  <LoadOntologies kb="http://konclude.test/query-shared-trigger/object-some-class-control"><OntologyIRI IRI="file:qst-object-some-class-control.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/query-shared-trigger/object-some-class-control"/>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:Class IRI="http://www.w3.org/2002/07/owl#Thing"/><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:DataSomeValuesFrom><owl:DataProperty IRI="http://konclude.test/query-shared-trigger#d"/><owl:Datatype IRI="http://www.w3.org/2000/01/rdf-schema#Literal"/></owl:DataSomeValuesFrom><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:NamedIndividual IRI="http://konclude.test/query-shared-trigger#a"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:NamedIndividual IRI="http://konclude.test/query-shared-trigger#b"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/object-some-class-control"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/query-shared-trigger/object-some-class-control"/>
+</RequestMessage>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for ur-inverse-functional-merges-all-request.xml (HermiT 1.4.5, every question decided as a consistency check). --><KB kb="http://konclude.test/universal-role/inverse-functional-merges-all"/>
+ <OK/>
+ <BooleanResponse result="true"/>
+ <BooleanResponse result="false"/>
+ <BooleanResponse result="false"/>
+ <BooleanResponse result="false"/>
+ <BooleanResponse result="false"/>
+ <OK/>
+</ResponseMessage>

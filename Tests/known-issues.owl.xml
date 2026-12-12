@@ -2713,7 +2713,7 @@
     <Literal>Konclude did not terminate within 10 s on these consistent ontologies of the triple tier of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests). Two causes. (1) A data range with more than one value that every element needs (SubClassOf(owl:Thing DataSomeValuesFrom(d DataOneOf(0 1))), also through a domain of owl:topObjectProperty, an equivalence with owl:Thing, a DisjointUnion or DataAllValuesFrom(d R) below owl:Nothing) is saturated as a disjunction; its disjuncts were saturated as object nodes with the top concept, i.e., with the existential restriction again, and the completion copied this label into every new data value node, which then created the next data value node without end. The precomputation now passes the data range mark on to the disjunct items (CTotallyPrecomputationThread). (2) A blocker with a Self loop (ReflexiveObjectProperty or ObjectHasSelf) under ObjectExactCardinality(2 r C) was never accepted: the loop was not counted as one of the blocker's r-successors in the optimized blocking test, and the Self loop guard of the blocking test refused the blocker also when the at-most restriction does not count the predecessor of the blocked node; both are corrected in CCalculationTableauCompletionTaskHandleAlgorithm.</Literal>
   </DataPropertyAssertion>
 
-  <!-- issue-universal-role-crash: 3 test(s) -->
+  <!-- issue-universal-role-crash: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
@@ -2727,7 +2727,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
@@ -2739,26 +2739,8 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <Literal>Konclude crashes with a segmentation fault on these ontologies, all of which use owl:topObjectProperty in a class expression, a property axiom or a key (for example EquivalentClasses(ObjectOneOf(a) ObjectSomeValuesFrom(owl:topObjectProperty DataHasValue(d 0))) with the consistency check, or SameIndividual(a b) with EquivalentObjectProperties(s owl:topObjectProperty) in an entailment query after a correct consistency answer). Found by the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests). Most of these crashes were fixed with kt:issue-universal-role-class-expression (missing association data of the never cached universal connection individual); the remaining ones crash in the tableau on missing association data in the backend synchronisation of newly merged individuals.</Literal>
+    <Literal>Konclude crashed with a segmentation fault on three ontologies of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests). Two causes. (1) Every ontology version starts with the individual trigger concept and the top data range concept (rdfs:Literal) of the previous version, and its preprocessing adds unfoldings to them in place (CTriggeredImplicationBinaryAbsorberPreProcess::addUnfoldingConceptForConcept: triggers of DL-safe rules, nominal schemas and data ranges). An OWLlink question is preprocessed as its own version on top of the loaded ontology, so its unfoldings stayed in the loaded ontology and pointed to concepts of that question, and the lexical normalisation of the next question crashed on them (c0329 with DisjointUnion(B DataExactCardinality(0 owl:bottomDataProperty rdfs:Literal) DataHasValue(d 0)), c1553 with SubClassOf(DataSomeValuesFrom(d rdfs:Literal) ObjectOneOf(a)); the same with a DL-safe rule). Each version now gets its own copies of the two concepts before it is built (CConcreteOntologyUpdateBuilder::initializeBuilding), and the absorber adds an unfolding to the version of the concept that the ontology uses, because operands and triggers can still refer to the object of the previous version. (2) When every element is merged into one (an r predecessor b of every element with a functional r), the completion graph also merges the node of the universal connection individual, which is never cached and therefore has synchronisation data without cached association data. The indirect connection test of the backend synchronisation (testIndividualNodeBackendCacheNominalIndirectConnectionBlockingCritical) read the association data of every merged individual without checking that it exists (c0138); such an individual has no indirect connections in the cache.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0138"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c0329"/>
-  </ObjectPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <NamedIndividual abbreviatedIRI="kt:o2c-cov-c1553"/>
-  </ObjectPropertyAssertion>
 
   <!-- issue-reflexive-inverse-cardinality-hang: 0 test(s) -->
   <ClassAssertion>
@@ -2805,5 +2787,34 @@
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
     <Literal>Konclude did not terminate on ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(2 r B)) SubClassOf(owl:Thing ObjectMinCardinality(2 r ObjectComplementOf(B))) with SubClassOf(owl:Thing ObjectMaxCardinality(3 r owl:Thing)) (inconsistent) or ObjectMaxCardinality(4 r owl:Thing) (consistent). The at-most rule takes the node itself (its loop) as one of the candidates; with the minimized merging (mergeMergingIndividualNodes and createDistinctBranchingTask) a candidate that keeps its place is merged into a new empty node, which moved the node itself away: the new node became a successor of the node's predecessor and stayed in the node's distinct set, and the scan of the distinct nodes, which only advances over nodes that are still linked, did not end. A candidate that is the node itself now keeps its place.</Literal>
   </DataPropertyAssertion>
+
+  <!-- issue-rule-consequences-later-questions: 1 test(s) -->
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:status"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
+    <Literal>open</Literal>
+  </DataPropertyAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
+    <Literal>An OWLlink request that asks several entailment questions about an ontology with a DL-safe rule loses the consequences of the rule after the first questions: for DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))) with a : A and r(a,b), b : B is answered true alone or as the first question, but false as the third question after IsKBSatisfiable and a : C (with the default configuration; without the individual saturation it is answered true). With r(x,y), s(y,z) -> s(x,z) the answers of later instance questions change from run to run. Every question is preprocessed as its own ontology version with the rule translated into nominal schemas again; the cause is not known yet.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/>
+  </ObjectPropertyAssertion>
 
 </Ontology>

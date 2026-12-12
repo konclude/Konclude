@@ -157,4 +157,12 @@
     <NamedIndividual abbreviatedIRI="kt:rule-inconsistency-absent"/>
     <Literal>The same rule with no A individual leaves the ontology consistent.</Literal>
   </DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>rule-class-later-questions-request.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>expected/rule-class-later-questions-response.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>A DL-safe rule A(x), r(x,y) -&gt; B(y) with a : A and r(a,b): b is B in every question. Konclude answers the first question correctly and then loses the consequences of the rule: b : B is false from the third question on (first seen when the crash of later questions with DL-safe rules was fixed). Axioms: DLSafeRule(Body(ClassAtom(:A Variable(:x)) ObjectPropertyAtom(:r Variable(:x) Variable(:y))) Head(ClassAtom(:B Variable(:y)))) ClassAssertion(:A :a) ObjectPropertyAssertion(:r :a :b). Answers (IsKBSatisfiable: true, a : C: false, b : B: true, b : C: false, A below B: false, a : C again: false, b : B again: true, b : C again: false).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/></ObjectPropertyAssertion>
 </Ontology>
