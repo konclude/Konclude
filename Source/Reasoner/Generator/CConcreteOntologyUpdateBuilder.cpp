@@ -3098,6 +3098,20 @@ namespace Konclude {
 				FOREACHIT (CIndividual* indi, mInstallIndividualList) {
 					indiVec->setData(indi->getIndividualID(),indi);
 				}
+
+				// A role assertion is built with the individual that is mapped to its target term at that moment. A target that
+				// this version builds later is localised afterwards, so the assertion would still refer to the individual of the
+				// previous version, which neither gets the reverse assertion nor the data of this version. Every role assertion
+				// of an individual built here therefore refers to the individual that this version uses for its target.
+				FOREACHIT (CIndividual* indi, mInstallIndividualList) {
+					for (CRoleAssertionLinker* roleAssLinkIt = indi->getAssertionRoleLinker(); roleAssLinkIt; roleAssLinkIt = roleAssLinkIt->getNext()) {
+						CIndividual* targetIndi = roleAssLinkIt->getIndividual();
+						CIndividual* versionTargetIndi = indiVec->getData(targetIndi->getIndividualID());
+						if (versionTargetIndi && versionTargetIndi != targetIndi) {
+							roleAssLinkIt->setIndividual(versionTargetIndi);
+						}
+					}
+				}
 				return false;
 			}
 
