@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/universal-role#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/universal-role/helper-all-some-nominal-control>
+Declaration(Class(:A)) Declaration(Class(:B))
+Declaration(ObjectProperty(:r))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))
+ClassAssertion(ObjectAllValuesFrom(owl:topObjectProperty ObjectSomeValuesFrom(:r ObjectOneOf(:b))) :a) ObjectPropertyAssertion(:r :a :a) FunctionalObjectProperty(:r)
+)
