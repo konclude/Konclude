@@ -2716,7 +2716,7 @@
     <Literal>Konclude did not terminate on ReflexiveObjectProperty(r) SubClassOf(owl:Thing ObjectMinCardinality(2 r B)) SubClassOf(owl:Thing ObjectMinCardinality(2 r ObjectComplementOf(B))) with SubClassOf(owl:Thing ObjectMaxCardinality(3 r owl:Thing)) (inconsistent) or ObjectMaxCardinality(4 r owl:Thing) (consistent). The at-most rule takes the node itself (its loop) as one of the candidates; with the minimized merging (mergeMergingIndividualNodes and createDistinctBranchingTask) a candidate that keeps its place is merged into a new empty node, which moved the node itself away: the new node became a successor of the node's predecessor and stayed in the node's distinct set, and the scan of the distinct nodes, which only advances over nodes that are still linked, did not end. A candidate that is the node itself now keeps its place.</Literal>
   </DataPropertyAssertion>
 
-  <!-- issue-rule-consequences-later-questions: 1 test(s) -->
+  <!-- issue-rule-consequences-later-questions: 0 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
@@ -2730,19 +2730,13 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:status"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-    <Literal>open</Literal>
+    <Literal>fixed</Literal>
   </DataPropertyAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-    <Literal>An OWLlink request that asks several entailment questions about an ontology with a DL-safe rule loses the consequences of the rule after the first questions: for DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))) with a : A and r(a,b), b : B is answered true alone or as the first question, but false as the third question after IsKBSatisfiable and a : C (with the default configuration; without the individual saturation it is answered true). With r(x,y), s(y,z) -> s(x,z) the answers of later instance questions change from run to run. Every question is preprocessed as its own ontology version with the rule translated into nominal schemas again; the cause is not known yet.</Literal>
+    <Literal>Fixed. An OWLlink request that asks several questions about an ontology with a DL-safe rule lost the consequences of the rule after the first questions: with DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))), a : A and r(a,b), b : B was answered false as the third question after IsKBSatisfiable and a : C, or after IsClassSatisfiable(A). Each question is built as its own ontology version, and the update builder rebuilds the individuals of a version in the order of their expressions. A role assertion was built with the individual that was mapped to its target term at that moment; a target that exists in the previous version and is rebuilt later in the same version was localised afterwards, so the assertion kept referring to the individual of the previous version. The reverse assertion generator added the reverse linker to that old object, the new target individual had no neighbour, and the saturation found no node for the pointed-to individual (its process data belongs to the saturation of the other version). The consequences of the rule never reached the new individual. A role assertion that is told to individuals of the loaded ontology (a created before b) showed the same without any rule. CConcreteOntologyUpdateBuilder::resortAndInstallConceptsAndRolesAndIndividuals now lets every role assertion of an individual built in a version refer to the individual that the version uses for its target. Guards: kt:rule-class-later-questions, kt:rule-class-later-questions-class-satisfiable and the kt:owllink-tell-role-assertion-* tests.</Literal>
   </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-    <NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/>
-  </ObjectPropertyAssertion>
 
 </Ontology>

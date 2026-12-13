@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A role assertion r(a,b) told after the ontology was loaded, source a created before target b: b is a B afterwards (A(a), the class B contains everything with an A-individual r-connected to it).
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb"/>
+  <Tell kb="http://konclude.test/kb"><owl:Declaration><owl:Class IRI="#A"/></owl:Declaration><owl:Declaration><owl:Class IRI="#B"/></owl:Declaration><owl:Declaration><owl:Class IRI="#C"/></owl:Declaration><owl:Declaration><owl:NamedIndividual IRI="#a"/></owl:Declaration><owl:Declaration><owl:NamedIndividual IRI="#b"/></owl:Declaration><owl:Declaration><owl:NamedIndividual IRI="#c"/></owl:Declaration><owl:Declaration><owl:ObjectProperty IRI="#r"/></owl:Declaration><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectInverseOf><owl:ObjectProperty IRI="#r"/></owl:ObjectInverseOf><owl:Class IRI="#A"/></owl:ObjectSomeValuesFrom><owl:Class IRI="#B"/></owl:SubClassOf><owl:ClassAssertion><owl:Class IRI="#A"/><owl:NamedIndividual IRI="#a"/></owl:ClassAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb"><owl:NamedIndividual IRI="#b"/><owl:Class IRI="#B"/></IsInstanceOf>
+  <Tell kb="http://konclude.test/kb"><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="#r"/><owl:NamedIndividual IRI="#a"/><owl:NamedIndividual IRI="#b"/></owl:ObjectPropertyAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb"><owl:NamedIndividual IRI="#b"/><owl:Class IRI="#B"/></IsInstanceOf>
+  <ReleaseKB kb="http://konclude.test/kb"/>
+</RequestMessage>

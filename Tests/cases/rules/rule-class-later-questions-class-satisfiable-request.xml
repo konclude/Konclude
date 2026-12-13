@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IsClassSatisfiable(A) precomputes the loaded ontology; the questions after it are built as further versions: b : B follows from the rule (true), b : C does not (false). The ontology is loaded from the file of rule-class-later-questions.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"/>
+  <LoadOntologies kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"><OntologyIRI IRI="file:rule-class-later-questions.ofn"/></LoadOntologies>
+  <IsClassSatisfiable kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/></IsClassSatisfiable>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:NamedIndividual IRI="http://konclude.test/query-shared-trigger#b"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/query-shared-trigger#C"/><owl:NamedIndividual IRI="http://konclude.test/query-shared-trigger#b"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/query-shared-trigger/rule-class-later-questions-class-satisfiable"/>
+</RequestMessage>
