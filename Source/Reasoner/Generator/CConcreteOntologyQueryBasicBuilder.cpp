@@ -964,6 +964,23 @@ namespace Konclude {
 			}
 
 
+			bool CConcreteOntologyQueryBasicBuilder::resolveIndividual(CIndividualTermExpression *buildExp, CIndividualReference& individualReference, QString& individualName) {
+				if (buildExp->getType() == CBuildExpression::BETNAMEDINDIVIDUAL) {
+					// the mapping of an expression to its individual exists once the ontology the query is built for is preprocessed
+					CIndividual *indi = getIndividualFromBuildExpression(buildExp);
+					if (!indi) {
+						return false;
+					}
+					individualReference = CIndividualReference(indi);
+					individualName = CIRIName::getRecentIRIName(indi->getIndividualNameLinker());
+					return true;
+				}
+				individualReference = getIndividualReferenceFromBuildExpression(buildExp);
+				individualName = getIndividualNameFromBuildExpression(buildExp);
+				return individualReference.isNonEmpty() || !individualName.isEmpty();
+			}
+
+
 			QString CConcreteOntologyQueryBasicBuilder::getIndividualNameFromBuildExpression(CIndividualTermExpression *buildExp) {
 				QString indiName;
 				if (buildExp->getType() == CBuildExpression::BETNAMEDINDIVIDUAL) {
@@ -1046,16 +1063,24 @@ namespace Konclude {
 
 					if (indiExp && classExp) {
 
-						CIndividualReference indiRef = getIndividualReferenceFromBuildExpression(indiExp);
+						CIndividualReference indiRef;
+						QString indiString;
 						CConcept *concept = getConceptFromBuildExpression(classExp);
 
-						QString indiString = getIndividualNameFromBuildExpression(indiExp);
+						if (!concept || !resolveIndividual(indiExp, indiRef, indiString)) {
+							LOG(ERROR,"::Konclude::Reasoner::Generator::ConcreteOntologyQueryBuilder",logTr("Couldn't resolve the individual or the class expression of IsInstanceOf-Query '%1'.").arg(queryName),this);
+							delete instanceExp;
+							continue;
+						}
+
 						QString conceptString = getStringFromConcept(concept);
 
 						CIsInstanceOfQuery *query = new CIsInstanceOfQuery(indiString,conceptString,queryName);
 						CCalculationConfigurationExtension *calcConfig = new CCalculationConfigurationExtension(config,0);
 
-						CSatisfiableCalculationJob* satCalcJob = satCalcJobGenerator->getSatisfiableCalculationJob(concept,true, indiRef);
+						// the individual is an instance if the negation of the class is unsatisfiable for it; a mapped
+						// concept that already is the negation of the class expression is tested as it is
+						CSatisfiableCalculationJob* satCalcJob = satCalcJobGenerator->getSatisfiableCalculationJob(concept,!concept->hasMappingNegation(), indiRef);
 
 						CQueryStatisticsCollectionStrings* queryStats = nullptr;
 						if (confBuildQueryStats) {

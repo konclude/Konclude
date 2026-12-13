@@ -233,6 +233,8 @@ namespace Konclude {
 					virtual CIndividual *getIndividualFromBuildExpression(CIndividualTermExpression *buildExp);
 					virtual CIndividualReference getIndividualReferenceFromBuildExpression(CIndividualTermExpression *buildExp);
 					virtual QString getIndividualNameFromBuildExpression(CIndividualTermExpression *buildExp);
+					//! Resolves the individual of an individual term expression; returns false if the ontology the query is built for has no mapping for it.
+					virtual bool resolveIndividual(CIndividualTermExpression *buildExp, CIndividualReference& individualReference, QString& individualName);
 					virtual CDataLiteral* getDataLiteralFromBuildExpression(CDataLiteralTermExpression* buildExp);
 
 				// protected variables
