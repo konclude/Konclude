@@ -706,6 +706,8 @@ namespace Konclude {
 						CReapplyConceptSaturationLabelSet* getSaturatedTopConceptLabelSet(CCalculationAlgorithmContextBase* calcAlgContext);
 						void checkUniversalConnectionIndividualInfluence(CIndividualProcessNode* indiNode, CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext);
 						void expandAllIndividualsToUniversalConnectionIndividual(CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isUniversalConnectionIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isUniversalConnectionIndividualNodeRule(TableauRuleFunction func);
 
 						bool hasSaturatedClashedFlagForConcept(CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool initializeORProcessing(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, bool negate, CBranchingORProcessingRestrictionSpecification** plannedBranchingProcessRestriction, CCalculationAlgorithmContextBase* calcAlgContext);

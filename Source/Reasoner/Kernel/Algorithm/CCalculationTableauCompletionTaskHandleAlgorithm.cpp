@@ -9838,8 +9838,10 @@ namespace Konclude {
 					CConcept* concept = conDes->getConcept();
 					cint64 conOpCode = concept->getOperatorCode();
 
+					bool universalConnectionNode = false;
 					if (mUniversalConnectionIndividualCheck) {
 						checkUniversalConnectionIndividualInfluence(indiProcNode, concept, conNeg, calcAlgContext);
+						universalConnectionNode = isUniversalConnectionIndividualNode(indiProcNode, calcAlgContext);
 					}
 
 					++mCurrentRecProcDepth;
@@ -9848,12 +9850,18 @@ namespace Konclude {
 					TableauRuleFunction func = nullptr;
 					if (!conNeg) {
 						func = mPosJumpFuncVec[conOpCode];
+						if (universalConnectionNode && !isUniversalConnectionIndividualNodeRule(func)) {
+							func = nullptr;
+						}
 						if (func) {
 							(this->*func)(indiProcNode,conProcDes,false,calcAlgContext);
 						}
 						mLastJumpFunc = func;
 					} else {
 						func = mNegJumpFuncVec[conOpCode];
+						if (universalConnectionNode && !isUniversalConnectionIndividualNodeRule(func)) {
+							func = nullptr;
+						}
 						if (func) {
 							(this->*func)(indiProcNode,conProcDes,true,calcAlgContext);
 						}
@@ -9863,6 +9871,24 @@ namespace Konclude {
 
 					--mCurrentRecProcDepth;
 
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isUniversalConnectionIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CIndividual* nominalIndi = indiNode->getNominalIndividual();
+					return nominalIndi && nominalIndi->getIndividualID() == calcAlgContext->getProcessingDataBox()->getOntology()->getABox()->getUniversalConnectionIndividualID();
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isUniversalConnectionIndividualNodeRule(TableauRuleFunction func) {
+					// The universal connection individual is a constructed helper that only passes restrictions over the universal role on to all
+					// elements. Every concept in its label is also in the label of the element that pushed it there (each element reaches itself
+					// over the universal role) and, once the helper is influenced, of every other element. Hence the rules that create neighbours
+					// or merge nodes are only applied to the real elements; on the helper they would make it an element of its own (e.g., a
+					// successor of a nominal that a functional role then merges with the other elements).
+					return func != &CCalculationTableauCompletionTaskHandleAlgorithm::applySOMERule && func != &CCalculationTableauCompletionTaskHandleAlgorithm::applyATLEASTRule
+						&& func != &CCalculationTableauCompletionTaskHandleAlgorithm::applyATMOSTRule && func != &CCalculationTableauCompletionTaskHandleAlgorithm::applyNOMINALRule
+						&& func != &CCalculationTableauCompletionTaskHandleAlgorithm::applyVALUERule && func != &CCalculationTableauCompletionTaskHandleAlgorithm::applySELFRule;
 				}
 
 
@@ -27921,9 +27947,7 @@ namespace Konclude {
 
 									CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* mergedBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)locBackendSyncDataIndiNode->getIndividualBackendCacheSynchronisationData(false);
 									CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedAssocData = mergedBackendSyncData->getAssocitaionData();
-									// the individual of a merged node can have no cached data (e.g., the never cached universal connection
-									// individual), then the cache knows no indirect connections for it
-									if (mergedAssocData && mergedAssocData->isIndirectlyConnectedNominalIndividual()) {
+									if (mergedAssocData->isIndirectlyConnectedNominalIndividual()) {
 										indirectlyConnectedNominalIndividual = true;
 									}
 
