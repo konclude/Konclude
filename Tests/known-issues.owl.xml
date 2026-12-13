@@ -115,41 +115,6 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-description-logic-617"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-w3c-new-features: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-  </ClassAssertion>
-
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:UnsupportedFeature"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-  </ClassAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:tracker"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>https://www.w3.org/TR/owl2-test/</Literal>
-  </DataPropertyAssertion>
-
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:description"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <Literal>Keys are not enforced: every parser skips HasKey axioms (with a warning), so New-Feature-Keys-002 is reported consistent instead of inconsistent. This is the only remaining W3C new-feature failure; it has the same cause as kt:issue-owlxml-has-key-unsupported.</Literal>
-  </DataPropertyAssertion>
-
-  <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-new-features"/>
-    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-keys-002"/>
-  </ObjectPropertyAssertion>
-
   <!-- issue-w3c-datatypes: 3 test(s); kt:w3c-datatype-datacomplementof-001
        passes since the datatype value-space fix of the merged fork (PR #103),
        so it is no longer listed as affected, and kt:w3c-one-two (no datatype
@@ -277,7 +242,7 @@
     <NamedIndividual abbreviatedIRI="kt:w3c-webont-miscellaneous-203"/>
   </ObjectPropertyAssertion>
 
-  <!-- issue-owlxml-has-key-unsupported: 4 test(s) -->
+  <!-- issue-owlxml-has-key-unsupported: 5 test(s) -->
   <ClassAssertion>
     <Class abbreviatedIRI="kt:Issue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
@@ -303,7 +268,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <Literal>Keys (HasKey) are not supported: every parser (functional, OWL/XML stream, SAX and DOM, Redland RDF) skips key axioms and logs a warning with their number, so an ontology that is only inconsistent because of a key is reported consistent and entailments that need a key are missed (ORE 2014 ysanddolls, kon1206 K3). The same cause makes the W3C test New-Feature-Keys-002 fail (kt:issue-w3c-new-features).</Literal>
+    <Literal>Keys (HasKey) are not supported: every parser (functional, OWL/XML stream, SAX and DOM, Redland RDF) skips key axioms and logs a warning. An ontology that is inconsistent only because of a key is reported consistent, and entailments that need a key are missed (ORE 2014 ysanddolls, kon1206 K3, W3C New-Feature-Keys-002).</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -328,6 +293,12 @@
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
     <NamedIndividual abbreviatedIRI="kt:redland-keys"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
+    <NamedIndividual abbreviatedIRI="kt:w3c-new-feature-keys-002"/>
   </ObjectPropertyAssertion>
 
   <!-- issue-redland-data-universal-max-restrictions: 1 test(s) -->
