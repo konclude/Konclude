@@ -254,6 +254,7 @@ HEADERS += \
    ./Source/Control/Loader/CConformanceLoader.h \
    ./Source/Test/Conformance/CConformanceRunner.h \
    ./Source/Test/Conformance/CConformanceKnownIssue.h \
+   ./Source/Test/Conformance/CConformanceRunInfo.h \
    ./Source/Test/Conformance/CClassificationResultComparator.h \
     ./Source/Test/Conformance/CRealizationResultComparator.h \
    ./Source/Test/Conformance/CConformanceReporter.h \

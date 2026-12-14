@@ -13,8 +13,8 @@ come from the export's metadata. See the copyright notice in the original
 export for the full terms.
 
 The control ontology and this notice are part of the Konclude test harness.
-Known divergences are recorded in `Tests/known-issues.owl.xml` (with
-`kt:knownFailure` links in the control ontology), not in separate lists.
+Known divergences are recorded in `Tests/known-issues.owl.xml` (an open issue
+links its tests with `kt:affectsTest`), not in separate lists.
 Approved tests whose RDF premises the RDF-to-OWL mapping rejects are not
 imported into the corpus. Only tests whose `test:species` includes `DL` are
 imported: the direct semantics is defined for OWL 2 DL ontologies only, and the

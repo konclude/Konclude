@@ -2,6 +2,8 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/suite/galen">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:TestSuite"/>

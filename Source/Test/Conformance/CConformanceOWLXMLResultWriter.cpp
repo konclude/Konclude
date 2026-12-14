@@ -39,79 +39,100 @@ namespace Konclude {
 			}
 
 
-			bool CConformanceOWLXMLResultWriter::writeResults(const QString& filePath, const QList<CConformanceTestResult>& results) {
+			bool CConformanceOWLXMLResultWriter::writeResults(const QString& filePath, const CConformanceRunInfo& runInfo, const QList<CConformanceTestResult>& results) {
 				QFile file(filePath);
 				if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
 					LOG(ERROR, getLogDomain(), logTr("Cannot write result ontology '%1'.").arg(filePath), this);
 					return false;
 				}
 
+				// Each run has its own ontology and individual IRIs, so that the results of
+				// several runs can be loaded (and compared) together.
+				QString runName = runInfo.mStartTime.toUTC().toString("yyyyMMdd'T'HHmmsszzz'Z'");
+				QString ontologyIRI = QString("http://konclude.test/results/%1").arg(runName);
+
 				QTextStream stream(&file);
 				stream << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
 				stream << "<Ontology xmlns=\"http://www.w3.org/2002/07/owl#\"\n";
-				stream << "          ontologyIRI=\"http://konclude.test/results\">\n";
+				stream << "          ontologyIRI=\"" << ontologyIRI << "\">\n";
 				stream << "  <Prefix name=\"kt\" IRI=\"http://konclude.test/vocabulary#\"/>\n";
-				stream << "  <Prefix name=\"res\" IRI=\"http://konclude.test/results/vocabulary#\"/>\n";
+				stream << "  <Prefix name=\"res\" IRI=\"" << ontologyIRI << "#\"/>\n";
+				writeImports(stream, results);
 
-				// Declare every suite once and keep its readable name on the suite
-				// individual; each result then points at that individual.
-				QMap<QString, QString> suiteNames;
-				QMap<QString, QString> suiteDescriptions;
-				for (const CConformanceTestResult& result : results) {
-					if (!result.mSuiteId.isEmpty()) {
-						suiteNames.insert(result.mSuiteId, result.mSuiteName);
-						suiteDescriptions.insert(result.mSuiteId, result.mSuiteDescription);
-					}
-				}
-				for (auto suiteIt = suiteNames.constBegin(); suiteIt != suiteNames.constEnd(); ++suiteIt) {
-					stream << "  <ClassAssertion><Class abbreviatedIRI=\"kt:TestSuite\"/>";
-					writeIndividual(stream, suiteIt.key());
-					stream << "</ClassAssertion>\n";
-					if (!suiteIt.value().isEmpty()) {
-						writeLiteralAssertion(stream, "kt:suiteName", suiteIt.key(), suiteIt.value());
-					}
-					QString suiteDescription = suiteDescriptions.value(suiteIt.key());
-					if (!suiteDescription.isEmpty()) {
-						writeLiteralAssertion(stream, "kt:description", suiteIt.key(), suiteDescription);
-					}
-				}
-
+				QString runIRI = QString("res:run");
+				writeRun(stream, runIRI, runInfo);
 				int resultIndex = 0;
 				for (const CConformanceTestResult& result : results) {
-					writeResult(stream, result, resultIndex++);
+					writeResult(stream, result, runIRI, resultIndex++);
 				}
-
 				stream << "</Ontology>\n";
 				file.close();
 				return true;
 			}
 
 
-			void CConformanceOWLXMLResultWriter::writeResult(QTextStream& stream, const CConformanceTestResult& result, int resultIndex) {
-				QString resultIRI = QString("res:r-%1").arg(resultIndex, 4, 10, QChar('0'));
+			void CConformanceOWLXMLResultWriter::writeImports(QTextStream& stream, const QList<CConformanceTestResult>& results) {
+				QStringList imports;
+				imports << QString("http://konclude.test/vocabulary") << QString("http://konclude.test/known-issues");
+				QStringList controlOntologyIRIs;
+				bool systemConfigUsed = false;
+				for (const CConformanceTestResult& result : results) {
+					if (!result.mControlOntologyIRI.isEmpty() && !controlOntologyIRIs.contains(result.mControlOntologyIRI)) {
+						controlOntologyIRIs.append(result.mControlOntologyIRI);
+					}
+					systemConfigUsed |= !result.mSystemConfigId.isEmpty();
+				}
+				if (systemConfigUsed) {
+					imports << QString("http://konclude.test/system-configs");
+				}
+				controlOntologyIRIs.sort();
+				imports << controlOntologyIRIs;
+				for (const QString& importIRI : imports) {
+					stream << "  <Import>" << importIRI.toHtmlEscaped() << "</Import>\n";
+				}
+			}
 
-				stream << "  <ClassAssertion><Class abbreviatedIRI=\"kt:TestResult\"/>";
+
+			void CConformanceOWLXMLResultWriter::writeRun(QTextStream& stream, const QString& runIRI, const CConformanceRunInfo& runInfo) {
+				stream << "  <ClassAssertion><Class abbreviatedIRI=\"kt:ConformanceRun\"/>";
+				writeIndividual(stream, runIRI);
+				stream << "</ClassAssertion>\n";
+				writeTypedLiteralAssertion(stream, "kt:startTime", runIRI, runInfo.mStartTime.toUTC().toString(Qt::ISODate), "http://www.w3.org/2001/XMLSchema#dateTime");
+				if (!runInfo.mReasonerVersion.isEmpty()) {
+					writeLiteralAssertion(stream, "kt:reasonerVersion", runIRI, runInfo.mReasonerVersion);
+				}
+				if (!runInfo.mInputDirectory.isEmpty()) {
+					writeLiteralAssertion(stream, "kt:inputDirectory", runIRI, runInfo.mInputDirectory);
+				}
+			}
+
+
+			void CConformanceOWLXMLResultWriter::writeResult(QTextStream& stream, const CConformanceTestResult& result, const QString& runIRI, int resultIndex) {
+				QString resultIRI = QString("res:r-%1").arg(resultIndex, 4, 10, QChar('0'));
+				// The outcome is the class of the result.
+				stream << "  <ClassAssertion><Class abbreviatedIRI=\"" << CConformanceOutcome::typeToResultClassName(result.mOutcome) << "\"/>";
 				writeIndividual(stream, resultIRI);
 				stream << "</ClassAssertion>\n";
-
+				writeObjectPropertyAssertion(stream, "kt:partOfRun", resultIRI, runIRI);
 				writeObjectPropertyAssertion(stream, "kt:resultOf", resultIRI, result.mId);
 				if (!result.mSuiteId.isEmpty()) {
 					writeObjectPropertyAssertion(stream, "kt:suite", resultIRI, result.mSuiteId);
 				}
-
-				writeLiteralAssertion(stream, "kt:task", resultIRI, CConformanceTask::typeToString(result.mTask));
-				if (!result.mDescription.isEmpty()) {
-					// What the test checks, copied from its kt:description.
-					writeLiteralAssertion(stream, "kt:description", resultIRI, result.mDescription);
+				if (!result.mInterface.isEmpty()) {
+					// The channel names are the kt:Channel individuals of the vocabulary.
+					writeObjectPropertyAssertion(stream, "kt:onChannel", resultIRI, QString("kt:%1").arg(result.mInterface));
 				}
-				writeLiteralAssertion(stream, "kt:interface", resultIRI, result.mInterface);
-				if (!result.mRunConfigName.isEmpty()) {
-					writeLiteralAssertion(stream, "kt:runConfig", resultIRI, result.mRunConfigName);
+				if (result.mRunConfigId.startsWith("kt:")) {
+					// Only declared run configurations; the runner's built-in one has no individual.
+					writeObjectPropertyAssertion(stream, "kt:underRunConfig", resultIRI, result.mRunConfigId);
 				}
-				writeLiteralAssertion(stream, "kt:systemConfig", resultIRI, result.mSystemConfigName);
-				writeLiteralAssertion(stream, "kt:outcome", resultIRI, CConformanceOutcome::typeToString(result.mOutcome));
-				writeLiteralAssertion(stream, "kt:durationMs", resultIRI, QString::number(result.mDurationMs));
-
+				if (!result.mSystemConfigId.isEmpty()) {
+					writeObjectPropertyAssertion(stream, "kt:underSystemConfig", resultIRI, result.mSystemConfigId);
+				}
+				if (!result.mSystemConfigPath.isEmpty()) {
+					writeLiteralAssertion(stream, "kt:systemConfigFile", resultIRI, result.mSystemConfigPath);
+				}
+				writeTypedLiteralAssertion(stream, "kt:durationMs", resultIRI, QString::number(qMax<qint64>(result.mDurationMs, 0)), "http://www.w3.org/2001/XMLSchema#nonNegativeInteger");
 				QString expectedText = CConformanceTask::verdictToString(result.mTask, result.mExpectedVerdict);
 				if (!expectedText.isEmpty()) {
 					writeLiteralAssertion(stream, "kt:expected", resultIRI, expectedText);
@@ -126,12 +147,9 @@ namespace Konclude {
 				for (const QString& observedStatistic : result.mObservedStatistics) {
 					writeLiteralAssertion(stream, "kt:observedStatistic", resultIRI, observedStatistic);
 				}
-				for (int i = 0; i < result.mKnownIssueIds.count(); ++i) {
-					writeObjectPropertyAssertion(stream, "kt:knownIssue", resultIRI, result.mKnownIssueIds.at(i));
-					writeLiteralAssertion(stream, "kt:knownIssueType", resultIRI, result.mKnownIssueTypes.value(i));
-					if (!result.mKnownIssueDescriptions.value(i).isEmpty()) {
-						writeLiteralAssertion(stream, "kt:knownIssueDescription", resultIRI, result.mKnownIssueDescriptions.at(i));
-					}
+				for (const QString& knownIssueId : result.mKnownIssueIds) {
+					// Type and description of the issue come from the imported known issues.
+					writeObjectPropertyAssertion(stream, "kt:knownIssue", resultIRI, knownIssueId);
 				}
 				if (!result.mOutputLogFile.isEmpty()) {
 					// Path of the file containing the raw output of the executed Konclude
@@ -168,6 +186,13 @@ namespace Konclude {
 				stream << "  <DataPropertyAssertion><DataProperty abbreviatedIRI=\"" << dataPropertyIRI << "\"/>";
 				writeIndividual(stream, subjectIRI);
 				stream << "<Literal>" << value.toHtmlEscaped() << "</Literal></DataPropertyAssertion>\n";
+			}
+
+
+			void CConformanceOWLXMLResultWriter::writeTypedLiteralAssertion(QTextStream& stream, const QString& dataPropertyIRI, const QString& subjectIRI, const QString& value, const QString& datatypeIRI) {
+				stream << "  <DataPropertyAssertion><DataProperty abbreviatedIRI=\"" << dataPropertyIRI << "\"/>";
+				writeIndividual(stream, subjectIRI);
+				stream << "<Literal datatypeIRI=\"" << datatypeIRI << "\">" << value.toHtmlEscaped() << "</Literal></DataPropertyAssertion>\n";
 			}
 
 

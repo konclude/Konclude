@@ -37,21 +37,41 @@ namespace Konclude {
 			 *
 			 *					The issue id is the individual iri, the type is the
 			 *					specific kt:ReasonerBug / kt:UnsupportedFeature /
-			 *					kt:PerformanceIssue / kt:CorpusLimitation class, and the
+			 *					kt:PerformanceIssue / kt:CorpusLimitation class, the state
+			 *					is the kt:OpenIssue / kt:FixedIssue class, and the
 			 *					description is the kt:description literal.
 			 */
 			class CConformanceKnownIssue {
+				// public types
+				public:
+					//! Whether the issue still affects its tests (kt:OpenIssue) or is fixed
+					//! (kt:FixedIssue); an issue without a state class counts as open.
+					enum class STATE { OPEN, FIXED };
+
 				// public variables
 				public:
 					QString mId;
 					QString mType;
 					QString mDescription;
-					QString mStatus;
+					STATE mState;
 					QString mTracker;
 
 				// public methods
 				public:
-					CConformanceKnownIssue() {
+					CConformanceKnownIssue() : mState(STATE::OPEN) {
+					}
+
+					//! Maps the local name of a state class (OpenIssue, FixedIssue) to the state.
+					static bool stateFromClassName(const QString& localClassName, STATE& state) {
+						if (QString::compare(localClassName, "OpenIssue", Qt::CaseInsensitive) == 0) {
+							state = STATE::OPEN;
+							return true;
+						}
+						if (QString::compare(localClassName, "FixedIssue", Qt::CaseInsensitive) == 0) {
+							state = STATE::FIXED;
+							return true;
+						}
+						return false;
 					}
 			};
 

@@ -2,6 +2,8 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/suite/rules">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
 
   <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>Rules</Literal></DataPropertyAssertion>
@@ -9,7 +11,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>DL-safe rule (DLSafeRule) conformance suite: class atoms, object property atoms in body and head, multiple head variables, different-individual atoms, rule chains, rules that do not fire, unsupported built-in atoms and a rule that makes the ontology inconsistent. Each feature is tested in OWL 2 Functional Syntax and, where meaningful, in OWL/XML.</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/><Literal>rule-class-forward.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/><Literal>expected/rule-class-forward.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -19,7 +20,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward-xml"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward-xml"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward-xml"/><Literal>rule-class-forward.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward-xml"/><Literal>expected/rule-class-forward.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -29,7 +29,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-chain"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-chain"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-chain"/><Literal>rule-chain.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-chain"/><Literal>expected/rule-chain.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -39,7 +38,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-chain-xml"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-chain-xml"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-chain-xml"/><Literal>rule-chain.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-chain-xml"/><Literal>expected/rule-chain.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -49,7 +47,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-property-body"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-property-body"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-property-body"/><Literal>rule-property-body.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-property-body"/><Literal>expected/rule-property-body.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -59,7 +56,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-property-body-xml"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-property-body-xml"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-property-body-xml"/><Literal>rule-property-body.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-property-body-xml"/><Literal>expected/rule-property-body.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -69,7 +65,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-property-head"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-property-head"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-property-head"/><Literal>rule-property-head.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-property-head"/><Literal>expected/rule-property-head.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -79,7 +74,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-multi-head"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-multi-head"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-multi-head"/><Literal>rule-multi-head.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-multi-head"/><Literal>expected/rule-multi-head.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -89,7 +83,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals"/><Literal>rule-different-individuals.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals"/><Literal>expected/rule-different-individuals.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -99,7 +92,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals-xml"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals-xml"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals-xml"/><Literal>rule-different-individuals.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-different-individuals-xml"/><Literal>expected/rule-different-individuals.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -109,7 +101,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-not-fired"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-not-fired"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-not-fired"/><Literal>rule-not-fired.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-not-fired"/><Literal>expected/rule-not-fired.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -119,7 +110,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-unsupported-builtin"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-unsupported-builtin"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-unsupported-builtin"/><Literal>rule-unsupported-builtin.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-unsupported-builtin"/><Literal>expected/rule-unsupported-builtin.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -129,7 +119,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency"/><Literal>consistency</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency"/><Literal>rule-inconsistency.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -139,7 +128,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-xml"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-xml"/><Literal>consistency</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-xml"/><Literal>rule-inconsistency.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -149,7 +137,6 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-absent"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-absent"/><Literal>consistency</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-absent"/><Literal>rule-inconsistency-absent.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-inconsistency-absent"/><Literal>consistent</Literal></DataPropertyAssertion>
   <DataPropertyAssertion>
@@ -159,14 +146,14 @@
   </DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>rule-class-later-questions-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>expected/rule-class-later-questions-response.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><Literal>A DL-safe rule A(x), r(x,y) -&gt; B(y) with a : A and r(a,b): b is B in every question. Every question is built as its own ontology version; the consequences of the rule have to be found in all of them. Axioms: DLSafeRule(Body(ClassAtom(:A Variable(:x)) ObjectPropertyAtom(:r Variable(:x) Variable(:y))) Head(ClassAtom(:B Variable(:y)))) ClassAssertion(:A :a) ObjectPropertyAssertion(:r :a :b). Answers (IsKBSatisfiable: true, a : C: false, b : B: true, b : C: false, A below B: false, a : C again: false, b : B again: true, b : C again: false).</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/><Literal>rule-class-later-questions-class-satisfiable-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/><Literal>expected/rule-class-later-questions-class-satisfiable-response.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-class-later-questions-class-satisfiable"/><Literal>The DL-safe rule A(x), r(x,y) -&gt; B(y) with a : A and r(a,b) (the ontology of rule-class-later-questions), asked after IsClassSatisfiable(A), which precomputes the loaded ontology; every later question is built as its own ontology version. Answers: A is satisfiable: true, b : B: true (consequence of the rule), b : C: false (negative control). The expected answers were checked as the consistency of the ontology plus the class assertion of the complement: HermiT 1.4.5 reports inconsistent for not B(b), consistent for not C(b) and consistent for A(a). FaCT++ does not support DL-safe rules and ignores them.</Literal></DataPropertyAssertion>

@@ -2,6 +2,9 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/suite/el/aunt">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
+  <Import>http://konclude.test/system-configs</Import>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:TestSuite"/>
@@ -75,10 +78,10 @@
   </DataPropertyAssertion>
   <!-- additional, test-specific config besides the default matrix -->
   <ObjectPropertyAssertion>
-    <ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/>
-    <NamedIndividual abbreviatedIRI="kt:aunt-family-consistent-without-saturation"/>
-    <NamedIndividual IRI="../../configs/no-saturation.xml"/>
-  </ObjectPropertyAssertion>
+      <ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/>
+      <NamedIndividual abbreviatedIRI="kt:aunt-family-consistent-without-saturation"/>
+      <NamedIndividual abbreviatedIRI="kt:config-no-saturation"/>
+    </ObjectPropertyAssertion>
   <!-- small result: inline, no file needed -->
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:expectedResult"/>
@@ -90,11 +93,6 @@
     <Class abbreviatedIRI="kt:ClassClassificationTest"/>
     <NamedIndividual abbreviatedIRI="kt:el-role-composition"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:task"/>
-    <NamedIndividual abbreviatedIRI="kt:el-role-composition"/>
-    <Literal>class-classification</Literal>
-  </DataPropertyAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:usesOntology"/>
     <NamedIndividual abbreviatedIRI="kt:el-role-composition"/>

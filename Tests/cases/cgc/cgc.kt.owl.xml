@@ -22,19 +22,23 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/suite/cgc">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
+  <Import>http://konclude.test/system-configs</Import>
+  <Import>http://konclude.test/known-issues</Import>
 
   <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><Literal>Completion-graph-caching</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteDirectory"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><Literal>cgc</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><Literal>Tests for the completion graph caching: each test asks a question whose answer depends on a choice that the consistency test made, and the answer differs from the one that a stale cached model would give. The suite runs every test with the default configuration, with reduced saturation (decision shortcuts off, ABox preparation kept), without completion graph caching (oracle), with reduced saturation and without caching (second oracle), with delayed caching reactivation and without backjumping/semantic branching. Correctness means: all configurations agree and agree with the expected answer.</Literal></DataPropertyAssertion>
 
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../../Configs/default-config.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/reduced-saturation.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/no-completion-graph-caching.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/reduced-saturation-no-caching.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/delayed-caching-reactivation.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/no-backjumping.xml"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual IRI="../../configs/complex-querying-support.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-delayed-caching-reactivation"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-no-backjumping"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-cgc"/><NamedIndividual abbreviatedIRI="kt:config-complex-querying-support"/></ObjectPropertyAssertion>
 
   <!-- ===== Family A: nominal merging by an at-most restriction ===== -->
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:cgc-a-consistent"/></ClassAssertion>
@@ -86,7 +90,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-a-self-clash"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-a-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-a-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-a-classification"/><Literal>cgc-a-nominal-merge-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-a-classification"/><Literal>expected/cgc-a-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-a-classification"/><Literal>The classifier runs many satisfiability tests on the same cached completion graph. TestNotBoth and TestSelfClash must be classified under owl:Nothing, and TestBoth must stay satisfiable.</Literal></DataPropertyAssertion>
@@ -94,18 +97,29 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>OWLlink sequence on one cached graph: TestNotBoth, TestBoth, TestNotBoth, TestSomeK1, TestNoK and TestNotBoth again. The same question has to have the same answer after the other tests, otherwise a test wrote into the shared deterministic or cached graph.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>cgc-a-repeated-requests.xml</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-1"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-1"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-1"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-2"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-2"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-2"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-3"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-3"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">3</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-3"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-4"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-4"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">4</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-4"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-5"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-5"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">5</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-5"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-6"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-6"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">6</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated-response-6"/><Literal>false</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-a-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-a-realization"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-a-realization"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-a-realization"/><Literal>cgc-a-nominal-merge-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-a-realization"/><Literal>expected/cgc-a-realization.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-a-realization"/><Literal>The realizer derives the types of a, b and o from the same cached completion graph: a and b are instances of TestBoth (because they are the same individual) and of owl:Thing, o is an instance of owl:Thing. The realization is the second task type that consumes the cached graph; it must not lose the merged-nominal types.</Literal></DataPropertyAssertion>
@@ -148,7 +162,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-2p2h-not-crowded"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-4p3h-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-4p3h-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-4p3h-classification"/><Literal>../dl/pigeonhole-4p3h-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-4p3h-classification"/><Literal>expected/cgc-b-pigeonhole-4p3h-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-4p3h-classification"/><Literal>Classification of the four-pigeons-three-holes ontology: Scene and CrowdedScene are equivalent and TestSceneNotCrowded is unsatisfiable. The classifier runs the tests on the same cached graph.</Literal></DataPropertyAssertion>
@@ -156,13 +169,23 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>OWLlink sequence of issue #19 on one cached graph: the same unsatisfiability question is asked twice, interrupted by other tests and by a subsumption test. The repeated answers must not change.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>../owllink/pigeonhole-repeated-requests.xml</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-1"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-1"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-1"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-2"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-2"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-2"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-3"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-3"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">3</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-3"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-4"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-4"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">4</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-4"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-5"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-5"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">5</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated-response-5"/><Literal>true</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-b-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <!-- ===== Family C: plain disjunction ===== -->
@@ -222,7 +245,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-c-neighbour-forces-c1"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-c-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-c-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-c-classification"/><Literal>cgc-c-disjunction-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-c-classification"/><Literal>expected/cgc-c-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-c-classification"/><Literal>Classification of the disjunction family: TestONoBranch and TestANoBranch must be under owl:Nothing, and the satisfiable test classes must not be.</Literal></DataPropertyAssertion>
@@ -299,7 +321,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-d-some-k2"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-d-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-d-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-d-classification"/><Literal>cgc-d-atmost-merge-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-d-classification"/><Literal>expected/cgc-d-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-d-classification"/><Literal>Classification of the at-most-merge family: the unsatisfiable test classes must be under owl:Nothing while the control classes stay satisfiable.</Literal></DataPropertyAssertion>
@@ -383,7 +404,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-e-no-existing-c"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-e-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-e-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-e-classification"/><Literal>cgc-e-atmost-open-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-e-classification"/><Literal>expected/cgc-e-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-e-classification"/><Literal>Classification of the qualified at-most family: the unsatisfiable test classes must be under owl:Nothing and the controls must stay satisfiable.</Literal></DataPropertyAssertion>
@@ -474,7 +494,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-f-o-not-b2"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-f-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-f-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-f-classification"/><Literal>cgc-f-inverse-gci-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-f-classification"/><Literal>expected/cgc-f-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-f-classification"/><Literal>Classification of the inverse-GCI family: TestANoBranch and TestONoBranch must be under owl:Nothing, the re-choice controls stay satisfiable.</Literal></DataPropertyAssertion>
@@ -482,13 +501,23 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>OWLlink sequence on one cached graph: TestANoBranch, TestANotD1 twice, TestANoBranch again and TestONoBranch. A changed answer of the repeated questions indicates a write into the shared cached graph.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>cgc-f-repeated-requests.xml</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-1"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-1"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-1"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-2"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-2"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-2"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-3"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-3"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">3</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-3"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-4"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-4"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">4</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-4"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-5"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-5"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">5</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated-response-5"/><Literal>false</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-f-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-2p2h-crowded"/></ClassAssertion>
@@ -499,7 +528,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-2p2h-crowded"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-asserted-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-asserted-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-asserted-classification"/><Literal>../dl/pigeonhole-asserted-scene-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-asserted-classification"/><Literal>expected/cgc-b-pigeonhole-asserted-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-b-pigeonhole-asserted-classification"/><Literal>Classification of the role-assertion pigeonhole variant: Scene and CrowdedScene are equivalent and TestSceneNotCrowded is unsatisfiable.</Literal></DataPropertyAssertion>
@@ -510,7 +538,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><Literal>The ABox with twelve independent groups is consistent: in every group the two r-predecessors of o_i are the same individual.</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><Literal>consistent</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-consistent"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/></ClassAssertion>
@@ -518,7 +546,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><Literal>http://konclude.test/cgc/g#Test5AB</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/></ClassAssertion>
@@ -526,7 +554,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><Literal>http://konclude.test/cgc/g#Test5ABPos</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><Literal>satisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-5-control"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/></ClassAssertion>
@@ -534,7 +562,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><Literal>http://konclude.test/cgc/g#Test9AB</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-9"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/></ClassAssertion>
@@ -542,7 +570,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><Literal>http://konclude.test/cgc/g#Test12AB</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-12"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/></ClassAssertion>
@@ -550,7 +578,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><Literal>http://konclude.test/cgc/g#Test1BA</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-merge-reverse"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/></ClassAssertion>
@@ -558,7 +586,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><Literal>http://konclude.test/cgc/g#Test1Choice</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-none"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/></ClassAssertion>
@@ -566,7 +594,7 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><Literal>http://konclude.test/cgc/g#Test1ChoiceK1</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><Literal>satisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-choice-not-k1"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/></ClassAssertion>
@@ -574,24 +602,22 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><Literal>http://konclude.test/cgc/g#Test3Predecessor</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><Literal>satisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-predecessor"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><Literal>expected/cgc-g-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><Literal>Classification over the large ABox: the merge test classes and the choice test classes must be placed under owl:Nothing, the controls must stay satisfiable.</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-classification"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><Literal>class-realization</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><Literal>cgc-g-abox-many-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><Literal>expected/cgc-g-realization.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><Literal>The realizer derives the types of every individual of the large ABox from the cached completion graph. All a_i, b_i and o_i are instances of owl:Thing; the merge of each pair must not remove an individual from the result.</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><NamedIndividual IRI="../../configs/small-saturation-batch.xml"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:cgc-g-realization"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ObjectPropertyAssertion>
 
   <!-- ===== Family H: data values ===== -->
   <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:cgc-h-consistent"/></ClassAssertion>
@@ -678,7 +704,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-h-successor-not-two"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-h-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-h-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-h-classification"/><Literal>cgc-h-data-value-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-h-classification"/><Literal>expected/cgc-h-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-h-classification"/><Literal>Classification of the data value family: the unsatisfiable value test classes must be under owl:Nothing and the value controls stay satisfiable.</Literal></DataPropertyAssertion>
@@ -832,7 +857,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-j-subrole-same"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-j-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-j-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-j-classification"/><Literal>cgc-j-role-hierarchy-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-j-classification"/><Literal>expected/cgc-j-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-j-classification"/><Literal>Classification of the role hierarchy family: the unsatisfiable sub-role, transitivity and chain test classes must be under owl:Nothing and the controls stay satisfiable.</Literal></DataPropertyAssertion>
@@ -840,13 +864,23 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>OWLlink sequence on one cached graph: TestNoMergedSuccessor, TestMergedR1, TestNoMergedSuccessor again, TestChainLink and TestSubroleMerge. The repeated question must keep its answer.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>cgc-j-repeated-requests.xml</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-1"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-1"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-1"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-2"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-2"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-2"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-3"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-3"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">3</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-3"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-4"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-4"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">4</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-4"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-5"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-5"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">5</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated-response-5"/><Literal>false</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-j-owllink-repeated"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <!-- ===== Family K: blocking in a cyclic TBox ===== -->
@@ -927,7 +961,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-k-all-not-a"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-k-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-k-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-k-classification"/><Literal>cgc-k-blocking-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-k-classification"/><Literal>expected/cgc-k-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-k-classification"/><Literal>Classification of the cyclic blocking family: the unsatisfiable test classes must be under owl:Nothing and the control classes stay satisfiable.</Literal></DataPropertyAssertion>
@@ -983,7 +1016,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-m-hole-not-crowded"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-m-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-m-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-m-classification"/><Literal>cgc-m-pigeonhole-large-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-m-classification"/><Literal>expected/cgc-m-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-m-classification"/><Literal>Classification of the six-pigeons-five-holes instance: Scene and CrowdedScene are equivalent, TestSceneNotCrowded, TestValueChoice and TestNoLocatedIn are under owl:Nothing, TestSceneCrowded and TestValueOne are satisfiable.</Literal></DataPropertyAssertion>
@@ -1095,7 +1127,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-a4-not-a"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-classification"/><Literal>cgc-n3-no-disjointness-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-classification"/><Literal>expected/cgc-n3-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-n3-classification"/><Literal>Classification of the no-disjointness control: A and B are not equivalent and none of the four test classes is under owl:Nothing.</Literal></DataPropertyAssertion>
@@ -1124,7 +1155,6 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:cgc-o3-x"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:cgc-o4-classification"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:cgc-o4-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:cgc-o4-classification"/><Literal>cgc-o4-merged-test-node-classification-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:cgc-o4-classification"/><Literal>expected/cgc-o4-classification.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:cgc-o4-classification"/><Literal>Classification of the merged-test-node shape: C2 is not below C3 (a C2 need not be a0 or a1). With completion graph caching the classification used to add C2 below C3.</Literal></DataPropertyAssertion>

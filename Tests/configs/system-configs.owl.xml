@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  system-configs.owl.xml - the Konclude configuration files ('-c') that tests and suites use.
+  A control ontology imports this ontology and assigns a configuration with
+  kt:usesTestSystemConfig; kt:configFile is relative to this file.
+  Generated from the leading comments of the configuration files by
+  Docs/scripts/kt-owl-check/migrate_kt.py; add a new configuration here by hand.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/system-configs">
+  <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-built-in-defaults"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-built-in-defaults"/><Literal>built-in-defaults.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-built-in-defaults"/><Literal>Runs a test with the reasoner's built-in defaults. A suite that assigns other system configurations lists this one as well, so that its tests keep the execution without any configuration file.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-complex-querying-support"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-complex-querying-support"/><Literal>complex-querying-support.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-complex-querying-support"/><Literal>Runs a test with the complex querying support forced on, as the OWLlink and SPARQL interfaces have it. The TBox then has the universal super role and every node gets a universal-role self link. The command line batch tasks run without it by default, so suites that use this configuration check both shapes of the same ontology.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-delayed-caching-reactivation"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-delayed-caching-reactivation"/><Literal>delayed-caching-reactivation.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-delayed-caching-reactivation"/><Literal>Configuration for the completion graph caching tests: the reactivation of nodes that depend on a node that lost its caching is delayed to the late reactivation queue instead of the early one. Order-dependent caching defects show up here while the default configuration still answers correctly.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-backjumping"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-backjumping"/><Literal>no-backjumping.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-backjumping"/><Literal>Configuration for the completion graph caching tests: dependency directed backjumping and semantic branching are switched off, so the branches are explored in another order and the cached model (Gn) is built from other alternatives. A caching defect that depends on the chosen alternative shows up as a different answer under this configuration.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching-no-backend-cache-loading"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching-no-backend-cache-loading"/><Literal>no-completion-graph-caching-no-backend-cache-loading.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching-no-backend-cache-loading"/><Literal>Neither the completion graph caching nor the loading of individuals from the representative backend cache: every test continues the stored deterministic consistency graph and has to process all of its open work itself.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/><Literal>no-completion-graph-caching.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/><Literal>Oracle configuration for the completion graph caching tests: the completion graph caching is switched off completely, so every test is decided by the completion algorithm alone. An answer that differs from the default configuration is a caching defect by definition.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-full-completion-graph-construction"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-full-completion-graph-construction"/><Literal>no-full-completion-graph-construction.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-full-completion-graph-construction"/><Literal>The consistency check does not construct a completion graph for all individuals of a small ABox; the representative cache is filled by the recomputation of the insufficiently handled individuals instead (as for large ABoxes).</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-individual-saturation"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-individual-saturation"/><Literal>no-individual-saturation.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-individual-saturation"/><Literal>The individuals are not saturated; the consistency check and all tests use completion graphs only (the representative cache stays empty, so the individuals are not loaded from it either).</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-individuals-backend-cache-loading"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-individuals-backend-cache-loading"/><Literal>no-individuals-backend-cache-loading.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-individuals-backend-cache-loading"/><Literal>The individuals are not loaded lazily from the backend representative cache of the consistency check; a test only reuses the completion graph of the consistency check (completion graph caching). Used by tests that cover the paths for nodes without backend data.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/><Literal>no-lazy-new-nominal-creation.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/><Literal>The NN-rule creates all new nominals for an at-most restriction of a nominal at once instead of lazily when a merge needs them. Used by tests that cover the merges into these new nominals.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-counted-multiplicity"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-counted-multiplicity"/><Literal>no-saturation-counted-multiplicity.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-counted-multiplicity"/><Literal>Configuration of the counted merging of multiplicity nodes: like no-saturation.xml (without the saturation-based approximations), and the merging of multiplicity nodes branches over the numbers of shared individuals instead of choosing them by the multiplicity shift check.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping-counted-multiplicity"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping-counted-multiplicity"/><Literal>no-saturation-no-backjumping-counted-multiplicity.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping-counted-multiplicity"/><Literal>Configuration of the counted merging of multiplicity nodes: like no-saturation-no-backjumping.xml (without the saturation-based approximations, dependency directed backjumping and semantic branching), and the merging of multiplicity nodes branches over the numbers of shared individuals instead of choosing them by the multiplicity shift check.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping"/><Literal>no-saturation-no-backjumping.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation-no-backjumping"/><Literal>Configuration for the multiplicity counting tests: the saturation-based approximations are switched off so that the completion graph is built, and dependency directed backjumping and semantic branching are switched off, so that a clash returns to the last branch point and the number of created tasks reflects every alternative of the counting.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation"/><Literal>no-saturation.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-saturation"/><Literal>Configuration used by kt:usesTestSystemConfig in Tests/cases/el/aunt-family.kt.owl.xml: switches the saturation-based approximations off so that the test really exercises the completion algorithm.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-signature-mirroring"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-signature-mirroring"/><Literal>no-signature-mirroring.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-signature-mirroring"/><Literal>Signature blocking (mirroring) is switched off, so only the ordinary blocking test decides which nodes are not expanded.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/><Literal>reduced-saturation-no-caching.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/><Literal>Reduced-saturation configuration without completion graph caching: the second oracle of the completion graph caching tests. The saturation-based decision shortcuts and the completion graph caching are switched off, the concept saturation itself stays enabled so that the ABox is prepared (see reduced-saturation.xml for why ConceptSaturation must not be disabled).</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation"/><Literal>reduced-saturation.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation"/><Literal>Reduced-saturation configuration for the completion graph caching tests: the saturation-based decision shortcuts are switched off so that the completion algorithm decides more tests on its own, but the concept saturation itself stays enabled. It is the replacement for Tests/configs/no-saturation.xml, which switches ConceptSaturation off and with it the ABox preparation of the precomputation: under that configuration an inconsistent ABox is reported as consistent (reproduce with Tests/cases/dl/maxcard-violation-ontology.owl.xml), so it cannot serve as a reference answer for ABox tests.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-single-worker"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-single-worker"/><Literal>single-worker.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-single-worker"/><Literal>One calculation worker: the precomputation steps and the tasks run in a fixed order, which makes ordering defects between the precomputation steps reproducible.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/><Literal>small-saturation-batch.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-small-saturation-batch"/><Literal>Configuration used by kt:usesTestSystemConfig in Tests/cases/abox/abox.kt.owl.xml for the cross-round universal-restriction propagation test: it forces the individual saturation to process one individual per round, so a role partner always falls into a different round than its predecessor. This reproduces the cross-round split (and the missing successor-dependent type without the fix) on a tiny ontology, instead of needing thousands of individuals.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask-no-extraction"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask-no-extraction"/><Literal>sparql-existential-ask-no-extraction.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask-no-extraction"/><Literal>Configuration for the existential *-regular ASK tests: anonymous completion nodes are enabled and the direct closed-ASK boolean extraction is disabled, so the regular Redland/Rasqal model path is exercised with anonymous witnesses.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask"/><Literal>sparql-existential-ask.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-sparql-existential-ask"/><Literal>Configuration used by kt:usesTestSystemConfig in Tests/cases/sparql/sparql.kt.owl.xml for the ask-anonymous-* tests. It interprets non-answer individual variables as existential/anonymous, which routes an ASK without distinguished variables to the completion-graph entailment path instead of named-individual realization. This is required for ASK over a pattern whose only witness is an anonymous node.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-closed-ask-extraction"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-closed-ask-extraction"/><Literal>sparql-no-closed-ask-extraction.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-closed-ask-extraction"/><Literal>Configuration used by the *-regular ASK tests. It disables the direct closed-ASK boolean extraction, so the query goes through the regular Redland/Rasqal model path with the reasoning sub-query result.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-existential"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-existential"/><Literal>sparql-no-existential.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-sparql-no-existential"/><Literal>Explicitly disables the existential interpretation; used by the negative ASK control.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/><Literal>../../Configs/default-config.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/><Literal>The default configuration file that ships with Konclude (Configs/default-config.xml).</Literal></DataPropertyAssertion>
+</Ontology>

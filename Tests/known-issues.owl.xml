@@ -2,11 +2,14 @@
 <!--
   known-issues.owl.xml - the known-divergence model shared by all suites.
 
-  An issue is a first-class individual. Its type records whether it is a
-  reasoner bug, an unsupported feature, a performance issue or a corpus
-  limitation. kt:affectsTest links the issue to every affected test; the
-  same issue can therefore be referenced by many tests. A test links back
-  with kt:knownFailure (see the *.kt.owl.xml control ontologies).
+  An issue is a first-class individual. Its classes record its state
+  (kt:OpenIssue or kt:FixedIssue) and its kind (kt:ReasonerBug,
+  kt:UnsupportedFeature, kt:PerformanceIssue or kt:CorpusLimitation).
+  kt:affectsTest links the issue to every affected test; the same issue can
+  therefore be referenced by many tests. This is the only link between issues
+  and tests: the control ontologies do not repeat it, and kt:knownFailure (the
+  open issues of a test) is derived by a reasoner from this file (see
+  kt-vocabulary.owl.xml). A fixed issue keeps its tests as guards.
 
   The file is not discovered as a test (it is not *.kt.owl.xml and lives
   outside Tests/cases/).
@@ -14,23 +17,19 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/known-issues">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
 
   <!-- issue-datetime-time-zone-offsets: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -51,21 +50,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-webont-description-logic: 6 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -120,21 +114,16 @@
        so it is no longer listed as affected, and kt:w3c-one-two (no datatype
        test: a counting argument over nominals) passes since signature blocking
        does not use a blocker that a nominal's at-most restriction counts. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -167,21 +156,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-disjoint-data-properties: 2 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -208,21 +192,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-xmlliteral: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -243,21 +222,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-owlxml-has-key-unsupported: 5 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -302,21 +276,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-redland-data-universal-max-restrictions: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -331,21 +300,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-owllink-instance-of-complex-class-crash: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -354,21 +318,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-sparql-optional-empty: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -389,21 +348,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-sparql-union-empty: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -424,21 +378,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-sparql-filter-hang: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -461,21 +410,16 @@
   <!-- GitHub issue #26: a SPARQL constant that is a string typed literal does not
        match the plain literal of the assertion, although both are xsd:string in
        RDF 1.1. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -497,21 +441,16 @@
 
   <!-- GitHub issue #26: the declarations of the ontology (rdf:type of classes and
        properties) are not answered as schema triples. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -532,21 +471,16 @@
   </ObjectPropertyAssertion>
 
   <!-- GitHub issue #26: a variable in the predicate position crashes the answering. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -573,21 +507,16 @@
   </ObjectPropertyAssertion>
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -607,21 +536,16 @@
     <NamedIndividual abbreviatedIRI="kt:property-ask-data-super-value"/>
   </ObjectPropertyAssertion>
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -637,21 +561,16 @@
 
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -665,21 +584,16 @@
     <Literal>A data value that only follows from a non-deterministic branch (for example one branch of a union or an at-most restriction) is treated as a candidate and verified lazily. The realizing item queues a satisfiability test of the individual together with the negated value (individual and not(SOME(dataProperty,{value}))) and caches the result per (individual, data property, value); only values whose negation is unsatisfiable are published. The verification uses temporary SOME concepts in the ontology of the realizing item, so no answerer state is needed. Deterministic values, including TBox-derived hasValue and minimum cardinality values, are answered without a test.</Literal>
   </DataPropertyAssertion>
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -694,21 +608,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-sparql-ask-class-assertion: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -729,21 +638,16 @@
   </ObjectPropertyAssertion>
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -770,18 +674,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
@@ -804,18 +703,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
@@ -838,18 +732,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
@@ -862,18 +751,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
@@ -901,18 +785,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
@@ -945,18 +824,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
@@ -965,18 +839,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3203-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
@@ -984,18 +853,13 @@
   </DataPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
@@ -1005,18 +869,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3344-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
@@ -1032,18 +891,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3344-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
@@ -1068,18 +922,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/><NamedIndividual abbreviatedIRI="kt:cgcfz-2245-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
@@ -1090,18 +939,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/><NamedIndividual abbreviatedIRI="kt:dlfz-1136-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
@@ -1110,18 +954,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/><NamedIndividual abbreviatedIRI="kt:dlfz-1024-classification-no-cgc"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
@@ -1131,9 +970,11 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/><NamedIndividual abbreviatedIRI="kt:rf-100838-b-r3"/></ObjectPropertyAssertion>
 
   <!-- issue-role-chain-anonymous-nominal: fixed -->
-  <ClassAssertion><Class abbreviatedIRI="kt:Issue"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/></ClassAssertion>
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:status"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>fixed</Literal></DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/>
+  </ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>The role realization misses instances of a complex (transitive or chain super) role whose target is a named individual that is reached only through anonymous elements, e.g. r transitive and a : some r.(some r.{b}) entail r(a,b), but the targets of r for a are empty (also with s o s below r). Types and consistency are right; one step (a : some r.{b}) is answered. Found by the role-chain fuzz campaign (seed 200513). Fixed in d113909d: the complex role data were initialized from the neighbour label set twice and never from the existential label set, and the transitive shortcut (links between individuals only) is no longer used when nominals occur and the role has existential starters.</Literal></DataPropertyAssertion>
 
   <!-- issue-owlxml-has-key-unsupported: tests of the owl2dl-combinatorial suite -->
@@ -2410,21 +2251,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-universal-role-class-expression: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2439,21 +2275,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-sub-property: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2468,21 +2299,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-chain: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2497,21 +2323,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-asymmetric-individuals: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2526,21 +2347,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-self-exact-cardinality-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2555,21 +2371,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-data-disjoint-union-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2584,21 +2395,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-owl2dl-combinatorial-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2613,21 +2419,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-crash: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2642,21 +2443,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-inverse-cardinality-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -2665,21 +2461,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-at-most-merging-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -2688,21 +2479,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-rule-consequences-later-questions: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>

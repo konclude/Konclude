@@ -104,6 +104,27 @@ namespace Konclude {
 					//! Reads a control ontology and appends its test cases to mTestCases.
 					void parseControlOntology(const QString& filePath);
 
+					//! Maps the ontology IRIs of the control ontologies and of the shared
+					//! ontologies next to the known issues (vocabulary, reasoner and system
+					//! configuration descriptions) to their files: the control ontologies import
+					//! each other by ontology IRI, and this map resolves those imports.
+					void mapOntologyDocuments(const QStringList& controlFiles);
+
+					//! Returns the ontologyIRI attribute of an OWL/XML document, empty when absent.
+					static QString readOntologyIRI(const QString& filePath);
+
+					//! Follows the imports of an ontology (recursively, each document once) and
+					//! reads the kt:SystemConfig declarations of the imported ontologies.
+					void loadImportedOntologies(const QDomElement& root, const QString& filePath);
+
+					//! Reads the kt:SystemConfig individuals and their kt:configFile (relative to
+					//! the declaring ontology) into mSystemConfigFiles.
+					void parseSystemConfigDeclarations(const QDomElement& root, const QString& filePath);
+
+					//! Reads the kt:expectedResponse individuals (kt:responseIndex, kt:expectedResult)
+					//! of a control ontology: the ordered answers of a request with several responses.
+					void parseExpectedResponses(const QDomElement& root, QHash<QString, QMap<qint64, QString> >& responsesByTest, QSet<QString>& responseIds);
+
 					//! Reads the kt:TestSuite declaration of a control ontology and
 					//! registers the suite for the directory, deriving it when absent.
 					void parseSuiteDeclaration(const QDomElement& root, const QString& filePath, const QString& relativeDirectory, QString& suiteId);
@@ -116,12 +137,12 @@ namespace Konclude {
 					void parseTaskClassAssertions(const QDomElement& root, const QString& filePath, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById);
 
 					//! Reads the DataPropertyAssertions of a control ontology.
-					void parseDataPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById);
+					void parseDataPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, const QSet<QString>& responseIds, QHash<QString, CConformanceTestCase>& caseById);
 
 					//! Reads the ObjectPropertyAssertions of a control ontology: suite
 					//! membership (kt:memberOfSuite) and the kt:usesTestRunConfig /
 					//! kt:usesTestSystemConfig assignments (test or suite subject).
-					void parseObjectPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById);
+					void parseObjectPropertyAssertions(const QDomElement& root, const QString& filePath, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById);
 
 					//! Interprets the expected result literal, applies the default
 					//! interface and rejects incomplete test cases.
@@ -240,6 +261,12 @@ namespace Konclude {
 					QHash<QString, CConformanceKnownIssue> mKnownIssues;	// issue id -> metadata
 					QHash<QString, QStringList> mKnownIssuesByTest;			// test id -> issue ids
 					QHash<QString, CConformanceStatisticBound> mStatisticBounds;	// bound id -> statistic bound
+					QHash<QString, QString> mOntologyDocuments;			// ontology IRI -> file of a control or shared ontology
+					QSet<QString> mLoadedImportDocuments;				// imported files whose declarations were read
+					QHash<QString, QString> mSystemConfigFiles;			// local name of a kt:SystemConfig -> absolute configuration file
+					QHash<QString, QString> mSystemConfigIdByPath;		// absolute configuration file -> kt:SystemConfig individual
+					QHash<QString, QString> mInvalidSubjects;			// test or suite id -> why its tests cannot be executed
+					QDateTime mRunStartTime;							// start of the conformance run (UTC)
 			};
 
 		}; // end namespace Conformance

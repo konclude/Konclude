@@ -10,6 +10,7 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/reasoners">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
 
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></Declaration>
   <Declaration><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/></Declaration>
@@ -22,34 +23,34 @@
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>HermiT</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>1.4.5.519</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>HermiT 1.4.5.519 through the OWL API 5.1.20 (the independent oracle of the completion graph caching suite).</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/><Literal>HermiT 1.4.5.519 through the OWL API 5.1.20 (the independent oracle of the completion graph caching suite).</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/><Literal>HermiT</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/><Literal>1.4.5</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/><Literal>HermiT 1.4.5, used for the legacy cross-check of the EL family tests.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5"/><Literal>HermiT 1.4.5, used for the legacy cross-check of the EL family tests.</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>0.5.0</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0 (ORE 2015 wrapper, functional syntax), used for the legacy cross-check of the EL family tests and as an additional oracle for OWL 2 EL ontologies of the role-chain fuzz campaign (only when it logs no ignored axiom).</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-elk-0-5-0"/><Literal>ELK 0.5.0 (ORE 2015 wrapper, functional syntax), used for the legacy cross-check of the EL family tests and as an additional oracle for OWL 2 EL ontologies of the role-chain fuzz campaign (only when it logs no ignored axiom).</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>FaCT++</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>1.6.3</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>FaCT++ 1.6.3 (JNI) through the OWL API 3.4.10 and the ORE 2015 reasoner wrapper; the second opinion of the DL fuzz campaign and the verifier of the archived OWLlink tests that HermiT does not answer within 60 s.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/><Literal>FaCT++ 1.6.3 (JNI) through the OWL API 3.4.10 and the ORE 2015 reasoner wrapper; the second opinion of the DL fuzz campaign and the verifier of the archived OWLlink tests that HermiT does not answer within 60 s.</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>Openllet</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>2.6.5</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>Openllet 2.6.5 (openllet-owlapi, OWL API 5); the reference of the realization fuzz tests together with FaCT++ 1.6.3, because HermiT 1.4.5 derives wrong types in some realizations.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/><Literal>Openllet 2.6.5 (openllet-owlapi, OWL API 5); the reference of the realization fuzz tests together with FaCT++ 1.6.3, because HermiT 1.4.5 derives wrong types in some realizations.</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>2.4.0</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet 2.4.0 (pellet-owlapi-ignazio1977, OWL API 4.5.29); the fifth opinion of the reasoner comparison for disagreements between the oracles (it shares its code base with Openllet).</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-pellet-2-4-0"/><Literal>Pellet 2.4.0 (pellet-owlapi-ignazio1977, OWL API 4.5.29); the fifth opinion of the reasoner comparison for disagreements between the oracles (it shares its code base with Openllet).</Literal></DataPropertyAssertion>
   <ClassAssertion><Class abbreviatedIRI="kt:Reasoner"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerName"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>Vampire</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerVersion"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>5.1.2</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:reasonerDescription"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>The first-order prover Vampire 5.1.2 on the TPTP translation of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests): a refutation proves an entailment or an inconsistency, a finite model (-sa fmb) disproves it; the suite re-checks every printed model against the OWL 2 direct semantics with an independent evaluator.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:reasoner-vampire-5-1-2"/><Literal>The first-order prover Vampire 5.1.2 on the TPTP translation of the owl2dl-combinatorial-tests suite (https://github.com/Krarilotus/owl2dl-combinatorial-tests): a refutation proves an entailment or an inconsistency, a finite model (-sa fmb) disproves it; the suite re-checks every printed model against the OWL 2 direct semantics with an independent evaluator.</Literal></DataPropertyAssertion>
 </Ontology>

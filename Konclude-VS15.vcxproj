@@ -6369,6 +6369,7 @@
     <ClInclude Include="Source\Test\Conformance\CConformanceCliBooleanTaskHandler.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceExecution.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceKnownIssue.h" />
+    <ClInclude Include="Source\Test\Conformance\CConformanceRunInfo.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceOutcome.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceOWLXMLResultWriter.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceReporter.h" />
