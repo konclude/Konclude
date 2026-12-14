@@ -22,6 +22,7 @@
 #define KONCLUDE_REASONER_KERNEL_CACHE_CSIGNATURESATISFIABLEEXPANDERCACHEENTRY_H
 
 // Libraries includes
+#include <atomic>
 
 
 // Namespace includes
@@ -53,6 +54,11 @@ namespace Konclude {
 				 *		\author		Andreas Steigmiller
 				 *		\version	0.1
 				 *		\brief		TODO
+				 *
+				 *		The cache thread extends an entry in place while tableau threads may read it through an older
+				 *		reader slot. Everything that is reachable from the entry is initialised first and then
+				 *		published with a release store, the readers load the published pointers, the count and the
+				 *		satisfiability flags with acquire (see GitHub issue #43).
 				 *
 				 */
 				class CSignatureSatisfiableExpanderCacheEntry {
@@ -88,12 +94,14 @@ namespace Konclude {
 					// protected variables
 					protected:
 						CSignatureSatisfiableExpanderCacheContext* mContext;
-						CCACHINGHASH<cint64,CExpanderCacheValueLinker*>* mTagExpanderCacheValueHash;
-						CExpanderCacheValueLinker* mDetExpandValueLinker;
-						CExpanderBranchedLinker* mExpandBranchedLinker;
-						cint64 mDetExpandCount;
-						bool mSatisfiable;
-						bool mSatisfiableWithoutBranchedConcept;
+						std::atomic<CCACHINGHASH<cint64,CExpanderCacheValueLinker*>*> mTagExpanderCacheValueHash;
+						std::atomic<CExpanderCacheValueLinker*> mDetExpandValueLinker;
+						// only written and read by the cache thread
+						CExpanderCacheValueLinker* mLastDetExpandValueLinker;
+						std::atomic<CExpanderBranchedLinker*> mExpandBranchedLinker;
+						std::atomic<cint64> mDetExpandCount;
+						std::atomic<bool> mSatisfiable;
+						std::atomic<bool> mSatisfiableWithoutBranchedConcept;
 						bool mMultipleExpanded;
 
 

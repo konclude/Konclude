@@ -20,6 +20,8 @@
 
 #include "CBackendRepresentativeMemoryCacheReader.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -221,6 +223,8 @@ namespace Konclude {
 
 						if (indiIdAssoDataVector && indiId < indiIdAssoDataVectorSize) {
 							assData = indiIdAssoDataVector[indiId];
+							// the cache thread stores new association data into this vector with a release fence (GitHub issue #43)
+							std::atomic_thread_fence(std::memory_order_acquire);
 						}
 						//CCACHINGHASH<cint64, CBackendRepresentativeMemoryCacheIndividualAssociationData*>* indiIdAssoDataHash = mOntologyData->getIndividualIdAssociationDataHash();
 						//if (indiIdAssoDataHash) {
@@ -251,6 +255,8 @@ namespace Konclude {
 
 						if (indiIdAssoDataVector && indiId < indiIdAssoDataVectorSize) {
 							assData = indiIdAssoDataVector[indiId];
+							// the cache thread stores new association data into this vector with a release fence (GitHub issue #43)
+							std::atomic_thread_fence(std::memory_order_acquire);
 						}
 						if (assData) {
 							return assData->getLabelCacheEntry(labelType);

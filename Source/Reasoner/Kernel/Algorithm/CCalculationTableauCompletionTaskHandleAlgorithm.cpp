@@ -6694,7 +6694,7 @@ namespace Konclude {
 						cint64 expandCount = entry->getExpanderCacheValueCount();
 						CExpanderCacheValueLinker* expLinker = entry->getExpanderCacheValueLinker();
 						CCACHINGHASH<cint64,CExpanderCacheValueLinker*>* expTagHash = entry->getTagExpanderCacheValueHash();
-						for (cint64 i = 0; i < conSetCount; ++i) {
+						for (cint64 i = 0; i < conSetCount && expLinker; ++i) {
 							expLinker = expLinker->getNext();
 						}
 						CExpanderCacheValueLinker* expLinkerIt = expLinker;
@@ -6705,7 +6705,7 @@ namespace Konclude {
 							CConcept* concept = (CConcept*)cacheValue->getIdentification();
 							bool conceptNeg = cacheValue->getCacheValueIdentifier() == CCacheValue::CACHEVALTAGANDNEGATEDCONCEPT;
 
-							if (!conSet->hasConcept(concept)) {
+							if (concept && !conSet->hasConcept(concept)) {
 
 								STATINC(SATEXPCACHERETRIEVALEXPANDEDCONCEPTSCOUNT,calcAlgContext);
 								if (!expanded) {

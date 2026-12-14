@@ -20,6 +20,8 @@
 
 #include "CConceptProcessData.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -66,12 +68,16 @@ namespace Konclude {
 
 
 			CUnsatisfiableCachingTags* CConceptProcessData::getUnsatisfiableCachingTags(bool conceptNegation) {
-				return mUnsatCachingTags[conceptNegation];
+				CUnsatisfiableCachingTags* tags = mUnsatCachingTags[conceptNegation];
+				// created by the unsatisfiable cache thread and published with a release fence (GitHub issue #43)
+				std::atomic_thread_fence(std::memory_order_acquire);
+				return tags;
 			}
 
 
 
 			CConceptProcessData* CConceptProcessData::setUnsatisfiableCachingTags(bool conceptNegation, CUnsatisfiableCachingTags* tags) {
+				std::atomic_thread_fence(std::memory_order_release);
 				mUnsatCachingTags[conceptNegation] = tags;
 				return this;
 			}
