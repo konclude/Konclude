@@ -332,7 +332,7 @@ namespace Konclude {
 
 
 			CConsistenceData* CTotallyOntologyPrecomputationItem::getConsistenceData() {
-                return mConsData.fetchAndAddRelaxed(0);
+                return mConsData.loadAcquire();
 			}
 
 

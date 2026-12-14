@@ -56,7 +56,7 @@ namespace Konclude {
 			}
 
 			CSatisfiableCalculationJobInstantiation* CConceptCyclePrecomputationTestingItem::getJobInstantiation() {
-                return mSatCalcTaskPointer.fetchAndAddRelaxed(0);
+                return mSatCalcTaskPointer.loadAcquire();
 			}
 
 		}; // end namespace Consistiser

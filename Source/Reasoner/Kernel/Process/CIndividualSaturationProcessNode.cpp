@@ -20,6 +20,8 @@
 
 #include "CIndividualSaturationProcessNode.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -649,10 +651,15 @@ namespace Konclude {
 
 
 				CIndividualSaturationProcessNodeCacheData* CIndividualSaturationProcessNode::getCacheExpansionData() {
-					return mCacheData;
+					CIndividualSaturationProcessNodeCacheData* cacheData = mCacheData;
+					// published by the cache thread with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return cacheData;
 				}
 
 				CIndividualSaturationProcessNode* CIndividualSaturationProcessNode::setCacheExpansionData(CIndividualSaturationProcessNodeCacheData* cacheData) {
+					// everything reachable from the published data has to be visible before the pointer (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
 					mCacheData = cacheData;
 					return this;
 				}

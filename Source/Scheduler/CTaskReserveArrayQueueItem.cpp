@@ -31,18 +31,20 @@ namespace Konclude {
 		}
 
 		CTask* CTaskReserveArrayQueueItem::tryGetTask() {
-			CTask* task = mTaskPointer.fetchAndStoreRelaxed(nullptr);
+			// acquire: pairs with the release in trySetTask, the task's data written by the adding thread is visible
+			CTask* task = mTaskPointer.fetchAndStoreAcquire(nullptr);
 			return task;
 		}
 
 		bool CTaskReserveArrayQueueItem::trySetTask(CTask* task) {
 			bool taskSet = false;
-			taskSet = mTaskPointer.testAndSetRelaxed(nullptr,task);
+			// release: another processor thread may take the task, everything written into it has to be visible first
+			taskSet = mTaskPointer.testAndSetRelease(nullptr,task);
 			return taskSet;
 		}
 
 		bool CTaskReserveArrayQueueItem::setTask(CTask* task) {
-			mTaskPointer = task;
+			mTaskPointer.storeRelease(task);
 			return true;
 		}
 

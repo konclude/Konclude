@@ -19,6 +19,8 @@
  */
 
 #include "CBackendRepresentativeMemoryCache.h"
+
+#include <atomic>
 #include "CBackendRepresentativeMemoryCacheWriter.h"
 
 
@@ -3323,6 +3325,9 @@ namespace Konclude {
 					if (locAssociationData->getPreviousData() && !locAssociationData->getPreviousData()->getPreviousData()) {
 						ontologyData->incIndividualAssociationDataUpdateCount();
 					}
+					// the vector is shared with the ontology data of older reader slots, so tableau threads may read the
+					// new association data immediately: it has to be visible before the pointer to it (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
 					indiIdAssoDataVector[individualID] = locAssociationData;
 					//mIndiIdAssoDataHash->insert(individualID, locAssociationData);
 					DEBUG_HANDLING_STRING(QString("Stored update data for %1").arg(locAssociationData->getAssociatedIndividualId()))

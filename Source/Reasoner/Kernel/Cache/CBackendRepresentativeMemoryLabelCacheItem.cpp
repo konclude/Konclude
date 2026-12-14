@@ -20,6 +20,8 @@
 
 #include "CBackendRepresentativeMemoryLabelCacheItem.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -117,10 +119,16 @@ namespace Konclude {
 
 
 				CBackendRepresentativeMemoryLabelCacheItemExtensionData* CBackendRepresentativeMemoryLabelCacheItem::getExtensionData(cint64 extensionType) {
-					return mExtensionData[extensionType];
+					CBackendRepresentativeMemoryLabelCacheItemExtensionData* extensionData = mExtensionData[extensionType];
+					// published by the cache thread with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return extensionData;
 				}
 
 				CBackendRepresentativeMemoryLabelCacheItem* CBackendRepresentativeMemoryLabelCacheItem::setExtensionData(cint64 extensionType, CBackendRepresentativeMemoryLabelCacheItemExtensionData* extensionData) {
+					// label items are shared with older reader slots: the extension data has to be visible before the pointer
+					// to it (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
 					mExtensionData[extensionType] = extensionData;
 					return this;
 				}
