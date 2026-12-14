@@ -139,6 +139,10 @@ namespace Konclude {
 						const static cint64 INDSATFLAGCOMPLETED					= 0x2000;
 						const static cint64 INDSATFLAGUNPROCESSED				= 0x4000;
 
+						// the node (or a node it depends on) pushes something into the universal connection individual that the saturated top
+						// concept does not contain, i.e., something every element gets; propagated to the ancestors like the other indirect flags
+						const static cint64 INDSATFLAGUNIVCONNINFLUENCED		= 0x8000;
+
 					// protected methods
 					protected:
 

@@ -1,0 +1,10 @@
+Prefix(:=<http://konclude.test/query-shared-trigger#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/query-shared-trigger/two-data-disjunctions>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d)) Declaration(DataProperty(:e))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))
+DisjointUnion(:B DataExactCardinality(0 owl:bottomDataProperty rdfs:Literal) DataHasValue(:d "0"^^xsd:integer)) DisjointUnion(:C DataExactCardinality(0 owl:bottomDataProperty rdfs:Literal) DataHasValue(:e "1"^^xsd:integer)) SubClassOf(DataSomeValuesFrom(:d rdfs:Literal) :A) SubClassOf(DataSomeValuesFrom(:e rdfs:Literal) :A) ClassAssertion(:B :a)
+)

@@ -1,0 +1,27 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier coverage, ontology c2487; premise of the tests cov-c2487-consistent, cov-c2487-A_sat, cov-c2487-A_sub_B, cov-c2487-B_sat, cov-c2487-B_sub_A, cov-c2487-Top_sub_A, cov-c2487-Top_sub_B, cov-c2487-a_in_A, cov-c2487-a_in_B, cov-c2487-b_in_A, cov-c2487-b_in_B
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/coverage/c2487/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:smallscope:case:2487>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	SubClassOf(DataAllValuesFrom(:d DatatypeRestriction(xsd:integer xsd:maxInclusive "0"^^xsd:integer)) ObjectHasValue(owl:bottomObjectProperty :b))
+	DisjointObjectProperties(ObjectInverseOf(:r) ObjectInverseOf(:s))
+	ObjectPropertyDomain(ObjectInverseOf(:s) ObjectMinCardinality(2 ObjectInverseOf(:r) ObjectMinCardinality(2 ObjectInverseOf(:s) owl:Thing)))
+	InverseFunctionalObjectProperty(:s)
+	SymmetricObjectProperty(:s)
+	DataPropertyDomain(owl:bottomDataProperty ObjectAllValuesFrom(owl:topObjectProperty ObjectMaxCardinality(1 ObjectInverseOf(:r) ObjectHasSelf(:r))))
+)

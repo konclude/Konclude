@@ -1,0 +1,26 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier coverage, ontology c0068; premise of the tests cov-c0068-consistent, cov-c0068-A_sat, cov-c0068-A_sub_B, cov-c0068-B_sat, cov-c0068-B_sub_A, cov-c0068-Top_sub_A, cov-c0068-Top_sub_B, cov-c0068-a_in_A, cov-c0068-a_in_B, cov-c0068-b_in_A, cov-c0068-b_in_B
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/coverage/c0068/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:smallscope:case:68>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	SubObjectPropertyOf(owl:topObjectProperty ObjectInverseOf(:s))
+	ObjectPropertyDomain(:s DataMinCardinality(2 :d DataComplementOf(DataOneOf("0"^^xsd:integer))))
+	ObjectPropertyRange(ObjectInverseOf(:r) ObjectExactCardinality(2 :r ObjectMaxCardinality(2 ObjectInverseOf(:r) ObjectHasValue(owl:topObjectProperty :b))))
+	DataPropertyDomain(owl:bottomDataProperty ObjectMinCardinality(2 ObjectInverseOf(:r) ObjectSomeValuesFrom(owl:bottomObjectProperty ObjectOneOf(:b))))
+	SameIndividual(:a :b)
+)

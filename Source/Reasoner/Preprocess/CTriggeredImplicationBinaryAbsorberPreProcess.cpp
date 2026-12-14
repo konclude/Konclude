@@ -3518,6 +3518,11 @@ namespace Konclude {
 
 
 			void CTriggeredImplicationBinaryAbsorberPreProcess::addUnfoldingConceptForConcept(CConcept* concept, CConcept* addingUnfoldingConcept, bool addingNegation) {
+				// The operands and triggers of this ontology can still refer to the concept object of a previous ontology
+				// version (e.g. rdfs:Literal through the data range mapping) although this version has its own copy. The
+				// unfolding goes into the version of the concept that this ontology uses; added to the object of the previous
+				// version, it would stay in the knowledge base and refer to a concept of this version only.
+				concept = mConceptVec->getData(concept->getConceptTag());
 				cint64 opCode = concept->getOperatorCode();
 				if (opCode == CCTOP) {
 					CSortedNegLinker<CConcept*>* newOpCon = CObjectAllocator< CSortedNegLinker<CConcept*> >::allocateAndConstruct(mMemMan);

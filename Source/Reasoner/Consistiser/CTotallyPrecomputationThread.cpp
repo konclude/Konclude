@@ -183,6 +183,14 @@ namespace Konclude {
 								}
 
 
+								if (totallyPreCompItem->getOntology()->getABox()->isUniversalConnectionIndividualInfluenced() && !totallyPreCompItem->isForceCompletionGraphConstruction()) {
+									// an individual pushes something into the universal connection individual, which concerns all individuals
+									// (also those of other saturation batches), hence the completion graph has to be built for all of them
+									LOG(INFO, getLogDomain(), logTr("Universal connection individual influenced, enforcing full completion graph construction."), this);
+									totallyPreCompItem->setFullCompletionGraphConstruction(true);
+									totallyPreCompItem->setForceCompletionGraphConstruction(true);
+								}
+
 								if (totallyPreCompItem->hasRemainingRequiredSaturationIndividuals() && !totallyPreCompItem->hasClashedSaturationIndividuals() && (!totallyPreCompItem->isSaturationComputationRunning() || totallyPreCompItem->hasIndividualSaturationRunning())) {
 									if (!isAllAssertionIndividualSaturationSufficient(totallyPreCompItem) || totallyPreCompItem->isIndividualStepRequired() || totallyPreCompItem->isFullCompletionGraphConstruction() || totallyPreCompItem->isForceCompletionGraphConstruction()) {
 										if (saturateRemainingRequiredSaturationIndividuals(totallyPreCompItem)) {
@@ -2151,6 +2159,12 @@ namespace Konclude {
 					CSaturationConceptDataItem* conTestItem = disjunctionCandidateAlternativeList.takeFirst();
 					QList<CSaturationConceptDataItem*> tempNewItems;
 					extendDisjunctionsCandidateAlternativesItems(totallyPreCompItem,conTestItem,&tempNewItems);
+					if (conTestItem->isDataRangeConcept()) {
+						// the disjuncts of a data range are data ranges, they must not be saturated as objects
+						for (QList<CSaturationConceptDataItem*>::const_iterator it = tempNewItems.constBegin(), itEnd = tempNewItems.constEnd(); it != itEnd; ++it) {
+							(*it)->setDataRangeConcept(true);
+						}
+					}
 					if (!tempNewItems.isEmpty()) {
 						disjunctionCandidateAlternativeList.append(tempNewItems);
 						allConItemList.append(tempNewItems);

@@ -43,6 +43,8 @@
 #include "Reasoner/Ontology/CAbbreviatedIRIName.h"
 #include "Reasoner/Ontology/CIRIName.h"
 
+#include "Reasoner/Preprocess/CConceptRoleIndividualLocator.h"
+
 
 #include "Utilities/CTrible.hpp"
 #include "Utilities/CNegLinker.hpp"

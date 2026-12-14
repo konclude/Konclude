@@ -62,6 +62,7 @@ namespace Konclude {
 					CRoleAssertionLinker* initRoleAssertionLinker(CRole* role, CIndividual* individual);
 
 					CIndividual* getIndividual();
+					CRoleAssertionLinker* setIndividual(CIndividual* individual);
 					CRole* getRole();
 
 				// protected methods

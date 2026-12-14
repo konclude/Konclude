@@ -290,7 +290,7 @@ namespace Konclude {
 
 
 			bool CConcreteOntologyQueryExtendedBuilder::requiresPreprocessedOntology() {
-				if (classEqExpList.isEmpty() && classDisjointExpList.isEmpty() && classSubsumedExpList.isEmpty() && isEntailedExpList.isEmpty()) {
+				if (classEqExpList.isEmpty() && classDisjointExpList.isEmpty() && classSubsumedExpList.isEmpty() && isEntailedExpList.isEmpty() && instanceExpList.isEmpty()) {
 					return false;
 				}
 				return true;

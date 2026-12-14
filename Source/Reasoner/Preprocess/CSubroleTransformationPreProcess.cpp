@@ -570,6 +570,32 @@ namespace Konclude {
 					CRole* topSuperRole = topSuperRoleIt->getData();
 					topSuperRoleSet.insert(topSuperRole);
 				}
+				// a role with a sub role chain of universal roles relates all elements, too (e.g., s with r o r -> s and r universal)
+				for (bool extended = true; extended; ) {
+					extended = false;
+					cint64 roleCount = mRolesVector->getItemCount();
+					for (cint64 roleIdx = 0; roleIdx < roleCount; ++roleIdx) {
+						CRole* role = mRolesVector->getData(roleIdx);
+						if (role && !topSuperRoleSet.contains(role)) {
+							for (CXLinker<CRoleChain*>* chainIt = role->getRoleChainSuperSharingLinker(); chainIt && !topSuperRoleSet.contains(role); chainIt = chainIt->getNext()) {
+								bool universalChain = false;
+								for (CXLinker<CRole*>* chainRoleIt = chainIt->getData()->getRoleChainLinker(); chainRoleIt && !universalChain; chainRoleIt = chainRoleIt->getNext()) {
+									CRole* chainRole = mRolesVector->getData(chainRoleIt->getData()->getRoleTag());
+									if (topSuperRoleSet.contains(chainRole) || chainRole->getInverseRole() && topSuperRoleSet.contains(mRolesVector->getData(chainRole->getInverseRole()->getRoleTag()))) {
+										universalChain = true;
+									}
+								}
+								if (universalChain) {
+									extended = true;
+									for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+										topSuperRoleSet.insert(mRolesVector->getData(superRoleIt->getData()->getRoleTag()));
+									}
+									topSuperRoleSet.insert(role);
+								}
+							}
+						}
+					}
+				}
 				cint64 conCount = mConceptVector->getItemCount();
 				for (cint64 conIdx = 0; conIdx < conCount; ++conIdx) {
 					CConcept* concept = mConceptVector->getData(conIdx);

@@ -84,6 +84,9 @@ namespace Konclude {
 					bool hasUniversalConnectionIndividual();
 					CABox* setHasUniversalConnectionIndividual(bool hasUnivConnIndi);
 
+					bool isUniversalConnectionIndividualInfluenced();
+					CABox* setUniversalConnectionIndividualInfluenced(bool influenced);
+
 
 					CBOXSET<CIndividual*>* getActiveIndividualSet(bool create = true);
 					CABox* setActiveIndividualSet(CBOXSET<CIndividual*>* takeActiveIndividualSet);
@@ -99,6 +102,7 @@ namespace Konclude {
 				protected:
 					cint64 mUnivConnIndiID;
 					bool mHasUnivConnIndiID;
+					volatile bool mUnivConnIndiInfluenced;
 					CIndividualVector* mIndiVec;
 
 					CBOXSET<CIndividual*>* mActiveIndividualSet;

@@ -43,6 +43,12 @@ namespace Konclude {
 				return mIndividual;
 			}
 
+			CRoleAssertionLinker* CRoleAssertionLinker::setIndividual(CIndividual* individual) {
+				mIndividual = individual;
+				return this;
+			}
+
+
 			CRole* CRoleAssertionLinker::getRole() {
 				return getData();
 			}

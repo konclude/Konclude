@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Query-shared-trigger: qst-rule-chain. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/query-shared-trigger/rule-chain"/>
+  <LoadOntologies kb="http://konclude.test/query-shared-trigger/rule-chain"><OntologyIRI IRI="file:qst-rule-chain.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/query-shared-trigger/rule-chain"/>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/rule-chain"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/rule-chain"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsKBSatisfiable kb="http://konclude.test/query-shared-trigger/rule-chain"/>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/rule-chain"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/query-shared-trigger/rule-chain"/>
+</RequestMessage>

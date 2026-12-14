@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Universal role: ur-query-all-with-universal-role. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/universal-role/query-all-with-universal-role"/>
+  <LoadOntologies kb="http://konclude.test/universal-role/query-all-with-universal-role"><OntologyIRI IRI="file:ur-query-all-with-universal-role.ofn"/></LoadOntologies>
+  <IsEntailed kb="http://konclude.test/universal-role/query-all-with-universal-role"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://www.w3.org/2002/07/owl#topObjectProperty"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/query-all-with-universal-role"><owl:ClassAssertion><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://www.w3.org/2002/07/owl#topObjectProperty"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:ObjectSomeValuesFrom><owl:NamedIndividual IRI="http://konclude.test/universal-role#b"/></owl:ClassAssertion></IsEntailed>
+  <IsEntailed kb="http://konclude.test/universal-role/query-all-with-universal-role"><owl:ClassAssertion><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://www.w3.org/2002/07/owl#topObjectProperty"/><owl:Class IRI="http://konclude.test/universal-role#B"/></owl:ObjectSomeValuesFrom><owl:NamedIndividual IRI="http://konclude.test/universal-role#b"/></owl:ClassAssertion></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/universal-role/query-all-with-universal-role"><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://www.w3.org/2002/07/owl#topObjectProperty"/><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:ObjectSomeValuesFrom></IsClassSatisfiable>
+  <IsClassSatisfiable kb="http://konclude.test/universal-role/query-all-with-universal-role"><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://www.w3.org/2002/07/owl#topObjectProperty"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/universal-role#A"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></IsClassSatisfiable>
+  <ReleaseKB kb="http://konclude.test/universal-role/query-all-with-universal-role"/>
+</RequestMessage>

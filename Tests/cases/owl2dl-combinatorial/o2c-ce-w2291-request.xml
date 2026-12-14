@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+  commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+  tier counterexample, ontology w2291; premise of the tests ce-w2291-consistent
+  evidence (Vampire 5.1.2 proofs and finite models): evidence/counterexample/w2291/ in that repository
+  The request asks the consistency question and every scored entailment question of the ontology,
+  in the order of the expected results in the control ontology; the premise is o2c-ce-w2291.ofn.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/o2c-ce-w2291"/>
+  <LoadOntologies kb="http://konclude.test/kb/o2c-ce-w2291"><OntologyIRI IRI="file:o2c-ce-w2291.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/kb/o2c-ce-w2291"/>
+  <ReleaseKB kb="http://konclude.test/kb/o2c-ce-w2291"/>
+</RequestMessage>

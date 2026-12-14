@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/data-range-saturation#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/data-range-saturation/drs-only-values-below-bottom-object-value>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+Declaration(NamedIndividual(:b)) SubClassOf(DataAllValuesFrom(:d DatatypeRestriction(xsd:integer xsd:maxInclusive "0"^^xsd:integer)) ObjectHasValue(owl:bottomObjectProperty :b))
+)

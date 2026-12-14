@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/universal-role#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/universal-role/helper-anonymous-element-control>
+Declaration(Class(:A)) Declaration(Class(:B))
+Declaration(ObjectProperty(:r))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))
+SubClassOf(owl:Thing ObjectSomeValuesFrom(:r :A)) SubClassOf(:A ObjectAllValuesFrom(owl:topObjectProperty ObjectOneOf(:a)))
+)

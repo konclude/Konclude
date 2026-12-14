@@ -1,0 +1,10 @@
+Prefix(:=<http://konclude.test/query-shared-trigger#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/query-shared-trigger/rule-chain>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d)) Declaration(DataProperty(:e))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))
+DLSafeRule(Body(ObjectPropertyAtom(:r Variable(:x) Variable(:y)) ObjectPropertyAtom(:s Variable(:y) Variable(:z))) Head(ObjectPropertyAtom(:s Variable(:x) Variable(:z)))) ObjectPropertyAssertion(:r :a :b) ObjectPropertyAssertion(:s :b :c) SubClassOf(ObjectSomeValuesFrom(:s ObjectOneOf(:c)) :C)
+)

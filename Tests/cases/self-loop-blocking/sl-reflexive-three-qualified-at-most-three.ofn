@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/self-loop-blocking#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/self-loop-blocking/sl-reflexive-three-qualified-at-most-three>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+ReflexiveObjectProperty(:r) SubClassOf(owl:Thing ObjectMinCardinality(3 :r :B)) SubClassOf(owl:Thing ObjectMaxCardinality(3 :r owl:Thing))
+)

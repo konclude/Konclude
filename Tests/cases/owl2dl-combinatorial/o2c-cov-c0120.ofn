@@ -1,0 +1,27 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier coverage, ontology c0120; premise of the tests cov-c0120-consistent
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/coverage/c0120/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:smallscope:case:120>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	SubClassOf(:A ObjectSomeValuesFrom(owl:topObjectProperty DataHasValue(owl:bottomDataProperty "0"^^xsd:integer)))
+	ObjectPropertyRange(:r ObjectExactCardinality(0 :r ObjectExactCardinality(1 ObjectInverseOf(:r) ObjectHasValue(owl:topObjectProperty :b))))
+	AsymmetricObjectProperty(ObjectInverseOf(:s))
+	HasKey(ObjectAllValuesFrom(owl:bottomObjectProperty ObjectSomeValuesFrom(:s ObjectOneOf(:b))) (owl:topObjectProperty) (:d))
+	HasKey(ObjectMinCardinality(0 ObjectInverseOf(:r) ObjectMinCardinality(0 ObjectInverseOf(:s) ObjectHasSelf(:s))) (owl:topObjectProperty) ())
+	DifferentIndividuals(:a :b)
+)

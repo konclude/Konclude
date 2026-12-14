@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Query-shared-trigger: qst-two-data-disjunctions. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"/>
+  <LoadOntologies kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><OntologyIRI IRI="file:qst-two-data-disjunctions.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"/>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#C"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><owl:SubClassOf><owl:ObjectIntersectionOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://konclude.test/query-shared-trigger#C"/><owl:DataSomeValuesFrom><owl:DataProperty IRI="http://konclude.test/query-shared-trigger#d"/><owl:Datatype IRI="http://www.w3.org/2000/01/rdf-schema#Literal"/></owl:DataSomeValuesFrom></owl:ObjectIntersectionOf><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#B"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><owl:SubClassOf><owl:Class IRI="http://konclude.test/query-shared-trigger#C"/><owl:Class IRI="http://www.w3.org/2002/07/owl#Nothing"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/query-shared-trigger#A"/><owl:NamedIndividual IRI="http://konclude.test/query-shared-trigger#a"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/query-shared-trigger/two-data-disjunctions"/>
+</RequestMessage>

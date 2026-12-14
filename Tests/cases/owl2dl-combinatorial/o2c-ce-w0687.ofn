@@ -1,0 +1,23 @@
+# Origin: owl2dl-combinatorial-tests by Johannes Mitschunas, https://github.com/Krarilotus/owl2dl-combinatorial-tests
+#   commit 10ac17328604b4be7822f3bc9fb6432f476d2a52 (release 1.0.0), data licence CC BY 4.0 (see NOTICE.md)
+#   tier counterexample, ontology w0687; premise of the tests ce-w0687-consistent, ce-w0687-A_sat, ce-w0687-A_sub_B, ce-w0687-B_sat, ce-w0687-B_sub_A, ce-w0687-Top_sub_A, ce-w0687-Top_sub_B, ce-w0687-a_in_A, ce-w0687-a_in_B, ce-w0687-b_in_A, ce-w0687-b_in_B
+#   evidence (Vampire 5.1.2 proofs and finite models): evidence/counterexample/w0687/ in that repository
+#   changed: reformatted with one axiom per line
+
+Prefix(:=<http://example.org/scope#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<urn:owl2dl-suite:ontology:ce:w0687>
+	Declaration(Class(:A))
+	Declaration(Class(:B))
+	Declaration(ObjectProperty(:r))
+	Declaration(ObjectProperty(:s))
+	Declaration(DataProperty(:d))
+	Declaration(NamedIndividual(:a))
+	Declaration(NamedIndividual(:b))
+	SubClassOf(ObjectHasValue(ObjectInverseOf(:r) :a) :A)
+	InverseObjectProperties(:r owl:topObjectProperty)
+)

@@ -703,6 +703,12 @@ namespace Konclude {
 						bool getAdditionalDisjunctCheckingConcept(CConcept* opConcept, bool opConNegation, CConcept** checkingConcept, bool* checkingNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
+						CReapplyConceptSaturationLabelSet* getSaturatedTopConceptLabelSet(CCalculationAlgorithmContextBase* calcAlgContext);
+						void checkUniversalConnectionIndividualInfluence(CIndividualProcessNode* indiNode, CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext);
+						void expandAllIndividualsToUniversalConnectionIndividual(CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isUniversalConnectionIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isUniversalConnectionIndividualNodeRule(TableauRuleFunction func);
+
 						bool hasSaturatedClashedFlagForConcept(CConcept* concept, bool negation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool initializeORProcessing(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, bool negate, CBranchingORProcessingRestrictionSpecification** plannedBranchingProcessRestriction, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool planORProcessing(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, bool negate, CBranchingORProcessingRestrictionSpecification** plannedBranchingProcessRestriction, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -813,7 +819,6 @@ namespace Konclude {
 						bool isLabelConceptEqualPairwiseBlocking(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool isIndividualNodeBlocking(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
-						bool hasBlockerSelfLinkForAtMostRestriction(CIndividualProcessNode* testIndi, CIndividualProcessNode* blockingIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
 						bool isNominalVariablePropagationBindingSubSet(CIndividualProcessNode*& testIndi, CIndividualProcessNode*& blockingIndi, CIndividualNodeBlockingTestData* blockData, bool testContinueBlocking, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -1224,6 +1229,7 @@ namespace Konclude {
 						COccurrenceStatisticsCacheHandler* mOccStatsCacheHandler;
 
 						CIndividualProcessNode* mLastUnsatCacheTestedIndiNode;
+						bool mUniversalConnectionIndividualCheck;
 						cint64 mLastUnsatCacheTestedIndiNodeConceptSetSize;
 
 						const static cint64 mRuleFuncCount = 200;

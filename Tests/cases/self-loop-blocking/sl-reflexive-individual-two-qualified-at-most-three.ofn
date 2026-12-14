@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/self-loop-blocking#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/self-loop-blocking/sl-reflexive-individual-two-qualified-at-most-three>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(DataProperty(:d))
+Declaration(NamedIndividual(:a)) ReflexiveObjectProperty(:r) ClassAssertion(ObjectIntersectionOf(ObjectMinCardinality(2 :r :B) ObjectMinCardinality(2 :r ObjectComplementOf(:B)) ObjectMaxCardinality(3 :r owl:Thing)) :a)
+)

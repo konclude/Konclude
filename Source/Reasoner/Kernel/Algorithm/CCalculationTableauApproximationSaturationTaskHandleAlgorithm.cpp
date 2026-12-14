@@ -6827,6 +6827,46 @@ namespace Konclude {
 				}
 
 
+				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::markUniversalConnectionIndividualPush(CIndividualSaturationProcessNode* processIndi, CConcept* allConcept, bool allNegation, CRole* allRole, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A restriction over the universal role (or a role above it) also applies to the universal connection individual, which every
+					// node reaches and which stands for all elements. The saturation only knows what every element has (the saturated top concept).
+					// A filler beyond that changes all elements, which cannot be handled within the saturation: the node is insufficient, and the
+					// flag, propagated to the ancestors, makes the consistency check build the completion graph for all individuals as soon as it
+					// reaches an individual. A node that no individual depends on (e.g., the node of a class) is decided by the tableau, which
+					// connects all individuals to the universal connection individual once something new reaches it.
+					CConcreteOntology* ontology = calcAlgContext->getProcessingDataBox()->getOntology();
+					if (!ontology->getTBox()->getUniversalConnectionNominalValueConcept() || !ontology->getABox()->hasUniversalConnectionIndividual()) {
+						return;
+					}
+					CRole* universalRole = ontology->getRBox()->getTopObjectRole();
+					bool universalRestriction = universalRole && allRole->getRoleTag() == universalRole->getRoleTag();
+					for (CSortedNegLinker<CRole*>* superRoleIt = universalRole ? universalRole->getIndirectSuperRoleList() : nullptr; superRoleIt && !universalRestriction; superRoleIt = superRoleIt->getNext()) {
+						if (superRoleIt->getData()->getRoleTag() == allRole->getRoleTag()) {
+							universalRestriction = true;
+						}
+					}
+					if (!universalRestriction) {
+						return;
+					}
+					CIndividualSaturationProcessNode* topIndiNode = getIndividualNodeForConcept(calcAlgContext->getUsedProcessingDataBox()->getOntologyTopConcept(), false, calcAlgContext);
+					if (topIndiNode == processIndi) {
+						return;
+					}
+					CReapplyConceptSaturationLabelSet* topConSet = topIndiNode ? topIndiNode->getReapplyConceptSaturationLabelSet(false) : nullptr;
+					bool newFillerPushed = false;
+					for (CSortedNegLinker<CConcept*>* opLinkerIt = allConcept->getOperandList(); opLinkerIt && !newFillerPushed; opLinkerIt = opLinkerIt->getNext()) {
+						if (!topConSet || !topConSet->containsConcept(opLinkerIt->getData(), opLinkerIt->isNegated() ^ allNegation)) {
+							newFillerPushed = true;
+						}
+					}
+					if (newFillerPushed) {
+						updateDirectAddingIndividualStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT | CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGUNIVCONNINFLUENCED, calcAlgContext);
+						setInsufficientNodeOccured(calcAlgContext);
+					}
+				}
+
+
+
 				void CCalculationTableauApproximationSaturationTaskHandleAlgorithm::markInsufficientForOutsideBatchUniversalSuccessor(CIndividualSaturationProcessNode* processIndi, CConcept* allConcept, bool allNegation, CRole* allRole, CCalculationAlgorithmContextBase* calcAlgContext) {
 					for (CSaturationSuccessorRoleAssertionLinker* assLinkerIt = processIndi->getRoleAssertionLinker(); assLinkerIt; assLinkerIt = assLinkerIt->getNext()) {
 						CRole* assRole = assLinkerIt->getAssertionRole();
@@ -6904,6 +6944,8 @@ namespace Konclude {
 						// materialises the real neighbour from the cache); see markInsufficientForOutsideBatchUniversalSuccessor.
 						markInsufficientForOutsideBatchUniversalSuccessor(processIndi, concept, conNegation, role, mCalcAlgContext);
 					}
+
+					markUniversalConnectionIndividualPush(processIndi, concept, conNegation, role, mCalcAlgContext);
 
 					if (backPropLinkIt) {
 						while (backPropLinkIt) {
@@ -7313,8 +7355,24 @@ namespace Konclude {
 								bool insufficientNominalConnection = false;
 
 								CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssCaceHandler->getIndividualAssociationData(nominalIndividual,mCalcAlgContext);
+								CSortedNegLinker<CRole*>* superRoleList = role->getIndirectSuperRoleList();
+								CABox* valueABox = mCalcAlgContext->getProcessingDataBox()->getOntology()->getABox();
+								bool universalConnection = valueABox->hasUniversalConnectionIndividual() && nominalID == valueABox->getUniversalConnectionIndividualID();
+								CReapplyConceptSaturationLabelSet* universalConnectionConSet = nullptr;
+								if (universalConnection) {
+									// the universal connection individual is never cached; it stands for all elements and gets what every element has,
+									// i.e., the saturated top concept, whose consequences are already in every node. Whatever a node pushes beyond that
+									// is caught by the ALL rule (markUniversalConnectionIndividualPush) and by the range check below.
+									CIndividualSaturationProcessNode* topIndiNode = getIndividualNodeForConcept(mCalcAlgContext->getUsedProcessingDataBox()->getOntologyTopConcept(), false, mCalcAlgContext);
+									universalConnectionConSet = topIndiNode ? topIndiNode->getReapplyConceptSaturationLabelSet(false) : nullptr;
+								} else if (!indiAssData || !indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL)) {
+									// nothing is known about the nominal (e.g., the universal connection individual, which is never cached), hence
+									// the restrictions it propagates back over the connection cannot be read
+									insufficientNominalConnection = true;
+									superRoleList = nullptr;
+								}
 
-								for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+								for (CSortedNegLinker<CRole*>* superRoleIt = superRoleList; superRoleIt; superRoleIt = superRoleIt->getNext()) {
 									CRole* superRole = superRoleIt->getData();
 									bool inversedSuperRole = superRoleIt->isNegated();
 
@@ -7334,12 +7392,17 @@ namespace Konclude {
 										CConcept* rangeConcept = rangeConLinkerIt->getData();
 										bool rangeConceptNegation = rangeConLinkerIt->isNegated();
 
-										if (!mBackendAssCaceHandler->hasConceptInAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), rangeConcept, rangeConceptNegation, mCalcAlgContext)) {
+										if (universalConnection) {
+											if (!universalConnectionConSet || !universalConnectionConSet->containsConcept(rangeConcept, rangeConceptNegation)) {
+												insufficientNominalConnection = true;
+												updateDirectAddingIndividualStatusFlags(processIndi, CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGUNIVCONNINFLUENCED, mCalcAlgContext);
+											}
+										} else if (!mBackendAssCaceHandler->hasConceptInAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), rangeConcept, rangeConceptNegation, mCalcAlgContext)) {
 											nominalInfluenced = true;
 										}
 									}
 
-									if (inversedSuperRole) {
+									if (inversedSuperRole && !universalConnection) {
 
 										mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* reapplyConcept, bool reapplyConceptNegation, bool deterministic) -> bool {
 
@@ -7619,6 +7682,10 @@ namespace Konclude {
 					CRoleBackwardSaturationPropagationHash* backPropHash = nullptr;
 					CReapplyConceptSaturationLabelSet* conSet = nullptr;
 					CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList();
+					if (!conNegation && hasSelfLoopRoleCharacteristicClash(role)) {
+						// the Self concept is derived deterministically, so the loop exists in every model and two disjoint roles on it are a clash
+						updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGCLASHED,mCalcAlgContext);
+					}
 					if (!conNegation && hasSuperRoleAtmostRestriction(processIndi,role)) {
 						// the loop is a further successor for an at-most restriction of the node (see applyATMOSTRule)
 						updateDirectAddingIndividualStatusFlags(processIndi,CIndividualSaturationProcessNodeStatusFlags::INDSATFLAGINSUFFICIENT,mCalcAlgContext);
@@ -7663,6 +7730,48 @@ namespace Konclude {
 					}
 				}
 
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasSelfLoopRoleCharacteristicClash(CRole* role) {
+					// a loop of the role is a loop of its inverse and of all their super roles, so two disjoint roles among them
+					// are violated (asymmetry is compiled into disjointness with the inverse role)
+					CRole* startRoles[2] = { role, role->getInverseRole() };
+					for (CRole* startRole : startRoles) {
+						if (!startRole) {
+							continue;
+						}
+						if (hasDisjointSelfLoopRole(startRole, role)) {
+							return true;
+						}
+						for (CSortedNegLinker<CRole*>* superRoleIt = startRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+							if (hasDisjointSelfLoopRole(superRoleIt->getData(), role)) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasDisjointSelfLoopRole(CRole* loopRole, CRole* role) {
+					// tests the role against the role itself, its inverse and all their super roles, i.e., against every role of a loop over the role
+					CRole* startRoles[2] = { role, role->getInverseRole() };
+					for (CRole* startRole : startRoles) {
+						if (!startRole) {
+							continue;
+						}
+						if (loopRole->hasDisjointRole(startRole) || startRole->hasDisjointRole(loopRole)) {
+							return true;
+						}
+						for (CSortedNegLinker<CRole*>* superRoleIt = startRole->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
+							CRole* superRole = superRoleIt->getData();
+							if (loopRole->hasDisjointRole(superRole) || superRole->hasDisjointRole(loopRole)) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
 
 
 				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasSuperRoleAtmostRestriction(CIndividualSaturationProcessNode* processIndi, CRole* role) {
