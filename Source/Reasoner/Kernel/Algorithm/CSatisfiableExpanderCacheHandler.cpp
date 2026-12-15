@@ -85,6 +85,10 @@ namespace Konclude {
 
 						CCacheValue* cacheValue = expCacheValueLinker->getCacheValue();
 						CConcept* concept = (CConcept*)cacheValue->getIdentification();
+						if (!concept) {
+							// a value without its concept can only be an incompletely published one (GitHub issue #43)
+							return false;
+						}
 
 						CConceptDescriptor* conDes = nullptr;
 						CDependencyTrackPoint* depTrackPoint = nullptr;

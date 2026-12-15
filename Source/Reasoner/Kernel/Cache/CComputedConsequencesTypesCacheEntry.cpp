@@ -20,6 +20,8 @@
 
 #include "CComputedConsequencesTypesCacheEntry.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -41,7 +43,7 @@ namespace Konclude {
 				}
 
 				bool CComputedConsequencesTypesCacheEntry::hasConcept(CConcept* concept, bool negation) {
-					for (CSortedNegLinker<CConcept*>* conIt = mConceptLinker; conIt; conIt = conIt->getNext()) {
+					for (CSortedNegLinker<CConcept*>* conIt = getConceptLinker(); conIt; conIt = conIt->getNext()) {
 						if (conIt->getData() == concept && conIt->isNegated() == negation) {
 							return true;
 						}
@@ -50,11 +52,17 @@ namespace Konclude {
 				}
 
 				CSortedNegLinker<CConcept*>* CComputedConsequencesTypesCacheEntry::getConceptLinker() {
-					return mConceptLinker;
+					CSortedNegLinker<CConcept*>* conceptLinker = mConceptLinker;
+					// published by the cache thread with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return conceptLinker;
 				}
 
 				CComputedConsequencesTypesCacheEntry* CComputedConsequencesTypesCacheEntry::addConceptLinker(CSortedNegLinker<CConcept*>* conceptLinker) {
-					mConceptLinker = conceptLinker->append(mConceptLinker);
+					conceptLinker = conceptLinker->append(mConceptLinker);
+					// everything reachable from the published data has to be visible before the pointer (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
+					mConceptLinker = conceptLinker;
 					return this;
 				}
 

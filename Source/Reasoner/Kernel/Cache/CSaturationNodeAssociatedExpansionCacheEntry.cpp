@@ -20,6 +20,8 @@
 
 #include "CSaturationNodeAssociatedExpansionCacheEntry.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -49,7 +51,10 @@ namespace Konclude {
 
 
 				CSaturationNodeAssociatedDeterministicConceptExpansion* CSaturationNodeAssociatedExpansionCacheEntry::getDeterministicConceptExpansion() {
-					return mDetExpansion;
+					CSaturationNodeAssociatedDeterministicConceptExpansion* detExpansion = mDetExpansion;
+					// published by the cache thread with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return detExpansion;
 				}
 
 				bool CSaturationNodeAssociatedExpansionCacheEntry::hasDeterministicConceptExpansion() {
@@ -58,17 +63,25 @@ namespace Konclude {
 
 
 				CSaturationNodeAssociatedNondeterministicConceptExpansion* CSaturationNodeAssociatedExpansionCacheEntry::getNondeterministicConceptExpansionLinker() {
-					return mNondetExpansionLinker;
+					CSaturationNodeAssociatedNondeterministicConceptExpansion* nondetExpansionLinker = mNondetExpansionLinker;
+					// published by the cache thread with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return nondetExpansionLinker;
 				}
 
 
 				CSaturationNodeAssociatedExpansionCacheEntry* CSaturationNodeAssociatedExpansionCacheEntry::setDeterministicConceptExpansion(CSaturationNodeAssociatedDeterministicConceptExpansion* detConceptExpansion) {
+					// everything reachable from the published data has to be visible before the pointer (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
 					mDetExpansion = detConceptExpansion;
 					return this;
 				}
 
 				CSaturationNodeAssociatedExpansionCacheEntry* CSaturationNodeAssociatedExpansionCacheEntry::addNondeterministicConceptExpansion(CSaturationNodeAssociatedNondeterministicConceptExpansion* nondetConceptExpansion) {
-					mNondetExpansionLinker = nondetConceptExpansion->append(mNondetExpansionLinker);
+					nondetConceptExpansion = nondetConceptExpansion->append(mNondetExpansionLinker);
+					// everything reachable from the published data has to be visible before the pointer (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
+					mNondetExpansionLinker = nondetConceptExpansion;
 					return this;
 				}
 

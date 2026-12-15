@@ -20,6 +20,8 @@
 
 #include "COccurrenceUnsatisfiableCacheEntry.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -136,7 +138,10 @@ namespace Konclude {
 
 
 				bool COccurrenceUnsatisfiableCacheEntry::isUnsatisfiableTermination() {
-					return unsatTerm;
+					bool unsatTermination = unsatTerm;
+					// the termination list is published before the flag with a release fence (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return unsatTermination;
 				}
 
 
@@ -163,7 +168,9 @@ namespace Konclude {
 					if (cacheTermValuesList) {
 						delete cacheTermValuesList;
 					}
+					std::atomic_thread_fence(std::memory_order_release);
 					cacheTermValuesList = cacheTerminationValuesList;
+					std::atomic_thread_fence(std::memory_order_release);
 					unsatTerm = cacheTermValuesList != 0;
 					return this;
 				}
@@ -172,17 +179,23 @@ namespace Konclude {
 					if (cacheTermValuesList) {
 						delete cacheTermValuesList;
 					}
+					QList<CCacheValue> *copiedCacheTermValuesList = 0;
 					if (cacheTerminationValuesList) {
-						cacheTermValuesList = new QList<CCacheValue>(*cacheTerminationValuesList);
-					} else {
-						cacheTermValuesList = 0;
+						copiedCacheTermValuesList = new QList<CCacheValue>(*cacheTerminationValuesList);
 					}
+					// the entry may already be visible to readers: the list has to be visible before the pointer to it
+					// and the pointer before the termination flag (GitHub issue #43)
+					std::atomic_thread_fence(std::memory_order_release);
+					cacheTermValuesList = copiedCacheTermValuesList;
+					std::atomic_thread_fence(std::memory_order_release);
 					unsatTerm = cacheTermValuesList != 0;
 					return this;
 				}
 
 				QList<CCacheValue> *COccurrenceUnsatisfiableCacheEntry::getCacheTerminationValuesList() {
-					return cacheTermValuesList;
+					QList<CCacheValue> *terminationValuesList = cacheTermValuesList;
+					std::atomic_thread_fence(std::memory_order_acquire);
+					return terminationValuesList;
 				}
 
 

@@ -20,6 +20,8 @@
 
 #include "CIndividualProcessData.h"
 
+#include <atomic>
+
 
 namespace Konclude {
 
@@ -38,10 +40,15 @@ namespace Konclude {
 			}
 
 			CComputedConsequencesCachingData* CIndividualProcessData::getComputedConsequencesCachingData() {
-				return mComputedConsequencesCachingData;
+				CComputedConsequencesCachingData* computedConsequencesCachingData = mComputedConsequencesCachingData;
+				// published by the cache thread with a release fence (GitHub issue #43)
+				std::atomic_thread_fence(std::memory_order_acquire);
+				return computedConsequencesCachingData;
 			}
 
 			CIndividualProcessData* CIndividualProcessData::setComputedConsequencesCachingData(CComputedConsequencesCachingData* computedConsequencesCachingData) {
+				// the caching data has to be visible before the pointer to it (GitHub issue #43)
+				std::atomic_thread_fence(std::memory_order_release);
 				mComputedConsequencesCachingData = computedConsequencesCachingData;
 				return this;
 			}
