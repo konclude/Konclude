@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-three-definitions. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/three-definitions"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/three-definitions"><OntologyIRI IRI="file:db-three-definitions.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/three-definitions"/>
+  <IsEntailed kb="http://konclude.test/definition-building/three-definitions"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#t"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/three-definitions"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#t"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/three-definitions"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/three-definitions"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/three-definitions"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/three-definitions"><owl:ObjectIntersectionOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#t"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <ReleaseKB kb="http://konclude.test/definition-building/three-definitions"/>
+</RequestMessage>

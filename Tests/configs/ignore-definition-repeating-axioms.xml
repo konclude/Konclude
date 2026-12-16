@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Told axioms SubClassOf(A C) and SubClassOf(A D) that repeat a definition
+  EquivalentClasses(A C) or one of its conjuncts D are ignored, so that the
+  definition stays lazily unfolded (off by default).
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms'>
+		<Literal>true</Literal>
+	</Set>
+</RequestMessage>

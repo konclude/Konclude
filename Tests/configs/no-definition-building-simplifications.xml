@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The ontology builder turns every definition EquivalentClasses(A C) into A below C
+  plus the general concept inclusion C below A as soon as A has any other axiom with
+  A on the left, also SubClassOf(A owl:Thing) or a told axiom that repeats the
+  definition or one of its conjuncts (the building before these simplifications).
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

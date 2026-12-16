@@ -32,6 +32,8 @@
 #include "CConcreteOntologyBuildDataUpdater.h"
 #include "CExpressionSplitter.h"
 #include "CExpressionHasher.h"
+#include "CClassDefinitionBuildDecision.h"
+#include "CClassTermOccurrenceSubExpressionVisitor.h"
 
 
 // Other includes
@@ -112,6 +114,14 @@ namespace Konclude {
 					bool setIndividualAssertionDataFromDataLiteralTerm(CIndividual* individual, CDataPropertyTermExpression* dataPropTermExp, CDataLiteralExpression* dataLitExp);
 
 					bool buildClassConcept(CClassTermExpression* classTermExp);
+					bool buildClassAxiom(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom);
+
+					bool readDefinitionBuildingConfiguration();
+					const CClassDefinitionBuildDecision& getClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
+					CClassDefinitionBuildDecision createClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
+					CClassTermExpression* getDefinitionBody(CClassTermExpression* namedClassExp, CClassAxiomExpression* classAxiom);
+					CClassTermExpression* getDefinedNamedClass(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom);
+					bool isEntailedByDefinitionBodies(CClassTermExpression* superClassExp, const QList<CClassTermExpression*>& bodyList);
 					bool buildConceptSubClassInclusion(CClassTermExpression* subClassExp, CClassTermExpression* inclusionClassExp, bool negate = false);
 					bool buildConceptEquivalentClass(CClassTermExpression* classExp1, CClassTermExpression* classExp2);
 					bool buildPermutableConceptEquivalentClass(CClassTermExpression* classExp1, CClassTermExpression* classExp2);
@@ -328,6 +338,13 @@ namespace Konclude {
 
 					QList<CIndividualTermExpression*> mLateIndiNominalConceptCreationList;
 					bool mNominalConceptCreationRequired;
+
+					// switches of the definition building (Konclude.Calculation.Preprocessing.DefinitionBuilding.*)
+					bool mIgnoreTopSubClassAxioms;
+					bool mIgnoreDefinitionRepeatingSubClassAxioms;
+					bool mKeepFirstOfSeveralDefinitionsLazy;
+					// decisions for the named classes with definitions of this build, made before their axioms are built
+					QHash<CClassTermExpression*, CClassDefinitionBuildDecision> mClassDefinitionBuildDecisionHash;
 
 
 					COntologyTriplesAssertionsAccessor* mIndexedTriplesAssertionAccessor;

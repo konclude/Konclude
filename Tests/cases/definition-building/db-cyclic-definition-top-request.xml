@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-cyclic-definition-top. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/cyclic-definition-top"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/cyclic-definition-top"><OntologyIRI IRI="file:db-cyclic-definition-top.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/cyclic-definition-top"/>
+  <ReleaseKB kb="http://konclude.test/definition-building/cyclic-definition-top"/>
+</RequestMessage>

@@ -1058,6 +1058,8 @@ HEADERS += \
    ./Source/Reasoner/Generator/CConcreteOntologyBasementBuilder.h \
    ./Source/Reasoner/Generator/CApproximatedSaturationCalculationJobGenerator.h \
    ./Source/Reasoner/Generator/CActiveEntitySubExpressionVisitorUpdater.h \
+   ./Source/Reasoner/Generator/CClassDefinitionBuildDecision.h \
+   ./Source/Reasoner/Generator/CClassTermOccurrenceSubExpressionVisitor.h \
    ./Source/Reasoner/Generator/CConcreteOntologyExtendibleQueryExtendedBuilder.h \
    ./Source/Reasoner/Generator/CConcreteOntologyRedlandTriplesDataQueryingExpressionMapper.h \
    ./Source/Reasoner/Kernel/KernelSettings.h \
@@ -3734,6 +3736,8 @@ SOURCES += \
    ./Source/Reasoner/Generator/CConcreteOntologyBasementBuilder.cpp \
    ./Source/Reasoner/Generator/CApproximatedSaturationCalculationJobGenerator.cpp \
    ./Source/Reasoner/Generator/CActiveEntitySubExpressionVisitorUpdater.cpp \
+   ./Source/Reasoner/Generator/CClassDefinitionBuildDecision.cpp \
+   ./Source/Reasoner/Generator/CClassTermOccurrenceSubExpressionVisitor.cpp \
    ./Source/Reasoner/Generator/CConcreteOntologyExtendibleQueryExtendedBuilder.cpp \
    ./Source/Reasoner/Generator/CConcreteOntologyRedlandTriplesDataQueryingExpressionMapper.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CUnsatisfiableCacheHandler.cpp \

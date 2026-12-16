@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-shared-definition-body. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/shared-definition-body"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/shared-definition-body"><OntologyIRI IRI="file:db-shared-definition-body.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/shared-definition-body"/>
+  <IsEntailed kb="http://konclude.test/definition-building/shared-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:Class IRI="http://konclude.test/definition-building#M"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/shared-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#M"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/shared-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/shared-definition-body"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/shared-definition-body"/>
+</RequestMessage>

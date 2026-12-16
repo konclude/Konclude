@@ -19,6 +19,7 @@
  */
 
 #include "CConcreteOntologyUpdateBuilder.h"
+#include "Config/CConfigDataReader.h"
 #include <algorithm>
 #include <vector>
 #include <utility>
@@ -99,6 +100,7 @@ namespace Konclude {
 
 				mNominalConceptCreationRequired = false;
 				mLateIndiNominalConceptCreationList.clear();
+				readDefinitionBuildingConfiguration();
 
 				mTellAxiomSet = mOntoBuild->getTellAxiomSet();
 				mRetractAxiomSet = mOntoBuild->getRetractAxiomSet();
@@ -1450,29 +1452,15 @@ namespace Konclude {
 				if (mClassTermClassAxiomHash->contains(classTermExp)) {
 					CBUILDLIST<CClassAxiomExpression*> classAccAxiomList(mClassTermClassAxiomHash->values(classTermExp));
 					if (!classAccAxiomList.isEmpty()) {
+						if (classTermExp->getType() == CBuildExpression::BETCLASS) {
+							// decided while all axioms of the class are still registered
+							getClassDefinitionBuildDecision(classTermExp);
+						}
 						mClassTermClassAxiomHash->remove(classTermExp);
 						FOREACHIT (CClassAxiomExpression* classAxiom, classAccAxiomList) {
 							if (!mRetractUpdatedAxiomSet->contains(classAxiom)) {
 								mClassTermClassAxiomHash->insertMulti(classTermExp,classAxiom);
-								CBuildExpression::ExpressionType expType = classAxiom->getType();
-								if (expType == CBuildExpression::BETESUBCLASSOF) {
-									CSubClassOfExpression* axiomExp = (CSubClassOfExpression*)classAxiom;
-									buildConceptSubClassInclusion(classTermExp,axiomExp->getSecondClassTermExpression());
-								} else if (expType == CBuildExpression::BETEQUIVALENTCLASSES) {
-									CEquivalentClassesExpression* axiomExp = (CEquivalentClassesExpression*)classAxiom;
-									buildPermutableConceptEquivalentClass(classTermExp,*axiomExp->getClassTermExpressionList());
-								} else if (expType == CBuildExpression::BETDISJOINTCLASSES) {
-									CDisjointClassesExpression* axiomExp = (CDisjointClassesExpression*)classAxiom;
-									buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
-								} else if (expType == CBuildExpression::BETDISJOINTUNION) {
-									CDisjointUnionExpression* axiomExp = (CDisjointUnionExpression*)classAxiom;
-									CClassTermExpression* unionClassExp = axiomExp->getClassExpression();
-									if (classTermExp == unionClassExp) {
-										buildDisjointUnionConceptClass(classTermExp,*axiomExp->getClassTermExpressionList());
-									} else {
-										buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
-									}
-								}
+								buildClassAxiom(classTermExp,classAxiom);
 							} else {
 								mClassTermClassAxiomSet->remove(QPair<CClassTermExpression*,CClassAxiomExpression*>(classTermExp,classAxiom));
 							}
@@ -1480,6 +1468,178 @@ namespace Konclude {
 					}
 				}
 				return true;
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::buildClassAxiom(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom) {
+				CBuildExpression::ExpressionType expType = classAxiom->getType();
+				if (expType == CBuildExpression::BETESUBCLASSOF) {
+					CSubClassOfExpression* axiomExp = (CSubClassOfExpression*)classAxiom;
+					if (classTermExp->getType() != CBuildExpression::BETCLASS || !getClassDefinitionBuildDecision(classTermExp).isAxiomSkipped(classAxiom)) {
+						buildConceptSubClassInclusion(classTermExp,axiomExp->getSecondClassTermExpression());
+					}
+				} else if (expType == CBuildExpression::BETEQUIVALENTCLASSES) {
+					CEquivalentClassesExpression* axiomExp = (CEquivalentClassesExpression*)classAxiom;
+					CClassTermExpression* definedClassExp = getDefinedNamedClass(classTermExp,classAxiom);
+					CClassTermExpression* lazyBodyExp = nullptr;
+					CClassTermExpression* redirectedBodyExp = nullptr;
+					if (definedClassExp) {
+						const CClassDefinitionBuildDecision& decision = getClassDefinitionBuildDecision(definedClassExp);
+						CClassTermExpression* bodyExp = getDefinitionBody(definedClassExp,classAxiom);
+						if (decision.isDefinitionBodyRedirected(bodyExp)) {
+							lazyBodyExp = decision.getLazyDefinitionBody();
+							redirectedBodyExp = bodyExp;
+						}
+					}
+					if (redirectedBodyExp) {
+						// a further definition A = C2 is built as C1 = C2 for the lazy definition A = C1 (same models, but A
+						// keeps a single definition); only built once, from the side of the defined class
+						if (classTermExp == definedClassExp) {
+							buildConceptSubClassInclusion(lazyBodyExp,redirectedBodyExp);
+							buildConceptSubClassInclusion(redirectedBodyExp,lazyBodyExp);
+						}
+					} else {
+						buildPermutableConceptEquivalentClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					}
+				} else if (expType == CBuildExpression::BETDISJOINTCLASSES) {
+					CDisjointClassesExpression* axiomExp = (CDisjointClassesExpression*)classAxiom;
+					buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
+				} else if (expType == CBuildExpression::BETDISJOINTUNION) {
+					CDisjointUnionExpression* axiomExp = (CDisjointUnionExpression*)classAxiom;
+					CClassTermExpression* unionClassExp = axiomExp->getClassExpression();
+					if (classTermExp == unionClassExp) {
+						buildDisjointUnionConceptClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					} else {
+						buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					}
+				}
+				return true;
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::readDefinitionBuildingConfiguration() {
+				CConfiguration* config = mOnto->getConfiguration();
+				mIgnoreTopSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms",true);
+				mIgnoreDefinitionRepeatingSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms",false);
+				mKeepFirstOfSeveralDefinitionsLazy = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",false);
+				mClassDefinitionBuildDecisionHash.clear();
+				return true;
+			}
+
+
+			const CClassDefinitionBuildDecision& CConcreteOntologyUpdateBuilder::getClassDefinitionBuildDecision(CClassTermExpression* namedClassExp) {
+				QHash<CClassTermExpression*, CClassDefinitionBuildDecision>::const_iterator it = mClassDefinitionBuildDecisionHash.constFind(namedClassExp);
+				if (it == mClassDefinitionBuildDecisionHash.constEnd()) {
+					it = mClassDefinitionBuildDecisionHash.insert(namedClassExp,createClassDefinitionBuildDecision(namedClassExp));
+				}
+				return it.value();
+			}
+
+
+			CClassDefinitionBuildDecision CConcreteOntologyUpdateBuilder::createClassDefinitionBuildDecision(CClassTermExpression* namedClassExp) {
+				CClassDefinitionBuildDecision decision;
+				if (!mIgnoreTopSubClassAxioms && !mIgnoreDefinitionRepeatingSubClassAxioms && !mKeepFirstOfSeveralDefinitionsLazy) {
+					return decision;
+				}
+				QList<CClassAxiomExpression*> axiomList;
+				QList<CClassTermExpression*> bodyList;
+				FOREACHIT (CClassAxiomExpression* classAxiom, mClassTermClassAxiomHash->values(namedClassExp)) {
+					if (!mRetractUpdatedAxiomSet->contains(classAxiom)) {
+						axiomList.append(classAxiom);
+						CClassTermExpression* bodyExp = getDefinitionBody(namedClassExp,classAxiom);
+						if (bodyExp && !bodyList.contains(bodyExp)) {
+							bodyList.append(bodyExp);
+						}
+					}
+				}
+				// definitions in which the class occurs itself (e.g. A = not(A)) keep the previous building: lazy unfolding is
+				// not complete for (negative) definition cycles, so they must not become lazy more often than before
+				CClassTermOccurrenceSubExpressionVisitor occurrenceVisitor((CClassExpression*)namedClassExp);
+				for (CClassTermExpression* bodyExp : bodyList) {
+					if (occurrenceVisitor.occursIn(bodyExp)) {
+						return decision;
+					}
+				}
+				bool onlyDefinitionAxioms = true;
+				for (CClassAxiomExpression* classAxiom : axiomList) {
+					if (classAxiom->getType() == CBuildExpression::BETESUBCLASSOF) {
+						CSubClassOfExpression* subClassOfExp = (CSubClassOfExpression*)classAxiom;
+						CClassTermExpression* superClassExp = subClassOfExp->getSecondClassTermExpression();
+						if (subClassOfExp->getFirstClassTermExpression() == namedClassExp) {
+							if ((mIgnoreTopSubClassAxioms && superClassExp == mTopClassExpression) || (mIgnoreDefinitionRepeatingSubClassAxioms && isEntailedByDefinitionBodies(superClassExp,bodyList))) {
+								decision.addSkippedAxiom(classAxiom);
+								continue;
+							}
+						}
+					}
+					if (!getDefinitionBody(namedClassExp,classAxiom)) {
+						onlyDefinitionAxioms = false;
+					}
+				}
+				if (mKeepFirstOfSeveralDefinitionsLazy && onlyDefinitionAxioms && bodyList.count() >= 2) {
+					decision.setLazyDefinitionBody(bodyList.first());
+					for (cint64 i = 1; i < bodyList.count(); ++i) {
+						decision.addRedirectedDefinitionBody(bodyList.at(i));
+					}
+				}
+				return decision;
+			}
+
+
+			CClassTermExpression* CConcreteOntologyUpdateBuilder::getDefinedNamedClass(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom) {
+				// the named class of a definition EquivalentClasses(A C) with a complex class expression C
+				if (classAxiom->getType() != CBuildExpression::BETEQUIVALENTCLASSES) {
+					return nullptr;
+				}
+				CEXPRESSIONLIST<CClassTermExpression*>* classTermExpList = ((CEquivalentClassesExpression*)classAxiom)->getClassTermExpressionList();
+				if (classTermExpList->count() != 2) {
+					return nullptr;
+				}
+				CClassTermExpression* firstClassExp = classTermExpList->first();
+				CClassTermExpression* secondClassExp = classTermExpList->last();
+				bool firstNamed = firstClassExp->getType() == CBuildExpression::BETCLASS;
+				bool secondNamed = secondClassExp->getType() == CBuildExpression::BETCLASS;
+				CClassTermExpression* namedClassExp = nullptr;
+				if (firstNamed && !secondNamed) {
+					namedClassExp = firstClassExp;
+				} else if (secondNamed && !firstNamed) {
+					namedClassExp = secondClassExp;
+				}
+				if (namedClassExp == mTopClassExpression || namedClassExp == mBottomClassExpression) {
+					return nullptr;
+				}
+				if (namedClassExp && classTermExp != firstClassExp && classTermExp != secondClassExp) {
+					return nullptr;
+				}
+				return namedClassExp;
+			}
+
+
+			CClassTermExpression* CConcreteOntologyUpdateBuilder::getDefinitionBody(CClassTermExpression* namedClassExp, CClassAxiomExpression* classAxiom) {
+				if (getDefinedNamedClass(namedClassExp,classAxiom) != namedClassExp) {
+					return nullptr;
+				}
+				CEXPRESSIONLIST<CClassTermExpression*>* classTermExpList = ((CEquivalentClassesExpression*)classAxiom)->getClassTermExpressionList();
+				if (classTermExpList->first() == namedClassExp) {
+					return classTermExpList->last();
+				}
+				return classTermExpList->first();
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::isEntailedByDefinitionBodies(CClassTermExpression* superClassExp, const QList<CClassTermExpression*>& bodyList) {
+				for (CClassTermExpression* bodyExp : bodyList) {
+					if (bodyExp == superClassExp) {
+						return true;
+					}
+					if (bodyExp->getType() == CBuildExpression::BETOBJECTINTERSECTION) {
+						CEXPRESSIONLIST<CClassTermExpression*>* conjunctList = ((CObjectIntersectionOfExpression*)bodyExp)->getClassTermExpressionList();
+						if (conjunctList->contains(superClassExp)) {
+							return true;
+						}
+					}
+				}
+				return false;
 			}
 
 

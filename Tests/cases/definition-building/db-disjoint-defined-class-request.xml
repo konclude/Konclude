@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-disjoint-defined-class. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/disjoint-defined-class"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/disjoint-defined-class"><OntologyIRI IRI="file:db-disjoint-defined-class.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/disjoint-defined-class"/>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/disjoint-defined-class"><owl:ObjectIntersectionOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <IsEntailed kb="http://konclude.test/definition-building/disjoint-defined-class"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#E"/><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/disjoint-defined-class"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectComplementOf></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/disjoint-defined-class"/>
+</RequestMessage>

@@ -1021,6 +1021,18 @@ namespace Konclude {
 						"Determines whether the lexical normalization is skipped for EL ontologies.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms",
+						"Determines whether SubClassOf(A owl:Thing) axioms are ignored when the ontology is built, so that they do not turn a definition of A into a general concept inclusion.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms",
+						"Determines whether SubClassOf(A C) and SubClassOf(A D) axioms are ignored when A is defined by EquivalentClasses(A C) and D is a conjunct of C, so that they do not turn the definition into a general concept inclusion. Off by default: on large EL-like ontologies the saturation then cannot derive the defined classes any more and the classification gets slower.",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",
+						"Determines whether the first of several definitions EquivalentClasses(A C1), EquivalentClasses(A C2), ... stays lazily unfolded, while the further ones are built as C1 = C2, ... (if A has no other axioms).",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.BranchTriggerExtraction.SkipForELFragment",
 						"Determines whether the extraction of branch triggers is skipped for EL ontologies.",
 						new CBooleanConfigType(true)),

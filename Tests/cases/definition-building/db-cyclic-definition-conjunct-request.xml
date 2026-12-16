@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-cyclic-definition-conjunct. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/cyclic-definition-conjunct"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/cyclic-definition-conjunct"><OntologyIRI IRI="file:db-cyclic-definition-conjunct.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/cyclic-definition-conjunct"/>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/cyclic-definition-conjunct"><owl:Class IRI="http://konclude.test/definition-building#B"/></IsClassSatisfiable>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/cyclic-definition-conjunct"><owl:Class IRI="http://konclude.test/definition-building#N"/></IsClassSatisfiable>
+  <IsEntailed kb="http://konclude.test/definition-building/cyclic-definition-conjunct"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#E"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/cyclic-definition-conjunct"/>
+</RequestMessage>

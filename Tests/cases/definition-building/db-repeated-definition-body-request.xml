@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-repeated-definition-body. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/repeated-definition-body"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/repeated-definition-body"><OntologyIRI IRI="file:db-repeated-definition-body.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/repeated-definition-body"/>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:SubClassOf><owl:ObjectIntersectionOf><owl:Class IRI="http://konclude.test/definition-building#B"/><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom></owl:ObjectIntersectionOf><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#B"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/repeated-definition-body"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:NamedIndividual IRI="http://konclude.test/definition-building#a"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/repeated-definition-body"/>
+</RequestMessage>

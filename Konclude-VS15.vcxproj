@@ -1647,6 +1647,8 @@
     <ClCompile Include="Source\Reasoner\Consistiser\Events\CRetrievedPrecomputationIndividualsCallbackEvent.cpp" />
     <ClCompile Include="Source\Reasoner\Consistiser\Events\CSaturationPrecomputationCalculatedCallbackEvent.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CActiveEntitySubExpressionVisitorUpdater.cpp" />
+    <ClCompile Include="Source\Reasoner\Generator\CClassDefinitionBuildDecision.cpp" />
+    <ClCompile Include="Source\Reasoner\Generator\CClassTermOccurrenceSubExpressionVisitor.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CApproximatedSaturationCalculationJobGenerator.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CConcreteOntologyBasementBuilder.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CConcreteOntologyBuildDataUpdater.cpp" />
@@ -4760,6 +4762,8 @@
     <ClInclude Include="Source\Reasoner\Consistiser\Events\CRetrievedPrecomputationIndividualsCallbackEvent.h" />
     <ClInclude Include="Source\Reasoner\Consistiser\Events\CSaturationPrecomputationCalculatedCallbackEvent.h" />
     <ClInclude Include="Source\Reasoner\Generator\CActiveEntitySubExpressionVisitorUpdater.h" />
+    <ClInclude Include="Source\Reasoner\Generator\CClassDefinitionBuildDecision.h" />
+    <ClInclude Include="Source\Reasoner\Generator\CClassTermOccurrenceSubExpressionVisitor.h" />
     <ClInclude Include="Source\Reasoner\Generator\CApproximatedSaturationCalculationJobGenerator.h" />
     <ClInclude Include="Source\Reasoner\Generator\CConcreteOntologyBasementBuilder.h" />
     <ClInclude Include="Source\Reasoner\Generator\CConcreteOntologyBuildDataUpdater.h" />

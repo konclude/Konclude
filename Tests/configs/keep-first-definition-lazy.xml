@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The first of several definitions EquivalentClasses(A C1), EquivalentClasses(A C2), ...
+  of a class without other axioms stays lazily unfolded; the further definitions are
+  built as the equivalences C1 = C2, ... between the bodies.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy'>
+		<Literal>true</Literal>
+	</Set>
+</RequestMessage>
