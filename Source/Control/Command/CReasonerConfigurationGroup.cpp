@@ -271,6 +271,18 @@ namespace Konclude {
 						"Determines whether the numbers of individuals of multiplicity nodes are variables that are chosen by a check of the number restrictions of their predecessor, i.e., merging only decides which parts of the multiplicity nodes share individuals, otherwise the merging branches over the numbers of shared individuals.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionCheck",
+						"Determines whether the at-most rule leaves out the neighbours whose label contains the complement of a concept that the qualification implies (an operand, a told superclass or a told disjoint class), i.e., they need neither a qualification choice nor merging.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionCheckLimit",
+						"Specifies how many implied concepts the qualification exclusion check tests for one neighbour.",
+						new CIntegerConfigType(256)),
+						new CIntegerConfigType(256));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationChoiceDeferring",
+						"Determines whether a qualified at-most restriction that needs qualification choices goes back once into the processing queue with a lower priority, so that the deterministic rules and the merging of the other at-most restrictions of the node are applied first.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.ConsistenceRestrictedNonStrictProcessing",
 						"Determines whether the reasoner generates the deterministic part of the consistence model with non strict individual node processing order.",
 						new CBooleanConfigType(true)),

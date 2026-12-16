@@ -146,6 +146,9 @@ namespace Konclude {
 						bool isDistinctSetNodeRelocated();
 						CBranchingMergingProcessingRestrictionSpecification* setDistinctSetNodeRelocated(bool distinctSetNodeRelocated);
 
+						bool isQualificationChoiceDeferred();
+						CBranchingMergingProcessingRestrictionSpecification* setQualificationChoiceDeferred(bool deferred);
+
 						bool hasSuccessorChoiceTriggeringInstalled();
 						CBranchingMergingProcessingRestrictionSpecification* setSuccessorChoiceTriggeringInstalled(bool succChoiceTriggeringInstalled);
 
@@ -204,6 +207,7 @@ namespace Konclude {
 						bool mSuccChoiceTriggeringInstalled;
 						cint64 mSuccChoiceTriggeringInstalledCount;
 						CXLinker<CIndividualLinkEdge*>* mLastCheckedSuccChoiceTriggerLinker;
+						bool mQualificationChoiceDeferred;
 
 						bool mHasMultiplicityMergingCountRange;
 						cint64 mMultiplicityMergingCandidateNodeID;

@@ -162,6 +162,8 @@ namespace Konclude {
 
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGEINITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-initialization-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYCHOOCECOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-choose-qualify-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYEXCLUDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-qualify-excluded-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYDEFERREDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-qualify-deferred-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGECOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGENEWNOMINALINITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-new-nominals-initialization-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODESMERGEABLETESTCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-mergeable-test-count");

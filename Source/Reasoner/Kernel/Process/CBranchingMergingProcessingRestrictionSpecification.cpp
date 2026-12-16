@@ -57,6 +57,7 @@ namespace Konclude {
 					mSuccChoiceTriggeringInstalled = false;
 					mSuccChoiceTriggeringInstalledCount = 0;
 					mLastCheckedSuccChoiceTriggerLinker = nullptr;
+					mQualificationChoiceDeferred = false;
 					clearMultiplicityMergingCountRange();
 
 					//mList.clear();
@@ -97,6 +98,7 @@ namespace Konclude {
 						mSuccChoiceTriggeringInstalled = prevRest->mSuccChoiceTriggeringInstalled;
 						mSuccChoiceTriggeringInstalledCount = prevRest->mSuccChoiceTriggeringInstalledCount;
 						mLastCheckedSuccChoiceTriggerLinker = prevRest->mLastCheckedSuccChoiceTriggerLinker;
+						mQualificationChoiceDeferred = prevRest->mQualificationChoiceDeferred;
 						mHasMultiplicityMergingCountRange = prevRest->mHasMultiplicityMergingCountRange;
 						mMultiplicityMergingCandidateNodeID = prevRest->mMultiplicityMergingCandidateNodeID;
 						mMultiplicityMergingSlotNodeID = prevRest->mMultiplicityMergingSlotNodeID;
@@ -108,6 +110,7 @@ namespace Konclude {
 					} else {
 						clearMultiplicityMergingCountRange();
 						mLastCheckedSuccChoiceTriggerLinker = nullptr;
+						mQualificationChoiceDeferred = false;
 						mSuccChoiceTriggeringInstalledCount = 0;
 						mSuccChoiceTriggeringInstalled = false;
 						mDistinctSetNodeRelocated = false;
@@ -425,6 +428,15 @@ namespace Konclude {
 					return this;
 				}
 
+
+				bool CBranchingMergingProcessingRestrictionSpecification::isQualificationChoiceDeferred() {
+					return mQualificationChoiceDeferred;
+				}
+
+				CBranchingMergingProcessingRestrictionSpecification* CBranchingMergingProcessingRestrictionSpecification::setQualificationChoiceDeferred(bool deferred) {
+					mQualificationChoiceDeferred = deferred;
+					return this;
+				}
 
 				bool CBranchingMergingProcessingRestrictionSpecification::hasSuccessorChoiceTriggeringInstalled() {
 					return mSuccChoiceTriggeringInstalled;

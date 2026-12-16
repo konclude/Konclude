@@ -130,6 +130,9 @@ namespace Konclude {
 					mConfMultiplicityIndividualNodes = false;
 					mConfMultiplicityIndividualNodesMinimumCardinality = 3;
 					mConfMultiplicityShiftCheck = false;
+					mConfQualificationExclusionCheck = true;
+					mConfQualificationExclusionCheckLimit = 256;
+					mConfDeferQualificationChoices = true;
 					mConfConsRestrictedNonStrictIndiNodeProcessing = true;
 					mConfUniqueNameAssumption = false;
 
@@ -525,6 +528,9 @@ namespace Konclude {
 							mConfMultiplicityIndividualNodes = config->isMultiplicityIndividualNodesActivated();
 							mConfMultiplicityIndividualNodesMinimumCardinality = qMax<cint64>(2, config->getMultiplicityIndividualNodesMinimumCardinality());
 							mConfMultiplicityShiftCheck = mConfMultiplicityIndividualNodes && config->isMultiplicityShiftCheckActivated();
+							mConfQualificationExclusionCheck = config->isQualificationExclusionCheckActivated();
+							mConfQualificationExclusionCheckLimit = config->getQualificationExclusionCheckLimit();
+							mConfDeferQualificationChoices = config->isQualificationChoiceDeferringActivated();
 							mConfConsRestrictedNonStrictIndiNodeProcessing = config->isConsistenceRestrictedNonStictProcessingActivated();
 							mConfUniqueNameAssumption = config->isUniqueNameAssumptionActivated();
 							mConfDependencyBacktracking = config->isDependencyTrackingActivated();
@@ -640,6 +646,9 @@ namespace Konclude {
 							mConfLazyNewNominalGeneration = true;
 							mConfMultiplicityIndividualNodes = false;
 							mConfMultiplicityShiftCheck = false;
+							mConfQualificationExclusionCheck = true;
+							mConfQualificationExclusionCheckLimit = 256;
+							mConfDeferQualificationChoices = true;
 							mConfConsRestrictedNonStrictIndiNodeProcessing = true;
 							mConfUniqueNameAssumption = false;
 							mConfBuildDependencies = true;
@@ -15423,6 +15432,9 @@ namespace Konclude {
 
 					
 					initializeMergingIndividualNodes(processIndi,conProDes,&roleSuccIt,usingLastLink,conceptOpLinkerIt,branchingMergingProcRest,calcAlgContext);
+					if (deferQualificationChoices(processIndi,conProDes,cardinality,branchingMergingProcRest,calcAlgContext)) {
+						return;
+					}
 					qualifyMergingIndividualNodes(processIndi,conProDes,branchingMergingProcRest,calcAlgContext);
 					if (conceptOpLinkerIt && isNominalCardinalityCountingIndividualNode(processIndi)) {
 						markNominalCardinalityCountedMergingCandidates(processIndi,role,branchingMergingProcRest,calcAlgContext);
@@ -16279,6 +16291,9 @@ namespace Konclude {
 									branchingMergingProcRest->addMergingCandidateNodeLinker(qualifiedMovedCandLinker);
 								}
 
+							} else if (isIndividualNodeQualificationExcluded(upQualifyIndiNode,conceptOpLinkerIt,calcAlgContext)) {
+								// the label has meanwhile excluded the qualification, no choice is needed
+
 							} else {
 								setIndividualNodeConceptLabelSetModified(processIndi,calcAlgContext);
 								CClashedDependencyDescriptor* clashDes = createClashedIndividualLinkDescriptor(nullptr,link,link->getDependencyTrackPoint(),calcAlgContext);
@@ -16533,6 +16548,9 @@ namespace Konclude {
 									branchingMergingProcRest->addMergingCandidateNodeLinker(mergeIndiNodeCandLinker);
 								}
 							}
+
+						} else if (isIndividualNodeQualificationExcluded(succIndi,conceptOpLinkerIt,calcAlgContext)) {
+							// cannot be qualified, i.e., counts like a node with the negated qualification
 
 						} else {
 
@@ -19654,6 +19672,84 @@ namespace Konclude {
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CReapplyConceptLabelSet* conLabelSet = testIndi->getReapplyConceptLabelSet(false);
 					return containsIndividualNodeConcepts(conLabelSet,conTestLinkerIt,(bool*)nullptr,calcAlgContext);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinker, cint64& remainingTestCount) {
+					// the positive operands (told superclasses) are followed first, a class often lists many disjoint classes as negated
+					// operands before its told superclass
+					for (cint64 negatedPass = 0; negatedPass < 2; ++negatedPass) {
+						for (CSortedNegLinker<CConcept*>* impliedConceptLinkerIt = impliedConceptLinker; impliedConceptLinkerIt && remainingTestCount > 0; impliedConceptLinkerIt = impliedConceptLinkerIt->getNext()) {
+							CConcept* impliedConcept = impliedConceptLinkerIt->getData();
+							bool impliedNegation = impliedConceptLinkerIt->isNegated();
+							if (impliedNegation != (negatedPass == 1)) {
+								continue;
+							}
+							--remainingTestCount;
+							bool containsNegation = false;
+							if (conLabelSet->containsConcept(impliedConcept,&containsNegation) && containsNegation != impliedNegation) {
+								return true;
+							}
+							if (!impliedNegation) {
+								// the operands of a conjunction and the told superclasses (and definitions) of a class are implied, too
+								cint64 opCode = impliedConcept->getOperatorCode();
+								if (opCode == CCAND || opCode == CCSUB || opCode == CCEQ) {
+									if (containsImpliedConceptComplement(conLabelSet,impliedConcept->getOperandList(),remainingTestCount)) {
+										return true;
+									}
+								}
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node whose label contains the complement of a concept that the qualification implies (an operand, a told superclass
+					// of an operand, a told disjoint class, ...) can never be qualified, i.e., it is neither a merging candidate nor needs a
+					// qualification choice. Since such a node only drops out of the candidates, a clash found without it also holds with it,
+					// so no dependency has to be recorded.
+					if (!mConfQualificationExclusionCheck || !conTestLinkerIt) {
+						return false;
+					}
+					CReapplyConceptLabelSet* conLabelSet = testIndi->getReapplyConceptLabelSet(false);
+					if (!conLabelSet) {
+						return false;
+					}
+					cint64 remainingTestCount = mConfQualificationExclusionCheckLimit;
+					if (containsImpliedConceptComplement(conLabelSet,conTestLinkerIt,remainingTestCount)) {
+						STATINC(INDINODEQUALIFYEXCLUDEDCOUNT,calcAlgContext);
+						return true;
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::deferQualificationChoices(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// An at-most restriction that needs qualification choices waits (once) for the deterministic rules and the other at-most
+					// restrictions of the node, whose merging can reduce the open neighbours so that the count decides it
+					if (!mConfDeferQualificationChoices || cardinality <= 0 || branchingMergingProcRest->isQualificationChoiceDeferred()) {
+						return false;
+					}
+					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
+					CRole* role = conDes->getConcept()->getRole();
+					CSortedNegLinker<CConcept*>* conceptOpLinkerIt = conDes->getConcept()->getOperandList();
+					bool openNeighbour = false;
+					for (CBranchingMergingIndividualNodeCandidateLinker* openLinkerIt = branchingMergingProcRest->getBothQualifyCandidateNodeLinker(); !openNeighbour && openLinkerIt; openLinkerIt = openLinkerIt->getNext()) {
+						if (processIndi->getRoleSuccessorToIndividualLink(role,openLinkerIt->getMergingIndividualNodeCandidate(),true)) {
+							CIndividualProcessNode* openIndi = getUpToDateIndividual(openLinkerIt->getMergingIndividualNodeCandidate(),calcAlgContext);
+							openNeighbour = !containsIndividualNodeConcepts(openIndi,conceptOpLinkerIt,(bool*)nullptr,calcAlgContext) && !isIndividualNodeQualificationExcluded(openIndi,conceptOpLinkerIt,calcAlgContext);
+						}
+					}
+					if (!openNeighbour) {
+						return false;
+					}
+					STATINC(INDINODEQUALIFYDEFERREDCOUNT,calcAlgContext);
+					branchingMergingProcRest->setQualificationChoiceDeferred(true);
+					CConceptProcessingQueue* conProcQueue = processIndi->getConceptProcessingQueue(true);
+					addConceptRestrictedToProcessingQueue(conDes,conProDes->getDependencyTrackPoint(),conProcQueue,processIndi,true,branchingMergingProcRest,-0.5,calcAlgContext);
+					return true;
 				}
 
 

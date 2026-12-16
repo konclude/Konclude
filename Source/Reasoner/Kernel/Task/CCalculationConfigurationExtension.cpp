@@ -65,6 +65,9 @@ namespace Konclude {
 					mConfMultiplicityIndividualNodesChecked = false;
 					mConfMultiplicityIndividualNodesMinimumCardinalityChecked = false;
 					mConfMultiplicityShiftCheckChecked = false;
+					mConfQualificationExclusionCheckChecked = false;
+					mConfQualificationExclusionCheckLimitChecked = false;
+					mConfQualificationChoiceDeferringChecked = false;
 					mConfConsistenceRestrictedNonStictProcessingChecked = false;
 					mConfUniqueNameAssumptionChecked = false;
 
@@ -446,6 +449,33 @@ namespace Konclude {
 						mConfMultiplicityShiftCheckChecked = true;
 					}
 					return mConfMultiplicityShiftCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionCheckActivated() {
+					if (!mConfQualificationExclusionCheckChecked) {
+						mConfQualificationExclusionCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionCheck",true);
+						mConfQualificationExclusionCheckChecked = true;
+					}
+					return mConfQualificationExclusionCheckActivated;
+				}
+
+
+				cint64 CCalculationConfigurationExtension::getQualificationExclusionCheckLimit() {
+					if (!mConfQualificationExclusionCheckLimitChecked) {
+						mConfQualificationExclusionCheckLimit = CConfigDataReader::readConfigInteger(this,"Konclude.Calculation.Optimization.QualificationExclusionCheckLimit",256);
+						mConfQualificationExclusionCheckLimitChecked = true;
+					}
+					return mConfQualificationExclusionCheckLimit;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationChoiceDeferringActivated() {
+					if (!mConfQualificationChoiceDeferringChecked) {
+						mConfQualificationChoiceDeferringActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationChoiceDeferring",true);
+						mConfQualificationChoiceDeferringChecked = true;
+					}
+					return mConfQualificationChoiceDeferringActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isConsistenceRestrictedNonStictProcessingActivated() {

@@ -801,6 +801,9 @@ namespace Konclude {
 						bool containsIndividualNodeConcepts(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* conTestLinkerIt, bool* containsNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, bool* containsNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinkerIt, cint64& remainingTestCount);
+						bool isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool deferQualificationChoices(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 
 
 
@@ -1272,6 +1275,9 @@ namespace Konclude {
 						bool mConfMultiplicityIndividualNodes;
 						cint64 mConfMultiplicityIndividualNodesMinimumCardinality;
 						bool mConfMultiplicityShiftCheck;
+						bool mConfQualificationExclusionCheck;
+						cint64 mConfQualificationExclusionCheckLimit;
+						bool mConfDeferQualificationChoices;
 						CIndividualMultiplicityShiftChecker mMultiplicityShiftChecker;
 						bool mConfConsRestrictedNonStrictIndiNodeProcessing;
 						bool mConfUniqueNameAssumption;
