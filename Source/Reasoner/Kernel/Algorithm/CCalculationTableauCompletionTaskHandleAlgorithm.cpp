@@ -133,6 +133,10 @@ namespace Konclude {
 					mConfQualificationExclusionCheck = true;
 					mConfQualificationExclusionCheckLimit = 256;
 					mConfDeferQualificationChoices = true;
+					mConfQualificationExclusionSaturationCheck = true;
+					mConfQualificationExclusionNegationAddition = true;
+					mConfDisjunctSaturationExclusionCheck = true;
+					mConfDeferQualificationChoicesOrdering = true;
 					mConfConsRestrictedNonStrictIndiNodeProcessing = true;
 					mConfUniqueNameAssumption = false;
 
@@ -531,6 +535,10 @@ namespace Konclude {
 							mConfQualificationExclusionCheck = config->isQualificationExclusionCheckActivated();
 							mConfQualificationExclusionCheckLimit = config->getQualificationExclusionCheckLimit();
 							mConfDeferQualificationChoices = config->isQualificationChoiceDeferringActivated();
+							mConfQualificationExclusionSaturationCheck = config->isQualificationExclusionSaturationCheckActivated();
+							mConfQualificationExclusionNegationAddition = config->isQualificationExclusionNegationAdditionActivated();
+							mConfDisjunctSaturationExclusionCheck = config->isDisjunctSaturationExclusionCheckActivated();
+							mConfDeferQualificationChoicesOrdering = config->isQualificationChoiceDeferringOrderingActivated();
 							mConfConsRestrictedNonStrictIndiNodeProcessing = config->isConsistenceRestrictedNonStictProcessingActivated();
 							mConfUniqueNameAssumption = config->isUniqueNameAssumptionActivated();
 							mConfDependencyBacktracking = config->isDependencyTrackingActivated();
@@ -649,6 +657,10 @@ namespace Konclude {
 							mConfQualificationExclusionCheck = true;
 							mConfQualificationExclusionCheckLimit = 256;
 							mConfDeferQualificationChoices = true;
+							mConfQualificationExclusionSaturationCheck = true;
+							mConfQualificationExclusionNegationAddition = true;
+							mConfDisjunctSaturationExclusionCheck = true;
+							mConfDeferQualificationChoicesOrdering = true;
 							mConfConsRestrictedNonStrictIndiNodeProcessing = true;
 							mConfUniqueNameAssumption = false;
 							mConfBuildDependencies = true;
@@ -16281,6 +16293,8 @@ namespace Konclude {
 						if (link) {
 							CIndividualProcessNode* upQualifyIndiNode = getUpToDateIndividual(qualifyIndiNode,calcAlgContext);
 							bool negated = false;
+							CConceptDescriptor* excludingConDes = nullptr;
+							CDependencyTrackPoint* excludingDepTrackPoint = nullptr;
 							if (containsIndividualNodeConcepts(upQualifyIndiNode,conceptOpLinkerIt,&negated,calcAlgContext)) {
 								if (!negated) {
 									if (cardinality <= 0) {
@@ -16291,8 +16305,9 @@ namespace Konclude {
 									branchingMergingProcRest->addMergingCandidateNodeLinker(qualifiedMovedCandLinker);
 								}
 
-							} else if (isIndividualNodeQualificationExcluded(upQualifyIndiNode,conceptOpLinkerIt,calcAlgContext)) {
-								// the label has meanwhile excluded the qualification, no choice is needed
+							} else if (isIndividualNodeQualificationExcluded(upQualifyIndiNode,conProDes->getConceptDescriptor()->getConcept(),conceptOpLinkerIt,&excludingConDes,&excludingDepTrackPoint,calcAlgContext)) {
+								// the label has meanwhile excluded the qualification, the negated qualification is added without a choice
+								addExcludedNegatedQualification(upQualifyIndiNode,conceptOpLinkerIt,excludingConDes,excludingDepTrackPoint,calcAlgContext);
 
 							} else {
 								setIndividualNodeConceptLabelSetModified(processIndi,calcAlgContext);
@@ -16497,6 +16512,8 @@ namespace Konclude {
 
 
 						bool containsNegation = false;
+						CConceptDescriptor* excludingConDes = nullptr;
+						CDependencyTrackPoint* excludingDepTrackPoint = nullptr;
 						if (containsIndividualNodeConcepts(succIndi,conceptOpLinkerIt,&containsNegation,calcAlgContext)) {
 
 
@@ -16549,8 +16566,9 @@ namespace Konclude {
 								}
 							}
 
-						} else if (isIndividualNodeQualificationExcluded(succIndi,conceptOpLinkerIt,calcAlgContext)) {
-							// cannot be qualified, i.e., counts like a node with the negated qualification
+						} else if (isIndividualNodeQualificationExcluded(succIndi,conProDes->getConceptDescriptor()->getConcept(),conceptOpLinkerIt,&excludingConDes,&excludingDepTrackPoint,calcAlgContext)) {
+							// cannot be qualified, gets the negated qualification without a choice
+							addExcludedNegatedQualification(succIndi,conceptOpLinkerIt,excludingConDes,excludingDepTrackPoint,calcAlgContext);
 
 						} else {
 
@@ -17299,7 +17317,7 @@ namespace Konclude {
 								contains = conSet->getConceptDescriptor(opCheckingConcept, containedConDes, containedConDepTrackPoint);
 							}
 							if (!contains) {
-								if (!hasSaturatedClashedFlagForConcept(opCheckingConcept, opCheckingNegation,calcAlgContext)) {
+								if (!hasSaturatedClashedFlagForConcept(opCheckingConcept, opCheckingNegation,calcAlgContext) && !isDisjunctExcludedBySaturation(processIndi,conSet,opCheckingConcept,opCheckingNegation,clashConDesLinker,calcAlgContext)) {
 									if (!firstNotPosAndNegContainedOperand) {
 										firstNotPosAndNegContainedOperand = opLinker;
 										firstNotPosAndNegContainedOperandBranchStats = disjunctBranchStats;
@@ -17580,7 +17598,7 @@ namespace Konclude {
 											clashConDesLinker = createClashedConceptDescriptor(clashConDesLinker,processIndi,containedConDes,containedConDepTrackPoint,calcAlgContext);
 										}
 									} else {
-										if (!hasSaturatedClashedFlagForConcept(checkingConcept, opCheckingNegation,calcAlgContext)) {
+										if (!hasSaturatedClashedFlagForConcept(checkingConcept, opCheckingNegation,calcAlgContext) && !isDisjunctExcludedBySaturation(processIndi,conSet,checkingConcept,opCheckingNegation,clashConDesLinker,calcAlgContext)) {
 											bool criticalWithOtherOperand = false;
 											if (remainingDisjunctsUseless) {
 												criticalWithOtherOperand = true;
@@ -19675,7 +19693,7 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinker, cint64& remainingTestCount) {
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinker, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint) {
 					// the positive operands (told superclasses) are followed first, a class often lists many disjoint classes as negated
 					// operands before its told superclass
 					for (cint64 negatedPass = 0; negatedPass < 2; ++negatedPass) {
@@ -19688,13 +19706,20 @@ namespace Konclude {
 							--remainingTestCount;
 							bool containsNegation = false;
 							if (conLabelSet->containsConcept(impliedConcept,&containsNegation) && containsNegation != impliedNegation) {
-								return true;
+								// the concept of the label is the reason for the negated qualification, i.e., its dependency is needed
+								CConceptDescriptor* containedConDes = nullptr;
+								CDependencyTrackPoint* containedDepTrackPoint = nullptr;
+								if (conLabelSet->getConceptDescriptor(impliedConcept,containedConDes,containedDepTrackPoint) && containedConDes) {
+									*labelConDes = containedConDes;
+									*labelDepTrackPoint = containedDepTrackPoint;
+									return true;
+								}
 							}
 							if (!impliedNegation) {
 								// the operands of a conjunction and the told superclasses (and definitions) of a class are implied, too
 								cint64 opCode = impliedConcept->getOperatorCode();
 								if (opCode == CCAND || opCode == CCSUB || opCode == CCEQ) {
-									if (containsImpliedConceptComplement(conLabelSet,impliedConcept->getOperandList(),remainingTestCount)) {
+									if (containsImpliedConceptComplement(conLabelSet,impliedConcept->getOperandList(),remainingTestCount,labelConDes,labelDepTrackPoint)) {
 										return true;
 									}
 								}
@@ -19705,11 +19730,131 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext) {
-					// A node whose label contains the complement of a concept that the qualification implies (an operand, a told superclass
-					// of an operand, a told disjoint class, ...) can never be qualified, i.e., it is neither a merging candidate nor needs a
-					// qualification choice. Since such a node only drops out of the candidates, a clash found without it also holds with it,
-					// so no dependency has to be recorded.
+				CReapplyConceptSaturationLabelSet* CCalculationTableauCompletionTaskHandleAlgorithm::getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed) {
+					// the saturation runs before the completion graph is constructed, its labels are only read here; a label is a subset of
+					// the consequences of the saturated concept (also if the saturation marked the node as insufficient), which is all
+					// that an exclusion needs
+					CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
+					if (!conProcData) {
+						return nullptr;
+					}
+					CConceptSaturationReferenceLinkingData* satRefLinkingData = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+					if (!satRefLinkingData) {
+						return nullptr;
+					}
+					CSaturationConceptReferenceLinking* satCalcRefLinkData = nullptr;
+					if (existentialSuccessor) {
+						satCalcRefLinkData = satRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
+					} else {
+						satCalcRefLinkData = satRefLinkingData->getConceptSaturationReferenceLinkingData(negation);
+					}
+					CIndividualSaturationProcessNode* satIndiNode = nullptr;
+					if (satCalcRefLinkData) {
+						satIndiNode = (CIndividualSaturationProcessNode*)satCalcRefLinkData->getIndividualProcessNodeForConcept();
+					}
+					if (!satIndiNode) {
+						return nullptr;
+					}
+					if (satIndiNode->getIndirectStatusFlags()->hasClashedFlag()) {
+						if (clashed) {
+							*clashed = true;
+						}
+						return nullptr;
+					}
+					return satIndiNode->getReapplyConceptSaturationLabelSet(false);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::findSaturatedLabelComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint) {
+					// a complementary pair consists of a positive and a negated concept, so only the positive concepts of each label are
+					// looked up in the other one; the smaller label is walked first, since the walk also passes its negated concepts (a
+					// neighbour's label can collect many negated concepts, e.g., from disjoint classes or added negated qualifications)
+					if (satLabelSet->getConceptCount() <= conLabelSet->getConceptCount()) {
+						return findSaturatedPositiveConceptComplement(conLabelSet,satLabelSet,remainingTestCount,labelConDes,labelDepTrackPoint) || findLabelPositiveConceptComplement(conLabelSet,satLabelSet,remainingTestCount,labelConDes,labelDepTrackPoint);
+					}
+					return findLabelPositiveConceptComplement(conLabelSet,satLabelSet,remainingTestCount,labelConDes,labelDepTrackPoint) || findSaturatedPositiveConceptComplement(conLabelSet,satLabelSet,remainingTestCount,labelConDes,labelDepTrackPoint);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::findLabelPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint) {
+					// a positive concept of the node's label whose complement is in the saturated label
+					for (CConceptDescriptor* conDesIt = conLabelSet->getAddingSortedConceptDescriptionLinker(); conDesIt && remainingTestCount > 0; conDesIt = conDesIt->getNext()) {
+						if (!conDesIt->isNegated()) {
+							--remainingTestCount;
+							if (satLabelSet->hasConcept(conDesIt->getConcept(),true)) {
+								if (labelConDes) {
+									*labelConDes = conDesIt;
+								}
+								if (labelDepTrackPoint) {
+									*labelDepTrackPoint = conDesIt->getDependencyTrackPoint();
+								}
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::findSaturatedPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint) {
+					// a positive concept of the saturated label whose complement is in the node's label
+					for (CConceptSaturationDescriptor* satConDesIt = satLabelSet->getConceptSaturationDescriptionLinker(); satConDesIt && remainingTestCount > 0; satConDesIt = satConDesIt->getNext()) {
+						if (!satConDesIt->isNegated()) {
+							--remainingTestCount;
+							CConceptDescriptor* conDes = nullptr;
+							CDependencyTrackPoint* depTrackPoint = nullptr;
+							if (conLabelSet->getConceptDescriptor(satConDesIt->getConcept(),conDes,depTrackPoint) && conDes && conDes->isNegated()) {
+								if (labelConDes) {
+									*labelConDes = conDes;
+								}
+								if (labelDepTrackPoint) {
+									*labelDepTrackPoint = depTrackPoint;
+								}
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isDisjunctExcludedBySaturation(CIndividualProcessNode*& processIndi, CReapplyConceptLabelSet* conLabelSet, CConcept* disjunctConcept, bool disjunctNegation, CClashedDependencyDescriptor*& clashConDesLinker, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A disjunct whose saturated label contains the complement of a concept of the node would clash as soon as it is chosen.
+					// The remaining disjuncts depend on the concept of the node, so its dependency is added to the clashed descriptors as
+					// for a disjunct whose complement is directly in the label.
+					if (!mConfDisjunctSaturationExclusionCheck || !conLabelSet) {
+						return false;
+					}
+					CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(disjunctConcept,disjunctNegation,false,nullptr);
+					if (!satLabelSet) {
+						return false;
+					}
+					cint64 remainingTestCount = mConfQualificationExclusionCheckLimit;
+					CConceptDescriptor* labelConDes = nullptr;
+					CDependencyTrackPoint* labelDepTrackPoint = nullptr;
+					if (findSaturatedLabelComplement(conLabelSet,satLabelSet,remainingTestCount,&labelConDes,&labelDepTrackPoint)) {
+						STATINC(ORDISJUNCTSATURATIONEXCLUDEDCOUNT,calcAlgContext);
+						clashConDesLinker = createClashedConceptDescriptor(clashConDesLinker,processIndi,labelConDes,labelDepTrackPoint,calcAlgContext);
+						return true;
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CConcept* restrictionConcept, CSortedNegLinker<CConcept*>* conTestLinkerIt, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A node whose label contains the complement of a concept that the qualification implies can never be qualified, i.e.,
+					// it is neither a merging candidate nor needs a qualification choice. The implied concepts are taken from the saturated
+					// label of the qualification (for a role with ranges: of a successor with the qualification); without one, a bounded
+					// walk over the told operands collects them. The label concept whose complement is implied is returned (none for an
+					// unsatisfiable qualification), it is the reason for the negated qualification.
+					CConceptDescriptor* foundLabelConDes = nullptr;
+					CDependencyTrackPoint* foundLabelDepTrackPoint = nullptr;
+					if (labelConDes) {
+						*labelConDes = nullptr;
+					}
+					if (labelDepTrackPoint) {
+						*labelDepTrackPoint = nullptr;
+					}
 					if (!mConfQualificationExclusionCheck || !conTestLinkerIt) {
 						return false;
 					}
@@ -19718,11 +19863,57 @@ namespace Konclude {
 						return false;
 					}
 					cint64 remainingTestCount = mConfQualificationExclusionCheckLimit;
-					if (containsImpliedConceptComplement(conLabelSet,conTestLinkerIt,remainingTestCount)) {
+					if (mConfQualificationExclusionSaturationCheck && !conTestLinkerIt->getNext()) {
+						bool clashed = false;
+						CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(restrictionConcept,false,true,&clashed);
+						if (!satLabelSet && !clashed) {
+							satLabelSet = getSaturatedConceptLabelSet(conTestLinkerIt->getData(),conTestLinkerIt->isNegated(),false,&clashed);
+						}
+						if (clashed || satLabelSet) {
+							// an unsatisfiable qualification excludes every node
+							if (clashed || findSaturatedLabelComplement(conLabelSet,satLabelSet,remainingTestCount,&foundLabelConDes,&foundLabelDepTrackPoint)) {
+								STATINC(INDINODEQUALIFYEXCLUDEDCOUNT,calcAlgContext);
+								STATINC(INDINODEQUALIFYSATURATIONEXCLUDEDCOUNT,calcAlgContext);
+								if (labelConDes) {
+									*labelConDes = foundLabelConDes;
+								}
+								if (labelDepTrackPoint) {
+									*labelDepTrackPoint = foundLabelDepTrackPoint;
+								}
+								return true;
+							}
+							return false;
+						}
+					}
+					if (containsImpliedConceptComplement(conLabelSet,conTestLinkerIt,remainingTestCount,&foundLabelConDes,&foundLabelDepTrackPoint)) {
 						STATINC(INDINODEQUALIFYEXCLUDEDCOUNT,calcAlgContext);
+						if (labelConDes) {
+							*labelConDes = foundLabelConDes;
+						}
+						if (labelDepTrackPoint) {
+							*labelDepTrackPoint = foundLabelDepTrackPoint;
+						}
 						return true;
 					}
 					return false;
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::addExcludedNegatedQualification(CIndividualProcessNode* excludedIndi, CSortedNegLinker<CConcept*>* conceptOpLinkerIt, CConceptDescriptor* labelConDes, CDependencyTrackPoint* labelDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The negated qualification follows from the concept of the label alone (the TBox implies its complement from the
+					// qualification), i.e., it is added deterministically like an unfolding of that concept. Afterwards the neighbour has
+					// the negated qualification as after the choose rule, which other rules and checks (multiplicity groups, blocking,
+					// cache compatibility) rely on. An unsatisfiable qualification has no such concept, its negation holds independently.
+					if (!mConfQualificationExclusionNegationAddition) {
+						return;
+					}
+					CIndividualProcessNode* locExcludedIndi = getLocalizedIndividual(excludedIndi,true,calcAlgContext);
+					CDependencyTrackPoint* negQualDepTrackPoint = nullptr;
+					if (labelConDes) {
+						createANDDependency(negQualDepTrackPoint,locExcludedIndi,labelConDes,labelDepTrackPoint,calcAlgContext);
+					}
+					addConceptsToIndividual(conceptOpLinkerIt,true,locExcludedIndi,negQualDepTrackPoint,true,true,nullptr,calcAlgContext);
+					addIndividualToProcessingQueue(locExcludedIndi,calcAlgContext);
 				}
 
 
@@ -19733,23 +19924,49 @@ namespace Konclude {
 						return false;
 					}
 					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
-					CRole* role = conDes->getConcept()->getRole();
-					CSortedNegLinker<CConcept*>* conceptOpLinkerIt = conDes->getConcept()->getOperandList();
-					bool openNeighbour = false;
-					for (CBranchingMergingIndividualNodeCandidateLinker* openLinkerIt = branchingMergingProcRest->getBothQualifyCandidateNodeLinker(); !openNeighbour && openLinkerIt; openLinkerIt = openLinkerIt->getNext()) {
+					CConcept* concept = conDes->getConcept();
+					CRole* role = concept->getRole();
+					CSortedNegLinker<CConcept*>* conceptOpLinkerIt = concept->getOperandList();
+					// the open neighbours are only counted up to a small number, which is enough to order the deferred restrictions
+					cint64 openNeighbourCountLimit = mConfDeferQualificationChoicesOrdering ? 10 : 1;
+					cint64 openNeighbourCount = 0;
+					for (CBranchingMergingIndividualNodeCandidateLinker* openLinkerIt = branchingMergingProcRest->getBothQualifyCandidateNodeLinker(); openNeighbourCount < openNeighbourCountLimit && openLinkerIt; openLinkerIt = openLinkerIt->getNext()) {
 						if (processIndi->getRoleSuccessorToIndividualLink(role,openLinkerIt->getMergingIndividualNodeCandidate(),true)) {
 							CIndividualProcessNode* openIndi = getUpToDateIndividual(openLinkerIt->getMergingIndividualNodeCandidate(),calcAlgContext);
-							openNeighbour = !containsIndividualNodeConcepts(openIndi,conceptOpLinkerIt,(bool*)nullptr,calcAlgContext) && !isIndividualNodeQualificationExcluded(openIndi,conceptOpLinkerIt,calcAlgContext);
+							if (!containsIndividualNodeConcepts(openIndi,conceptOpLinkerIt,(bool*)nullptr,calcAlgContext) && !isIndividualNodeQualificationExcluded(openIndi,concept,conceptOpLinkerIt,nullptr,nullptr,calcAlgContext)) {
+								++openNeighbourCount;
+							}
 						}
 					}
-					if (!openNeighbour) {
+					if (openNeighbourCount <= 0) {
 						return false;
 					}
 					STATINC(INDINODEQUALIFYDEFERREDCOUNT,calcAlgContext);
 					branchingMergingProcRest->setQualificationChoiceDeferred(true);
 					CConceptProcessingQueue* conProcQueue = processIndi->getConceptProcessingQueue(true);
-					addConceptRestrictedToProcessingQueue(conDes,conProDes->getDependencyTrackPoint(),conProcQueue,processIndi,true,branchingMergingProcRest,-0.5,calcAlgContext);
+					double priorityOffset = getDeferredQualificationChoicesPriorityOffset(conDes,openNeighbourCount,openNeighbourCountLimit);
+					addConceptRestrictedToProcessingQueue(conDes,conProDes->getDependencyTrackPoint(),conProcQueue,processIndi,true,branchingMergingProcRest,priorityOffset,calcAlgContext);
 					return true;
+				}
+
+
+				double CCalculationTableauCompletionTaskHandleAlgorithm::getDeferredQualificationChoicesPriorityOffset(CConceptDescriptor* conDes, cint64 openNeighbourCount, cint64 openNeighbourCountLimit) {
+					// A deferred at-most restriction (priority 3 to 3.5, offset -1) comes after all at-most restrictions that were not
+					// deferred and before all disjunctions (1.5 to 1.9). Among the deferred ones, the restrictions whose qualification
+					// choices tended to clash (fail first, at most +0.2) and the ones with fewer open neighbours, i.e., fewer choices (at
+					// most +0.18), come first.
+					double priorityOffset = -1.0;
+					if (mConfDeferQualificationChoicesOrdering) {
+						CQualifyBranchingStatistics* qualifyBranchStats = getQualifyBranchingStatistics(conDes);
+						if (qualifyBranchStats) {
+							CDisjunctBranchingStatistics* negQualBranchStats = qualifyBranchStats->getQualificationBranchingStatistics(true);
+							CDisjunctBranchingStatistics* posQualBranchStats = qualifyBranchStats->getQualificationBranchingStatistics(false);
+							cint64 choiceCount = qMax(negQualBranchStats->getExpandedCount(),posQualBranchStats->getExpandedCount());
+							priorityOffset += 0.5 * CDisjunctionBranchingStatistics::getBranchingDifficultyPriorityOffset(choiceCount,negQualBranchStats->getClashInvolvedCount(),posQualBranchStats->getClashInvolvedCount());
+						}
+						priorityOffset += 0.02 * (openNeighbourCountLimit - qMin(openNeighbourCount,openNeighbourCountLimit));
+					}
+					return priorityOffset;
 				}
 
 
@@ -23813,7 +24030,9 @@ namespace Konclude {
 							if (groupData->isAtLeastGroup()) {
 								member = hasMultiplicityIndividualNodeQualification(neighbourIndi,qualification);
 							} else {
-								member = !hasMultiplicityIndividualNodeNegatedQualification(neighbourIndi,qualification);
+								// without the addition of the negated qualification, a neighbour that the exclusion check rules out has no negated
+								// qualification in its label, but it can never be counted by the restriction (the at-most rule left it out in the same way)
+								member = !hasMultiplicityIndividualNodeNegatedQualification(neighbourIndi,qualification) && (mConfQualificationExclusionNegationAddition || !isIndividualNodeQualificationExcluded(neighbourIndi,groupConcept,qualification,nullptr,nullptr,calcAlgContext));
 							}
 							if (member) {
 								countNeighbour(neighbourIndi,link,qualification,variables,constantCount,countedIDSet);

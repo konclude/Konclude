@@ -102,6 +102,10 @@ namespace Konclude {
 						bool isQualificationExclusionCheckActivated();
 						cint64 getQualificationExclusionCheckLimit();
 						bool isQualificationChoiceDeferringActivated();
+						bool isQualificationExclusionSaturationCheckActivated();
+						bool isQualificationExclusionNegationAdditionActivated();
+						bool isDisjunctSaturationExclusionCheckActivated();
+						bool isQualificationChoiceDeferringOrderingActivated();
 						bool isConsistenceRestrictedNonStictProcessingActivated();
 						bool isUniqueNameAssumptionActivated();
 
@@ -259,6 +263,10 @@ namespace Konclude {
 						bool mConfQualificationExclusionCheckActivated;
 						cint64 mConfQualificationExclusionCheckLimit;
 						bool mConfQualificationChoiceDeferringActivated;
+						bool mConfQualificationExclusionSaturationCheckActivated;
+						bool mConfQualificationExclusionNegationAdditionActivated;
+						bool mConfDisjunctSaturationExclusionCheckActivated;
+						bool mConfQualificationChoiceDeferringOrderingActivated;
 						bool mConfConsistenceRestrictedNonStictProcessingActivated;
 						bool mConfUniqueNameAssumptionActivated;
 
@@ -427,6 +435,10 @@ namespace Konclude {
 						bool mConfQualificationExclusionCheckChecked;
 						bool mConfQualificationExclusionCheckLimitChecked;
 						bool mConfQualificationChoiceDeferringChecked;
+						bool mConfQualificationExclusionSaturationCheckChecked;
+						bool mConfQualificationExclusionNegationAdditionChecked;
+						bool mConfDisjunctSaturationExclusionCheckChecked;
+						bool mConfQualificationChoiceDeferringOrderingChecked;
 						bool mConfConsistenceRestrictedNonStictProcessingChecked;
 						bool mConfUniqueNameAssumptionChecked;
 

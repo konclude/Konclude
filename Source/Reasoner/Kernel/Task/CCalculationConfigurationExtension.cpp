@@ -68,6 +68,10 @@ namespace Konclude {
 					mConfQualificationExclusionCheckChecked = false;
 					mConfQualificationExclusionCheckLimitChecked = false;
 					mConfQualificationChoiceDeferringChecked = false;
+					mConfQualificationExclusionSaturationCheckChecked = false;
+					mConfQualificationExclusionNegationAdditionChecked = false;
+					mConfDisjunctSaturationExclusionCheckChecked = false;
+					mConfQualificationChoiceDeferringOrderingChecked = false;
 					mConfConsistenceRestrictedNonStictProcessingChecked = false;
 					mConfUniqueNameAssumptionChecked = false;
 
@@ -476,6 +480,42 @@ namespace Konclude {
 						mConfQualificationChoiceDeferringChecked = true;
 					}
 					return mConfQualificationChoiceDeferringActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionSaturationCheckActivated() {
+					if (!mConfQualificationExclusionSaturationCheckChecked) {
+						mConfQualificationExclusionSaturationCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionSaturationCheck",true);
+						mConfQualificationExclusionSaturationCheckChecked = true;
+					}
+					return mConfQualificationExclusionSaturationCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionNegationAdditionActivated() {
+					if (!mConfQualificationExclusionNegationAdditionChecked) {
+						mConfQualificationExclusionNegationAdditionActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionNegationAddition",true);
+						mConfQualificationExclusionNegationAdditionChecked = true;
+					}
+					return mConfQualificationExclusionNegationAdditionActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isDisjunctSaturationExclusionCheckActivated() {
+					if (!mConfDisjunctSaturationExclusionCheckChecked) {
+						mConfDisjunctSaturationExclusionCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.DisjunctSaturationExclusionCheck",true);
+						mConfDisjunctSaturationExclusionCheckChecked = true;
+					}
+					return mConfDisjunctSaturationExclusionCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationChoiceDeferringOrderingActivated() {
+					if (!mConfQualificationChoiceDeferringOrderingChecked) {
+						mConfQualificationChoiceDeferringOrderingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationChoiceDeferringOrdering",true);
+						mConfQualificationChoiceDeferringOrderingChecked = true;
+					}
+					return mConfQualificationChoiceDeferringOrderingActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isConsistenceRestrictedNonStictProcessingActivated() {

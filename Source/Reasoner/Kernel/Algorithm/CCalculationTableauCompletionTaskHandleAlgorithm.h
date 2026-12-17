@@ -801,9 +801,16 @@ namespace Konclude {
 						bool containsIndividualNodeConcepts(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* conTestLinkerIt, bool* containsNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, bool* containsNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext);
-						bool containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinkerIt, cint64& remainingTestCount);
-						bool isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinkerIt, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
+						CReapplyConceptSaturationLabelSet* getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed);
+						bool findSaturatedLabelComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
+						bool findLabelPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
+						bool findSaturatedPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
+						bool isDisjunctExcludedBySaturation(CIndividualProcessNode*& processIndi, CReapplyConceptLabelSet* conLabelSet, CConcept* disjunctConcept, bool disjunctNegation, CClashedDependencyDescriptor*& clashConDesLinker, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isIndividualNodeQualificationExcluded(CIndividualProcessNode* testIndi, CConcept* restrictionConcept, CSortedNegLinker<CConcept*>* conTestLinkerIt, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
+						void addExcludedNegatedQualification(CIndividualProcessNode* excludedIndi, CSortedNegLinker<CConcept*>* conceptOpLinkerIt, CConceptDescriptor* labelConDes, CDependencyTrackPoint* labelDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool deferQualificationChoices(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						double getDeferredQualificationChoicesPriorityOffset(CConceptDescriptor* conDes, cint64 openNeighbourCount, cint64 openNeighbourCountLimit);
 
 
 
@@ -1278,6 +1285,10 @@ namespace Konclude {
 						bool mConfQualificationExclusionCheck;
 						cint64 mConfQualificationExclusionCheckLimit;
 						bool mConfDeferQualificationChoices;
+						bool mConfQualificationExclusionSaturationCheck;
+						bool mConfQualificationExclusionNegationAddition;
+						bool mConfDisjunctSaturationExclusionCheck;
+						bool mConfDeferQualificationChoicesOrdering;
 						CIndividualMultiplicityShiftChecker mMultiplicityShiftChecker;
 						bool mConfConsRestrictedNonStrictIndiNodeProcessing;
 						bool mConfUniqueNameAssumption;

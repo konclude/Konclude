@@ -276,11 +276,27 @@ namespace Konclude {
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionCheckLimit",
-						"Specifies how many implied concepts the qualification exclusion check tests for one neighbour.",
+						"Specifies how many concepts the qualification exclusion check (for one neighbour) and the disjunct exclusion check (for one disjunct) look up.",
 						new CIntegerConfigType(256)),
 						new CIntegerConfigType(256));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationChoiceDeferring",
 						"Determines whether a qualified at-most restriction that needs qualification choices goes back once into the processing queue with a lower priority, so that the deterministic rules and the merging of the other at-most restrictions of the node are applied first.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionSaturationCheck",
+						"Determines whether the qualification exclusion check of the at-most rule takes the concepts that the qualification implies from its saturated label (for a role with ranges: from the saturated label of a successor with the qualification) and uses the walk over the told operands only for qualifications without a saturated label.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionNegationAddition",
+						"Determines whether a neighbour that the qualification exclusion check rules out gets the negated qualification added deterministically (depending on the concept of its label whose complement the qualification implies), as the choose rule would add it, so that all rules and checks that read the negated qualification (multiplicity groups, triggers, blocking, cache compatibility) see it. If deactivated, the neighbour is only left out of the at-most rule and the multiplicity groups skip it explicitly.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.DisjunctSaturationExclusionCheck",
+						"Determines whether the disjunction rule leaves out the disjuncts whose saturated label contains the complement of a concept of the node, i.e., which would clash as soon as they are chosen; the remaining disjuncts depend on that concept of the node.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationChoiceDeferringOrdering",
+						"Determines whether the deferred qualified at-most restrictions of a node are ordered among themselves: the ones whose qualification choices tended to clash (learned branching statistics) and the ones with fewer open neighbours come first.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.ConsistenceRestrictedNonStrictProcessing",
