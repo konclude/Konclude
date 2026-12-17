@@ -26,6 +26,8 @@
 
 #include "CKoncludeInfo.h"
 
+#include "Concurrent/CConcurrentTaskScheduler.h"
+
 #include "Utilities/UtilitiesSettings.h"
 #include "Utilities/Memory/CSystemAllocatorTuning.h"
 
@@ -83,6 +85,11 @@ int main(int argc, char *argv[])
 
 		cmdLineLoader->load();
 		exitCode = a.exec();
+		// Tasks started with CConcurrentTaskScheduler::run (e.g., the label association
+		// indexing of the representative cache) are not awaited by the interface that
+		// answers the request. They use the reasoner's data and log through the logger,
+		// so they have to finish before both are destroyed.
+		Konclude::Concurrent::CConcurrentTaskScheduler::waitForRunningTasks();
 		cmdLineLoader->exit();
 		delete cmdLineLoader;
 		delete loaderFactory;
