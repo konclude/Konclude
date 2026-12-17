@@ -253,10 +253,19 @@ namespace Konclude {
 
 
 			CCommand *CCommand::addProcessedCallback(CCallbackData *callback) {
-				if (isProcessed()) {
-					callback->doCallback();
-				} else {
+				// The check and the registration must not be separated by the closing of the command
+				// (reduceUnclosedCheckCallback), otherwise the callback is added after the callback
+				// list has been executed and it is never called. Closing decrements the counter under
+				// the same mutex, hence it either happened before (the callback is executed here) or
+				// it happens after the registration (the callback is executed by the closing).
+				closureSyncMutex.lock();
+				bool processedCommand = isProcessed();
+				if (!processedCommand) {
 					processedCallbackExecuter.addCallbackData(callback);
+				}
+				closureSyncMutex.unlock();
+				if (processedCommand) {
+					callback->doCallback();
 				}
 				return this;
 			}
