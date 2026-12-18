@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/role-chains/rc-inverse-equivalent-transitive-opmi">
+  <Prefix name="" IRI="http://konclude.test/role-chains/rc-inverse-equivalent-transitive-opmi#"/>
+  <Declaration><Class abbreviatedIRI=":embryo_stage"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":embryo_stage_part"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":life_cycle"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":life_cycle_stage"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":zygote_stage"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":RO_0002224"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":RO_0002507"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":has_part"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":part_of"/></Declaration>
+  <TransitiveObjectProperty><ObjectProperty abbreviatedIRI=":part_of"/></TransitiveObjectProperty>
+  <TransitiveObjectProperty><ObjectProperty abbreviatedIRI=":has_part"/></TransitiveObjectProperty>
+  <InverseObjectProperties><ObjectProperty abbreviatedIRI=":part_of"/><ObjectProperty abbreviatedIRI=":has_part"/></InverseObjectProperties>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":has_part"/><ObjectProperty abbreviatedIRI=":RO_0002507"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":RO_0002507"/><ObjectProperty abbreviatedIRI=":part_of"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":RO_0002224"/><ObjectProperty abbreviatedIRI=":has_part"/></SubObjectPropertyOf>
+  <EquivalentClasses><Class abbreviatedIRI=":embryo_stage_part"/><ObjectIntersectionOf><Class abbreviatedIRI=":life_cycle_stage"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":part_of"/><Class abbreviatedIRI=":embryo_stage"/></ObjectSomeValuesFrom></ObjectIntersectionOf></EquivalentClasses>
+  <SubClassOf><Class abbreviatedIRI=":life_cycle"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":RO_0002224"/><Class abbreviatedIRI=":zygote_stage"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":life_cycle_stage"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":part_of"/><Class abbreviatedIRI=":life_cycle"/></ObjectSomeValuesFrom></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":zygote_stage"/><Class abbreviatedIRI=":embryo_stage_part"/></SubClassOf>
+</Ontology>

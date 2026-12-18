@@ -1352,9 +1352,15 @@ namespace Konclude {
 				bool transStart = false;
 				bool transEnd = false;
 
+				// the elements of an inverted chain are replaced by their inverses below, so the role that marks a transitive start
+				// or end is the inverse of the chain's super role, also if the chain belongs to the unfolded role itself (a role
+				// below its own inverse, e.g. r with r = inverse(s) and s below r)
 				CRole* testRole = superRole;
-				if (useInverseRoles && lastRole != superRole) {
-					testRole = getInverseRole(superRole);
+				if (useInverseRoles) {
+					CRole* inverseSuperRole = getInverseRole(superRole);
+					if (inverseSuperRole) {
+						testRole = mRoleVec->getData(inverseSuperRole->getRoleTag());
+					}
 				}
 
 
