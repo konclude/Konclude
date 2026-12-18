@@ -5922,7 +5922,7 @@ namespace Konclude {
 								CConceptDescriptor* addingSortedConDesIt = addingSortedConDes;
 								while (blockingEstablished && addingSortedConDesIt != lastSubSetTestConDes && stillSubset) {
 									CConcept* concept = addingSortedConDesIt->getConcept();
-									if (!blockerConSet->containsConcept(concept)) {
+									if (!blockerConSet->containsConcept(concept,addingSortedConDesIt->isNegated())) {
 										stillSubset = false;
 									}
 									addingSortedConDesIt = addingSortedConDesIt->getNext();
