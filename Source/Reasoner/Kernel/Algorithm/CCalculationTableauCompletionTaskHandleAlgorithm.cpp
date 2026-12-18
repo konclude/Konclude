@@ -5233,7 +5233,7 @@ namespace Konclude {
 
 							CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = reuseIndi->getAnalizedConceptExpansionData(false);
 							CXLinker<CConceptDescriptor*>* nonDetExpLinker = blockerAnalizedConExpData->getAnalysedNonDeterministicConceptExpansionLinker();
-							reusingIndiCompatible &= !blockerAnalizedConExpData->isInvalidBlocker();
+							reusingIndiCompatible &= !blockerAnalizedConExpData->isInvalidBlocker() && !blockerAnalizedConExpData->getAnalysedAtMostConceptLinker();
 
 							CXLinker<CConceptDescriptor*>* lastNonDetExpLinker = reusingData->getLastNonDeterministicExpansionLinker();
 							CReapplyConceptLabelSet* processIndiLabelSet = processIndi->getReapplyConceptLabelSet(false);
@@ -5878,6 +5878,11 @@ namespace Konclude {
 					anlyzeIndiviudalNodesConceptExpansion(blockerIndividualNode,calcAlgContext);
 					CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = blockerIndividualNode->getAnalizedConceptExpansionData(false);
 					if (blockerAnalizedConExpData) {
+						if (!blockerAnalizedConExpData->isInvalidBlocker() && hasSignatureBlockingCountedAtMostNeighbour(blockingIndividualNode,blockerIndividualNode,calcAlgContext)) {
+							STATINC(SIGNATUREMIRRORINGBLOCKINGATMOSTREFUSEDCOUNT,calcAlgContext);
+							blockingIndividualNode->setInvalidSignatureBlocking(true);
+							return false;
+						}
 						if (!blockerAnalizedConExpData->isInvalidBlocker()) {
 							CReapplyConceptLabelSet* blockingConSet = blockingIndividualNode->getReapplyConceptLabelSet(true);
 							cint64 blockingConSetCount = blockingConSet->getConceptCount();
@@ -5967,6 +5972,11 @@ namespace Konclude {
 						CConceptDescriptor* lastSubSetTestConDes = sigBlockingData->getLastSubsetTestedConceptDescriptor();
 						CConceptDescriptor* addingSortedConDes = blockingConSet->getAddingSortedConceptDescriptionLinker();
 						CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = blockerIndividualNode->getAnalizedConceptExpansionData(false);
+						if (!blockerAnalizedConExpData->isInvalidBlocker() && hasSignatureBlockingCountedAtMostNeighbour(blockingIndividualNode,blockerIndividualNode,calcAlgContext)) {
+							STATINC(SIGNATUREMIRRORINGBLOCKINGATMOSTREFUSEDCOUNT,calcAlgContext);
+							blockingIndividualNode->setInvalidSignatureBlocking(true);
+							return false;
+						}
 						if (!blockerAnalizedConExpData->isInvalidBlocker()) {
 							if (addingSortedConDes != lastSubSetTestConDes || blockerAnalizedConExpData->getExpansionConceptCount() != sigBlockingData->getLastUpdatedConceptExpansionCount() || sigBlockingData->isIdenticConceptSetRequired() && blockingConSet->getConceptCount() != blockerConSet->getConceptCount()) {
 								bool stillSubset = true;
@@ -6243,7 +6253,7 @@ namespace Konclude {
 						CConcept* concept = conDesIt->getConcept();
 						bool conNeg = conDesIt->getNegation();
 						if (compTestConDesIt->getData() == concept && compTestConDesIt->getNegation() == conNeg) {							
-							if (isConceptSignatureBlockingCritical(blockingNode,conDesIt,conDesIt->getDependencyTrackPoint(),calcAlgContext)) {
+							if (isConceptSignatureBlockingCritical(blockingNode,conDesIt,conDesIt->getDependencyTrackPoint(),calcAlgContext) && hasAtMostCountedNonSuccessorNeighbour(blockingNode,conDesIt,calcAlgContext)) {
 								blockingNode->setInvalidSignatureBlocking(true);
 								return false;
 							}
@@ -6257,7 +6267,7 @@ namespace Konclude {
 						while (conDesIt) {
 							CConcept* concept = conDesIt->getConcept();
 							bool conNeg = conDesIt->getNegation();
-							if (isConceptSignatureBlockingCritical(blockingNode,conDesIt,conDesIt->getDependencyTrackPoint(),calcAlgContext)) {
+							if (isConceptSignatureBlockingCritical(blockingNode,conDesIt,conDesIt->getDependencyTrackPoint(),calcAlgContext) && hasAtMostCountedNonSuccessorNeighbour(blockingNode,conDesIt,calcAlgContext)) {
 								blockingNode->setInvalidSignatureBlocking(true);
 								return false;
 							}
@@ -6308,38 +6318,41 @@ namespace Konclude {
 							cint64 currAnalizingCount = conceptCount;
 							bool invalidBlocking = locAnlConExpData->isInvalidBlocker();
 							CXLinker<CConceptDescriptor*>* nonDetConLinker = nullptr;
+							CXLinker<CConceptDescriptor*>* atMostConLinker = nullptr;
 							while (conDesIt && conDesIt != lastAnalizedConDes && !invalidBlocking) {
 								CConceptDescriptor* conDes = conDesIt;
 								CDependencyTrackPoint* depTrackPoint = conDes->getDependencyTrackPoint();
 								if (isConceptSignatureBlockingCritical(individualNode,conDes,depTrackPoint,calcAlgContext)) {
-									invalidBlocking = true;
+									// checked against the neighbours of the blocker and of the mirrored node when the blocking is established or refreshed
+									CXLinker<CConceptDescriptor*>* newAtMostConLinker = CObjectAllocator< CXLinker<CConceptDescriptor*> >::allocateAndConstruct(taskMemMan);
+									newAtMostConLinker->initLinker(conDes);
+									atMostConLinker = newAtMostConLinker->append(atMostConLinker);
+								}
+								bool directDependentFlag = false;
+								if (isConceptFromDirectOrPredecessorOrNondeterminismusDependent(individualNode,conDes,depTrackPoint,&directDependentFlag,calcAlgContext)) {
+									if (!directDependentFlag) {
+										// do not add to expansions concepts
+										CXLinker<CConceptDescriptor*>* newNonDetConLinker = CObjectAllocator< CXLinker<CConceptDescriptor*> >::allocateAndConstruct(taskMemMan);
+										newNonDetConLinker->initLinker(conDes);
+										nonDetConLinker = newNonDetConLinker->append(nonDetConLinker);
+									}
 								} else {
-									bool directDependentFlag = false;
-									if (isConceptFromDirectOrPredecessorOrNondeterminismusDependent(individualNode,conDes,depTrackPoint,&directDependentFlag,calcAlgContext)) {
-										if (!directDependentFlag) {
-											// do not add to expansions concepts
-											CXLinker<CConceptDescriptor*>* newNonDetConLinker = CObjectAllocator< CXLinker<CConceptDescriptor*> >::allocateAndConstruct(taskMemMan);
-											newNonDetConLinker->initLinker(conDes);
-											nonDetConLinker = newNonDetConLinker->append(nonDetConLinker);
+									// try to find dependencies
+									CXLinker<CConceptDescriptor*>* depLinker = nullptr;
+									if (getConceptDependenciesToSameIndividualNode(individualNode,conDes,depTrackPoint,depLinker,calcAlgContext)) {
+										CAnalizedConceptExpansionLinker* analizedConExpLinker = CObjectAllocator<CAnalizedConceptExpansionLinker>::allocateAndConstruct(taskMemMan);
+										analizedConExpLinker->initAnalizedConceptExpansion(depLinker,conDes);
+										if (lastAnaConExpLinker) {
+											lastAnaConExpLinker->setNext(analizedConExpLinker);
+											lastAnaConExpLinker = analizedConExpLinker;
+										} else {
+											lastAnaConExpLinker = analizedConExpLinker;
+											firstAnaConExpLinker = analizedConExpLinker;
 										}
 									} else {
-										// try to find dependencies
-										CXLinker<CConceptDescriptor*>* depLinker = nullptr;
-										if (getConceptDependenciesToSameIndividualNode(individualNode,conDes,depTrackPoint,depLinker,calcAlgContext)) {
-											CAnalizedConceptExpansionLinker* analizedConExpLinker = CObjectAllocator<CAnalizedConceptExpansionLinker>::allocateAndConstruct(taskMemMan);
-											analizedConExpLinker->initAnalizedConceptExpansion(depLinker,conDes);		
-											if (lastAnaConExpLinker) {
-												lastAnaConExpLinker->setNext(analizedConExpLinker);
-												lastAnaConExpLinker = analizedConExpLinker;
-											} else {
-												lastAnaConExpLinker = analizedConExpLinker;
-												firstAnaConExpLinker = analizedConExpLinker;
-											}
-										} else {
-											CXLinker<CConceptDescriptor*>* newNonDetConLinker = CObjectAllocator< CXLinker<CConceptDescriptor*> >::allocateAndConstruct(taskMemMan);
-											newNonDetConLinker->initLinker(conDes);
-											nonDetConLinker = newNonDetConLinker->append(nonDetConLinker);
-										}
+										CXLinker<CConceptDescriptor*>* newNonDetConLinker = CObjectAllocator< CXLinker<CConceptDescriptor*> >::allocateAndConstruct(taskMemMan);
+										newNonDetConLinker->initLinker(conDes);
+										nonDetConLinker = newNonDetConLinker->append(nonDetConLinker);
 									}
 								}
 								conDesIt = conDesIt->getNextConceptDesciptor();
@@ -6350,6 +6363,7 @@ namespace Konclude {
 								locAnlConExpData->addAnalizedConceptExpansionLinker(firstAnaConExpLinker);
 							}
 							locAnlConExpData->addAnalysedNonDeterministicConceptExpansionLinker(nonDetConLinker);
+							locAnlConExpData->addAnalysedAtMostConceptLinker(atMostConLinker);
 							locAnlConExpData->setInvalidBlocker(invalidBlocking);
 
 							locAnlConExpData->setLastConceptDescriptor(lastAddedConDes);
@@ -6367,13 +6381,59 @@ namespace Konclude {
 					bool conNeg = conDes->getNegation();
 					cint64 opCode = concept->getOperatorCode();
 					// A mirrored node does not create its own successors, the blocker's successors stand in for them. An at-most
-					// restriction with a cardinality of at least one can count such a successor together with the mirrored node's
-					// predecessor (e.g., the predecessor and an inverse(R)-successor of the blocker for (<= 1 inverse(R).F)), which would
-					// require a merge into the predecessor that never happens for a mirrored node. Only an at-most restriction with
-					// cardinality zero counts no neighbour that the blocker has.
+					// restriction with a cardinality of at least one can count such a successor together with a neighbour that is not
+					// a successor (e.g., the mirrored node's predecessor and an inverse(R)-successor of the blocker for
+					// (<= 1 inverse(R).F)), which would require a merge that never happens for a mirrored node. Such restrictions are
+					// checked against these neighbours (see hasSignatureBlockingCountedAtMostNeighbour). Only an at-most restriction
+					// with cardinality zero counts no neighbour that the blocker has.
 					if (!conNeg && opCode == CCATMOST || conNeg && opCode == CCATLEAST) {
 						cint64 atMostCardinality = concept->getParameter() - 1*conNeg;
 						return atMostCardinality >= 1;
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasAtMostCountedNonSuccessorNeighbour(CIndividualProcessNode*& indiNode, CConceptDescriptor* atMostConDes, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// whether the at-most restriction counts a neighbour of the node that is not one of its successors (its predecessor or
+					// a nominal), i.e., a neighbour that the blocker's successors do not stand in for
+					CConcept* concept = atMostConDes->getConcept();
+					CSortedNegLinker<CConcept*>* qualificationLinker = concept->getOperandList();
+					CRoleSuccessorLinkIterator roleSuccIt = indiNode->getRoleSuccessorLinkIterator(concept->getRole());
+					while (roleSuccIt.hasNext()) {
+						CIndividualProcessNode* neighbourNode = getSuccessorIndividual(indiNode,roleSuccIt.next(),calcAlgContext);
+						CIndividualLinkEdge* neighbourAncLink = neighbourNode->getAncestorLink();
+						if (neighbourAncLink && neighbourAncLink->getOppositeIndividualID(neighbourNode->getIndividualNodeID()) == indiNode->getIndividualNodeID()) {
+							continue;
+						}
+						// a neighbour with the negated qualification is not counted
+						bool containsNegation = false;
+						if (qualificationLinker && containsIndividualNodeConcepts(neighbourNode,qualificationLinker,&containsNegation,calcAlgContext) && containsNegation) {
+							continue;
+						}
+						return true;
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSignatureBlockingCountedAtMostNeighbour(CIndividualProcessNode*& blockingIndividualNode, CIndividualProcessNode*& blockerIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The mirrored node takes over the blocker's successors, but neither the blocker's other neighbours (its predecessor,
+					// nominals) nor do its own such neighbours have a counterpart at the blocker. An at-most restriction of the blocker
+					// (and therefore of the mirrored node) that counts such a neighbour of one of both nodes can be violated or require a
+					// merge for the mirrored node although it is satisfied for the blocker. Labels and links only grow, so a counted
+					// neighbour stays counted and the blocker or the blocked node can be marked as invalid.
+					CIndividualNodeAnalizedConceptExpansionData* blockerAnalizedConExpData = blockerIndividualNode->getAnalizedConceptExpansionData(false);
+					for (CXLinker<CConceptDescriptor*>* atMostConLinkerIt = blockerAnalizedConExpData->getAnalysedAtMostConceptLinker(); atMostConLinkerIt; atMostConLinkerIt = atMostConLinkerIt->getNext()) {
+						CConceptDescriptor* atMostConDes = atMostConLinkerIt->getData();
+						if (hasAtMostCountedNonSuccessorNeighbour(blockerIndividualNode,atMostConDes,calcAlgContext)) {
+							blockerIndividualNode = getLocalizedIndividual(blockerIndividualNode,false,calcAlgContext);
+							blockerIndividualNode->getAnalizedConceptExpansionData(true)->setInvalidBlocker(true);
+							return true;
+						}
+						if (hasAtMostCountedNonSuccessorNeighbour(blockingIndividualNode,atMostConDes,calcAlgContext)) {
+							return true;
+						}
 					}
 					return false;
 				}
