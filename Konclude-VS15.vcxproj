@@ -1261,6 +1261,7 @@
     <ClCompile Include="Source\Parser\Expressions\CRuleAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRuleClassAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRuleDifferentIndividualsAtomTermExpression.cpp" />
+    <ClCompile Include="Source\Parser\Expressions\CRuleSameIndividualAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRulePropertyAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CSameIndividualExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CSubClassOfExpression.cpp" />
@@ -4393,6 +4394,7 @@
     <ClInclude Include="Source\Parser\Expressions\CRuleAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRuleClassAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRuleDifferentIndividualsAtomTermExpression.h" />
+    <ClInclude Include="Source\Parser\Expressions\CRuleSameIndividualAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRulePropertyAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CSameIndividualExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CSubClassOfExpression.h" />

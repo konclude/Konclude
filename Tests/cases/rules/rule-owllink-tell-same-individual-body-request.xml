@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The ontology of rule-same-individual-body told through OWLlink (the rule is read by the OWLlink axiom parser): the rule with a SameIndividualAtom in the body is skipped by that parser, it must not be used without the atom (that would make the knowledge base unsatisfiable).
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/rules/rule-owllink-tell-same-individual-body"/>
+  <Tell kb="http://konclude.test/rules/rule-owllink-tell-same-individual-body">
+    <owl:ClassAssertion><owl:Class IRI="http://konclude.test/rules#D"/><owl:NamedIndividual IRI="http://konclude.test/rules#d"/></owl:ClassAssertion>
+    <owl:ClassAssertion><owl:Class IRI="http://konclude.test/rules#P"/><owl:NamedIndividual IRI="http://konclude.test/rules#d"/></owl:ClassAssertion>
+    <owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://konclude.test/rules#part"/><owl:NamedIndividual IRI="http://konclude.test/rules#d"/><owl:NamedIndividual IRI="http://konclude.test/rules#g1"/></owl:ObjectPropertyAssertion>
+    <owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://konclude.test/rules#part"/><owl:NamedIndividual IRI="http://konclude.test/rules#d"/><owl:NamedIndividual IRI="http://konclude.test/rules#g2"/></owl:ObjectPropertyAssertion>
+    <owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://konclude.test/rules#member"/><owl:NamedIndividual IRI="http://konclude.test/rules#g1"/><owl:NamedIndividual IRI="http://konclude.test/rules#m1"/></owl:ObjectPropertyAssertion>
+    <owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://konclude.test/rules#member"/><owl:NamedIndividual IRI="http://konclude.test/rules#g2"/><owl:NamedIndividual IRI="http://konclude.test/rules#m2"/></owl:ObjectPropertyAssertion>
+    <owl:DifferentIndividuals><owl:NamedIndividual IRI="http://konclude.test/rules#g1"/><owl:NamedIndividual IRI="http://konclude.test/rules#g2"/></owl:DifferentIndividuals>
+    <owl:DifferentIndividuals><owl:NamedIndividual IRI="http://konclude.test/rules#m1"/><owl:NamedIndividual IRI="http://konclude.test/rules#m2"/></owl:DifferentIndividuals>
+    <owl:DLSafeRule>
+      <owl:Body>
+        <owl:ClassAtom><owl:Class IRI="http://konclude.test/rules#D"/><owl:Variable IRI="http://konclude.test/rules#d"/></owl:ClassAtom>
+        <owl:ObjectPropertyAtom><owl:ObjectProperty IRI="http://konclude.test/rules#part"/><owl:Variable IRI="http://konclude.test/rules#d"/><owl:Variable IRI="http://konclude.test/rules#g1"/></owl:ObjectPropertyAtom>
+        <owl:ObjectPropertyAtom><owl:ObjectProperty IRI="http://konclude.test/rules#part"/><owl:Variable IRI="http://konclude.test/rules#d"/><owl:Variable IRI="http://konclude.test/rules#g2"/></owl:ObjectPropertyAtom>
+        <owl:ObjectPropertyAtom><owl:ObjectProperty IRI="http://konclude.test/rules#member"/><owl:Variable IRI="http://konclude.test/rules#g1"/><owl:Variable IRI="http://konclude.test/rules#m1"/></owl:ObjectPropertyAtom>
+        <owl:ObjectPropertyAtom><owl:ObjectProperty IRI="http://konclude.test/rules#member"/><owl:Variable IRI="http://konclude.test/rules#g2"/><owl:Variable IRI="http://konclude.test/rules#m2"/></owl:ObjectPropertyAtom>
+        <owl:SameIndividualAtom><owl:Variable IRI="http://konclude.test/rules#m1"/><owl:Variable IRI="http://konclude.test/rules#m2"/></owl:SameIndividualAtom>
+      </owl:Body>
+      <owl:Head>
+        <owl:ClassAtom><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/rules#P"/></owl:ObjectComplementOf><owl:Variable IRI="http://konclude.test/rules#d"/></owl:ClassAtom>
+      </owl:Head>
+    </owl:DLSafeRule>
+  </Tell>
+  <IsKBSatisfiable kb="http://konclude.test/rules/rule-owllink-tell-same-individual-body"/>
+  <ReleaseKB kb="http://konclude.test/rules/rule-owllink-tell-same-individual-body"/>
+</RequestMessage>

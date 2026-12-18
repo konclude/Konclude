@@ -2496,4 +2496,46 @@
     <Literal>Fixed. An OWLlink request that asks several questions about an ontology with a DL-safe rule lost the consequences of the rule after the first questions: with DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))), a : A and r(a,b), b : B was answered false as the third question after IsKBSatisfiable and a : C, or after IsClassSatisfiable(A). Each question is built as its own ontology version, and the update builder rebuilds the individuals of a version in the order of their expressions. A role assertion was built with the individual that was mapped to its target term at that moment; a target that exists in the previous version and is rebuilt later in the same version was localised afterwards, so the assertion kept referring to the individual of the previous version. The reverse assertion generator added the reverse linker to that old object, the new target individual had no neighbour, and the saturation found no node for the pointed-to individual (its process data belongs to the saturation of the other version). The consequences of the rule never reached the new individual. A role assertion that is told to individuals of the loaded ontology (a created before b) showed the same without any rule. CConcreteOntologyUpdateBuilder::resortAndInstallConceptsAndRolesAndIndividuals now lets every role assertion of an individual built in a version refer to the individual that the version uses for its target. Guards: kt:rule-class-later-questions, kt:rule-class-later-questions-class-satisfiable and the kt:owllink-tell-role-assertion-* tests.</Literal>
   </DataPropertyAssertion>
 
+  <!-- issue-rule-cyclic-body: 4 test(s) -->
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <Literal>Some DL-safe rules whose body atoms form a cycle over the variables do not fire, in functional syntax and in OWL/XML: DLSafeRule(Body(ObjectPropertyAtom(r ?x ?y) ObjectPropertyAtom(s ?x ?y)) Head(ClassAtom(P ?x))) with r(a,b), s(a,b) and a : not P is answered consistent (HermiT: inconsistent). Longer cycles (r(x,y), s(y,z), t(x,z) or two paths from x that meet in w) behave the same, also when the rule head uses another variable of the cycle. Tree-shaped bodies are translated correctly, and the cyclic body of kt:classic-73-n10-alcov (f(x,y), l(x,z), l(y,z) with the role atom fwci(x,y) in the head) is answered correctly too. The rule is parsed and translated without a message by CRuleExpressionCreator::createRuleAxioms into nominal-schema axioms; whether the translation of the cycle or the reasoning with the resulting nominal schemas loses the match is not analysed yet. A SameIndividualAtom in the body that makes two variables of different paths equal (unified to one variable before the translation) leads to such a cycle. Found 2026-12-18 while testing SameIndividualAtom in rule bodies; also present before (development 6c424dfc).</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-body"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-body-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-same-individual-body-unified"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-same-individual-body-unified-xml"/>
+  </ObjectPropertyAssertion>
+
 </Ontology>

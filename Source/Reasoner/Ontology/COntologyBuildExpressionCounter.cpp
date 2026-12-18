@@ -250,6 +250,9 @@ namespace Konclude {
 					if (hasBuildExpressions(CBuildExpression::BETRULEPROPERTYATOM)) {
 						mConsistencyProblematicExpressions = true;
 					}
+					if (hasBuildExpressions(CBuildExpression::BETRULESAMEINDIVIDUALATOM)) {
+						mConsistencyProblematicExpressions = true;
+					}
 					if (hasBuildExpressions(CBuildExpression::BETRULEDIFFERENTINDIVIDUALSATOM)) {
 						mConsistencyProblematicExpressions = true;
 					}

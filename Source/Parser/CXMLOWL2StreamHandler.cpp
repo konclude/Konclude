@@ -43,6 +43,8 @@ namespace Konclude {
 
 			mDataTypeReportErrorCount = 100;
 			mSkippedHasKeyAxiomCount = 0;
+			mUnsupportedRuleAtomCount = 0;
+			mSkippedDLSafeRuleCount = 0;
 			mAnnotationReportErrorCount = 100;
 
 			mUnsupportedAnnotationError = false;
@@ -73,6 +75,8 @@ namespace Konclude {
 
 			mDataTypeReportErrorCount = 100;
 			mSkippedHasKeyAxiomCount = 0;
+			mUnsupportedRuleAtomCount = 0;
+			mSkippedDLSafeRuleCount = 0;
 			mAnnotationReportErrorCount = 100;
 
 			mUnsupportedAnnotationError = false;
@@ -592,6 +596,9 @@ namespace Konclude {
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("ClassAtom"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseRuleClassAtomNode));
 			
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("DifferentIndividualsAtom"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseDifferentIndividualsAtomNode));
+			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("SameIndividualAtom"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseSameIndividualAtomNode));
+			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("BuiltInAtom"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedRuleAtomNode));
+			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("DataRangeAtom"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionUnsupportedRuleAtomNode));
 
 
 			mBaseParseFunctionJumpHash.insert(CStringRefStringHasher("Import"),CStreamParseFunctionData(&CXMLOWL2StreamHandler::jumpFunctionParseImportNode,CStreamParseFunctionData::EPF_TEXT_ELEMENT));
@@ -616,9 +623,50 @@ namespace Konclude {
 		}
 
 
-		CRuleDifferentIndividualsAtomTermExpression* CXMLOWL2StreamHandler::parseRuleDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj) {
-			CRuleDifferentIndividualsAtomTermExpression* ruleDiffIndAtomExp = nullptr;
+		CRuleAtomTermExpression* CXMLOWL2StreamHandler::parseRuleIndividualRelationAtomWithIndividualNode(CStreamParseStackObject* parseStackObj, bool same) {
+			CRuleAtomTermExpression* ruleAtomExp = nullptr;
 			if (parseStackObj->hasExpressions()) {
+				CParsingExpressionSplitter mParsingExpSpl(parseStackObj->getExpressions());
+				if (mParsingExpSpl.getClassVariableTermExpressionList()->size() == 1 && mParsingExpSpl.getIndividualTermExpressionList()->size() == 1) {
+					// ?x = a holds iff ?x is an instance of {a}, ?x != a iff ?x is an instance of the complement of {a}
+					CEXPRESSIONLIST<CBuildExpression*> individualList;
+					individualList.append(mParsingExpSpl.getFirstIndividualTermExpression());
+					CClassTermExpression* classExp = mOntoBuilder->getObjectOneOf(individualList);
+					if (!same) {
+						classExp = mOntoBuilder->getObjectComplementOf(classExp);
+					}
+					ruleAtomExp = new CRuleClassAtomTermExpression(classExp, mParsingExpSpl.getFirstClassVariableTermExpression());
+					mRuleExpContainer.append(ruleAtomExp);
+				}
+			}
+			return ruleAtomExp;
+		}
+
+
+		CRuleAtomTermExpression* CXMLOWL2StreamHandler::parseRuleSameIndividualAtomNode(CStreamParseStackObject* parseStackObj) {
+			CRuleAtomTermExpression* ruleSameIndAtomExp = parseRuleIndividualRelationAtomWithIndividualNode(parseStackObj, true);
+			if (!ruleSameIndAtomExp && parseStackObj->hasExpressions()) {
+				CParsingExpressionSplitter mParsingExpSpl(parseStackObj->getExpressions());
+				if (mParsingExpSpl.proofExpressionComposition(0,0,0,2,0)) {
+					ruleSameIndAtomExp = new CRuleSameIndividualAtomTermExpression(mParsingExpSpl.getFirstClassVariableTermExpression(),mParsingExpSpl.getSecondClassVariableTermExpression());
+					mRuleExpContainer.append(ruleSameIndAtomExp);
+				}
+			}
+			return ruleSameIndAtomExp;
+		}
+
+
+		CBuildExpression* CXMLOWL2StreamHandler::skipUnsupportedRuleAtom(CBuildExpression* atomExpression) {
+			if (!atomExpression) {
+				++mUnsupportedRuleAtomCount;
+			}
+			return atomExpression;
+		}
+
+
+		CRuleAtomTermExpression* CXMLOWL2StreamHandler::parseRuleDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj) {
+			CRuleAtomTermExpression* ruleDiffIndAtomExp = parseRuleIndividualRelationAtomWithIndividualNode(parseStackObj, false);
+			if (!ruleDiffIndAtomExp && parseStackObj->hasExpressions()) {
 				CParsingExpressionSplitter mParsingExpSpl(parseStackObj->getExpressions());
 				if (mParsingExpSpl.proofExpressionComposition(0,0,0,2,0)) {
 					ruleDiffIndAtomExp = new CRuleDifferentIndividualsAtomTermExpression(mParsingExpSpl.getFirstClassVariableTermExpression(),mParsingExpSpl.getSecondClassVariableTermExpression());
@@ -626,6 +674,19 @@ namespace Konclude {
 				}
 			}
 			return ruleDiffIndAtomExp;
+		}
+
+
+		bool CXMLOWL2StreamHandler::isRuleAtomIndividualArgumentFirst(CStreamParseStackObject* parseStackObj) {
+			for (CBuildExpression* expression : *parseStackObj->getExpressions()) {
+				if (dynamic_cast<CObjectIndividualVariableExpression*>(expression)) {
+					return false;
+				}
+				if (dynamic_cast<CIndividualTermExpression*>(expression)) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 
@@ -637,7 +698,12 @@ namespace Konclude {
 					if (mParsingExpSpl.getClassVariableTermExpressionList()->size() >= 2) {
 						ruleAtomExp = new CRulePropertyAtomTermExpression(mParsingExpSpl.getFirstClassVariableTermExpression(), mParsingExpSpl.getSecondClassVariableTermExpression(), mParsingExpSpl.getFirstObjectPropertyTermExpression());
 					} else if (!mParsingExpSpl.getIndividualTermExpressionList()->isEmpty())  {
-						ruleAtomExp = new CRuleClassAtomTermExpression(mOntoBuilder->getObjectHasValue(mParsingExpSpl.getFirstObjectPropertyTermExpression(), mParsingExpSpl.getFirstIndividualTermExpression()), mParsingExpSpl.getFirstClassVariableTermExpression());
+						// r(?x, b) holds iff ?x is an instance of ObjectHasValue(r b), r(a, ?y) iff ?y is an instance of ObjectHasValue(inverse(r) a)
+						CBuildExpression* propertyExp = mParsingExpSpl.getFirstObjectPropertyTermExpression();
+						if (isRuleAtomIndividualArgumentFirst(parseStackObj)) {
+							propertyExp = mOntoBuilder->getInverseObjectPropertyOf(propertyExp);
+						}
+						ruleAtomExp = new CRuleClassAtomTermExpression(mOntoBuilder->getObjectHasValue(propertyExp, mParsingExpSpl.getFirstIndividualTermExpression()), mParsingExpSpl.getFirstClassVariableTermExpression());
 					} else {
 						LOG(ERROR, getLogDomain(), logTr("Parsing of possibly unsupported ObjectPropertyAtom failed."), this);
 					}
@@ -758,6 +824,13 @@ namespace Konclude {
 							ruleAtom->mVariableName1 = ruleClassAtomExp->getClassVariableExpression()->getName();
 							ruleAtom->mAtomExpression = ruleClassAtomExp->getClassTermExpression();
 							atomList.append(ruleAtom);
+						} else if (ruleAtomExp->getType() == CBuildExpression::BETRULESAMEINDIVIDUALATOM) {
+							CRuleSameIndividualAtomTermExpression* sameIndAtomExp = (CRuleSameIndividualAtomTermExpression*)ruleAtomExp;
+							ruleAtom = new CParseRuleAtom(CParseRuleAtom::SAMEINDIVIDUALATOM);
+							CEXPRESSIONLIST<CObjectIndividualVariableExpression*>* varList = sameIndAtomExp->getClassVariableTermExpressionList();
+							ruleAtom->mVariableName1 = varList->first()->getName();
+							ruleAtom->mVariableName2 = varList->last()->getName();
+							atomList.append(ruleAtom);
 						} else if (ruleAtomExp->getType() == CBuildExpression::BETRULEDIFFERENTINDIVIDUALSATOM) {
 							CRuleDifferentIndividualsAtomTermExpression* diffIndAtomExp = (CRuleDifferentIndividualsAtomTermExpression*)ruleAtomExp;
 							ruleAtom = new CParseRuleAtom(CParseRuleAtom::DIFFERENTINDIVIDUALSATOM);
@@ -779,6 +852,17 @@ namespace Konclude {
 
 
 		void CXMLOWL2StreamHandler::parseRuleNode(CStreamParseStackObject* parseStackObj) {
+			// the atoms of this rule are parsed before the rule node, rules are not nested, so every
+			// unsupported atom counted since the previous rule belongs to this rule
+			bool unsupportedAtoms = mUnsupportedRuleAtomCount > 0;
+			mUnsupportedRuleAtomCount = 0;
+			if (unsupportedAtoms) {
+				// dropping an atom would weaken the body or the head, i.e., the rule is not used at all
+				if (mSkippedDLSafeRuleCount++ == 0) {
+					LOG(WARN,getLogDomain(),logTr("Skipped DL-safe rule with an unsupported atom (built-in, data range, data property with a variable value or class atom on an individual), reasoning results may be incomplete."),this);
+				}
+				return;
+			}
 			if (parseStackObj->hasExpressions()) {
 				CQtList<CBuildExpression*> buildExpList(*parseStackObj->getExpressions());
 
@@ -1436,20 +1520,30 @@ namespace Konclude {
 		}
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseRuleObjectPropertyAtomNode(CStreamParseStackObject* parseStackObj) {
-			addTemporaryBuildExpression(parseRuleObjectPropertyAtomNode(parseStackObj));
+			addTemporaryBuildExpression(skipUnsupportedRuleAtom(parseRuleObjectPropertyAtomNode(parseStackObj)));
 		}
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseRuleDataPropertyAtomNode(CStreamParseStackObject* parseStackObj) {
-			addTemporaryBuildExpression(parseRuleDataPropertyAtomNode(parseStackObj));
+			addTemporaryBuildExpression(skipUnsupportedRuleAtom(parseRuleDataPropertyAtomNode(parseStackObj)));
 		}
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseRuleClassAtomNode(CStreamParseStackObject* parseStackObj) {
-			addTemporaryBuildExpression(parseRuleClassAtomNode(parseStackObj));
+			addTemporaryBuildExpression(skipUnsupportedRuleAtom(parseRuleClassAtomNode(parseStackObj)));
+		}
+
+
+		void CXMLOWL2StreamHandler::jumpFunctionParseSameIndividualAtomNode(CStreamParseStackObject* parseStackObj) {
+			addTemporaryBuildExpression(skipUnsupportedRuleAtom(parseRuleSameIndividualAtomNode(parseStackObj)));
+		}
+
+
+		void CXMLOWL2StreamHandler::jumpFunctionUnsupportedRuleAtomNode(CStreamParseStackObject* parseStackObj) {
+			++mUnsupportedRuleAtomCount;
 		}
 
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj) {
-			addTemporaryBuildExpression(parseRuleDifferentIndividualsAtomNode(parseStackObj));
+			addTemporaryBuildExpression(skipUnsupportedRuleAtom(parseRuleDifferentIndividualsAtomNode(parseStackObj)));
 		}
 
 		void CXMLOWL2StreamHandler::jumpFunctionParseDataPropertyNode(const QXmlStreamAttributes& attributes) {

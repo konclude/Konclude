@@ -60,7 +60,7 @@ namespace Konclude {
 		class CParseRuleAtom {
 			// public methods
 			public:
-				enum ATOMTYPE { PROPERTYATOM, CLASSATOM, DIFFERENTINDIVIDUALSATOM };
+				enum ATOMTYPE { PROPERTYATOM, CLASSATOM, SAMEINDIVIDUALATOM, DIFFERENTINDIVIDUALSATOM };
 				
 				//! Constructor
 				CParseRuleAtom(ATOMTYPE atomType);

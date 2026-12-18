@@ -52,6 +52,13 @@ namespace Konclude {
 
 			// protected methods
 			protected:
+				/*! Replaces the variables of a rule that SameIndividualAtoms in the body make equal by one representative
+				 *  variable (in body and head atoms) and returns the body without these atoms, i.e., the rule is unified
+				 *  instead of conjoining the nominal schemas of both variables
+				 */
+				QList<CParseRuleAtom*> unifySameIndividualBodyVariables(const QList<CParseRuleAtom*>& bodyAtomList, const QList<CParseRuleAtom*>& headAtomList);
+				QString getRepresentativeVariable(const QHash<QString,QString>& representativeVariableHash, const QString& variable);
+
 				QHash<QString,CParseRuleAtom*> createVariableAtomHash(const QList<CParseRuleAtom*>& atomList);
 				QMap<cint64,QString> createVariableCountMap(const QList<CParseRuleAtom*>& atomList);
 

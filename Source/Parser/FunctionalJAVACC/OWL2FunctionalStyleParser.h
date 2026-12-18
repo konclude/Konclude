@@ -265,7 +265,7 @@ CBuildExpressionPtr annotationPropertyRange();
   private: bool jj_lookingAhead;
   private: bool jj_semLA;
   private: int jj_gen;
-  private: int jj_la1[47];
+  private: int jj_la1[54];
   private: ErrorHandler *errorHandler;
   private: bool errorHandlerCreated;
   protected: bool hasError;

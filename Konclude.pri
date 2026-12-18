@@ -485,6 +485,7 @@ HEADERS += \
    ./Source/Parser/Expressions/CSameIndividualExpression.h \
    ./Source/Parser/Expressions/CRulePropertyAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleDifferentIndividualsAtomTermExpression.h \
+   ./Source/Parser/Expressions/CRuleSameIndividualAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleClassAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleAtomListHeadExpression.h \
@@ -3174,6 +3175,7 @@ SOURCES += \
    ./Source/Parser/Expressions/CSameIndividualExpression.cpp \
    ./Source/Parser/Expressions/CRulePropertyAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleDifferentIndividualsAtomTermExpression.cpp \
+   ./Source/Parser/Expressions/CRuleSameIndividualAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleClassAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleAtomListHeadExpression.cpp \

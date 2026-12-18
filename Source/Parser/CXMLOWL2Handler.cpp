@@ -36,6 +36,8 @@ namespace Konclude {
 			mParseIgnoreDepth = 0;
 			mUnsupportedAnnotationError = false;
 			mSkippedHasKeyAxiomCount = 0;
+			mUnsupportedRuleAtomCount = 0;
+			mSkippedDLSafeRuleCount = 0;
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
 			initializeParseFunctionJumpHash();
@@ -51,6 +53,8 @@ namespace Konclude {
 				mParseIgnoreDepth = 0;
 				mUnsupportedAnnotationError = false;
 				mSkippedHasKeyAxiomCount = 0;
+				mUnsupportedRuleAtomCount = 0;
+				mSkippedDLSafeRuleCount = 0;
 				LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
 				initializeParseFunctionJumpHash();
@@ -360,6 +364,11 @@ namespace Konclude {
 			mParseFunctionJumpHash.insert(mOWLPrefixString+":ObjectPropertyAtom",&CXMLOWL2Handler::jumpFunctionParseRulePropertyAtomNode);
 			mParseFunctionJumpHash.insert("ClassAtom",&CXMLOWL2Handler::jumpFunctionParseRuleClassAtomNode);
 			mParseFunctionJumpHash.insert(mOWLPrefixString+":ClassAtom",&CXMLOWL2Handler::jumpFunctionParseRuleClassAtomNode);
+			QStringList unsupportedRuleAtomList = QStringList() << "SameIndividualAtom" << "DifferentIndividualsAtom" << "DataPropertyAtom" << "DataRangeAtom" << "BuiltInAtom";
+			foreach (const QString& unsupportedRuleAtom, unsupportedRuleAtomList) {
+				mParseFunctionJumpHash.insert(unsupportedRuleAtom,&CXMLOWL2Handler::jumpFunctionUnsupportedRuleAtomNode);
+				mParseFunctionJumpHash.insert(mOWLPrefixString+":"+unsupportedRuleAtom,&CXMLOWL2Handler::jumpFunctionUnsupportedRuleAtomNode);
+			}
 
 			return true;
 		}
@@ -532,6 +541,15 @@ namespace Konclude {
 
 
 		void CXMLOWL2Handler::parseRuleNode(CParseStackObject* parseStackObj) {
+			// atoms are parsed before their rule and rules are not nested, dropping an atom would weaken the rule
+			bool unsupportedAtoms = mUnsupportedRuleAtomCount > 0;
+			mUnsupportedRuleAtomCount = 0;
+			if (unsupportedAtoms) {
+				if (mSkippedDLSafeRuleCount++ == 0) {
+					LOG(WARN,getLogDomain(),logTr("Skipped DL-safe rule with an atom other than class and object property atoms, such atoms are not supported by this parser and reasoning results may be incomplete."),this);
+				}
+				return;
+			}
 			if (parseStackObj->hasExpressions()) {
 				QList<CBuildExpression*> expressionList;
 
@@ -1373,6 +1391,11 @@ namespace Konclude {
 
 		void CXMLOWL2Handler::jumpFunctionParseIgnoredNode(CParseStackObject* parseStackObj) {
 		}
+
+		void CXMLOWL2Handler::jumpFunctionUnsupportedRuleAtomNode(CParseStackObject* parseStackObj) {
+			++mUnsupportedRuleAtomCount;
+		}
+
 
 		void CXMLOWL2Handler::jumpFunctionUnsupportedHasKeyNode(CParseStackObject* parseStackObj) {
 			if (mSkippedHasKeyAxiomCount++ == 0) {

@@ -65,6 +65,10 @@ namespace Konclude {
 				if (skippedHasKeyAxiomCount > 0 && !mParsingError) {
 					LOG(WARN,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped %1 HasKey axiom(s), keys are not supported and reasoning results may be incomplete.").arg(skippedHasKeyAxiomCount),this);
 				}
+				cint64 skippedDLSafeRuleCount = mParser->getSkippedDLSafeRuleCount();
+				if (skippedDLSafeRuleCount > 0 && !mParsingError) {
+					LOG(WARN,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped %1 DL-safe rule(s) with unsupported atoms (built-in, data range, data property or class atoms on individuals), reasoning results may be incomplete.").arg(skippedDLSafeRuleCount),this);
+				}
 				delete mParser;
 				return !mParsingError;
 			}

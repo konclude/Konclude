@@ -67,19 +67,35 @@ namespace Konclude {
 					CJAVACCParser();
 
 					//! Axiom types that are parsed but not supported, i.e., they are skipped
-					enum UNSUPPORTEDAXIOMTYPE { UAT_HASKEY };
+					enum UNSUPPORTEDAXIOMTYPE { UAT_HASKEY, UAT_DLSAFERULE };
 
 					//! Number of skipped HasKey axioms
 					cint64 getSkippedHasKeyAxiomCount() const;
+
+					//! Number of skipped DL-safe rules, i.e., rules with an atom that cannot be translated
+					cint64 getSkippedDLSafeRuleCount() const;
 
 				// protected methods
 				protected:
 					//! Records that a parsed axiom of the given type is not supported and skipped
 					void skipUnsupportedAxiom(UNSUPPORTEDAXIOMTYPE axiomType);
 
+					/*! Creates the atom for ObjectPropertyAtom(property arg1 arg2), where an argument is either a variable
+					 *  (name, null individual) or an individual (empty name); an individual argument makes it a class atom
+					 *  with ObjectHasValue on the other variable, nullptr if both arguments are individuals (not supported)
+					 */
+					CParseRuleAtom* createObjectPropertyRuleAtom(COntologyBuilder* builder, CBuildExpression* property, const QString& variableName1, CBuildExpression* individual1, const QString& variableName2, CBuildExpression* individual2);
+
+					/*! Creates the atom for SameIndividualAtom (same) or DifferentIndividualsAtom (!same); an individual argument
+					 *  makes it a class atom with the nominal of the individual (or its complement) on the other variable,
+					 *  nullptr if both arguments are individuals (not supported)
+					 */
+					CParseRuleAtom* createIndividualRelationRuleAtom(COntologyBuilder* builder, bool same, const QString& variableName1, CBuildExpression* individual1, const QString& variableName2, CBuildExpression* individual2);
+
 				// protected variables
 				protected:
 					cint64 mSkippedHasKeyAxiomCount;
+					cint64 mSkippedDLSafeRuleCount;
 
 				// private methods
 				private:

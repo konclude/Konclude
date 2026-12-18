@@ -12,8 +12,48 @@ namespace Konclude {
 		}
 
 
-		QList<CBuildExpression*> CRuleExpressionCreator::createRuleAxioms(const QList<CParseRuleAtom*>& bodyVariableAtomList,
+		QString CRuleExpressionCreator::getRepresentativeVariable(const QHash<QString,QString>& representativeVariableHash, const QString& variable) {
+			QString representative = variable;
+			while (representativeVariableHash.contains(representative)) {
+				representative = representativeVariableHash.value(representative);
+			}
+			return representative;
+		}
+
+
+		QList<CParseRuleAtom*> CRuleExpressionCreator::unifySameIndividualBodyVariables(const QList<CParseRuleAtom*>& bodyAtomList, const QList<CParseRuleAtom*>& headAtomList) {
+			QHash<QString,QString> representativeVariableHash;
+			QList<CParseRuleAtom*> unifiedBodyAtomList;
+			foreach (CParseRuleAtom* atom, bodyAtomList) {
+				if (atom->mAtomType == CParseRuleAtom::SAMEINDIVIDUALATOM) {
+					QString representative1 = getRepresentativeVariable(representativeVariableHash, atom->mVariableName1);
+					QString representative2 = getRepresentativeVariable(representativeVariableHash, atom->mVariableName2);
+					if (representative1 != representative2) {
+						representativeVariableHash.insert(representative2, representative1);
+					}
+				} else {
+					unifiedBodyAtomList.append(atom);
+				}
+			}
+			if (!representativeVariableHash.isEmpty()) {
+				foreach (CParseRuleAtom* atom, unifiedBodyAtomList + headAtomList) {
+					if (!atom->mVariableName1.isEmpty()) {
+						atom->mVariableName1 = getRepresentativeVariable(representativeVariableHash, atom->mVariableName1);
+					}
+					if (!atom->mVariableName2.isEmpty()) {
+						atom->mVariableName2 = getRepresentativeVariable(representativeVariableHash, atom->mVariableName2);
+					}
+				}
+			}
+			return unifiedBodyAtomList;
+		}
+
+
+		QList<CBuildExpression*> CRuleExpressionCreator::createRuleAxioms(const QList<CParseRuleAtom*>& parsedBodyVariableAtomList,
 				const QList<CParseRuleAtom*>& headVariableAtomList, cint64& axiomNumber) {
+			// two positive nominal schemas of different variables in one conjunction are not handled by the reasoner,
+			// so equal variables of the body are unified before the translation
+			QList<CParseRuleAtom*> bodyVariableAtomList = unifySameIndividualBodyVariables(parsedBodyVariableAtomList, headVariableAtomList);
 			QList<CBuildExpression*> expressionList;
 			QHash<QString,CParseRuleAtom*> bodyVariableAtomHash;
 			QHash<QString,CParseRuleAtom*> headVariableAtomHash;
@@ -51,6 +91,12 @@ bodyVariableAtomHash = createVariableAtomHash(bodyVariableAtomList);
 								headExpressionList.append(someExp);
 							} else if (headAtom->mAtomType == CParseRuleAtom::CLASSATOM) {
 								headExpressionList.append(headAtom->mAtomExpression);
+							} else if (headAtom->mAtomType == CParseRuleAtom::SAMEINDIVIDUALATOM) {
+								// the individual bound to this variable is the one bound to the other variable
+								bool inversed = false;
+								QString otherVarString = headAtom->getOtherVariable(varString,inversed);
+								CBuildExpression* otherVarExp = mOntoBuilder->getNominalIndividualVariable(otherVarString,mAxiomNumber);
+								headExpressionList.append(otherVarExp);
 							} else if (headAtom->mAtomType == CParseRuleAtom::DIFFERENTINDIVIDUALSATOM) {
 								bool inversed = false;
 								QString otherVarString = headAtom->getOtherVariable(varString,inversed);

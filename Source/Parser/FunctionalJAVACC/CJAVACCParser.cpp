@@ -29,6 +29,7 @@ namespace Konclude {
 
 			CJAVACCParser::CJAVACCParser() {
 				mSkippedHasKeyAxiomCount = 0;
+				mSkippedDLSafeRuleCount = 0;
 			}
 
 
@@ -37,9 +38,57 @@ namespace Konclude {
 			}
 
 
+			cint64 CJAVACCParser::getSkippedDLSafeRuleCount() const {
+				return mSkippedDLSafeRuleCount;
+			}
+
+
+			CParseRuleAtom* CJAVACCParser::createObjectPropertyRuleAtom(COntologyBuilder* builder, CBuildExpression* property, const QString& variableName1, CBuildExpression* individual1, const QString& variableName2, CBuildExpression* individual2) {
+				CParseRuleAtom* atom = nullptr;
+				if (!individual1 && !individual2) {
+					atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
+					atom->mVariableName1 = variableName1;
+					atom->mVariableName2 = variableName2;
+					atom->mAtomExpression = property;
+				} else if (!individual1) {
+					// r(?x, b) holds iff ?x is an instance of ObjectHasValue(r b)
+					atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+					atom->mVariableName1 = variableName1;
+					atom->mAtomExpression = builder->getObjectHasValue(property, individual2);
+				} else if (!individual2) {
+					// r(a, ?y) holds iff ?y is an instance of ObjectHasValue(inverse(r) a)
+					atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+					atom->mVariableName1 = variableName2;
+					atom->mAtomExpression = builder->getObjectHasValue(builder->getInverseObjectPropertyOf(property), individual1);
+				}
+				return atom;
+			}
+
+
+			CParseRuleAtom* CJAVACCParser::createIndividualRelationRuleAtom(COntologyBuilder* builder, bool same, const QString& variableName1, CBuildExpression* individual1, const QString& variableName2, CBuildExpression* individual2) {
+				CParseRuleAtom* atom = nullptr;
+				if (!individual1 && !individual2) {
+					atom = new CParseRuleAtom(same ? CParseRuleAtom::SAMEINDIVIDUALATOM : CParseRuleAtom::DIFFERENTINDIVIDUALSATOM);
+					atom->mVariableName1 = variableName1;
+					atom->mVariableName2 = variableName2;
+				} else if (!individual1 || !individual2) {
+					// ?x = a holds iff ?x is an instance of {a}, ?x != a iff ?x is an instance of the complement of {a}
+					CEXPRESSIONLIST<CBuildExpression*> individualList;
+					individualList.append(individual1 ? individual1 : individual2);
+					CBuildExpression* nominal = builder->getObjectOneOf(individualList);
+					atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+					atom->mVariableName1 = individual1 ? variableName2 : variableName1;
+					atom->mAtomExpression = same ? nominal : builder->getObjectComplementOf(nominal);
+				}
+				return atom;
+			}
+
+
 			void CJAVACCParser::skipUnsupportedAxiom(UNSUPPORTEDAXIOMTYPE axiomType) {
 				if (axiomType == UAT_HASKEY) {
 					++mSkippedHasKeyAxiomCount;
+				} else if (axiomType == UAT_DLSAFERULE) {
+					++mSkippedDLSafeRuleCount;
 				}
 			}
 

@@ -65,6 +65,8 @@ TOKEN :
 | < OBJECT_PROPERTY_ATOM: "ObjectPropertyAtom" >
 | < DATA_PROPERTY_ATOM: "DataPropertyAtom" >
 | < DIFFERENT_INDIVIDUALS_ATOM: "DifferentIndividualsAtom" >
+| < SAME_INDIVIDUAL_ATOM: "SameIndividualAtom" >
+| < DATA_RANGE_ATOM: "DataRangeAtom" >
 | < BUILT_IN_ATOM: "BuiltInAtom" >
 | < RULE_VARIABLE: "Variable" >
 
@@ -1061,7 +1063,7 @@ void dLSafeRule():
 	QList<CParseRuleAtom*> headAtomList;
 	bool allAtomsSupported = true;
 }{
-	<DL_SAFE_RULE> <OPEN_BRACKET>
+	<DL_SAFE_RULE> <OPEN_BRACKET> axiomAnnotations()
 		<RULE_BODY> <OPEN_BRACKET>
 			( atom = ruleAtom() { if (atom) { bodyAtomList.append(atom); } else { allAtomsSupported = false; } } )*
 		<CLOSE_BRACKET>
@@ -1076,6 +1078,8 @@ void dLSafeRule():
 			foreach (CBuildExpression* ruleAxiom, ruleAxioms) {
 				getBuilder()->tellOntologyAxiom(ruleAxiom);
 			}
+		} else {
+			skipUnsupportedAxiom(UAT_DLSAFERULE);
 		}
 	}
 }
@@ -1092,36 +1096,42 @@ QString ruleVariable():
 CParseRuleAtomPtr ruleAtom():
 {
 	CBuildExpressionPtr expression;
+	CBuildExpressionPtr individual1 = nullptr;
+	CBuildExpressionPtr individual2 = nullptr;
 	QString variableName1;
 	QString variableName2;
+	CParseRuleAtom* atom = nullptr;
 }{
 	(
-	  <CLASS_ATOM> <OPEN_BRACKET> expression = classExpression() variableName1 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mAtomExpression = expression;
-			return atom;
+	  <CLASS_ATOM> <OPEN_BRACKET> expression = classExpression() ( variableName1 = ruleVariable() | individual1 = individual() ) <CLOSE_BRACKET> {
+			if (!individual1) {
+				atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+				atom->mVariableName1 = variableName1;
+				atom->mAtomExpression = expression;
+			}
 		}
-	| <OBJECT_PROPERTY_ATOM> <OPEN_BRACKET> expression = objectPropertyExpression() variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mVariableName2 = variableName2;
-			atom->mAtomExpression = expression;
-			return atom;
+	| <OBJECT_PROPERTY_ATOM> <OPEN_BRACKET> expression = objectPropertyExpression()
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createObjectPropertyRuleAtom(getBuilder(), expression, variableName1, individual1, variableName2, individual2);
 		}
-	| <DIFFERENT_INDIVIDUALS_ATOM> <OPEN_BRACKET> variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::DIFFERENTINDIVIDUALSATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mVariableName2 = variableName2;
-			return atom;
+	| <SAME_INDIVIDUAL_ATOM> <OPEN_BRACKET>
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createIndividualRelationRuleAtom(getBuilder(), true, variableName1, individual1, variableName2, individual2);
 		}
-	| <DATA_PROPERTY_ATOM> <OPEN_BRACKET> expression = dataPropertyExpression() variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			return nullptr;
+	| <DIFFERENT_INDIVIDUALS_ATOM> <OPEN_BRACKET>
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createIndividualRelationRuleAtom(getBuilder(), false, variableName1, individual1, variableName2, individual2);
 		}
-	| <BUILT_IN_ATOM> <OPEN_BRACKET> expression = classExpression() ( ruleTerm() )* <CLOSE_BRACKET> {
-			return nullptr;
-		}
-	)
+	| <DATA_RANGE_ATOM> <OPEN_BRACKET> expression = dataRange() ruleTerm() <CLOSE_BRACKET>
+	| <DATA_PROPERTY_ATOM> <OPEN_BRACKET> expression = dataPropertyExpression() variableName1 = ruleVariable() ruleTerm() <CLOSE_BRACKET>
+	| <BUILT_IN_ATOM> <OPEN_BRACKET> expression = classExpression() ( ruleTerm() )* <CLOSE_BRACKET>
+	) {
+		// nullptr: the atom cannot be encoded as a nominal schema, the rule is skipped
+		return atom;
+	}
 }
 
 void ruleTerm():
@@ -1132,6 +1142,7 @@ void ruleTerm():
 	(
 	  variableName = ruleVariable()
 	| x = literal(false)
+	| x = individual()
 	)
 }
 
