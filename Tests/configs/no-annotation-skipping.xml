@@ -4,7 +4,7 @@
   their content by scanning to the matching close bracket.
 -->
 <RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
-	<Set key='Konclude.Parser.AnnotationSkipping'>
+	<Set key='Konclude.Parser.OFN.AnnotationSkipping'>
 		<Literal>false</Literal>
 	</Set>
 </RequestMessage>

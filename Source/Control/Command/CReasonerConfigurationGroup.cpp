@@ -2912,7 +2912,7 @@ namespace Konclude {
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 
-				addConfigProperty(new CConfigDescription("Konclude.Parser.AnnotationSkipping",
+				addConfigProperty(new CConfigDescription("Konclude.Parser.OFN.AnnotationSkipping",
 						"Determines whether the OWL 2 functional-style parser skips the content of annotations and annotation assertions by scanning to the matching close bracket, without creating tokens, IRIs or literals for it. Annotations are not used for reasoning; without skipping, they are parsed and checked, but also discarded. The OWL 2 XML parsers always discard annotation elements, the Redland RDF parsers keep annotation triples in the triple store.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
