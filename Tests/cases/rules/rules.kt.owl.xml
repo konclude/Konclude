@@ -9,7 +9,7 @@
   <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>Rules</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteDirectory"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>rules</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>DL-safe rule (DLSafeRule) conformance suite: class atoms, object property atoms in body and head, multiple head variables, different-individual and same-individual atoms, named individuals as atom arguments, annotated rules, rule chains, rules that do not fire, rules with unsupported atoms (built-in, data range, data property with a variable value, class atom on an individual) that are skipped as a whole, and a rule that makes the ontology inconsistent. Each feature is tested in OWL 2 Functional Syntax and, where meaningful, in OWL/XML.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-rules"/><Literal>DL-safe rule (DLSafeRule) conformance suite: class atoms, object property atoms in body and head, multiple head variables, different-individual and same-individual atoms, named individuals as atom arguments, annotated rules, rule chains, rules with cyclic bodies (two-cycles, triangles, squares, cycles away from the head variable, with class atoms and negated, union and role heads, each with a control that does not match), rules that do not fire, rules with unsupported atoms (built-in, data range, data property with a variable value, class atom on an individual) that are skipped as a whole, and a rule that makes the ontology inconsistent. Each feature is tested in OWL 2 Functional Syntax and, where meaningful, in OWL/XML.</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-class-forward"/><Literal>rule-class-forward.owl</Literal></DataPropertyAssertion>
@@ -344,4 +344,207 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-owllink-tell-same-individual-body"/><Literal>The ontology of rule-same-individual-body told inline through OWLlink, so the rule is read by the OWLlink axiom parser, which only translates class and object property atoms: the rule with the SameIndividualAtom in the body is skipped as a whole. Using it without the atom would make the body match (two members of two parts) and the knowledge base unsatisfiable; IsKBSatisfiable must be true.</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-owllink-tell-same-individual-body"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/><Literal>rule-cyclic-two-cycle-disjoint.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; P(x) with r(a,b), s(a,b), Q(a) and DisjointClasses(P Q): the rule fires for x = a, y = b and P(a) clashes with the disjointness. The grounded head P was dropped because the label held not P (polarity was ignored when checking whether the grounded concept is already there).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/><Literal>rule-cyclic-two-cycle-disjoint.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/><Literal>rule-cyclic-two-cycle-open.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/><Literal>Control: r(x,y), s(x,y) -&gt; P(x) with r(a,b), s(a,c) and not P(a); the two atoms do not meet in one individual, so the rule does not fire.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/><Literal>rule-cyclic-two-cycle-open.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/><Literal>rule-cyclic-two-cycle-head-other-variable.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; P(y) with r(a,b), s(a,b) and not P(b): the head uses the variable that closes the cycle.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/><Literal>rule-cyclic-two-cycle-head-other-variable.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/><Literal>rule-cyclic-two-cycle-class-atom.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/><Literal>Two-cycle with a class atom on the closing variable: r(x,y), s(x,y), B(y) -&gt; P(x) with r(a,b), s(a,b), C(b), C subclass of B, and not P(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/><Literal>rule-cyclic-two-cycle-class-atom.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/><Literal>rule-cyclic-two-cycle-class-atom-absent.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/><Literal>Control: r(x,y), s(x,y), B(y) -&gt; P(x) with r(a,b), s(a,b), not P(a) and nothing that makes b a B: the rule does not fire.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/><Literal>rule-cyclic-two-cycle-class-atom-absent.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/><Literal>rule-cyclic-two-cycle-union-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; (P or R)(x) with r(a,b), s(a,b), not P(a) and not R(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/><Literal>rule-cyclic-two-cycle-union-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/><Literal>rule-cyclic-two-cycle-role-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; t(x,y) with r(a,b), s(a,b) and the negative assertion not t(a,b).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/><Literal>rule-cyclic-two-cycle-role-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/><Literal>rule-cyclic-two-cycle-negated-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/><Literal>Two-cycle with a negated head: r(x,y), s(x,y) -&gt; not P(x) with r(a,b), s(a,b) and P(a). The whole rule is absorbed and a complete binding concludes the bottom concept (normalised to the negated top concept); the binding rules took the top concept of the label for that conclusion and never clashed.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/><Literal>rule-cyclic-two-cycle-negated-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/><Literal>rule-cyclic-two-cycle-nothing-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; owl:Nothing(x) with r(a,b), s(a,b).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/><Literal>rule-cyclic-two-cycle-nothing-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/><Literal>rule-cyclic-triangle.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/><Literal>Triangle r(x,y), s(y,z), t(x,z) -&gt; P(x) with r(a,b), s(b,c), t(a,c) and not P(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/><Literal>rule-cyclic-triangle.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/><Literal>rule-cyclic-triangle-open.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/><Literal>Control: triangle r(x,y), s(y,z), t(x,z) -&gt; P(x) with r(a,b), s(b,c), t(a,d) and not P(a); the triangle is not closed.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/><Literal>rule-cyclic-triangle-open.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/><Literal>rule-cyclic-square.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/><Literal>Square: two paths r(x,y), s(y,w) and r2(x,z), s2(z,w) that meet in w -&gt; P(x), with matching assertions over a, b, c, d and not P(a) (three nominal schemas, so the path pre-absorption is used).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/><Literal>rule-cyclic-square.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/><Literal>rule-cyclic-square-negated-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/><Literal>Square with a negated head: the two paths r(x,y), s(y,w) and r2(x,z), s2(z,w) meet in w -&gt; not P(x), with matching assertions and P(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/><Literal>rule-cyclic-square-negated-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/><Literal>rule-cyclic-square-open.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/><Literal>Control: square rule whose two paths end in different individuals (s2(c,e) instead of s2(c,d)), with not P(a): the rule does not fire.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/><Literal>rule-cyclic-square-open.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/><Literal>rule-cyclic-away-from-head.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/><Literal>Cycle that does not contain the head variable: r(x,y), s(y,z), t(y,z) -&gt; P(x) with r(a,b), s(b,c), t(b,c) and not P(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/><Literal>rule-cyclic-away-from-head.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/><Literal>rule-cyclic-away-from-head-open.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/><Literal>Control: r(x,y), s(y,z), t(y,z) -&gt; P(x) with r(a,b), s(b,c), t(b,d) and not P(a); the cycle away from the head is not closed.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/><Literal>rule-cyclic-away-from-head-open.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/><Literal>rule-cyclic-two-cycle-entailed-role.owl</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/><Literal>Two-cycle r(x,y), s(x,y) -&gt; P(x) where s(a,b) is only entailed (r sub-property of s) and not P(a).</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/><Literal>rule-cyclic-two-cycle-entailed-role.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/><Literal>The same ontology in OWL/XML must give the same answer.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 </Ontology>

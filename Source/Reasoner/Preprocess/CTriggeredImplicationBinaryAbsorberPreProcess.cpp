@@ -2011,8 +2011,13 @@ namespace Konclude {
 					groundConNegation = conNegPair.second;
 					createNewTemplate = true;
 				} else {
-					groundConcept = mTopConcept;
-					groundConNegation = true;
+					// all disjuncts are absorbed, i.e., a complete binding is a clash, which is also grounded with a template
+					// (of the bottom concept): the variable binding rules do not add a concluded clash concept (the negated
+					// top concept is taken for the top concept of the label), and the backtracking of a clash over the
+					// representative propagations needs the binding path that the grounding selects
+					groundConcept = mBottomConcept;
+					groundConNegation = false;
+					createNewTemplate = true;
 				}
  
 

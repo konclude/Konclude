@@ -2496,7 +2496,7 @@
     <Literal>Fixed. An OWLlink request that asks several questions about an ontology with a DL-safe rule lost the consequences of the rule after the first questions: with DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))), a : A and r(a,b), b : B was answered false as the third question after IsKBSatisfiable and a : C, or after IsClassSatisfiable(A). Each question is built as its own ontology version, and the update builder rebuilds the individuals of a version in the order of their expressions. A role assertion was built with the individual that was mapped to its target term at that moment; a target that exists in the previous version and is rebuilt later in the same version was localised afterwards, so the assertion kept referring to the individual of the previous version. The reverse assertion generator added the reverse linker to that old object, the new target individual had no neighbour, and the saturation found no node for the pointed-to individual (its process data belongs to the saturation of the other version). The consequences of the rule never reached the new individual. A role assertion that is told to individuals of the loaded ontology (a created before b) showed the same without any rule. CConcreteOntologyUpdateBuilder::resortAndInstallConceptsAndRolesAndIndividuals now lets every role assertion of an individual built in a version refer to the individual that the version uses for its target. Guards: kt:rule-class-later-questions, kt:rule-class-later-questions-class-satisfiable and the kt:owllink-tell-role-assertion-* tests.</Literal>
   </DataPropertyAssertion>
 
-  <!-- issue-rule-cyclic-body: 4 test(s) -->
+  <!-- issue-rule-cyclic-body: 38 test(s) -->
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
@@ -2504,14 +2504,14 @@
   </ClassAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:OpenIssue"/>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
   </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
-    <Literal>Some DL-safe rules whose body atoms form a cycle over the variables do not fire, in functional syntax and in OWL/XML: DLSafeRule(Body(ObjectPropertyAtom(r ?x ?y) ObjectPropertyAtom(s ?x ?y)) Head(ClassAtom(P ?x))) with r(a,b), s(a,b) and a : not P is answered consistent (HermiT: inconsistent). Longer cycles (r(x,y), s(y,z), t(x,z) or two paths from x that meet in w) behave the same, also when the rule head uses another variable of the cycle. Tree-shaped bodies are translated correctly, and the cyclic body of kt:classic-73-n10-alcov (f(x,y), l(x,z), l(y,z) with the role atom fwci(x,y) in the head) is answered correctly too. The rule is parsed and translated without a message by CRuleExpressionCreator::createRuleAxioms into nominal-schema axioms; whether the translation of the cycle or the reasoning with the resulting nominal schemas loses the match is not analysed yet. A SameIndividualAtom in the body that makes two variables of different paths equal (unified to one variable before the translation) leads to such a cycle. Found 2026-12-18 while testing SameIndividualAtom in rule bodies; also present before (development 6c424dfc).</Literal>
+    <Literal>Fixed. Some DL-safe rules whose body atoms form a cycle over the variables never fired, in functional syntax and in OWL/XML: DLSafeRule(Body(ObjectPropertyAtom(r ?x ?y) ObjectPropertyAtom(s ?x ?y)) Head(ClassAtom(P ?x))) with r(a,b), s(a,b) and a : not P was answered consistent (HermiT: inconsistent), and the same for triangles, squares and cycles away from the head variable. Only a body variable that occurs twice (a cycle) keeps its nominal schema; the rule becomes a nominal schema template that is grounded for every complete variable binding (CConceptNominalSchemaGroundingHandler), and two defects lost the grounding. (1) The grounding skipped a grounded concept that was already in the label and ignored its polarity, so the head P was not added when the label held not P (directly, through a disjointness or through a subclass of not P), which is exactly when the rule must clash; the check now compares the polarity. (2) When every disjunct of the rule is absorbed (a negated head such as not P(x) with P absorbable, kt:rule-same-individual-body-unified), the absorber concluded the clash of a complete binding as the negated top concept directly in the variable binding implication; the binding rules took the top concept of the label for that conclusion and never clashed, and adding it anyway crashed the clash backtracking, which needs the binding path that only the grounding selects. Such rules are now grounded with a template of the bottom concept (CTriggeredImplicationBinaryAbsorberPreProcess::createBindingGroundConcept). Tree-shaped bodies were never affected (their variables need no nominal schema), nor heads whose grounded concept was not in the label (role heads, kt:classic-73-n10-alcov only checks consistency without a negated head). Guards: the kt:rule-cyclic-* tests and their -xml twins.</Literal>
   </DataPropertyAssertion>
 
   <ObjectPropertyAssertion>
@@ -2536,6 +2536,210 @@
     <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
     <NamedIndividual abbreviatedIRI="kt:rule-same-individual-body-unified-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/>
   </ObjectPropertyAssertion>
 
 </Ontology>

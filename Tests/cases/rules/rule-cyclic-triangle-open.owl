@@ -1,0 +1,21 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://konclude.test/rules/rule-cyclic-triangle-open>
+
+Declaration(Class(:P))
+Declaration(ObjectProperty(:r))
+Declaration(ObjectProperty(:s))
+Declaration(ObjectProperty(:t))
+Declaration(NamedIndividual(:a))
+Declaration(NamedIndividual(:b))
+Declaration(NamedIndividual(:c))
+Declaration(NamedIndividual(:d))
+ObjectPropertyAssertion(:r :a :b)
+ObjectPropertyAssertion(:s :b :c)
+ObjectPropertyAssertion(:t :a :d)
+ClassAssertion(ObjectComplementOf(:P) :a)
+DLSafeRule(Body(ObjectPropertyAtom(:r Variable(:x) Variable(:y)) ObjectPropertyAtom(:s Variable(:y) Variable(:z)) ObjectPropertyAtom(:t Variable(:x) Variable(:z))) Head(ClassAtom(:P Variable(:x))))
+)

@@ -532,7 +532,9 @@ namespace Konclude {
 						CConcept* groundedConcept = createGroundedNominalSchemaConcept(concept,templConNomSchConHash,nomSchConIndividualItHash,calcAlgContext);
 						bool alreadyContained = false;
 						if (conLabelSet) {
-							alreadyContained = conLabelSet->containsConcept(groundedConcept);
+							// only the grounded concept with the same polarity makes the grounding redundant,
+							// its complement in the label must clash with it
+							alreadyContained = conLabelSet->containsConcept(groundedConcept,negated);
 						}
 						if (!alreadyContained) {
 							CSortedNegLinker<CConcept*>* opConLinker = CObjectAllocator< CSortedNegLinker<CConcept*> >::allocateAndConstruct(mMemMan);
