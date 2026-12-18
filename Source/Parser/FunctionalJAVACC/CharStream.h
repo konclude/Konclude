@@ -231,7 +231,41 @@ virtual inline JAVACC_CHAR_TYPE readChar() {
   virtual void adjustBeginLineColumn(int newLine, int newCol);
 
  protected:
-  virtual void UpdateLineColumn(JAVACC_CHAR_TYPE c);
+  // not virtual and inline: readChar calls it for every character of the input
+  inline void UpdateLineColumn(JAVACC_CHAR_TYPE c) {
+    column++;
+    if (prevCharIsLF) {
+      prevCharIsLF = false;
+      column = 1;
+      line++;
+    } else if (prevCharIsCR) {
+      prevCharIsCR = false;
+      if (c == '\n') {
+        prevCharIsLF = true;
+      } else {
+        column = 1;
+        line++;
+      }
+    }
+
+    switch (c) {
+      case '\r' :
+        prevCharIsCR = true;
+        break;
+      case '\n' :
+        prevCharIsLF = true;
+        break;
+      case '\t' :
+        column--;
+        column += (tabSize - (column % tabSize));
+        break;
+      default :
+        break;
+    }
+
+    bufline[bufpos] = line;
+    bufcolumn[bufpos] = column;
+  }
 
   int *bufline;
   int *bufcolumn;

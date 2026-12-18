@@ -360,7 +360,7 @@ void OWL2FunctionalStyleParser::axioms() {CBuildExpressionPtr x;if (!hasError) {
       }
       if (!hasError) {
       
-getBuilder()->tellOntologyAxiom(x);
+getBuilder()->tellOntologyAxiom(x); releaseConsumedTokens();
       }
       
     }
@@ -3955,29 +3955,36 @@ assert(false);
   }
 
 
-CBuildExpressionPtr OWL2FunctionalStyleParser::annotation() {if (!hasError) {
+CBuildExpressionPtr OWL2FunctionalStyleParser::annotation() {Token* t;if (!hasError) {
     
-    jj_consume_token(ANNOTATION);
+    t = jj_consume_token(ANNOTATION);
     }
     if (!hasError) {
     
-    jj_consume_token(OPEN_BRACKET);
+    if (!t->isContentSkipped()) {if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      annotationAnnotations();
+      }
+      if (!hasError) {
+      
+      annotationProperty();
+      }
+      if (!hasError) {
+      
+      annotationValue();
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
+      }
+      
+    } else {
+      ;
     }
-    if (!hasError) {
-    
-    annotationAnnotations();
-    }
-    if (!hasError) {
-    
-    annotationProperty();
-    }
-    if (!hasError) {
-    
-    annotationValue();
-    }
-    if (!hasError) {
-    
-    jj_consume_token(CLOSE_BRACKET);
     }
     
 return nullptr;
@@ -4088,33 +4095,40 @@ assert(false);
   }
 
 
-CBuildExpressionPtr OWL2FunctionalStyleParser::annotationAssertion() {if (!hasError) {
+CBuildExpressionPtr OWL2FunctionalStyleParser::annotationAssertion() {Token* t;if (!hasError) {
     
-    jj_consume_token(ANNOTATION_ASSERTION);
+    t = jj_consume_token(ANNOTATION_ASSERTION);
     }
     if (!hasError) {
     
-    jj_consume_token(OPEN_BRACKET);
+    if (!t->isContentSkipped()) {if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      axiomAnnotations();
+      }
+      if (!hasError) {
+      
+      annotationProperty();
+      }
+      if (!hasError) {
+      
+      annotationSubject();
+      }
+      if (!hasError) {
+      
+      annotationValue();
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
+      }
+      
+    } else {
+      ;
     }
-    if (!hasError) {
-    
-    axiomAnnotations();
-    }
-    if (!hasError) {
-    
-    annotationProperty();
-    }
-    if (!hasError) {
-    
-    annotationSubject();
-    }
-    if (!hasError) {
-    
-    annotationValue();
-    }
-    if (!hasError) {
-    
-    jj_consume_token(CLOSE_BRACKET);
     }
     
 return nullptr;

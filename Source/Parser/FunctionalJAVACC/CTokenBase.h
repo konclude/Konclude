@@ -52,7 +52,10 @@ namespace Konclude {
 			 *		\class		CTokenBase
 			 *		\author		Andreas Steigmiller
 			 *		\version	0.1
-			 *		\brief		TODO
+			 *		\brief		Konclude specific part of the generated token class
+			 *
+			 *		A token whose parenthesised content was already consumed by the token manager (a skipped
+			 *		annotation) is marked, such that the parser does not expect the content.
 			 *
 			 */
 			class CTokenBase {
@@ -61,11 +64,16 @@ namespace Konclude {
 					//! Constructor
 					CTokenBase();
 
+					//! Returns whether the token manager has already consumed the parenthesised content that follows the token
+					bool isContentSkipped() const;
+					CTokenBase* setContentSkipped(bool skipped);
+
 				// protected methods
 				protected:
 
 				// protected variables
 				protected:
+					bool mContentSkipped;
 
 				// private methods
 				private:

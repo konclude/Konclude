@@ -218,6 +218,7 @@ namespace Konclude {
 
 				} else if (parserString == "OWL2Functional") {
 					COWL2FunctionalJAVACCOntologyStreamParser *owl2Parser = new COWL2FunctionalJAVACCOntologyStreamParser(builder);
+					owl2Parser->setAnnotationSkipping(CConfigDataReader::readConfigBoolean(ontConfig, "Konclude.Parser.AnnotationSkipping"));
 					parsingTryLogString = QString("Trying stream-based OWL2/Functional ontology parsing for '%1'.").arg(iriFileString);
 					LOG(INFO, getLogDomain(), parsingTryLogString, this);
 					if (device->open(QIODevice::ReadOnly)) {

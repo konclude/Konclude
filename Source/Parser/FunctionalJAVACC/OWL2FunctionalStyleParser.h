@@ -308,6 +308,22 @@ public:
                         return mBuilder;
                 }
 
+                // The generated parser keeps the consumed tokens in a list that starts at head, which would hold
+                // every token of the document until the parser is destroyed. After an axiom, no production
+                // refers to an earlier token, so the consumed tokens before the current one are released.
+                inline void releaseConsumedTokens() {
+                        if (token == head) {
+                                return;
+                        }
+                        Token* releaseToken = head->next;
+                        while (releaseToken && releaseToken != token) {
+                                Token* nextToken = releaseToken->next;
+                                delete releaseToken;
+                                releaseToken = nextToken;
+                        }
+                        head->next = token;
+                }
+
         protected:
                 COntologyBuilder* mBuilder;private: bool jj_done;
 

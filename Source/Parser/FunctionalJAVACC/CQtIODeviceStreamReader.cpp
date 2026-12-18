@@ -20,6 +20,8 @@
 
 #include "CQtIODeviceStreamReader.h"
 
+#include <QTextCodec>
+
 
 namespace Konclude {
 
@@ -28,52 +30,52 @@ namespace Konclude {
 		namespace FunctionalJAVACC {
 
 			CQtIODeviceStreamReader::CQtIODeviceStreamReader(QIODevice* device) : mDevice(device) {
+				mDecoder = QTextCodec::codecForName("UTF-8")->makeDecoder();
+				mByteBuffer.resize(1024 * 1024);
+				mConvPosition = 0;
 			}
 
-			size_t CQtIODeviceStreamReader::read(JAVACC_CHAR_TYPE *bufptr, int offset, size_t len) {
-				int remainingLength = len;
-				size_t readSize = 0;
-				if (!mConvBuffer.isEmpty()) {
-					int length = mConvBuffer.length();
-					int copyLength = qMin(remainingLength,length);
-					for (int i = 0; i < copyLength; ++i) {
-						bufptr[offset+i] = mConvBuffer[i].unicode();
+
+			CQtIODeviceStreamReader::~CQtIODeviceStreamReader() {
+				delete mDecoder;
+			}
+
+
+			bool CQtIODeviceStreamReader::fillConversionBuffer() {
+				mConvBuffer.clear();
+				mConvPosition = 0;
+				// a block can end inside a multi-byte sequence, then the decoder returns nothing for it
+				while (mConvBuffer.isEmpty() && !mDevice->atEnd()) {
+					qint64 readByteCount = mDevice->read(mByteBuffer.data(), mByteBuffer.size());
+					if (readByteCount <= 0) {
+						return false;
 					}
-					remainingLength = remainingLength - copyLength;
-					offset += copyLength;
-					if (copyLength == length) {
-						mConvBuffer.clear();
-					} else {
-						mConvBuffer = mConvBuffer.mid(copyLength);
-					}
-					readSize += copyLength;
+					mConvBuffer = mDecoder->toUnicode(mByteBuffer.constData(), (int)readByteCount);
 				}
-				if (!mDevice->atEnd() && remainingLength > 0 && mConvBuffer.isEmpty()) {
-					QByteArray lineByteData(mDevice->readLine());
-					mConvBuffer = QString::fromUtf8(lineByteData.constData(),lineByteData.length());
+				return !mConvBuffer.isEmpty();
+			}
 
-					if (!mConvBuffer.isEmpty()) {
-						int length = mConvBuffer.length();
-						int copyLength = qMin(remainingLength,length);
-						for (int i = 0; i < copyLength; ++i) {
-							bufptr[offset+i] = mConvBuffer[i].unicode();
-						}
-						remainingLength = remainingLength - copyLength;
-						offset += copyLength;
-						if (copyLength == length) {
-							mConvBuffer.clear();
-						} else {
-							mConvBuffer = mConvBuffer.mid(copyLength);
-						}
-						readSize += copyLength;
+
+			size_t CQtIODeviceStreamReader::read(JAVACC_CHAR_TYPE *bufptr, int offset, size_t len) {
+				size_t readSize = 0;
+				while (readSize < len) {
+					if (mConvPosition >= mConvBuffer.length() && !fillConversionBuffer()) {
+						break;
 					}
-
+					size_t copyLength = qMin(len - readSize, (size_t)(mConvBuffer.length() - mConvPosition));
+					const QChar* convData = mConvBuffer.constData() + mConvPosition;
+					JAVACC_CHAR_TYPE* targetData = bufptr + offset + readSize;
+					for (size_t i = 0; i < copyLength; ++i) {
+						targetData[i] = convData[i].unicode();
+					}
+					mConvPosition += (int)copyLength;
+					readSize += copyLength;
 				}
 				return readSize;
 			}
 
 			bool CQtIODeviceStreamReader::endOfInput() {
-				return mConvBuffer.isEmpty() && mDevice->atEnd();
+				return mConvPosition >= mConvBuffer.length() && mDevice->atEnd();
 			}
 
 

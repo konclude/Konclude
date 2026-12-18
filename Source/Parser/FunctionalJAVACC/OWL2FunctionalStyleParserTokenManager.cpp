@@ -2873,6 +2873,18 @@ void  OWL2FunctionalStyleParserTokenManager::SkipLexicalActions(Token *matchedTo
 void  OWL2FunctionalStyleParserTokenManager::TokenLexicalActions(Token *matchedToken){
    switch(jjmatchedKind)
    {
+      case 88 : {
+        image.append(jjstrLiteralImages[88]);
+        lengthOfMatch = jjstrLiteralImages[88].length();
+                                 skipAnnotationContent(input_stream, matchedToken);
+         break;
+       }
+      case 89 : {
+        image.append(jjstrLiteralImages[89]);
+        lengthOfMatch = jjstrLiteralImages[89].length();
+                                                    skipAnnotationContent(input_stream, matchedToken);
+         break;
+       }
       default :
          break;
    }

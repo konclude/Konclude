@@ -22,11 +22,27 @@ options
 
 PARSER_BEGIN(OWL2FunctionalStyleParser)
 
-	public: 
+	public:
 		inline COntologyBuilder* getBuilder() {
 			return mBuilder;
 		}
-		
+
+		// The generated parser keeps the consumed tokens in a list that starts at head, which would hold
+		// every token of the document until the parser is destroyed. After an axiom, no production
+		// refers to an earlier token, so the consumed tokens before the current one are released.
+		inline void releaseConsumedTokens() {
+			if (token == head) {
+				return;
+			}
+			Token* releaseToken = head->next;
+			while (releaseToken && releaseToken != token) {
+				Token* nextToken = releaseToken->next;
+				delete releaseToken;
+				releaseToken = nextToken;
+			}
+			head->next = token;
+		}
+
 	protected:
 		COntologyBuilder* mBuilder;
 	
@@ -155,9 +171,9 @@ TOKEN :
 | < DATA_PROPERTY_ASSERTION: "DataPropertyAssertion" >
 | < NEGATIVE_DATA_PROPERTY_ASSERTION: "NegativeDataPropertyAssertion" >
 
-/* Annotations */
-| < ANNOTATION: "Annotation" >
-| < ANNOTATION_ASSERTION: "AnnotationAssertion" >
+/* Annotations (with annotation skipping, the token manager consumes the parenthesised content) */
+| < ANNOTATION: "Annotation" > { skipAnnotationContent(input_stream, matchedToken); }
+| < ANNOTATION_ASSERTION: "AnnotationAssertion" > { skipAnnotationContent(input_stream, matchedToken); }
 | < SUB_ANNOTATION_PROPERTY_OF: "SubAnnotationPropertyOf" >
 | < ANNOTATION_PROPERTY_DOMAIN: "AnnotationPropertyDomain" >
 | < ANNOTATION_PROPERTY_RANGE: "AnnotationPropertyRange" >
@@ -403,7 +419,7 @@ void axioms() :
 {
 	CBuildExpressionPtr x;
 }{
-	( x = axiom() { getBuilder()->tellOntologyAxiom(x); } )*
+	( x = axiom() { getBuilder()->tellOntologyAxiom(x); releaseConsumedTokens(); } )*
 }
 
 
@@ -1730,14 +1746,16 @@ CBuildExpressionPtr negativeDataPropertyAssertion():
 /* 10 Annotations */
 
 /* 10.1 Annotations of Ontologies, Axioms, and other Annotations */
-CBuildExpressionPtr annotation(): 
+CBuildExpressionPtr annotation():
 {
+	Token* t;
 }{
-	<ANNOTATION> <OPEN_BRACKET>
+	t = <ANNOTATION>
+	( LOOKAHEAD({ !t->isContentSkipped() }) <OPEN_BRACKET>
 		annotationAnnotations()
 		annotationProperty()
 		annotationValue()
-	<CLOSE_BRACKET> {
+	<CLOSE_BRACKET> )? {
 		return nullptr;
 	}
 }
@@ -1774,13 +1792,15 @@ CBuildExpressionPtr annotationAxiom():
 /* 10.2.1 Annotation Assertion */
 CBuildExpressionPtr annotationAssertion():
 {
+	Token* t;
 }{
-	<ANNOTATION_ASSERTION> <OPEN_BRACKET>
+	t = <ANNOTATION_ASSERTION>
+	( LOOKAHEAD({ !t->isContentSkipped() }) <OPEN_BRACKET>
 		axiomAnnotations()
 		annotationProperty()
 		annotationSubject()
 		annotationValue()
-	<CLOSE_BRACKET> {
+	<CLOSE_BRACKET> )? {
 		return nullptr;
 	}
 }

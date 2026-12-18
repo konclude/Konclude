@@ -24,6 +24,8 @@
 
 // Libraries includes
 #include <QIODevice>
+#include <QByteArray>
+#include <QTextDecoder>
 
 
 // Namespace includes
@@ -53,7 +55,10 @@ namespace Konclude {
 			 *		\class		CQtIODeviceStreamReader
 			 *		\author		Andreas Steigmiller
 			 *		\version	0.1
-			 *		\brief		TODO
+			 *		\brief		Provides the UTF-16 code units of a UTF-8 encoded device to the character stream of the functional-syntax parser
+			 *
+			 *		The device is read in blocks and decoded with a stateful decoder, which keeps a multi-byte
+			 *		sequence that is split by a block boundary for the next block.
 			 *
 			 */
 			class CQtIODeviceStreamReader : public ReaderStream {
@@ -61,6 +66,9 @@ namespace Konclude {
 				public:
 					//! Constructor
 					CQtIODeviceStreamReader(QIODevice* device);
+
+					//! Destructor
+					virtual ~CQtIODeviceStreamReader();
 
 
 					// Read block of data into a buffer and return the actual number read.
@@ -70,11 +78,16 @@ namespace Konclude {
 
 				// protected methods
 				protected:
+					//! Decodes the next block of the device into the conversion buffer, returns false if nothing is left
+					bool fillConversionBuffer();
 
 				// protected variables
 				protected:
 					QIODevice* mDevice;
+					QTextDecoder* mDecoder;
+					QByteArray mByteBuffer;
 					QString mConvBuffer;
+					int mConvPosition;
 
 				// private methods
 				private:

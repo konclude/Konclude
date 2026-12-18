@@ -173,41 +173,6 @@ void CharStream::FillBuff() {
   }
 }
 
-void CharStream::UpdateLineColumn(JAVACC_CHAR_TYPE c) {
-  column++;
-  if (prevCharIsLF) {
-    prevCharIsLF = false;
-    column = 1;
-    line++;
-  } else if (prevCharIsCR) {
-    prevCharIsCR = false;
-    if (c == '\n') {
-      prevCharIsLF = true;
-    } else {
-      column = 1;
-      line++;
-    }
-  }
-
-  switch (c) {
-    case '\r' :
-      prevCharIsCR = true;
-      break;
-    case '\n' :
-      prevCharIsLF = true;
-      break;
-    case '\t' :
-      column--;
-      column += (tabSize - (column % tabSize));
-      break;
-    default :
-      break;
-  }
-
-  bufline[bufpos] = line;
-  bufcolumn[bufpos] = column;
-}
-
 }
 }
 }

@@ -1,0 +1,16 @@
+Prefix(:=<http://konclude.test/fsa/iri-brackets#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<http://konclude.test/fsa/iri-brackets>
+Declaration(Class(:A))
+Declaration(Class(:B))
+Declaration(Class(:C))
+Declaration(NamedIndividual(:a))
+AnnotationAssertion(rdfs:seeAlso :A <http://konclude.test/page(1>)
+ClassAssertion(:A :a)
+AnnotationAssertion(rdfs:seeAlso <http://konclude.test/fsa/iri-brackets#A> <http://konclude.test/page)2#x>)
+SubClassOf(:A :B)
+AnnotationAssertion(<http://konclude.test/property(with)brackets> :B <http://konclude.test/page#(>)
+SubClassOf(:B :C)
+DisjointClasses(:A :C)
+)
