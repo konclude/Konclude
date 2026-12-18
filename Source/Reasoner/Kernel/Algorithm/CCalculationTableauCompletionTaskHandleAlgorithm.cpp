@@ -6366,10 +6366,14 @@ namespace Konclude {
 					CConcept* concept = conDes->getConcept();
 					bool conNeg = conDes->getNegation();
 					cint64 opCode = concept->getOperatorCode();
-					cint64 param = concept->getParameter();
-					cint64 cardinality = concept->getParameter() + 1*conNeg;
-					if (cardinality > 1 && (!conNeg && opCode == CCATMOST || conNeg && opCode == CCATLEAST)) {
-						return true;
+					// A mirrored node does not create its own successors, the blocker's successors stand in for them. An at-most
+					// restriction with a cardinality of at least one can count such a successor together with the mirrored node's
+					// predecessor (e.g., the predecessor and an inverse(R)-successor of the blocker for (<= 1 inverse(R).F)), which would
+					// require a merge into the predecessor that never happens for a mirrored node. Only an at-most restriction with
+					// cardinality zero counts no neighbour that the blocker has.
+					if (!conNeg && opCode == CCATMOST || conNeg && opCode == CCATLEAST) {
+						cint64 atMostCardinality = concept->getParameter() - 1*conNeg;
+						return atMostCardinality >= 1;
 					}
 					return false;
 				}
@@ -15082,7 +15086,7 @@ namespace Konclude {
 					if (!hasAlreadyMergingNominal) {
 						if (requiresNNRule) {
 
-							createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,nnRequireDepTrackPoint,1,calcAlgContext);
+							createNominalsSuccessorIndividuals(processIndi,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,nnRequireDepTrackPoint,1,calcAlgContext);
 							// the iterators were taken before the new nominal was linked, they would neither find the new nominal as merging target
 							// (if an older neighbour has a smaller id) nor merge it with the other neighbours
 							baseRoleSuccIt = processIndi->getRoleSuccessorLinkIterator(role);

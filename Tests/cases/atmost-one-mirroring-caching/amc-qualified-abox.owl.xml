@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/atmost-one-mirroring-caching/amc-qualified-abox">
+  <Prefix name="" IRI="http://konclude.test/atmost-one-mirroring-caching/amc-qualified-abox#"/>
+  <!-- qualified plus a : A1 -->
+  <Declaration><Class abbreviatedIRI=":A1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI=":A1"/><ObjectIntersectionOf><Class abbreviatedIRI=":B1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":A1"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":C1"/></ObjectSomeValuesFrom><ObjectMaxCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":B1"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C1"/><Class abbreviatedIRI=":B1"/></SubClassOf>
+  <ClassAssertion><Class abbreviatedIRI=":A1"/><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+</Ontology>
