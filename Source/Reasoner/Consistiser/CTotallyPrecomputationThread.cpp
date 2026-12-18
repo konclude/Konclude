@@ -1095,6 +1095,11 @@ namespace Konclude {
 							} else if (negated && opConOpCode == CCATMOST || !negated && opConOpCode == CCATLEAST) {
 								CRole* role = opConcept->getRole();
 								CConcept* existConcept = totallyPreCompItem->getOntology()->getTBox()->getTopConcept();
+								// the implicit filler of a data role is the top data range (the item is created for it)
+								CConcept* topDataRangeConcept = totallyPreCompItem->getOntology()->getTBox()->getTopDataRangeConcept();
+								if (role->isDataRole() && topDataRangeConcept) {
+									existConcept = topDataRangeConcept;
+								}
 								bool existConceptNegation = false;
 								if (opConcept->getOperandList()) {
 									existConcept = opConcept->getOperandList()->getData();
@@ -2082,7 +2087,15 @@ namespace Konclude {
 										opNegation = opLinker->isNegated()^negation;
 									}
 								} else {
-									opConcept = topConcept;
+									// The implicit filler of an unqualified restriction over a data role is the
+									// top data range, as in the saturation itself. With the top concept, the item of
+									// the class owl:Thing would be marked as data range below and the class would be
+									// saturated as a data value (e.g., without the universal connection).
+									if (role->isDataRole() && topDataRangeConcept) {
+										opConcept = topDataRangeConcept;
+									} else {
+										opConcept = topConcept;
+									}
 									if (opCode == CCATLEAST || opCode == CCATMOST) {
 										opNegation = false;
 									} else {

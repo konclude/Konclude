@@ -1,0 +1,9 @@
+# Guard for the saturation item of owl:Thing with an unqualified data restriction (tcs-exact-cardinality-or-universal-value).
+Prefix(:=<http://konclude.test/top-class-saturation#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<http://konclude.test/top-class-saturation/tcs-exact-cardinality-or-universal-value>
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(DataProperty(:d)) Declaration(ObjectProperty(:r)) Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+EquivalentClasses(:A ObjectUnionOf(DataExactCardinality(2 :d rdfs:Literal) ObjectHasValue(owl:topObjectProperty :a)))
+)
