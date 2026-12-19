@@ -540,6 +540,7 @@ namespace Konclude {
 							mConfDisjunctSaturationExclusionCheck = config->isDisjunctSaturationExclusionCheckActivated();
 							mConfDeferQualificationChoicesOrdering = config->isQualificationChoiceDeferringOrderingActivated();
 							mConfConsRestrictedNonStrictIndiNodeProcessing = config->isConsistenceRestrictedNonStictProcessingActivated();
+							mConfDepthOrientatedProcessing = config->isDepthOrientedIndiNodeProcessingActivated();
 							mConfUniqueNameAssumption = config->isUniqueNameAssumptionActivated();
 							mConfDependencyBacktracking = config->isDependencyTrackingActivated();
 							mConfBuildDependencies = mConfDependencyBacktracking;
@@ -662,6 +663,7 @@ namespace Konclude {
 							mConfDisjunctSaturationExclusionCheck = true;
 							mConfDeferQualificationChoicesOrdering = true;
 							mConfConsRestrictedNonStrictIndiNodeProcessing = true;
+							mConfDepthOrientatedProcessing = true;
 							mConfUniqueNameAssumption = false;
 							mConfBuildDependencies = true;
 							mConfDependencyBacktracking = true;
@@ -30245,7 +30247,7 @@ namespace Konclude {
 							if (mOptDetExpPreporcessing) {
 								deterministicPreprocessingQueued = true;
 								CConceptProcessingQueue* conProQueue = individual->getConceptProcessingQueue(false);
-								if (!conProQueue) {
+								if (conProQueue) {
 									CConceptProcessPriority conProPri;
 									if (conProQueue->getNextConceptProcessPriority(&conProPri)) {
 										double priority = conProPri.getPriority();

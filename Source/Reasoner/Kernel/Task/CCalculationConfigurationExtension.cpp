@@ -58,6 +58,7 @@ namespace Konclude {
 					mConfLearnedQualificationOrderingChecked = false;
 					mConfBranchTriggeringChecked = false;
 					mConfStrictIndiNodeProcessingChecked = false;
+					mConfDepthOrientedIndiNodeProcessingChecked = false;
 					mConfIDIndiPriorizationChecked = false;
 					mConfPropagateNodeProcessedChecked = false;
 					mConfDirectRulePreprocessingChecked = false;
@@ -391,6 +392,14 @@ namespace Konclude {
 						mConfStrictIndiNodeProcessingChecked = true;
 					}
 					return mConfStrictIndiNodeProcessingActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isDepthOrientedIndiNodeProcessingActivated() {
+					if (!mConfDepthOrientedIndiNodeProcessingChecked) {
+						mConfDepthOrientedIndiNodeProcessingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.DepthOrientedIndividualNodeProcessing",true);
+						mConfDepthOrientedIndiNodeProcessingChecked = true;
+					}
+					return mConfDepthOrientedIndiNodeProcessingActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isIDIndiPriorizationActivated() {

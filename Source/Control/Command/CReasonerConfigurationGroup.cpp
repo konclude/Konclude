@@ -195,6 +195,10 @@ namespace Konclude {
 						"Determines whether the reasoner processes only one individual node at one time.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.DepthOrientedIndividualNodeProcessing",
+						"Determines whether the reasoner processes blockable individual nodes depth first (a new successor is processed before its siblings) instead of in the order of the priorities of their next concepts.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.BranchTriggering",
 						"Determines whether the reasoner uses triggers to delay and avoid branches.",
 						new CBooleanConfigType(true)),
