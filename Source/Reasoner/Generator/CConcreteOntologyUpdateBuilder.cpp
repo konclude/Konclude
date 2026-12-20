@@ -1978,7 +1978,11 @@ namespace Konclude {
 					if (!mRetractUpdatedAxiomSet->contains(objPropAxiom)) {
 						CBuildExpression::ExpressionType expType = objPropAxiom->getType();
 						if (expType == CBuildExpression::BETSUBOBJECTPROPERTYOF) {
-							if (objPropTermExp != mBottomObjPropExpression) {
+							// a sub property axiom of the bottom role as sub property is trivial and skipped, but a property chain
+							// below the bottom role must be attached to it (its empty domain then excludes the chain)
+							CSubObjectPropertyOfExpression* bottomCheckAxiomExp = (CSubObjectPropertyOfExpression*)objPropAxiom;
+							bool bottomSuperRoleChain = objPropTermExp == mBottomObjPropExpression && bottomCheckAxiomExp->getSuperObjectPropertyTermExpression() == mBottomObjPropExpression && bottomCheckAxiomExp->getSubObjectPropertyTermExpressionList()->count() > 1;
+							if (objPropTermExp != mBottomObjPropExpression || bottomSuperRoleChain) {
 								CSubObjectPropertyOfExpression* objPropAxiomExp = (CSubObjectPropertyOfExpression*)objPropAxiom;
 								CEXPRESSIONLIST<CObjectPropertyTermExpression*>* subObjectPropertyExpressionList = objPropAxiomExp->getSubObjectPropertyTermExpressionList();
 								// build only once
