@@ -1,0 +1,270 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://example.org/a20r5#r5_w1_09_atleast2_q_W_atmost2_q"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://example.org/a20r5#r5_w1_09_atleast2_q_W_atmost2_q">
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#A1"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Bad"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#D2a"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#D2b"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#NotBad"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Or1"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Or2"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Or3"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Or4"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Root"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#T3"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#T4"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Trig2"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#U1"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#U2"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#W"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/a20r5#Wait"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#f"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#q"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#r1"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#r2"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#r2a"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#r2b"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#t2"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/a20r5#t3"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2a"/>
+        <Class IRI="http://example.org/a20r5#A1"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2a"/>
+        <ObjectMinCardinality cardinality="2">
+            <ObjectProperty IRI="http://example.org/a20r5#q"/>
+            <Class IRI="http://example.org/a20r5#W"/>
+        </ObjectMinCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2a"/>
+        <ObjectMaxCardinality cardinality="2">
+            <ObjectProperty IRI="http://example.org/a20r5#q"/>
+        </ObjectMaxCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2b"/>
+        <Class IRI="http://example.org/a20r5#A1"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2b"/>
+        <ObjectMinCardinality cardinality="2">
+            <ObjectProperty IRI="http://example.org/a20r5#q"/>
+            <Class IRI="http://example.org/a20r5#W"/>
+        </ObjectMinCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#D2b"/>
+        <ObjectMaxCardinality cardinality="2">
+            <ObjectProperty IRI="http://example.org/a20r5#q"/>
+        </ObjectMaxCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or1"/>
+        <Class IRI="http://example.org/a20r5#U1"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or1"/>
+        <ObjectAllValuesFrom>
+            <ObjectInverseOf>
+                <ObjectProperty IRI="http://example.org/a20r5#t3"/>
+            </ObjectInverseOf>
+            <ObjectAllValuesFrom>
+                <ObjectInverseOf>
+                    <ObjectProperty IRI="http://example.org/a20r5#t2"/>
+                </ObjectInverseOf>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="http://example.org/a20r5#r2a"/>
+                    <Class IRI="http://example.org/a20r5#A1"/>
+                </ObjectSomeValuesFrom>
+            </ObjectAllValuesFrom>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or2"/>
+        <Class IRI="http://example.org/a20r5#U2"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or2"/>
+        <ObjectAllValuesFrom>
+            <ObjectInverseOf>
+                <ObjectProperty IRI="http://example.org/a20r5#t3"/>
+            </ObjectInverseOf>
+            <ObjectAllValuesFrom>
+                <ObjectInverseOf>
+                    <ObjectProperty IRI="http://example.org/a20r5#t2"/>
+                </ObjectInverseOf>
+                <ObjectSomeValuesFrom>
+                    <ObjectProperty IRI="http://example.org/a20r5#r2b"/>
+                    <Class IRI="http://example.org/a20r5#A1"/>
+                </ObjectSomeValuesFrom>
+            </ObjectAllValuesFrom>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or3"/>
+        <Class IRI="http://example.org/a20r5#T3"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or3"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#r1"/>
+            <Class IRI="http://example.org/a20r5#D2a"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or3"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#t2"/>
+            <Class IRI="http://example.org/a20r5#Wait"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or4"/>
+        <Class IRI="http://example.org/a20r5#T4"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or4"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#r1"/>
+            <Class IRI="http://example.org/a20r5#D2b"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Or4"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#t2"/>
+            <Class IRI="http://example.org/a20r5#Wait"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Root"/>
+        <Class IRI="http://example.org/a20r5#NotBad"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Root"/>
+        <ObjectUnionOf>
+            <Class IRI="http://example.org/a20r5#Or3"/>
+            <Class IRI="http://example.org/a20r5#Or4"/>
+        </ObjectUnionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Root"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#r1"/>
+            <Class IRI="http://example.org/a20r5#A1"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Trig2"/>
+        <ObjectUnionOf>
+            <Class IRI="http://example.org/a20r5#Or1"/>
+            <Class IRI="http://example.org/a20r5#Or2"/>
+        </ObjectUnionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#W"/>
+        <Class IRI="http://example.org/a20r5#Bad"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/a20r5#Wait"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="http://example.org/a20r5#t3"/>
+            <Class IRI="http://example.org/a20r5#Trig2"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="http://example.org/a20r5#Bad"/>
+        <Class IRI="http://example.org/a20r5#NotBad"/>
+    </DisjointClasses>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://example.org/a20r5#r1"/>
+        <ObjectProperty IRI="http://example.org/a20r5#f"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://example.org/a20r5#r2"/>
+        <ObjectProperty IRI="http://example.org/a20r5#f"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://example.org/a20r5#r2"/>
+        <ObjectInverseOf>
+            <ObjectProperty IRI="http://example.org/a20r5#q"/>
+        </ObjectInverseOf>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://example.org/a20r5#r2a"/>
+        <ObjectProperty IRI="http://example.org/a20r5#r2"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://example.org/a20r5#r2b"/>
+        <ObjectProperty IRI="http://example.org/a20r5#r2"/>
+    </SubObjectPropertyOf>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="http://example.org/a20r5#f"/>
+    </FunctionalObjectProperty>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 5.1.20.2022-02-19T16:38:31Z) https://github.com/owlcs/owlapi/ -->
