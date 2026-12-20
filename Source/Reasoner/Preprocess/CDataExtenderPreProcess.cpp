@@ -110,6 +110,7 @@ namespace Konclude {
 						}
 					}
 				}
+				markCardinalityQualificationConcepts(conceptVector,mLastConceptId,conCount);
 				mLastConceptId = conCount;
 
 				LOG(INFO,"::Konclude::Reasoner::Preprocess::ProcessDataExtender",logTr("Extended %1 concepts and %2 roles for processing.").arg(mStatConceptDataExtended).arg(mStatRoleDataExtended),this);
@@ -138,10 +139,40 @@ namespace Konclude {
 							}
 						}
 					}
+					markCardinalityQualificationConcepts(conceptVector,mLastConceptId,conCount);
 					mLastConceptId = conCount;
 
 				}
 				return mOntology;
+			}
+
+
+			void CDataExtenderPreProcess::markCardinalityQualificationConcepts(CConceptVector* conceptVector, cint64 firstConceptId, cint64 lastConceptId) {
+				// A neighbour that is only represented by the backend cache is not expanded as long as the concepts added to an individual
+				// cannot influence it, but a concept that implies the qualification of the neighbour's cardinality restriction changes which
+				// neighbours the restriction counts. The qualifications and their conjuncts and disjuncts are marked for this test.
+				QList<CConcept*> markingList;
+				for (cint64 conIdx = firstConceptId; conIdx < lastConceptId; ++conIdx) {
+					CConcept* concept = conceptVector->getLocalData(conIdx);
+					if (concept && (concept->getOperatorCode() == CCATMOST || concept->getOperatorCode() == CCATLEAST)) {
+						for (CSortedNegLinker<CConcept*>* opLinkerIt = concept->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+							markingList.append(opLinkerIt->getData());
+						}
+					}
+				}
+				while (!markingList.isEmpty()) {
+					CConcept* concept = markingList.takeFirst();
+					CConceptProcessData* conceptData = (CConceptProcessData*)concept->getConceptData();
+					if (conceptData && !conceptData->isCardinalityQualificationConcept()) {
+						conceptData->setCardinalityQualificationConcept(true);
+						cint64 opCode = concept->getOperatorCode();
+						if (opCode == CCAND || opCode == CCOR) {
+							for (CSortedNegLinker<CConcept*>* opLinkerIt = concept->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+								markingList.append(opLinkerIt->getData());
+							}
+						}
+					}
+				}
 			}
 
 

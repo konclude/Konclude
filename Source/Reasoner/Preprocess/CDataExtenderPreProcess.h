@@ -66,6 +66,9 @@ namespace Konclude {
 					virtual CConcreteOntology *preprocess(CConcreteOntology *ontology, CPreProcessContext* context);
 					virtual CConcreteOntology* continuePreprocessing();
 
+				protected:
+					void markCardinalityQualificationConcepts(CConceptVector* conceptVector, cint64 firstConceptId, cint64 lastConceptId);
+
 				// protected methods
 				protected:
 

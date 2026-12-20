@@ -40,6 +40,7 @@ namespace Konclude {
 				mCoreConceptFlags[1] = false;
 				mPropagationIntoCreationDirection = false;
 				mInferRelevantFlag = false;
+				mCardinalityQualificationConcept = false;
 				mBranchingStatistics = nullptr;
 				mQualifyBranchingStatistics = nullptr;
 			}
@@ -136,6 +137,15 @@ namespace Konclude {
 
 			bool CConceptProcessData::hasInferRelevantFlag() {
 				return mInferRelevantFlag;
+			}
+
+			bool CConceptProcessData::isCardinalityQualificationConcept() {
+				return mCardinalityQualificationConcept;
+			}
+
+			CConceptProcessData* CConceptProcessData::setCardinalityQualificationConcept(bool qualificationConcept) {
+				mCardinalityQualificationConcept = qualificationConcept;
+				return this;
 			}
 
 			CConceptProcessData* CConceptProcessData::setInferRelevantFlag(bool flag) {
