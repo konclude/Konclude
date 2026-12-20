@@ -99,10 +99,6 @@ namespace Konclude {
 					bool hasInferRelevantFlag();
 					CConceptProcessData* setInferRelevantFlag(bool flag);
 
-					//! Whether the concept is (or is positively contained in) the qualification of a cardinality restriction
-					bool isCardinalityQualificationConcept();
-					CConceptProcessData* setCardinalityQualificationConcept(bool qualificationConcept);
-
 					CBranchingStatistics* getBranchingStatistics();
 					CConceptProcessData* setBranchingStatistics(CBranchingStatistics* branchingStatistics);
 
@@ -123,7 +119,6 @@ namespace Konclude {
 					bool mInvalidatedRefLinking;
 					bool mPropagationIntoCreationDirection;
 					bool mInferRelevantFlag;
-					bool mCardinalityQualificationConcept;
 					bool mCoreConceptFlags[2];
 					CBranchingStatistics* mBranchingStatistics;
 					CQualifyBranchingStatistics* mQualifyBranchingStatistics;

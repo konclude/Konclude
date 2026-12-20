@@ -27983,20 +27983,6 @@ namespace Konclude {
 							}
 						}
 						return true;
-					} else {
-						CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
-						if (conProData && conProData->isCardinalityQualificationConcept() && !mBackendCacheHandler->hasConceptInAssociatedFullConceptSetLabel(assocData, assocData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), concept, conNegation, !nondeterministic, calcAlgContext)) {
-							// the concept can change which neighbours a cardinality restriction of a neighbour counts, so the neighbours with
-							// cardinality restrictions (or other non-deterministic elements) are expanded, over every combination of connecting roles
-							CBackendRepresentativeMemoryCacheIndividualRoleSetNeighbourArray* neighbourArray = assocData->getRoleSetNeighbourArray();
-							CBackendRepresentativeMemoryLabelCacheItemIndividualRoleSetNeighbourArrayIndexExtensionData* neighbourArrayIndexData = neighbourArray ? neighbourArray->getIndexData() : nullptr;
-							if (neighbourArrayIndexData) {
-								for (cint64 neighbourArrayId = 0; neighbourArrayId < neighbourArrayIndexData->getArraySize(); ++neighbourArrayId) {
-									initializeNeighbourExpansionWithPropagation(indiNode, locBackendSyncDataIndiNode, locBackendSyncData, backSyncDepTrackPoint, neighbourArrayId, nullptr, false, nondeterministic, nullptr, true, false, true, calcAlgContext);
-								}
-							}
-							return true;
-						}
 					}
 
 					return false;
@@ -29048,16 +29034,7 @@ namespace Konclude {
 								expansionBlockingCritical = true;
 							}
 						}
-					} else {
-						// a concept of a qualification can change which neighbours a cardinality restriction of a neighbour counts, which the
-						// neighbour can only check if it is expanded (not necessary if the cached label already has the concept)
-						CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
-						if (conProData && conProData->isCardinalityQualificationConcept()) {
-							if (!mBackendCacheHandler || !mBackendCacheHandler->hasConceptInAssociatedFullConceptSetLabel(assocData, assocData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), concept, conNegation, !nondeterministic, calcAlgContext)) {
-								expansionBlockingCritical = true;
-							}
-						}
-					}
+					}												
 					return expansionBlockingCritical;
 				}
 
