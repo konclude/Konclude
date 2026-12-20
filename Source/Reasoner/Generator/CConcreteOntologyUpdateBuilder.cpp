@@ -2753,6 +2753,11 @@ namespace Konclude {
 				CRole* role = nullptr;
 				role = mObjPropTermRoleHash->value(objPropTermExp);
 				bool forceCreation = false;
+				if (objPropTermExp->getType() == CBuildExpression::BETINVERSEOBJECTPROPERTYOF) {
+					// an inverse property can let a universal restriction propagate into the direction in which successors
+					// are created, which the saturation of the EL fragment does not handle
+					mConstructFlags->setNonELConstructUsed();
+				}
 				if (mInitialBuild && objPropTermExp == mTopObjPropExpression) {
 					mConstructFlags->setTopObjectRoleUsed();
 					forceLocalisation = true;
