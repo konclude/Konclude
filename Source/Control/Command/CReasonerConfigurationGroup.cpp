@@ -1033,6 +1033,10 @@ namespace Konclude {
 						"Determines whether SubClassOf(A C) and SubClassOf(A D) axioms are ignored when A is defined by EquivalentClasses(A C) and D is a conjunct of C, so that they do not turn the definition into a general concept inclusion. Off by default: on large EL-like ontologies the saturation then cannot derive the defined classes any more and the classification gets slower.",
 						new CBooleanConfigType(false)),
 						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.DemoteNegativeDefinitionCycles",
+						"Determines whether a definition EquivalentClasses(A C) is built as SubClassOf(A C) and SubClassOf(C A) if A occurs in C, directly or through other definitions, under an odd number of negations (or at-most restrictions). Lazy unfolding of such a definition is unsound: a node that contains neither A nor not A is not a valid state for it.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",
 						"Determines whether the first of several definitions EquivalentClasses(A C1), EquivalentClasses(A C2), ... stays lazily unfolded, while the further ones are built as C1 = C2, ... (if A has no other axioms).",
 						new CBooleanConfigType(false)),

@@ -904,6 +904,9 @@ namespace Konclude {
 
 
 
+				// a definition that refers to itself under an odd number of negations is demoted after everything is built,
+				// which builds its other direction as a general concept inclusion, so the building loop runs again
+				do {
 				while (mLastBuildedConcept < mBuildConceptList->size() || mLastBuildedObjectRole < mBuildObjectRoleList->size() || mLastBuildedDataRole < mBuildDataRoleList->size() || mLastBuildedIndividual < mBuildIndividualList->size()
 						|| mLastBuildedDatatype < mBuildDatatypeList->size() || mLastBuildedDataRange < mBuildDataRangeList->size()
 						|| !mNewBuildConceptSet.isEmpty() || !mNewBuildObjectRoleSet.isEmpty() || !mNewBuildDataRoleSet.isEmpty() || !mNewBuildIndividualSet.isEmpty() || !mNewBuildDataRangeSet.isEmpty() || !mNewBuildDatatypeSet.isEmpty()) {
@@ -1407,6 +1410,7 @@ namespace Konclude {
 						}
 					}
 				}
+				} while (demoteNegativeDefinitionCycles());
 
 
 
@@ -1522,8 +1526,150 @@ namespace Konclude {
 				mIgnoreTopSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms",true);
 				mIgnoreDefinitionRepeatingSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms",false);
 				mKeepFirstOfSeveralDefinitionsLazy = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",false);
+				mDemoteNegativeDefinitionCycles = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.DemoteNegativeDefinitionCycles",true);
 				mClassDefinitionBuildDecisionHash.clear();
 				return true;
+			}
+
+
+
+			bool CConcreteOntologyUpdateBuilder::demoteNegativeDefinitionCycles() {
+				// A definition A = C is kept as a lazily unfolded concept (CCEQ): A in a label adds C, not A adds not C, and a node
+				// with neither A nor not A gets nothing. That is only sound if A can be interpreted by its definition, which fails
+				// if A occurs in C (directly or through other definitions) under an odd number of negations, e.g., C = not (C and B).
+				// Such definitions are demoted to A subClassOf C and C subClassOf A, as for a second equivalence of A.
+				if (!mDemoteNegativeDefinitionCycles) {
+					return false;
+				}
+				QHash<CConcept*, cint64> definitionIndexHash;
+				QVector<CConcept*> definitionVec;
+				for (CBUILDHASH<CConcept*, CClassTermExpression*>::const_iterator it = mConceptClassTermHash->constBegin(), itEnd = mConceptClassTermHash->constEnd(); it != itEnd; ++it) {
+					CConcept* concept = it.key();
+					if (concept->getOperatorCode() == CCEQ && concept->getOperandList() && it.value()->getType() == CBuildExpression::BETCLASS) {
+						definitionIndexHash.insert(concept, definitionVec.size());
+						definitionVec.append(concept);
+					}
+				}
+				cint64 definitionCount = definitionVec.size();
+				if (definitionCount <= 0) {
+					return false;
+				}
+
+				// edges from a definition to the definitions its body uses, with the polarity of the use
+				QVector< QList< QPair<cint64, bool> > > edgeVec(definitionCount);
+				for (cint64 i = 0; i < definitionCount; ++i) {
+					QSet< QPair<CConcept*, bool> > visitedSet;
+					for (CSortedNegLinker<CConcept*>* opLinkerIt = definitionVec[i]->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+						collectDefinitionCycleEdges(opLinkerIt->getData(), opLinkerIt->isNegated(), i, definitionIndexHash, edgeVec, visitedSet);
+					}
+				}
+
+				// strongly connected components (iterative Tarjan) of the graph with the nodes 2*i (definition i used positively) and
+				// 2*i+1 (used negatively); a use with negative polarity switches between them. The graph is symmetric under switching
+				// the polarity of all nodes, so definition i is on an odd cycle iff its two nodes are in the same component.
+				cint64 nodeCount = 2 * definitionCount;
+				QVector<cint64> indexVec(nodeCount, -1);
+				QVector<cint64> lowVec(nodeCount, 0);
+				QVector<cint64> componentVec(nodeCount, -1);
+				QVector<bool> onStackVec(nodeCount, false);
+				QVector<cint64> nodeStack;
+				QVector< QPair<cint64, cint64> > callStack;
+				cint64 nextIndex = 0;
+				cint64 nextComponent = 0;
+				for (cint64 startNode = 0; startNode < nodeCount; ++startNode) {
+					if (indexVec[startNode] >= 0) {
+						continue;
+					}
+					callStack.append(QPair<cint64, cint64>(startNode, 0));
+					indexVec[startNode] = lowVec[startNode] = nextIndex++;
+					nodeStack.append(startNode);
+					onStackVec[startNode] = true;
+					while (!callStack.isEmpty()) {
+						cint64 node = callStack.last().first;
+						cint64 edgePos = callStack.last().second;
+						const QList< QPair<cint64, bool> >& edgeList = edgeVec[node / 2];
+						if (edgePos < edgeList.size()) {
+							callStack.last().second = edgePos + 1;
+							const QPair<cint64, bool>& edge = edgeList.at(edgePos);
+							cint64 succNode = 2 * edge.first + (((node % 2) == 1) != edge.second ? 1 : 0);
+							if (indexVec[succNode] < 0) {
+								indexVec[succNode] = lowVec[succNode] = nextIndex++;
+								nodeStack.append(succNode);
+								onStackVec[succNode] = true;
+								callStack.append(QPair<cint64, cint64>(succNode, 0));
+							} else if (onStackVec[succNode]) {
+								lowVec[node] = qMin(lowVec[node], indexVec[succNode]);
+							}
+						} else {
+							callStack.removeLast();
+							if (!callStack.isEmpty()) {
+								cint64 parentNode = callStack.last().first;
+								lowVec[parentNode] = qMin(lowVec[parentNode], lowVec[node]);
+							}
+							if (lowVec[node] == indexVec[node]) {
+								cint64 componentNode = -1;
+								do {
+									componentNode = nodeStack.takeLast();
+									onStackVec[componentNode] = false;
+									componentVec[componentNode] = nextComponent;
+								} while (componentNode != node);
+								++nextComponent;
+							}
+						}
+					}
+				}
+
+				QSet<CClassTermExpression*> demoteClassExpSet;
+				for (cint64 i = 0; i < definitionCount; ++i) {
+					if (componentVec[2 * i] == componentVec[2 * i + 1]) {
+						demoteClassExpSet.insert(mConceptClassTermHash->value(definitionVec[i]));
+					}
+				}
+				bool demoted = false;
+				foreach (CClassTermExpression* defClassExp, orderedByBuild(demoteClassExpSet)) {
+					CConcept* concept = mClassTermConceptHash->value(defClassExp);
+					// an earlier demotion of this round may already have demoted it (A = B with B defined)
+					if (concept && concept->getOperatorCode() == CCEQ) {
+						CConcept* eqConcept = concept->getOperandList()->getData();
+						CClassTermExpression* eqClassExp = mConceptClassTermHash->value(eqConcept);
+						if (eqClassExp) {
+							concept->setOperatorCode(CCSUB);
+							// the other direction becomes a general concept inclusion (or a told subsumer of a named body)
+							buildConceptSubClassInclusion(eqClassExp, defClassExp);
+							// lets the building loop run once more, which builds the general concept inclusions into the top concept
+							mNewBuildConceptSet.insert(defClassExp);
+							demoted = true;
+						}
+					}
+				}
+				return demoted;
+			}
+
+
+			void CConcreteOntologyUpdateBuilder::collectDefinitionCycleEdges(CConcept* concept, bool negated, cint64 sourceIndex, QHash<CConcept*, cint64>& definitionIndexHash, QVector< QList< QPair<cint64, bool> > >& edgeVec, QSet< QPair<CConcept*, bool> >& visitedSet) {
+				QPair<CConcept*, bool> conceptPolarity(concept, negated);
+				if (visitedSet.contains(conceptPolarity)) {
+					return;
+				}
+				visitedSet.insert(conceptPolarity);
+				cint64 definitionIndex = definitionIndexHash.value(concept, -1);
+				if (definitionIndex >= 0) {
+					edgeVec[sourceIndex].append(QPair<cint64, bool>(definitionIndex, negated));
+					return;
+				}
+				if (concept->hasClassName()) {
+					// a primitive class is not defined by its told subsumers
+					return;
+				}
+				cint64 opCode = concept->getOperatorCode();
+				// the complement and the qualification of an at-most restriction use their operands negatively
+				bool operandsNegated = negated;
+				if (opCode == CCNOT || opCode == CCATMOST) {
+					operandsNegated = !negated;
+				}
+				for (CSortedNegLinker<CConcept*>* opLinkerIt = concept->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+					collectDefinitionCycleEdges(opLinkerIt->getData(), opLinkerIt->isNegated() != operandsNegated, sourceIndex, definitionIndexHash, edgeVec, visitedSet);
+				}
 			}
 
 

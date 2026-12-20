@@ -117,6 +117,8 @@ namespace Konclude {
 					bool buildClassAxiom(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom);
 
 					bool readDefinitionBuildingConfiguration();
+					bool demoteNegativeDefinitionCycles();
+					void collectDefinitionCycleEdges(CConcept* concept, bool negated, cint64 sourceIndex, QHash<CConcept*, cint64>& definitionIndexHash, QVector< QList< QPair<cint64, bool> > >& edgeVec, QSet< QPair<CConcept*, bool> >& visitedSet);
 					const CClassDefinitionBuildDecision& getClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
 					CClassDefinitionBuildDecision createClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
 					CClassTermExpression* getDefinitionBody(CClassTermExpression* namedClassExp, CClassAxiomExpression* classAxiom);
@@ -343,6 +345,7 @@ namespace Konclude {
 					bool mIgnoreTopSubClassAxioms;
 					bool mIgnoreDefinitionRepeatingSubClassAxioms;
 					bool mKeepFirstOfSeveralDefinitionsLazy;
+					bool mDemoteNegativeDefinitionCycles;
 					// decisions for the named classes with definitions of this build, made before their axioms are built
 					QHash<CClassTermExpression*, CClassDefinitionBuildDecision> mClassDefinitionBuildDecisionHash;
 
