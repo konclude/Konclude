@@ -566,6 +566,22 @@ namespace Konclude {
 								existRoleHash->insert(role,true);
 							}
 						}
+						if (!conNeg && opCode == CCSELF) {
+							// the loop is an edge for the role and for its inverse, i.e., the node is its own predecessor,
+							// which the saturation of the EL fragment does not consider for universal restrictions
+							CRole* selfRoles[2] = { role, role->getInverseRole() };
+							for (CRole* selfRole : selfRoles) {
+								if (selfRole) {
+									if (existRoleHash->contains(selfRole)) {
+										if (existRoleHash->value(selfRole) == false) {
+											structureFlags.mValidEL = false;
+										}
+									} else {
+										existRoleHash->insert(selfRole,true);
+									}
+								}
+							}
+						}
 					}
 					if (conOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_DATATYPE_RELATED_TYPE)) {
 						structureFlags.mValidEL = false;
