@@ -2629,7 +2629,9 @@ namespace Konclude {
 							if (!conExtMap) {
 								conExtMap = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CConceptNegationPair>,CContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedTemporaryMemoryAllocationManager(),calcAlgContext->getTaskProcessorContext());
 							}
-							conExtMap->insert(conIt->getConceptTag(),CConceptNegationPair(conIt->getConcept(),conIt->isNegated()));
+							// several successors are collected into one map, so a concept and its complement (from two different
+							// successors) must both be kept: the merged node has to see the clash
+							conExtMap->insert(conIt->getConceptTag() * 2 + (conIt->isNegated() ? 1 : 0),CConceptNegationPair(conIt->getConcept(),conIt->isNegated()));
 						}
 					}
 					return extensionRequired;
