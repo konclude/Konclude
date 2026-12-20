@@ -1454,7 +1454,9 @@ namespace Konclude {
 										for (CSortedNegLinker<CRole*>* invCreationSuperRoleIt = invCreationRole->getIndirectSuperRoleList(); invCreationSuperRoleIt; invCreationSuperRoleIt = invCreationSuperRoleIt->getNext()) {
 											CRole* creationSuperRole = invCreationSuperRoleIt->getData();
 											if (!invCreationSuperRoleIt->isNegated()) {
-												ancLinkedSuccHash->addExtensionSuccessor(creationSuperRole,indiProcSatNode,invCreationRole,1);
+												// every individual that the node stands for as a successor of the ancestor has its own link to the merged successor,
+												// i.e., the ancestor has as many inverse links as the link to the node counts
+												ancLinkedSuccHash->addExtensionSuccessor(creationSuperRole,indiProcSatNode,invCreationRole,qMax(ancSuccLinkData->mSuccCount,(cint64)1));
 												//ancLinkedSuccHash->setSuccessorMergedCreation(creationSuperRole,indiProcSatNode);
 												addNewLinkedExtensionProcessingRole(creationSuperRole,ancSatNode,true,true,calcAlgContext);
 											} else {
