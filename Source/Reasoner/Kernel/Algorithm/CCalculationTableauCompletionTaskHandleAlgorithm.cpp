@@ -4282,6 +4282,9 @@ namespace Konclude {
 					if (individualNode->isNominalIndividualNode()) {
 						return false;
 					}
+					if (isNominalSuccessorCountedIndividualNode(individualNode,calcAlgContext)) {
+						return false;
+					}
 					if (individualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFINVALIDATEBLOCKERFLAGSCOMPINATION)) {
 						return false;
 					}
@@ -5789,6 +5792,40 @@ namespace Konclude {
 
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode) {
 					return indiNode->isNominalIndividualNode() || indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A blockable node that is a neighbour of a nominal whose at-most restriction counts the node exists only in a fixed number.
+					// It must not block other nodes: a blocked node stands for a further copy of the blocker, and the copy has to satisfy the
+					// blocker's restrictions that the blocker satisfies with the nominal (e.g., an existential restriction with the nominal as
+					// filler, satisfied by the predecessor) with its own link to the nominal, which the at-most restriction would count once
+					// more. There are at most as many such nodes as the at-most restrictions of the nominals allow, i.e., refusing them as
+					// blockers does not affect the termination (other than refusing all counted nodes).
+					if (!indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
+						return false;
+					}
+					cint64 indiNodeID = indiNode->getIndividualNodeID();
+					CSuccessorIterator succIt = indiNode->getSuccessorIterator();
+					while (succIt.hasNext()) {
+						CIndividualLinkEdge* succLink = succIt.nextLink();
+						CIndividualProcessNode* nominalNode = getUpToDateIndividual(succLink->getOppositeIndividualID(indiNodeID),calcAlgContext);
+						if (!nominalNode || !nominalNode->isNominalIndividualNode()) {
+							continue;
+						}
+						CSuccessorRoleIterator succRoleIt = nominalNode->getSuccessorRoleIterator(indiNodeID);
+						while (succRoleIt.hasNext()) {
+							CIndividualLinkEdge* nominalLink = succRoleIt.next();
+							CRole* nominalRole = nominalLink->getLinkRole();
+							if (!nominalLink->isSourceIndividualID(nominalNode)) {
+								nominalRole = nominalRole->getInverseRole();
+							}
+							if (nominalRole && hasRoleCardinalityRestriction(nominalNode,nominalRole,indiNode,calcAlgContext)) {
+								return true;
+							}
+						}
+					}
+					return false;
 				}
 
 

@@ -366,6 +366,7 @@ namespace Konclude {
 						bool refreshIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode);
+						bool isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role, CIndividualProcessNode* neighbourNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						void markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
 						void markNominalCardinalityCountedMergingCandidates(CIndividualProcessNode* indiNode, CRole* role, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
