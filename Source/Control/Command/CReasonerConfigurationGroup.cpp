@@ -513,6 +513,10 @@ namespace Konclude {
 						"Determines whether the reasoner directly marks nodes with critical concepts as insufficiently saturated.",
 						new CBooleanConfigType(false)),
 						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.SaturationUndecidedIndividualQualificationCounting",
+						"Determines whether the saturation of an at-most restriction counts an individual neighbour that has neither the qualification nor its negation as possibly qualified, i.e., whether the restriction makes the node insufficient if such neighbours could exceed it (otherwise they count as not qualified, and the cached model of the node can miss a merge that a later choice of the qualification needs).",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.SaturationSuccessorExtension",
 						"Determines whether successors are extended in the saturation with concepts that are propagated into successor directions.",
 						new CBooleanConfigType(true)),

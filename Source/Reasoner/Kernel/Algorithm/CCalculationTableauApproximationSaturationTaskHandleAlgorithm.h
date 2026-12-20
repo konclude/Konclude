@@ -596,6 +596,7 @@ namespace Konclude {
 
 
 						bool mConfConceptsExtensionProcessing;
+						bool mConfUndecidedIndividualQualificationCounting;
 						bool mConfALLConceptsExtensionProcessing;
 						bool mConfFUNCTIONALConceptsExtensionProcessing;
 						bool mConfNominalProcessing;

@@ -293,6 +293,7 @@ namespace Konclude {
 					mConfFUNCTIONALConceptsExtensionProcessing = false;
 					mConfConceptsExtensionProcessing = false;
 
+					mConfUndecidedIndividualQualificationCounting = true;
 					mConfResolveOperandConceptSize = 100;
 					mConfReferredNodeManyConceptCount = 500;
 					mConfManyConceptReferredNodeCountProcessLimit = 2;
@@ -358,6 +359,7 @@ namespace Konclude {
 							mConfAddCriticalConceptsToQueues = config->isSaturationCriticalConceptTestingActivated();
 							mConfCheckCriticalConcepts = config->isSaturationCriticalConceptTestingActivated();
 							mConfConceptsExtensionProcessing = config->isSaturationSuccessorExtensionActivated();
+							mConfUndecidedIndividualQualificationCounting = config->isSaturationUndecidedIndividualQualificationCountingActivated();
 							mConfNominalProcessing = config->isNominalSaturationActivated();
 
 							mConfReferredNodeManyConceptCount = config->getSaturationReferredNodeManyConceptCount();
@@ -4190,11 +4192,15 @@ namespace Konclude {
 														operantsContainedPositive = false;
 													}
 												} else {
-													if (trivialQualification) {
+													if (mConfUndecidedIndividualQualificationCounting) {
+														// an individual neighbour whose label has neither the qualification nor its negation is undecided (e.g., it still has
+														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient
+														operantsContained = false;
+													} else if (trivialQualification) {
 														operantsContainedPositive = false;
 													} else {
 														bool isChooseTriggered = false;
-														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
+														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; !isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
 															if (chooseTriggerIt->isConceptTrigger()) {
 																if (reapplyConSet->containsConcept(chooseTriggerIt->getTriggerConcept(),&containedNegation)) {
 																	if (chooseTriggerIt->getTriggerNegation() == containedNegation) {
@@ -4254,11 +4260,15 @@ namespace Konclude {
 														operantsContainedPositive = false;
 													}
 												} else {
-													if (trivialQualification) {
+													if (mConfUndecidedIndividualQualificationCounting && succNode->getNominalIndividual()) {
+														// an individual neighbour whose label has neither the qualification nor its negation is undecided (e.g., it still has
+														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient
+														operantsContained = false;
+													} else if (trivialQualification) {
 														operantsContainedPositive = false;
 													} else {
 														bool isChooseTriggered = false;
-														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
+														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; !isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
 															if (chooseTriggerIt->isConceptTrigger()) {
 																if (succConSet->containsConcept(chooseTriggerIt->getTriggerConcept(),&containedNegation)) {
 																	if (chooseTriggerIt->getTriggerNegation() == containedNegation) {

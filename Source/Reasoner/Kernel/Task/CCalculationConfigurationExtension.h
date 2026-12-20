@@ -160,6 +160,7 @@ namespace Konclude {
 						bool isSaturationCachingWithNominalsByReactivationActivated();
 
 						bool isSaturationSuccessorExtensionActivated();
+						bool isSaturationUndecidedIndividualQualificationCountingActivated();
 						bool isNominalSaturationActivated();
 						bool isSaturationExpansionSatisfiabilityCacheWritingActivated();
 						bool isSaturationUnsatisfiabilityCacheWritingActivated();
@@ -319,6 +320,7 @@ namespace Konclude {
 						bool mConfSaturationDirectCriticalToInsufficientActivated;
 
 						bool mConfSaturationSuccessorExtensionActivated;
+						bool mConfSaturationUndecidedIndividualQualificationCountingActivated;
 						bool mConfSaturationCachingWithNominalsByReactivationActivated;
 						bool mConfNominalSaturationActivated;
 						bool mConfSaturationExpansionSatisfiabilityCacheWritingActivated;
@@ -490,6 +492,7 @@ namespace Konclude {
 						bool mConfSaturationCriticalConceptTestingChecked;
 						bool mConfSaturationDirectCriticalToInsufficientChecked;
 						bool mConfSaturationSuccessorExtensionChecked;
+						bool mConfSaturationUndecidedIndividualQualificationCountingChecked;
 						bool mConfSaturationCachingWithNominalsByReactivationChecked;
 						bool mConfNominalSaturationChecked;
 						bool mConfSaturationExpansionSatisfiabilityCacheWritingChecked;

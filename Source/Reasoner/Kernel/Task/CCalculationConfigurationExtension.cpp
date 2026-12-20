@@ -115,6 +115,7 @@ namespace Konclude {
 					mConfSaturationCriticalConceptTestingChecked = false;
 					mConfSaturationDirectCriticalToInsufficientChecked = false;
 					mConfSaturationSuccessorExtensionChecked = false;
+					mConfSaturationUndecidedIndividualQualificationCountingChecked = false;
 					mConfSaturationCachingWithNominalsByReactivationChecked = false;
 					mConfNominalSaturationChecked = false;
 					mEquivalentAlternativesSaturationMergingChecked = false;
@@ -878,6 +879,15 @@ namespace Konclude {
 						mConfSaturationDirectCriticalToInsufficientChecked = true;
 					}
 					return mConfSaturationDirectCriticalToInsufficientActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isSaturationUndecidedIndividualQualificationCountingActivated() {
+					if (!mConfSaturationUndecidedIndividualQualificationCountingChecked) {
+						mConfSaturationUndecidedIndividualQualificationCountingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.SaturationUndecidedIndividualQualificationCounting",true);
+						mConfSaturationUndecidedIndividualQualificationCountingChecked = true;
+					}
+					return mConfSaturationUndecidedIndividualQualificationCountingActivated;
 				}
 
 
