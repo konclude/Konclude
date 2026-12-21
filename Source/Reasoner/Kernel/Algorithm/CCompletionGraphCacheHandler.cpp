@@ -245,7 +245,34 @@ namespace Konclude {
 					if (!compGraphCachedIndiNode || compGraphCachedIndiNode == mDetSatProcNodeVec->getData(indiID)) {
 						return false;
 					}
-					return addMergeDependentReactivationIndividuals(indiID, compGraphCachedIndiNode, reactProcQueue);
+					bool addedReactivationIndi = addMergeDependentReactivationIndividuals(indiID, compGraphCachedIndiNode, reactProcQueue);
+					addedReactivationIndi |= addPurgedSuccessorsReactivation(indiID, reactProcQueue);
+					return addedReactivationIndi;
+				}
+
+
+				bool CCompletionGraphCacheHandler::addPurgedSuccessorsReactivation(cint64 indiID, CIndividualReactivationProcessingQueue* reactProcQueue) {
+					// A successor that the deterministic graph created for the node, but that the cached graph pruned (e.g. the
+					// node was merged into another node, which created its own successors), has no cached state: it is only
+					// left out while the node keeps the cached state. If the node is rebuilt without a caching loss of its own
+					// (forced reactivation, C11), such a successor is tested again, otherwise it would stay presumed cached with
+					// unprocessed concepts (e.g. an at-most restriction that merges two nominals).
+					bool addedReactivationIndi = false;
+					cint64 detSatIndiCount = getDeterministicMaxIndividualNodeID();
+					CIndividualProcessNode* detSatIndiNode = indiID <= detSatIndiCount ? mDetSatProcNodeVec->getData(indiID) : nullptr;
+					if (!detSatIndiNode) {
+						return false;
+					}
+					CSuccessorIterator detSuccIt = detSatIndiNode->getSuccessorIterator();
+					while (detSuccIt.hasNext()) {
+						cint64 succIndiID = detSuccIt.nextIndividualID(true);
+						CIndividualProcessNode* detSatSuccIndiNode = succIndiID <= detSatIndiCount ? mDetSatProcNodeVec->getData(succIndiID) : nullptr;
+						CIndividualProcessNode* compGraphCachedSuccIndiNode = mCompGraphCachedProcNodeVec->getData(succIndiID);
+						if (detSatSuccIndiNode && compGraphCachedSuccIndiNode && compGraphCachedSuccIndiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED)) {
+							addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatSuccIndiNode, false);
+						}
+					}
+					return addedReactivationIndi;
 				}
 
 
@@ -693,9 +720,12 @@ namespace Konclude {
 										// a neighbour that is also an r-neighbour in the cached graph is counted with the cached
 										// neighbours below; any other one, e.g. an individual whose link was only expanded from the
 										// backend cache in this test, is counted here
+										// (only if the cached graph counts it there, i.e. its cached label has the qualification: a
+										// neighbour that excluded the qualification in the cached graph, e.g. by the choice not C, and
+										// has it again after it was rebuilt, is counted here)
 										CIndividualProcessNode* corrCachedSuccIndi = mCompGraphCachedProcNodeVec->getData(succIndi->getIndividualNodeID());
 										if (!corrCachedSuccIndi || corrCachedSuccIndi->getMergedIntoIndividualNodeID() != succIndi->getIndividualNodeID() || corrCachedSuccIndi->getLastMergedIntoIndividualNode() != succIndi->getLastMergedIntoIndividualNode()
-												|| !compGraphCachedIndiNode->hasRoleSuccessorToIndividual(role, corrCachedSuccIndi, false)) {
+												|| !compGraphCachedIndiNode->hasRoleSuccessorToIndividual(role, corrCachedSuccIndi, false) || !hasCachedQualification(corrCachedSuccIndi, concept)) {
 											++updatedCardinality;
 										}
 									}
@@ -882,6 +912,23 @@ namespace Konclude {
 						}
 					}
 					return true;
+				}
+
+
+				bool CCompletionGraphCacheHandler::hasCachedQualification(CIndividualProcessNode* compGraphCachedNode, CConcept* concept) {
+					// whether C4 counts the node as a cached neighbour of an at-most restriction, i.e. its cached label contains some
+					// operand of the qualification (with the same polarity), as in the count of the cached neighbours
+					CSortedNegLinker<CConcept*>* opConLinkerIt = concept->getOperandList();
+					if (!opConLinkerIt) {
+						return true;
+					}
+					CReapplyConceptLabelSet* conSet = compGraphCachedNode->getReapplyConceptLabelSet(false);
+					for (; opConLinkerIt; opConLinkerIt = opConLinkerIt->getNext()) {
+						if (conSet && conSet->containsConcept(opConLinkerIt->getData(), opConLinkerIt->isNegated())) {
+							return true;
+						}
+					}
+					return false;
 				}
 
 

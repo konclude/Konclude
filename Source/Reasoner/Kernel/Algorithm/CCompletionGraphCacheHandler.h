@@ -111,6 +111,7 @@ namespace Konclude {
 						bool addMergeDependentReactivationIndividuals(cint64 indiID, CIndividualProcessNode* compGraphCachedIndiNode, CIndividualReactivationProcessingQueue* reactProcQueue);
 						bool addRepresentativeNodeReactivation(cint64 indiID, CIndividualReactivationProcessingQueue* reactProcQueue);
 						bool addMergedNodesReactivation(cint64 indiID, CIndividualReactivationProcessingQueue* reactProcQueue);
+						bool addPurgedSuccessorsReactivation(cint64 indiID, CIndividualReactivationProcessingQueue* reactProcQueue);
 						//! The blockable nodes of the deterministic graph that the cached graph merged into the node, directly or through a chain of merges.
 						const QVector<cint64>& getMergedBlockableNodeIDs(cint64 indiID);
 						void buildMergedBlockableNodeIDsHash();
@@ -130,6 +131,7 @@ namespace Konclude {
 						bool testCriticalExistentialWitnesses(CIndividualProcessNode* individualNode, CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext);
 						bool isExistentialWitnessSupported(CIndividualProcessNode* individualNode, CIndividualProcessNode* witnessCompGraphCachedNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext);
 						bool hasWitnessQualification(CIndividualProcessNode* witnessNode, CConcept* concept, bool conNegation);
+						bool hasCachedQualification(CIndividualProcessNode* compGraphCachedNode, CConcept* concept);
 						bool testCriticalAtMostMergeGroups(CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation);
 						void visitCompletionGraphCachedMergeGroupMembers(CIndividualProcessNode* compGraphCachedRepNode, function<void(cint64 memberID)> visitFunc);
 						bool isCompletionGraphCachedMergeGroupIntact(CIndividualProcessNode* compGraphCachedRepNode);
