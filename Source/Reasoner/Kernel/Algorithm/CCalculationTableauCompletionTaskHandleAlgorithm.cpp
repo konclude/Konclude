@@ -26433,6 +26433,12 @@ namespace Konclude {
 
 
 				CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* CCalculationTableauCompletionTaskHandleAlgorithm::getLocalizedIndividualBackendCacheSnychronisationData(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					if (!indiNode->isLocalizationTagUpToDate(calcAlgContext->getUsedProcessTagger()->getCurrentLocalizationTag())) {
+						// the node may be from another task (e.g. a merged node of a merged-nodes list, which the visitors pass on without
+						// localizing it), the local synchronisation data of this task must not be attached to it: it would be released with
+						// this task while the other task's node still refers to it
+						indiNode = getLocalizedIndividual(indiNode, false, calcAlgContext);
+					}
 					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(false);
 					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(true);
 					if (!locBackendSyncData) {
@@ -30158,11 +30164,18 @@ namespace Konclude {
 						processIndi = getUpToDateIndividual(processIndi,calcAlgContext);
 						if (!processIndi->isLocalizationTagUpToDate(calcAlgContext->getUsedProcessTagger()->getCurrentLocalizationTag())) {
 							STATINC(INDINODELOCALIZEDLOADCOUNT,calcAlgContext);
-							CMemoryAllocationManager* taskMemMan = nullptr;
 							CIndividualProcessNodeVector* indiProcNodeVec = calcAlgContext->getProcessingDataBox()->getIndividualProcessNodeVector();
+							// the copy belongs to the task's memory like every other localized node (it was allocated on the heap)
 							CIndividualProcessNode* localicedIndi = CObjectParameterizingAllocator< CIndividualProcessNode,CProcessContext* >::allocateAndConstructAndParameterize(taskMemMan,calcAlgContext->getUsedProcessContext());
 							localicedIndi->initIndividualProcessNode(processIndi);
 							indiProcNodeVec->setLocalData(localicedIndi->getIndividualNodeID(),localicedIndi);
+							// unlike getLocalizedIndividual, the node is not presumed cached (the reapplied concept has to be processed), but the
+							// test does not keep the processing queues of the stored graph: the queued flags of the stored node are stale and would
+							// prevent that the node is scheduled (e.g. for an at-most restriction of a node into which another node is merged)
+							if (calcAlgContext->hasCompletionGraphCachedIndividualNodes() && mConfCompletionGraphCaching && localicedIndi->getIndividualNodeID() <= calcAlgContext->getMaxCompletionGraphCachedIndividualNodeID()
+									&& processIndi->getLocalizationTag() <= calcAlgContext->getCompletionGraphCachedLocalizationTag()) {
+								localicedIndi->clearProcessingQueued();
+							}
 							processIndi = localicedIndi;
 							calcAlgContext->getUsedProcessTagger()->incLocalizationTag();
 						}
