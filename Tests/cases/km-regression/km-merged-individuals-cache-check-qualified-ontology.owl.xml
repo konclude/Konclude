@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/s38">
+    <Declaration>
+        <Class IRI="http://example.org/s38#B"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/s38#C"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/s38#D"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/s38#E"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/s38#F"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/s38#Q2"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/s38#r"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/s38#b"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/s38#d"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/s38#f"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/s38#g"/>
+    </Declaration>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/s38#r"/>
+        <NamedIndividual IRI="http://example.org/s38#g"/>
+        <NamedIndividual IRI="http://example.org/s38#d"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/s38#r"/>
+        <NamedIndividual IRI="http://example.org/s38#g"/>
+        <NamedIndividual IRI="http://example.org/s38#f"/>
+    </ObjectPropertyAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/s38#B"/>
+        <NamedIndividual IRI="http://example.org/s38#d"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/s38#F"/>
+        <NamedIndividual IRI="http://example.org/s38#d"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/s38#D"/>
+        <NamedIndividual IRI="http://example.org/s38#d"/>
+    </ClassAssertion>
+    <SubClassOf>
+        <Class IRI="http://example.org/s38#D"/>
+        <Class IRI="http://example.org/s38#E"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/s38#C"/>
+        <Class IRI="http://example.org/s38#E"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <ObjectUnionOf>
+            <Class IRI="http://example.org/s38#B"/>
+            <Class IRI="http://example.org/s38#C"/>
+        </ObjectUnionOf>
+        <NamedIndividual IRI="http://example.org/s38#f"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/s38#F"/>
+        <NamedIndividual IRI="http://example.org/s38#f"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <ObjectMaxCardinality cardinality="1">
+            <ObjectProperty IRI="http://example.org/s38#r"/>
+            <ObjectIntersectionOf>
+                <Class IRI="http://example.org/s38#B"/>
+                <Class IRI="http://example.org/s38#F"/>
+            </ObjectIntersectionOf>
+        </ObjectMaxCardinality>
+        <NamedIndividual IRI="http://example.org/s38#g"/>
+    </ClassAssertion>
+    <SubClassOf>
+        <Class IRI="http://example.org/s38#Q2"/>
+        <ObjectOneOf>
+            <NamedIndividual IRI="http://example.org/s38#b"/>
+        </ObjectOneOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://example.org/s38#Q2"/>
+        <ObjectOneOf>
+            <NamedIndividual IRI="http://example.org/s38#f"/>
+        </ObjectOneOf>
+    </SubClassOf>
+</Ontology>
