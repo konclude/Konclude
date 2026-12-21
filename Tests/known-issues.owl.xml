@@ -2790,6 +2790,13 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><Literal>Rare crash while a test reads a cached neighbour list of the representative cache with one individual per saturation round (seed 889 of campaign kmm1); not analysed. Analysis: Docs/Walkthrough-KM-Motif-Campaign-Issues.md.</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><NamedIndividual abbreviatedIRI="kt:km-neighbour-cursor-crash-classification"/></ObjectPropertyAssertion>
 
+  <!-- issue-km-cgc-merged-away-node: 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><Literal>Completion graph caching with immediate reactivation: rules add concepts and links to a node after it was merged away, so the merge target misses them (wrong subsumption on seed 32774, unsound satisfiability and a classifier crash on seed 46074 of the cgcmg differential run). Analysis: Docs/Walkthrough-KM-CGC-MergeGroups.md section 11.6.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-merge-branch-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-cycle-classification"/></ObjectPropertyAssertion>
+
   <!-- issue-km-alchiq-missed-clash: 1 test(s) -->
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/></ClassAssertion>
   <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/></ClassAssertion>

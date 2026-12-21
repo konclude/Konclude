@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/4866">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/4866#"/>
+  <Declaration><Class abbreviatedIRI=":A1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":D1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":F1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":H1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":H2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":H3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":K1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Q1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Q2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":Q3"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":s"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":u"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t2"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":b"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":c"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":d"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":e"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T2"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T3"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T4"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":T5"/></Declaration>
+  <ClassAssertion><ObjectUnionOf><ObjectOneOf><NamedIndividual abbreviatedIRI=":d"/></ObjectOneOf><Class abbreviatedIRI=":F1"/></ObjectUnionOf><NamedIndividual abbreviatedIRI=":c"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":E1"/><NamedIndividual abbreviatedIRI=":e"/></ClassAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI=":t"/><NamedIndividual abbreviatedIRI=":a"/><NamedIndividual abbreviatedIRI=":e"/></ObjectPropertyAssertion>
+  <ClassAssertion><ObjectComplementOf><Class abbreviatedIRI=":C1"/></ObjectComplementOf><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+  <SubClassOf><Class abbreviatedIRI=":H2"/><ObjectIntersectionOf><ObjectHasValue><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":e"/></ObjectHasValue><ObjectHasValue><ObjectProperty abbreviatedIRI=":s"/><NamedIndividual abbreviatedIRI=":b"/></ObjectHasValue><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":s"/><Class abbreviatedIRI=":E1"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+  <ClassAssertion><Class abbreviatedIRI=":E1"/><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+  <DifferentIndividuals><NamedIndividual abbreviatedIRI=":d"/><NamedIndividual abbreviatedIRI=":b"/></DifferentIndividuals>
+  <ClassAssertion><ObjectUnionOf><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":H2"/></ObjectSomeValuesFrom><Class abbreviatedIRI=":C1"/></ObjectUnionOf><NamedIndividual abbreviatedIRI=":b"/></ClassAssertion>
+  <EquivalentClasses><Class abbreviatedIRI=":T3"/><ObjectIntersectionOf><ObjectHasValue><ObjectProperty abbreviatedIRI=":r"/><NamedIndividual abbreviatedIRI=":e"/></ObjectHasValue><ObjectHasValue><ObjectProperty abbreviatedIRI=":r"/><NamedIndividual abbreviatedIRI=":d"/></ObjectHasValue><ObjectMaxCardinality cardinality="1"><ObjectProperty abbreviatedIRI=":r"/></ObjectMaxCardinality><Class abbreviatedIRI=":D1"/></ObjectIntersectionOf></EquivalentClasses>
+</Ontology>
