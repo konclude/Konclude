@@ -126,6 +126,15 @@ namespace Konclude {
 
 						bool checkPropagatedConceptsMissing(CConcept* concept, bool conNegation, CIndividualProcessNode* succIndi, CConceptOperator* conOperator, CIndividualProcessNode* compGraphCachedIndiNode);
 
+						bool addConnectedReactivationIndividuals(CIndividualProcessNode* compGraphCachedConnectedNode, CIndividualReactivationProcessingQueue* reactProcQueue, CCalculationAlgorithmContext* calcAlgContext);
+						bool testCriticalExistentialWitnesses(CIndividualProcessNode* individualNode, CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext);
+						bool isExistentialWitnessSupported(CIndividualProcessNode* individualNode, CIndividualProcessNode* witnessCompGraphCachedNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext);
+						bool hasWitnessQualification(CIndividualProcessNode* witnessNode, CConcept* concept, bool conNegation);
+						bool testCriticalAtMostMergeGroups(CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation);
+						void visitCompletionGraphCachedMergeGroupMembers(CIndividualProcessNode* compGraphCachedRepNode, function<void(cint64 memberID)> visitFunc);
+						bool isCompletionGraphCachedMergeGroupIntact(CIndividualProcessNode* compGraphCachedRepNode);
+						bool isCurrentNodeCompletionGraphCacheValid(cint64 indiID);
+
 						bool loadConsistenceModelData(CCalculationAlgorithmContext* calcAlgContext);
 
 

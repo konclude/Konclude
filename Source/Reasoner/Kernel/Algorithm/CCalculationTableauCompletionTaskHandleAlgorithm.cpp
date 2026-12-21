@@ -22766,6 +22766,11 @@ namespace Konclude {
 					}
 
 
+					if (individual->getIndividualBackendCacheSynchronisationData(false) && mergeIntoIndividualNode->getIndividualBackendCacheSynchronisationData(false)) {
+						// the node keeps the cache data of the first merged individual, the cache data of every further merged
+						// individual has to be compared as well (missing non-deterministic consequences of its cache entry)
+						addIndividualToBackendIndirectCompatibilityExpansionQueue(mergeIntoIndividualNode, calcAlgContext);
+					}
 					if (individual->getIndividualBackendCacheSynchronisationData(false) && !mergeIntoIndividualNode->getIndividualBackendCacheSynchronisationData(false)) {
 						CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = CObjectParameterizingAllocator< CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData, CProcessContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedProcessTaskMemoryAllocationManager(), calcAlgContext->getUsedProcessContext());
 						backendSyncData->initSynchronisationData((CBackendRepresentativeMemoryCacheIndividualAssociationData*)((CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)individual->getIndividualBackendCacheSynchronisationData(false))->getAssocitaionData());
@@ -25742,6 +25747,15 @@ namespace Konclude {
 					//	}
 					//}
 					expandIndirectCompatibleRequiredIndividualNeighbourNodesFromBackendCache(indiNode, indiNode, calcAlgContext);
+					// the individuals merged into the node bring their own cache entries, whose non-deterministic consequences may be
+					// missing as well (e.g. two cached individuals merged into one test node, only the first one's data is the node's)
+					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* mergedCheckBackendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(false);
+					if (mergedCheckBackendSyncData) {
+						visitNewlyMergedIndividualsBackendSynchronisationData(indiNode, mergedCheckBackendSyncData->getMergedIndividualNodeLinker(), nullptr, false, [&](CIndividualProcessNode* baseIndiNode, CIndividualProcessNode* mergedIndiNode, CDependencyTrackPoint* mergedDepTrackPoint)->bool {
+							expandIndirectCompatibleRequiredIndividualNeighbourNodesFromBackendCache(indiNode, mergedIndiNode, calcAlgContext);
+							return true;
+						}, calcAlgContext);
+					}
 
 					expandIndirectlyConnectedIndividuals(indiNode, true, calcAlgContext);
 
