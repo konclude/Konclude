@@ -4260,9 +4260,11 @@ namespace Konclude {
 														operantsContainedPositive = false;
 													}
 												} else {
-													if (mConfUndecidedIndividualQualificationCounting && succNode->getNominalIndividual()) {
+													if (mConfUndecidedIndividualQualificationCounting && (succNode->getNominalIndividual() || succNode->isABoxIndividualRepresentationNode())) {
 														// an individual neighbour whose label has neither the qualification nor its negation is undecided (e.g., it still has
-														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient
+														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient; this
+														// also holds for the node that represents an individual of another saturation round (its label only has the asserted
+														// concepts)
 														operantsContained = false;
 													} else if (trivialQualification) {
 														operantsContainedPositive = false;
