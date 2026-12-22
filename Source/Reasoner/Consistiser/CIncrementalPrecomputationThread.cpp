@@ -363,6 +363,8 @@ namespace Konclude {
 					incPreCompItem->setConsistenceCheched(true);
 					return false;
 				} else {
+					// the completion graphs of the previous version are complete and extended by this check
+					consistence->setCompletionGraphComplete(true);
 					cint64 incRevID = incPreCompItem->getIncrementalExpansionID();
 					CIncrementalConsistencePrecomputationTestingItem* consTestItem = new CIncrementalConsistencePrecomputationTestingItem(incPreCompItem,lastConsistentlyTestedOnto,incRevID,incPreCompItem);
 					CCalculationConfigurationExtension* calcConfig = incPreCompItem->getCalculationConfiguration();

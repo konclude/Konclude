@@ -35,6 +35,7 @@
 #include "CIndividual.h"
 #include "CDatatypeVector.h"
 #include "CConceptOfInterestActivationTriggeringData.h"
+#include "CConceptVersionReferenceLinkingTable.h"
 
 
 // Other includes
@@ -75,6 +76,12 @@ namespace Konclude {
 					CTBox *setConceptVector(CConceptVector* takeConceptVec);
 					CConceptVector* getConceptVector(bool create = true);
 
+					//! Returns the reference linking (saturation nodes, classification items) of the concept for this ontology version.
+					CConceptReferenceLinking* getConceptReferenceLinking(CConcept* concept);
+					CTBox* setConceptReferenceLinking(CConcept* concept, CConceptReferenceLinking* refLinking);
+					//! Gives this ontology version its own (empty) reference linkings for all concepts that it has got from another version.
+					CTBox* separateConceptReferenceLinkings();
+
 					qint64 getConceptCount();
 
 
@@ -114,6 +121,10 @@ namespace Konclude {
 					CBOXHASH<CRole*,CConcept*>* getRoleDomainTriggerConceptHash(bool create = true);
 
 					CBOXHASH<cint64,CConcept*>* getIndividualTriggerConceptHash(bool create = true);
+
+					//! The concepts of the class axioms that were absorbed to assertions of an individual, e.g., C for {a} SubClassOf C. They have
+					//! to be asserted again if a later ontology version builds the individual again.
+					CBOXHASH<cint64,TConceptNegPair>* getIndividualAbsorbedConceptHash(bool create = true);
 
 
 					CBOXSET<TConceptNegPair>* getConceptOfInterestSet(bool create = true);
@@ -158,6 +169,7 @@ namespace Konclude {
 					CBOXHASH<CConcept*,CConcept*>* mTriggerImpHash;
 
 					CDatatypeVector* mDatatypeVector;
+					CConceptVersionReferenceLinkingTable* mVersionRefLinkingTable;
 
 					CBOXHASH<CConcept*,CConcept*>* mEquivConCandidateHash;
 					CBOXHASH<CConcept*,CConcept*>* mCandidateEquivConHash;
@@ -165,6 +177,7 @@ namespace Konclude {
 
 					CBOXHASH<CRole*,CConcept*>* mRoleDomainTriggerConceptHash;
 					CBOXHASH<cint64,CConcept*>* mIndividualTriggerConceptHash;
+					CBOXHASH<cint64,TConceptNegPair>* mIndividualAbsorbedConceptHash;
 
 
 					CBOXLIST<TConceptNegPair>* mConceptOfInterestList;

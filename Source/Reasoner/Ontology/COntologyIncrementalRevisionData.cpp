@@ -50,6 +50,7 @@ namespace Konclude {
 
 
 			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceAxiomChangeCounts(COntologyIncrementalAxiomChangeData* cummulativeAxiomChangeData, cint64 lastChangeCountedAxiom) {
+				mCummulativeAxiomChangeData = COntologyIncrementalAxiomChangeData(mOntoContext);
 				mCummulativeAxiomChangeData.addAxiomChangeData(cummulativeAxiomChangeData);
 				mLastChangeCountedAxiom = lastChangeCountedAxiom;
 				return this;

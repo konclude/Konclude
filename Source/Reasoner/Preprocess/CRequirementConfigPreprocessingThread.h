@@ -105,6 +105,14 @@ namespace Konclude {
 					virtual bool createBuild(CRequirementConfigPreprocessingItem* reqConfPreCompItem);
 					virtual bool createPreprocess(CRequirementConfigPreprocessingItem* reqConfPreCompItem);
 
+					//! The preprocessing rewrites class and property axioms into other concepts, roles and individuals, which cannot be updated for
+					//! changed axioms. A version with such changes is therefore preprocessed from the basement ontology.
+					bool restartFromBasementForTerminologyChanges(CConcreteOntology* ontology);
+					//! The reasoning results of the previous version are only updated for the changed individuals and their neighbours. With nominals,
+					//! a choice can merge arbitrary individuals, i.e. a change can affect others. The results are therefore computed anew.
+					bool removePreviousReasoningResultsForNominals(CConcreteOntology* ontology);
+					bool usesNominals(CConcreteOntology* ontology);
+					bool isAssertionalAxiom(CAxiomExpression* axiom);
 					virtual bool countActiveEntites(CRequirementConfigPreprocessingItem* reqConfPreCompItem);
 					virtual bool mapTriplesToOWL(CRequirementConfigPreprocessingItem* reqConfPreCompItem);
 					virtual bool indexTripleEncodedAssertions(CRequirementConfigPreprocessingItem* reqConfPreCompItem);

@@ -365,7 +365,7 @@ namespace Konclude {
 				if (!conProData) {
 					return nullptr;
 				}
-				CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+				CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 				if (!conSatRefLinking) {
 					return nullptr;
 				}

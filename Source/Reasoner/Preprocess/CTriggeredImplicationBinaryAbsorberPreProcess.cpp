@@ -180,6 +180,16 @@ namespace Konclude {
 								}
 							}
 						}
+						CBOXHASH<cint64,TConceptNegPair>* indiAbsorbedConHash = tBox->getIndividualAbsorbedConceptHash(false);
+						if (indiVec && indiAbsorbedConHash) {
+							for (CBOXHASH<cint64,TConceptNegPair>::const_iterator it = indiAbsorbedConHash->constBegin(), itEnd = indiAbsorbedConHash->constEnd(); it != itEnd; ++it) {
+								CIndividual* locIndi = indiVec->getLocalData(it.key());
+								if (locIndi) {
+									CConcept* impliedCon = it.value().first;
+									addAbsorbedIndividualAssertion(locIndi, impliedCon, it.value().second ^ impliedCon->hasMappingNegation());
+								}
+							}
+						}
 					}					
 				}
 
@@ -1822,42 +1832,35 @@ namespace Konclude {
 
 						if (nominalConNeg && nominalCon->getOperatorCode() == CCNOMINAL) {
 							CIndividual* nomIndi = nominalCon->getNominalIndividual();
-
-							cint64 impliedConCode = impliedCon->getOperatorCode();
-							if (!impliedConNeg && impliedConCode == CCSOME && impliedCon->getOperandCount() == 1) {
-
-								CConcept* someQuantifiedCon = impliedCon->getOperandList()->getData();
-								bool someQuantifiedConNeg = impliedCon->getOperandList()->isNegated() ^ impliedConNeg;
-								cint64 someQuantifiedConCode = someQuantifiedCon->getOperatorCode();
-
-								if (!someQuantifiedConNeg && someQuantifiedConCode == CCNOMINAL) {
-									absorbed = true;
-									// absorb as role assertion
-									CIndividual* connNomIndi = someQuantifiedCon->getNominalIndividual();
-									CIndividual* locatedIndividual = CConceptRoleIndividualLocator::getLocatedIndividual(nomIndi, mOnto);
-
-									CRoleAssertionLinker* roleAssLinker = CObjectAllocator< CRoleAssertionLinker >::allocateAndConstruct(mMemMan);
-									roleAssLinker->initRoleAssertionLinker(impliedCon->getRole(), connNomIndi);
-									locatedIndividual->addAssertionRoleLinker(roleAssLinker);
-								}
-							}
-
-							if (!absorbed) {
-								absorbed = true;
-								// absorb as concept assertion
-								CIndividual* locatedIndividual = CConceptRoleIndividualLocator::getLocatedIndividual(nomIndi, mOnto);
-								CConceptAssertionLinker* assLinker = CObjectAllocator< CConceptAssertionLinker >::allocateAndConstruct(mMemMan);
-								assLinker->initNegLinker(impliedCon, impliedConNeg);
-								locatedIndividual->addAssertionConceptLinker(assLinker);
-							}
-
-
+							addAbsorbedIndividualAssertion(nomIndi, impliedCon, impliedConNeg);
+							mTBox->getIndividualAbsorbedConceptHash(true)->insertMulti(nomIndi->getIndividualID(), TConceptNegPair(impliedCon, impliedConNeg ^ impliedCon->hasMappingNegation()));
+							absorbed = true;
 						}
 					}
 
 
 				}
 				return absorbed;
+			}
+
+
+
+			void CTriggeredImplicationBinaryAbsorberPreProcess::addAbsorbedIndividualAssertion(CIndividual* individual, CConcept* impliedCon, bool impliedConNeg) {
+				CIndividual* locatedIndividual = CConceptRoleIndividualLocator::getLocatedIndividual(individual, mOnto);
+				if (!impliedConNeg && impliedCon->getOperatorCode() == CCSOME && impliedCon->getOperandCount() == 1) {
+					CConcept* someQuantifiedCon = impliedCon->getOperandList()->getData();
+					if (!impliedCon->getOperandList()->isNegated() && someQuantifiedCon->getOperatorCode() == CCNOMINAL) {
+						// absorb as role assertion
+						CRoleAssertionLinker* roleAssLinker = CObjectAllocator< CRoleAssertionLinker >::allocateAndConstruct(mMemMan);
+						roleAssLinker->initRoleAssertionLinker(impliedCon->getRole(), someQuantifiedCon->getNominalIndividual());
+						locatedIndividual->addAssertionRoleLinker(roleAssLinker);
+						return;
+					}
+				}
+				// absorb as concept assertion
+				CConceptAssertionLinker* assLinker = CObjectAllocator< CConceptAssertionLinker >::allocateAndConstruct(mMemMan);
+				assLinker->initNegLinker(impliedCon, impliedConNeg);
+				locatedIndividual->addAssertionConceptLinker(assLinker);
 			}
 
 

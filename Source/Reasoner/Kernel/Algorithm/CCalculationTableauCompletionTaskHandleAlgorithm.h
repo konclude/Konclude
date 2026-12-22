@@ -833,7 +833,7 @@ namespace Konclude {
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, bool* containsNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsIndividualNodeConcepts(CIndividualProcessNode*& testIndi, CSortedNegLinker<CConcept*>* conTestLinkerIt, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool containsImpliedConceptComplement(CReapplyConceptLabelSet* conLabelSet, CSortedNegLinker<CConcept*>* impliedConceptLinkerIt, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
-						CReapplyConceptSaturationLabelSet* getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed);
+						CReapplyConceptSaturationLabelSet* getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool findSaturatedLabelComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
 						bool findLabelPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);
 						bool findSaturatedPositiveConceptComplement(CReapplyConceptLabelSet* conLabelSet, CReapplyConceptSaturationLabelSet* satLabelSet, cint64& remainingTestCount, CConceptDescriptor** labelConDes, CDependencyTrackPoint** labelDepTrackPoint);

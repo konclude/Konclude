@@ -201,10 +201,10 @@ namespace Konclude {
 							COptimizedSubClassSatisfiableTestingItem* subsumerItem = ontClassItem->getConceptSatisfiableTestItem(concept,true);
 
 							CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)ontClassItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 							if (!conRefSatLinking) {
 								conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-								conProcData->setConceptReferenceLinking(conRefSatLinking);
+								ontClassItem->getOntology()->getTBox()->setConceptReferenceLinking(concept,conRefSatLinking);
 								ontClassItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 							}
 
@@ -224,7 +224,7 @@ namespace Konclude {
 				for (QList<CConcept*>::const_iterator it = extClassConceptList.constBegin(), itEnd = extClassConceptList.constEnd(); it != itEnd; ++it) {
 					CConcept* concept(*it);
 					CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-					CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+					CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)ontClassItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 					COptimizedSubClassSatisfiableTestingItem* classItem = (COptimizedSubClassSatisfiableTestingItem*)conRefSatLinking->getClassifierReferenceLinkingData();
 
 					bool unsatisfiableFlag = false;
@@ -408,10 +408,10 @@ namespace Konclude {
 							COptimizedSubClassSatisfiableTestingItem* subsumerItem = ontClassItem->getConceptSatisfiableTestItem(concept,true);
 
 							CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)ontClassItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 							if (!conRefSatLinking) {
 								conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-								conProcData->setConceptReferenceLinking(conRefSatLinking);
+								ontClassItem->getOntology()->getTBox()->setConceptReferenceLinking(concept,conRefSatLinking);
 								ontClassItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 							}
 
@@ -674,12 +674,12 @@ namespace Konclude {
 
 
 
-			CIndividualSaturationProcessNode* COptimizedSubClassSubsumptionClassifierThread::getSaturationIndividualNodeForConcept(CConcept* concept, bool negated) {
+			CIndividualSaturationProcessNode* COptimizedSubClassSubsumptionClassifierThread::getSaturationIndividualNodeForConcept(CConcreteOntology* ontology, CConcept* concept, bool negated) {
 				CIndividualSaturationProcessNode* node = nullptr;
 				CConceptData* conceptData = concept->getConceptData();
 				if (conceptData) {
 					CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-					CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+					CConceptReferenceLinking* conRefLinking = ontology->getTBox()->getConceptReferenceLinking(concept);
 					if (conRefLinking) {
 						CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 						CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(negated);
@@ -726,11 +726,11 @@ namespace Konclude {
 			}
 
 
-			CCacheEntry* COptimizedSubClassSubsumptionClassifierThread::getAssociatedSaturationCacheEntry(COptimizedSubClassSatisfiableTestingItem* classConItem) {
+			CCacheEntry* COptimizedSubClassSubsumptionClassifierThread::getAssociatedSaturationCacheEntry(CConcreteOntology* ontology, COptimizedSubClassSatisfiableTestingItem* classConItem) {
 				CCacheEntry* cacheEntry = classConItem->getFastSatisfiabilityTestedSaturationCacheEntry();
 				if (!cacheEntry) {
 					CConcept* concept = classConItem->getSatisfiableConcept();
-					CIndividualSaturationProcessNode* satNode = getSaturationIndividualNodeForConcept(concept,false);
+					CIndividualSaturationProcessNode* satNode = getSaturationIndividualNodeForConcept(ontology,concept,false);
 					cacheEntry = mSatNodeExpCacheReader->getCacheEntry(satNode);
 					classConItem->setFastSatisfiabilityTestedSaturationCacheEntry(cacheEntry);
 				}
@@ -770,7 +770,7 @@ namespace Konclude {
 								if (!triggerImpHash || !triggerImpHash->contains(subClassConcept)) {
 
 									++mStatFastSubClassCheckCacheTryCount;
-									CCacheEntry* superCacheEntry = getAssociatedSaturationCacheEntry(subClassConItem);
+									CCacheEntry* superCacheEntry = getAssociatedSaturationCacheEntry(optSubClassItem->getOntology(),subClassConItem);
 									if (!hasCachedSaturationIndividualNodeAssociatedExpansionProplematicConcept(superCacheEntry,concept)) {
 										nextSatTestItem->setFastSatisfiabilityTestedSaturationCacheEntry(superCacheEntry);
 										nextSatTestItem->setSuccessfullyFastSatisfiabilityTested(true);
@@ -795,7 +795,7 @@ namespace Konclude {
 
 					COptimizedSubClassSatisfiableTestingItem* topClassConItem = optSubClassItem->getTopConceptSatisfiableTestItem();
 					if (topClassConItem) {
-						CCacheEntry* topCacheEntry = getAssociatedSaturationCacheEntry(topClassConItem);
+						CCacheEntry* topCacheEntry = getAssociatedSaturationCacheEntry(optSubClassItem->getOntology(),topClassConItem);
 						++mStatFastSubClassCheckCacheTryCount;
 						if (!hasCachedSaturationIndividualNodeAssociatedExpansionProplematicConcept(topCacheEntry,concept)) {
 							nextSatTestItem->setFastSatisfiabilityTestedSaturationCacheEntry(topCacheEntry);

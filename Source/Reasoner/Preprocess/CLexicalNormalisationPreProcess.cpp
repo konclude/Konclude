@@ -33,6 +33,7 @@ namespace Konclude {
 				replacementHash = nullptr;
 				processedSet = nullptr;
 				replacedConceptFlags = nullptr;
+				mNegatedConceptFlags = nullptr;
 				conceptReplaceHash = nullptr;
 				processingList = nullptr;
 			}
@@ -44,8 +45,14 @@ namespace Konclude {
 				delete replacementHash;
 				delete processedSet;
 				delete replacedConceptFlags;
+				delete mNegatedConceptFlags;
 				delete conceptReplaceHash;
 				delete processingList;
+			}
+
+
+			bool CLexicalNormalisationPreProcess::isNegationCorrectionRequired(CConcept* concept) {
+				return concept->hasMappingNegation() && mNegatedConceptFlags->contains(concept);
 			}
 
 
@@ -91,6 +98,11 @@ namespace Konclude {
 					qint64 roleCount = rbox->getRoleCount();
 
 
+					// Only links to concepts that are negated here have to be corrected. Concepts of a previous ontology version are
+					// already negated and the builder considers their mapping negation when it creates links to them.
+					delete mNegatedConceptFlags;
+					mNegatedConceptFlags = new CConceptTagFlags();
+
 					for (qint64 i = 0; i < conceptCount; ++i) {
 						CConcept *concept = concepts->getLocalData(i);
 
@@ -100,10 +112,12 @@ namespace Konclude {
 
 							if (cOpCode == CCOR) {
 								concept->setMappingNegation(true);
+								mNegatedConceptFlags->insert(concept);
 								concept->setOperatorTag(CCAND);
 								negateOperandConcepts(concept,0);
 							} else if (cOpCode == CCSOME) {
 								concept->setMappingNegation(true);
+								mNegatedConceptFlags->insert(concept);
 								concept->setOperatorTag(CCALL);
 								negateOperandConcepts(concept,0);
 							}
@@ -120,7 +134,7 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *operands = concept->getOperandList();
 							while (operands) {
 								CConcept *opConcept = operands->getData();
-								if (opConcept->hasMappingNegation()) {
+								if (isNegationCorrectionRequired(opConcept)) {
 									operands->setNegated(!operands->isNegated());
 								} 
 								if (opConcept->getDefinitionOperatorTag() == CCBOTTOM) {
@@ -131,7 +145,7 @@ namespace Konclude {
 									if (opConcept->getOperatorCode() == CCNOMTEMPLREF || opConcept->getOperatorCode() == CCPBINDGROUND || opConcept->getOperatorCode() == CCVARBINDGROUND) {
 										CNominalSchemaTemplate* nsTemplate = nomSchTemplVector->getData(opConcept->getParameter());
 										if (nsTemplate) {
-											if (nsTemplate->getTemplateConcept()->hasMappingNegation()) {
+											if (isNegationCorrectionRequired(nsTemplate->getTemplateConcept())) {
 												operands->setNegated(!operands->isNegated());
 											}
 										}
@@ -147,7 +161,7 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *domainConIt = role->getDomainConceptList();
 							while (domainConIt) {
 								CConcept *domainConcept = domainConIt->getData();
-								if (domainConcept->hasMappingNegation()) {
+								if (isNegationCorrectionRequired(domainConcept)) {
 									domainConIt->setNegated(!domainConIt->isNegated());
 								}
 								domainConIt = domainConIt->getNext();
@@ -155,7 +169,7 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *rangeConIt = role->getRangeConceptList();
 							while (rangeConIt) {						
 								CConcept *rangeConcept = rangeConIt->getData();
-								if (rangeConcept->hasMappingNegation()) {
+								if (isNegationCorrectionRequired(rangeConcept)) {
 									rangeConIt->setNegated(!rangeConIt->isNegated());
 								}
 								rangeConIt = rangeConIt->getNext();
@@ -172,7 +186,7 @@ namespace Konclude {
 							if (indi) {
 								CConceptAssertionLinker* assertionConLinker = indi->getAssertionConceptLinker();
 								while (assertionConLinker) {
-									if (assertionConLinker->getData()->hasMappingNegation()) {
+									if (isNegationCorrectionRequired(assertionConLinker->getData())) {
 										assertionConLinker->setNegation(!assertionConLinker->isNegated());
 									}
 									assertionConLinker = assertionConLinker->getNext();

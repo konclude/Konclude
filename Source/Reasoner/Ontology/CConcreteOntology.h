@@ -103,11 +103,18 @@ namespace Konclude {
 					//! preprocessed by another thread at the same time.
 					CConcreteOntology* referencePreviousOntologyVersion(CConcreteOntology* previousOntology, CConcreteOntology* preprocessedOntology);
 
+					//! Replaces the preprocessing data of this version by the published preprocessing data of preprocessedOntology. Only allowed as
+					//! long as the preprocessing of this version has not started.
+					CConcreteOntology* referencePreprocessedData(CConcreteOntology* preprocessedOntology);
+
 					//! Makes the preprocessing data visible for other ontology versions. Must be called once, after the last preprocessing step.
 					CConcreteOntology* publishPreprocessedData();
 
 					//! The finished preprocessing data, or null as long as the preprocessing of this version is not finished.
 					COntologyPreprocessedData* getPublishedPreprocessedData();
+					//! Returns true if later versions can continue with the concepts of this version and the satisfiability of the concepts can
+					//! depend on the assertions, i.e. if it can be different for the later versions.
+					bool hasVersionDependentConceptSatisfiability();
 
 					CConfigurationBase* getConfiguration();
 

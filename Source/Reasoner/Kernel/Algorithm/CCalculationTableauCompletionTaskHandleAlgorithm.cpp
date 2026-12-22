@@ -3285,10 +3285,10 @@ namespace Konclude {
 							if (prevDistinctHash) {
 								CDistinctHash* distinctHash = locIndiNode->getDistinctHash(false);
 								CDistinctHash* locDistinctHash = nullptr;
-								for (CDistinctHash::const_iterator it = distinctHash->constBegin(), itEnd = distinctHash->constEnd(); it != itEnd; ++it) {
+								for (CDistinctHash::const_iterator it = prevDistinctHash->constBegin(), itEnd = prevDistinctHash->constEnd(); it != itEnd; ++it) {
 									cint64 distinctIndiID(it.key());
 									CDistinctEdge* distinctEdge(it.value());
-									if (!distinctHash || distinctHash->isIndividualDistinct(distinctIndiID)) {
+									if (!distinctHash || !distinctHash->isIndividualDistinct(distinctIndiID)) {
 										CIndividualProcessNode* distinctIndiNode = getUpToDateIndividual(distinctIndiID,calcAlgContext);
 										if (!distinctIndiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED)) {
 											if (!locDistinctHash) {
@@ -3306,10 +3306,10 @@ namespace Konclude {
 							if (prevIndiMergingHash) {
 								CIndividualMergingHash* indiMergingHash = locIndiNode->getIndividualMergingHash(false);
 								CIndividualMergingHash* locIndiMergingHash = nullptr;
-								for (CIndividualMergingHash::const_iterator it = indiMergingHash->constBegin(), itEnd = indiMergingHash->constEnd(); it != itEnd; ++it) {
+								for (CIndividualMergingHash::const_iterator it = prevIndiMergingHash->constBegin(), itEnd = prevIndiMergingHash->constEnd(); it != itEnd; ++it) {
 									cint64 mergedIndiId(it.key());
 									CIndividualMergingHashData prevMergingData = it.value();
-									if (!indiMergingHash || indiMergingHash->contains(mergedIndiId)) {
+									if (!indiMergingHash || !indiMergingHash->contains(mergedIndiId)) {
 										if (!locIndiMergingHash) {
 											locIndiMergingHash = locIndiNode->getIndividualMergingHash(true);
 										}
@@ -17307,6 +17307,10 @@ namespace Konclude {
 								impConcept = repData->getImplicationReplacementConcept();
 								commDisConLinker = repData->getCommonDisjunctConceptLinker();
 							}
+							CConceptSaturationReferenceLinkingData* conSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
+							if (conSatRefLinkingData && conSatRefLinkingData->getCommonDisjunctConceptLinker()) {
+								addConceptsToIndividual(conSatRefLinkingData->getCommonDisjunctConceptLinker(),false,processIndi,depTrackPoint,true,false,nullptr,calcAlgContext);
+							}
 							if (commDisConLinker) {
 								addConceptsToIndividual(commDisConLinker,false,processIndi,depTrackPoint,true,false,nullptr,calcAlgContext);
 							}
@@ -17334,8 +17338,8 @@ namespace Konclude {
 				CReapplyConceptSaturationLabelSet* CCalculationTableauCompletionTaskHandleAlgorithm::getSaturatedTopConceptLabelSet(CCalculationAlgorithmContextBase* calcAlgContext) {
 					CConcept* topConcept = calcAlgContext->getProcessingDataBox()->getOntology()->getTBox()->getTopConcept();
 					CConceptProcessData* topConProcData = (CConceptProcessData*)topConcept->getConceptData();
-					if (topConProcData && topConProcData->getConceptReferenceLinking()) {
-						CConceptSaturationReferenceLinkingData* topSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)topConProcData->getConceptReferenceLinking();
+					if (topConProcData && calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(topConcept)) {
+						CConceptSaturationReferenceLinkingData* topSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(topConcept);
 						CSaturationConceptReferenceLinking* topSatCalcRefLinkData = topSatRefLinkingData->getConceptSaturationReferenceLinkingData(false);
 						if (topSatCalcRefLinkData) {
 							CIndividualSaturationProcessNode* topSatIndiNode = (CIndividualSaturationProcessNode*)topSatCalcRefLinkData->getIndividualProcessNodeForConcept();
@@ -17443,7 +17447,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* saturationIndiNode = nullptr;
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(negation);
@@ -19958,7 +19962,7 @@ namespace Konclude {
 				}
 
 
-				CReapplyConceptSaturationLabelSet* CCalculationTableauCompletionTaskHandleAlgorithm::getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed) {
+				CReapplyConceptSaturationLabelSet* CCalculationTableauCompletionTaskHandleAlgorithm::getSaturatedConceptLabelSet(CConcept* concept, bool negation, bool existentialSuccessor, bool* clashed, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// the saturation runs before the completion graph is constructed, its labels are only read here; a label is a subset of
 					// the consequences of the saturated concept (also if the saturation marked the node as insufficient), which is all
 					// that an exclusion needs
@@ -19966,7 +19970,7 @@ namespace Konclude {
 					if (!conProcData) {
 						return nullptr;
 					}
-					CConceptSaturationReferenceLinkingData* satRefLinkingData = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+					CConceptSaturationReferenceLinkingData* satRefLinkingData = (CConceptSaturationReferenceLinkingData*)calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 					if (!satRefLinkingData) {
 						return nullptr;
 					}
@@ -20053,7 +20057,7 @@ namespace Konclude {
 					if (!mConfDisjunctSaturationExclusionCheck || !conLabelSet) {
 						return false;
 					}
-					CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(disjunctConcept,disjunctNegation,false,nullptr);
+					CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(disjunctConcept,disjunctNegation,false,nullptr,calcAlgContext);
 					if (!satLabelSet) {
 						return false;
 					}
@@ -20093,9 +20097,9 @@ namespace Konclude {
 					cint64 remainingTestCount = mConfQualificationExclusionCheckLimit;
 					if (mConfQualificationExclusionSaturationCheck && !conTestLinkerIt->getNext()) {
 						bool clashed = false;
-						CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(restrictionConcept,false,true,&clashed);
+						CReapplyConceptSaturationLabelSet* satLabelSet = getSaturatedConceptLabelSet(restrictionConcept,false,true,&clashed,calcAlgContext);
 						if (!satLabelSet && !clashed) {
-							satLabelSet = getSaturatedConceptLabelSet(conTestLinkerIt->getData(),conTestLinkerIt->isNegated(),false,&clashed);
+							satLabelSet = getSaturatedConceptLabelSet(conTestLinkerIt->getData(),conTestLinkerIt->isNegated(),false,&clashed,calcAlgContext);
 						}
 						if (clashed || satLabelSet) {
 							// an unsatisfiable qualification excludes every node
@@ -23295,7 +23299,7 @@ namespace Konclude {
 						CIndividualSaturationProcessNode* baseSatIndiNode = nullptr;
 						if (conceptData) {
 							CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-							CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+							CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 							if (conRefLinking) {
 								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 								CSaturationConceptReferenceLinking* extSatCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(conceptNegation);
@@ -23482,7 +23486,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* existIndiNode = nullptr;
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* extSatCalcRefLinkData = confSatRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
@@ -23500,7 +23504,7 @@ namespace Konclude {
 							CConceptData* opConceptData = opConcept->getConceptData();
 							if (opConceptData) {
 								CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-								CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+								CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 								if (conRefLinking) {
 									CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 									CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(opConNegation);
@@ -25569,7 +25573,7 @@ namespace Konclude {
 							for (CConceptAssertionLinker* conAssLinkerIt = individual->getAssertionConceptLinker(); conAssLinkerIt; conAssLinkerIt = conAssLinkerIt->getNext()) {
 								CConcept* concept = conAssLinkerIt->getData();
 								bool negation = conAssLinkerIt->isNegated();
-								if (concept->getOperatorCode() == CCNOMINAL && (concept->getNominalIndividual() == individual || negation)) {
+								if (concept->getOperatorCode() == CCNOMINAL && (concept->getNominalIndividual()->getIndividualID() == individual->getIndividualID() || negation)) {
 									addConceptToIndividualSkipANDProcessing(concept, negation, indiNode, depTrackPoint, true, false, false, calcAlgContext);
 								}
 							}
@@ -30233,7 +30237,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* saturationIndiNode = nullptr;
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(negation);

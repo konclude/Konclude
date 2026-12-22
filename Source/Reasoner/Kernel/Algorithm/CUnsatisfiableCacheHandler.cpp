@@ -327,9 +327,15 @@ namespace Konclude {
 				}
 
 
+				bool CUnsatisfiableCacheHandler::isUnsatisfiabilityWritable(CCalculationAlgorithmContext* calcAlgContext) {
+					// the cache entries refer to the concepts, which are shared by the ontology versions, i.e. they are also found for later versions
+					return !calcAlgContext->getUsedProcessingDataBox()->getOntology()->hasVersionDependentConceptSatisfiability();
+				}
+
+
 				bool CUnsatisfiableCacheHandler::writeUnsatisfiableClashedDescriptors(CTrackedClashedDescriptor* trackedClashedDes, CCalculationAlgorithmContext* calcAlgContext) {
 					STATINC(UNSATCACHEWRITINGTRYINGCOUNT,calcAlgContext);
-					if (!areClashedDescriptorsAlreadyCached(trackedClashedDes,calcAlgContext)) {
+					if (isUnsatisfiabilityWritable(calcAlgContext) && !areClashedDescriptorsAlreadyCached(trackedClashedDes,calcAlgContext)) {
 						mUnsatItemList.clear();
 						CTrackedClashedDescriptor* trackedClashedDesIt = trackedClashedDes;
 						while (trackedClashedDesIt) {
@@ -353,7 +359,7 @@ namespace Konclude {
 
 				bool CUnsatisfiableCacheHandler::writeUnsatisfiableClashedConcept(CConcept* concept, CCalculationAlgorithmContext* calcAlgContext) {
 					STATINC(UNSATCACHEWRITINGTRYINGCOUNT,calcAlgContext);
-					if (true) {
+					if (isUnsatisfiabilityWritable(calcAlgContext)) {
 						mUnsatItemList.clear();
 						mUnsatItemList.append(CCacheValue(concept->getConceptTag(),(cint64)concept,CCacheValue::CACHEVALTAGANDCONCEPT));
 						mOccurUnsatCacheWriter->setUnsatisfiable(mUnsatItemList);

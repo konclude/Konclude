@@ -143,8 +143,15 @@ namespace Konclude {
 
 			CConcreteOntology* CConcreteOntology::referencePreviousOntologyVersion(CConcreteOntology* previousOntology, CConcreteOntology* preprocessedOntology) {
 				referenceLoadedData(previousOntology);
+				referencePreprocessedData(preprocessedOntology);
+				return this;
+			}
+
+
+			CConcreteOntology* CConcreteOntology::referencePreprocessedData(CConcreteOntology* preprocessedOntology) {
 				COntologyPreprocessedData* preprocessedData = preprocessedOntology->getPublishedPreprocessedData();
 				mDataBoxes->referenceDataBoxes(preprocessedData->getDataBoxes());
+				mDataBoxes->getTBox()->separateConceptReferenceLinkings();
 				mStringMapping->referenceNameMapping(preprocessedData->getStringMapping());
 				mStructSumm->referenceStructureSummary(preprocessedData->getStructureSummary());
 				mBuildData->setDeclarationAxiomSet(preprocessedData->getDeclarationAxiomSet());
@@ -176,6 +183,11 @@ namespace Konclude {
 
 			COntologyPreprocessedData* CConcreteOntology::getPublishedPreprocessedData() {
 				return mPublishedPreprocessedData.loadAcquire();
+			}
+
+
+			bool CConcreteOntology::hasVersionDependentConceptSatisfiability() {
+				return getPublishedPreprocessedData() && (mStructSumm->hasNominalIndividualOccurrence() || getTBox()->getUniversalConnectionNominalValueConcept());
 			}
 
 

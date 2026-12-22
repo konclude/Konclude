@@ -73,6 +73,7 @@ namespace Konclude {
 
 				// protected methods
 				protected:
+					void addConceptNegationPairs(CXNegLinker<CConcept*>* conceptLinker, QSet< QPair<CConcept*,bool> >* conceptNegationPairSet);
 
 				// protected variables
 				protected:

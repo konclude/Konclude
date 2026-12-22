@@ -19,6 +19,7 @@
  */
 
 #include "CTBox.h"
+#include "CConceptProcessData.h"
 
 
 namespace Konclude {
@@ -45,6 +46,7 @@ namespace Konclude {
 				mTriggerConOfIntHash = nullptr;
 				mRoleDomainTriggerConceptHash = nullptr;
 				mIndividualTriggerConceptHash = nullptr;
+				mIndividualAbsorbedConceptHash = nullptr;
 				mUnivConnNomValueCon = nullptr;
 				gciConceptSet = 0;
 				activeConceptSet = 0;
@@ -53,6 +55,7 @@ namespace Konclude {
 				mIndividualTriggerConceptIndex = 2;
 				mTopDataRangeConceptIndex = 3;
 				mDatatypeVector = nullptr;
+				mVersionRefLinkingTable = nullptr;
 				mMinimalNextConceptID = 4;
 			}
 
@@ -71,6 +74,7 @@ namespace Konclude {
 				COPADestroyAndRelease(mConceptOfInterestList, mMemMan);
 				COPADestroyAndRelease(mRoleDomainTriggerConceptHash,mMemMan);
 				COPADestroyAndRelease(mIndividualTriggerConceptHash,mMemMan);
+				COPADestroyAndRelease(mIndividualAbsorbedConceptHash,mMemMan);
 				COPADestroyAndRelease(mDatatypeVector,mMemMan);
 				COPADestroyAndRelease(mConOfIntActivationTriggerHash, mMemMan);
 				COPADestroyAndRelease(mCandidateConOfIntHash, mMemMan);
@@ -219,6 +223,14 @@ namespace Konclude {
 			}
 
 
+			CBOXHASH<cint64,TConceptNegPair>* CTBox::getIndividualAbsorbedConceptHash(bool create) {
+				if (!mIndividualAbsorbedConceptHash && create) {
+					mIndividualAbsorbedConceptHash = CObjectParameterizingAllocator< CBOXHASH<cint64,TConceptNegPair>,CContext* >::allocateAndConstructAndParameterize(CContext::getMemoryAllocationManager(mBoxContext),mBoxContext);
+				}
+				return mIndividualAbsorbedConceptHash;
+			}
+
+
 
 			CBOXSET<TConceptNegPair>* CTBox::getConceptOfInterestSet(bool create) {
 				if (!mConceptOfInterestSet && create) {
@@ -278,6 +290,34 @@ namespace Konclude {
 			}
 
 
+			CConceptReferenceLinking* CTBox::getConceptReferenceLinking(CConcept* concept) {
+				if (mVersionRefLinkingTable && mVersionRefLinkingTable->hasConceptEntry(concept)) {
+					return mVersionRefLinkingTable->getConceptReferenceLinking(concept);
+				}
+				CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
+				return conProcData ? conProcData->getConceptReferenceLinking() : nullptr;
+			}
+
+
+			CTBox* CTBox::setConceptReferenceLinking(CConcept* concept, CConceptReferenceLinking* refLinking) {
+				if (mVersionRefLinkingTable && mVersionRefLinkingTable->hasConceptEntry(concept)) {
+					mVersionRefLinkingTable->setConceptReferenceLinking(concept,refLinking);
+				} else {
+					CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
+					conProcData->setConceptReferenceLinking(refLinking);
+				}
+				return this;
+			}
+
+
+			CTBox* CTBox::separateConceptReferenceLinkings() {
+				CMemoryAllocationManager* memMan = CContext::getMemoryAllocationManager(mBoxContext);
+				mVersionRefLinkingTable = CObjectAllocator<CConceptVersionReferenceLinkingTable>::allocateAndConstruct(memMan);
+				mVersionRefLinkingTable->initReferenceLinkingTable(getConceptCount(),memMan);
+				return this;
+			}
+
+
 			CConceptVector* CTBox::getConceptVector(bool create) {
 				if (!concepts && create) {
 					concepts = CObjectParameterizingAllocator<CConceptVector,CContext*>::allocateAndConstructAndParameterize(CContext::getMemoryAllocationManager(mBoxContext),mBoxContext);
@@ -320,6 +360,7 @@ namespace Konclude {
 
 			CTBox *CTBox::referenceTBox(CTBox *tBox) {
 				mMinimalNextConceptID = tBox->mMinimalNextConceptID;
+				mVersionRefLinkingTable = tBox->mVersionRefLinkingTable;
 				if (tBox->concepts) {
 					getConceptVector();
 					concepts->referenceVector(tBox->concepts);
@@ -356,6 +397,11 @@ namespace Konclude {
 					mIndividualTriggerConceptHash->init(tBox->mIndividualTriggerConceptHash,mBoxContext);
 				} else if (mIndividualTriggerConceptHash) {
 					mIndividualTriggerConceptHash->clear();
+				}
+				if (tBox->mIndividualAbsorbedConceptHash) {
+					getIndividualAbsorbedConceptHash(true)->init(tBox->mIndividualAbsorbedConceptHash,mBoxContext);
+				} else if (mIndividualAbsorbedConceptHash) {
+					mIndividualAbsorbedConceptHash->clear();
 				}
 				if (tBox->mEquivConCandidateHash) {
 					if (!mEquivConCandidateHash) {

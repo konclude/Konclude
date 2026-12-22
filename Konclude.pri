@@ -1914,6 +1914,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/CConceptProcessData.h \
    ./Source/Reasoner/Ontology/CConceptOperator.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.h \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.h \
    ./Source/Reasoner/Ontology/CConceptNegationPair.h \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.h \
@@ -1946,6 +1947,7 @@ HEADERS += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.h \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.h \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.h \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.h \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.h \
    ./Source/Reasoner/Preprocess/CPreprocessor.h \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.h \
@@ -4584,6 +4586,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/CConceptProcessData.cpp \
    ./Source/Reasoner/Ontology/CConceptOperator.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.cpp \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.cpp \
    ./Source/Reasoner/Ontology/CConceptNegationPair.cpp \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.cpp \
@@ -4613,6 +4616,7 @@ SOURCES += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.cpp \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CDataLiteralNormalizerPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.cpp \

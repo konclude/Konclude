@@ -221,10 +221,58 @@ namespace Konclude {
 			}
 
 
+			bool CRequirementConfigPreprocessingThread::restartFromBasementForTerminologyChanges(CConcreteOntology* ontology) {
+				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				CConcreteOntology* basementOntology = incRevData->getBasementOntology();
+				CConcreteOntology* preprocessedOntology = incRevData->getPreprocessedOntologyVersion();
+				if (preprocessedOntology && preprocessedOntology != basementOntology) {
+					const CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
+					for (cint64 currAxiom = incRevData->getLastChangeCountedAxiom(); currAxiom < changeAxiomList->size(); ++currAxiom) {
+						if (!isAssertionalAxiom((*changeAxiomList)[currAxiom].first)) {
+							LOG(INFO,getDomain(),logTr("Terminological axioms have changed, preprocessing all axioms."),this);
+							ontology->referencePreprocessedData(basementOntology);
+							return true;
+						}
+					}
+				}
+				return false;
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::removePreviousReasoningResultsForNominals(CConcreteOntology* ontology) {
+				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				CConcreteOntology* prevConsistentOntology = incRevData->getPreviousConsistentOntology();
+				if (prevConsistentOntology && (usesNominals(ontology) || usesNominals(prevConsistentOntology))) {
+					LOG(INFO,getDomain(),logTr("Ontology uses nominals, reasoning results of the previous version are not reused."),this);
+					incRevData->setPreviousConsistentOntology(nullptr);
+					incRevData->setPreviousClassesClassifiedOntology(nullptr);
+					incRevData->setPreviousClassTypesRealizedOntology(nullptr);
+					return true;
+				}
+				return false;
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::usesNominals(CConcreteOntology* ontology) {
+				return ontology->getStructureSummary()->hasNominalIndividualOccurrence() || ontology->getTBox()->getUniversalConnectionNominalValueConcept();
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::isAssertionalAxiom(CAxiomExpression* axiom) {
+				cint64 kind = axiom->getExpressionKindFlags();
+				if (kind & CBuildExpression::EKFDECLARATIONAXIOM) {
+					CExpressionEntity* entityExp = static_cast<CDeclarationAxiomExpression*>(axiom)->getEntity();
+					return dynamic_cast<CNamedIndividualExpression*>(entityExp) || dynamic_cast<CAnonymousIndividualExpression*>(entityExp);
+				}
+				return kind & CBuildExpression::EKFASSERTIONAXIOM;
+			}
+
+
 			bool CRequirementConfigPreprocessingThread::countActiveEntites(CRequirementConfigPreprocessingItem* reqConfPreCompItem) {
 
 				CConcreteOntology* ontology = reqConfPreCompItem->getOntology();
 				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				restartFromBasementForTerminologyChanges(ontology);
 
 
 				// const access only: a new version of the ontology may reference the list at the same time, and a non-const access detaches it
@@ -413,7 +461,7 @@ namespace Konclude {
 				while (prevOntology && !lastConsOntology) {
 					CConsistence* prevConsistenceData = prevOntology->getConsistence();
 					if (prevConsistenceData && prevConsistenceData->isOntologyConsistent()) {
-						if (prevConsistenceData->areAllIndividualsRepresentativelyStored() || prevConsistenceData->hasConsistenceModelData()) {
+						if (prevConsistenceData->hasConsistenceModelData() && prevConsistenceData->isCompletionGraphComplete()) {
 							lastConsOntology = prevOntology;
 						}
 					}
@@ -461,6 +509,8 @@ namespace Konclude {
 				if (reqConfPreCompItem->areAllStepFinished()) {
 					reqConfPreCompItem->setPreprocessingFinished(true);
 					CConcreteOntology* ontology = reqConfPreCompItem->getOntology();
+
+					removePreviousReasoningResultsForNominals(ontology);
 
 					CPreprocessing* preprocessing = ontology->getPreprocessing();
 					preprocessing->setPreprocessed(true);

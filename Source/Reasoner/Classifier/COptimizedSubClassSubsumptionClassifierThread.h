@@ -132,9 +132,9 @@ namespace Konclude {
 
 					virtual bool processToldClassificationMessage(COntologyClassificationItem *ontClassItem, CClassificationMessageData* messageData, CMemoryPool* memoryPools);
 
-					CIndividualSaturationProcessNode* getSaturationIndividualNodeForConcept(CConcept* concept, bool negated);
+					CIndividualSaturationProcessNode* getSaturationIndividualNodeForConcept(CConcreteOntology* ontology, CConcept* concept, bool negated);
 					bool hasCachedSaturationIndividualNodeAssociatedExpansionProplematicConcept(CCacheEntry* cacheEntry, CConcept* testingConcept);
-					CCacheEntry* getAssociatedSaturationCacheEntry(COptimizedSubClassSatisfiableTestingItem* classConItem);
+					CCacheEntry* getAssociatedSaturationCacheEntry(CConcreteOntology* ontology, COptimizedSubClassSatisfiableTestingItem* classConItem);
 
 
 				// protected variables

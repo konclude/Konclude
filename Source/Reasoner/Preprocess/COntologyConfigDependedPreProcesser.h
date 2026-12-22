@@ -52,6 +52,7 @@
 #include "CDataLiteralNormalizerPreProcess.h"
 #include "CDatatypeNormalizerPreProcess.h"
 #include "CReverseRoleAssertionGeneratorPreProcess.h"
+#include "CIndividualLocalizationPreProcess.h"
 #include "CBranchStatisticsExtenderPreProcess.h"
 
 // Other includes
