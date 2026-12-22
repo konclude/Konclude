@@ -250,22 +250,52 @@ namespace Konclude {
 
 
 
+				CExpanderBranchedLinker* CSignatureSatisfiableExpanderCache::createNotExpandedBranchedLinker(CSignatureSatisfiableExpanderCacheContext* context, CSignatureSatisfiableExpanderCacheEntry* entry, CCACHINGLIST<CCacheValue>* cacheValueList) {
+					// The entry is shared by all signatures from which it was expanded, i.e., also a node with fewer concepts than the cached
+					// node can use it. Such a node only gets the concepts of the entry. Every other concept of the cached node (e.g., from a
+					// disjunction) can have a consequence for the ancestor that the using node does not derive, so it has to be checked.
+					// The values are stored with the memory of the cache, the given lists belong to the thread that sent them.
+					CExpanderBranchedLinker* expBranch = nullptr;
+					CCACHINGHASH<cint64,CExpanderCacheValueLinker*>* tagHash = entry->getTagExpanderCacheValueHash();
+					for (CCACHINGLIST<CCacheValue>::const_iterator it = cacheValueList->constBegin(), itEnd = cacheValueList->constEnd(); it != itEnd; ++it) {
+						const CCacheValue& cacheValue = *it;
+						CExpanderCacheValueLinker* expCacheValue = nullptr;
+						if (tagHash) {
+							expCacheValue = tagHash->value(cacheValue.getTag());
+						}
+						if (!expCacheValue || *expCacheValue->getCacheValue() != cacheValue) {
+							if (!expBranch) {
+								expBranch = CObjectParameterizingAllocator< CExpanderBranchedLinker,CSignatureSatisfiableExpanderCacheContext* >::allocateAndConstructAndParameterize(context->getMemoryAllocationManager(),context);
+							}
+							expBranch->appendCacheValue(cacheValue);
+						}
+					}
+					return expBranch;
+				}
+
+
 				bool CSignatureSatisfiableExpanderCache::writeSatisfiableBranchedCachingData(CSignatureSatisfiableExpanderCacheContext* context, cint64 signature, CCACHINGLIST<CCacheValue>* cacheValueList, CCACHINGLIST<CCacheValue>* branchedValueList) {
 					CMemoryAllocationManager* memMan = context->getMemoryAllocationManager();
 					CSignatureSatisfiableExpanderCacheRedirectionItem* sSigItem = mSigItemHash->value(signature);
 					if (sSigItem) {
 						CSignatureSatisfiableExpanderCacheEntry* entry = sSigItem->getCacheEntry();
 
+						// has to be done first, the test below takes the values out of the list
+						CExpanderBranchedLinker* expBranch = createNotExpandedBranchedLinker(context,entry,cacheValueList);
 						if (isCachingDataExpandable(context,entry,signature,cacheValueList)) {
 
-							if (!branchedValueList || branchedValueList->isEmpty()) {
-								entry->setSatisfiableWithoutBranchedConcepts(true);
-							} else {
-								CExpanderBranchedLinker* expBranch = CObjectParameterizingAllocator< CExpanderBranchedLinker,CSignatureSatisfiableExpanderCacheContext* >::allocateAndConstructAndParameterize(memMan,context);
+							if (branchedValueList && !branchedValueList->isEmpty()) {
+								if (!expBranch) {
+									expBranch = CObjectParameterizingAllocator< CExpanderBranchedLinker,CSignatureSatisfiableExpanderCacheContext* >::allocateAndConstructAndParameterize(memMan,context);
+								}
 								for (CCACHINGLIST<CCacheValue>::const_iterator it = branchedValueList->constBegin(), itEnd = branchedValueList->constEnd(); it != itEnd; ++it) {
 									const CCacheValue& cacheValue = *it;
 									expBranch->appendCacheValue(cacheValue);
 								}
+							}
+							if (!expBranch) {
+								entry->setSatisfiableWithoutBranchedConcepts(true);
+							} else {
 								entry->appendExpanderBranchedLinker(expBranch);
 							}
 
