@@ -2613,8 +2613,9 @@ namespace Konclude {
 					} else {
 						CConsistence* consistence = totallyPreCompItem->getConsistence();
 						consistence->setConsistenceModelData(totallyPreCompItem->getConsistenceData());
-						consistence->setOntologyConsistent(pcce->getTestResultSatisfiable());
+						// before the result, which allows the next ontology version to use the consistency data
 						determineMinimumNextConceptID(consistence, ontPreCompItem);
+						consistence->setOntologyConsistent(pcce->getTestResultSatisfiable());
 
 						if (consistence->isOntologyConsistent()) {
 							CIndividualPrecomputationCoordinationHash* newRetrievalCoordHash = new CIndividualPrecomputationCoordinationHash();
@@ -2701,8 +2702,8 @@ namespace Konclude {
 						CConsistence* consistence = totallyPreCompItem->getConsistence();
 						if (consistence) {
 							consistence->setConsistenceModelData(totallyPreCompItem->getConsistenceData());
-							consistence->setOntologyConsistent(!totallyPreCompItem->hasIndividualPrecomputationClashed());
 							determineMinimumNextConceptID(consistence, ontPreCompItem);
+							consistence->setOntologyConsistent(!totallyPreCompItem->hasIndividualPrecomputationClashed());
 						}
 					}
 					return true;

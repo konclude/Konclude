@@ -38,7 +38,6 @@ namespace Konclude {
 					if (satCalcTask) {
 
 						CMemoryAllocationManager* mMemMan = ontology->getDataBoxes()->getBoxContext()->getMemoryAllocationManager();
-						CImplicationReplacementVector* repVector = ontology->getDataBoxes()->getMBox()->getImplicationReplacementVector(true);
 
 						for (QSet<CConcept*>::const_iterator it = disjunctionConceptSet->constBegin(), itEnd = disjunctionConceptSet->constEnd(); it != itEnd; ++it) {
 							CConcept* disjunctionConcept(*it);
@@ -70,7 +69,6 @@ namespace Konclude {
 															disjReplData = CObjectAllocator<CReplacementData>::allocateAndConstruct(mMemMan);
 															disjReplData->initReplacementData(nullptr);
 															disjConProData->setReplacementData(disjReplData);
-															repVector->setData(concept->getConceptTag(),disjReplData);
 															replacementDataInitialized = true;
 														}
 

@@ -97,7 +97,7 @@ namespace Konclude {
 					//! Destructor
 					virtual ~COntologyBuildData();
 
-					COntologyBuildData* referenceBuildData(COntologyBuildData* buildData, COntologyBuildData* declarationBuildData);
+					COntologyBuildData* referenceBuildData(COntologyBuildData* buildData);
 
 
 					CONTOLOGYAXIOMSET<CAxiomExpression*>* getTellAxiomSet();
@@ -119,6 +119,7 @@ namespace Konclude {
 
 
 					CBUILDSET<CDeclarationAxiomExpression*>* getDeclarationAxiomSet();
+					COntologyBuildData* setDeclarationAxiomSet(const CBUILDSET<CDeclarationAxiomExpression*>& declarationAxiomSet);
 
 
 					CObjectPropertyTermExpression* getTopObjectPropertyExpression();

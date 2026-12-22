@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- B ⊑ C is told and queried, then retracted in a version without a query, and A ⊑ D is told in the next version. The last version continues from an older one and has to find the retraction itself. Expected, in response order: true, true, false. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#B"/></owl:SubClassOf><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:SubClassOf></Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSubsumedBy>
+  <Retract kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:SubClassOf></Retract>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#D"/></owl:SubClassOf></Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#D"/></IsClassSubsumedBy>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSubsumedBy>
+</RequestMessage>

@@ -94,6 +94,7 @@ namespace Konclude {
 						COntologyConfigDependedPreProcesser* preProcessor = new COntologyConfigDependedPreProcesser(commandRecordRouter);
 						preProcessor->preprocess(mBaseOnto,confProvider->getCurrentConfiguration());
 						delete preProcessor;
+						mBaseOnto->publishPreprocessedData();
 						CUnspecifiedMessageInformationRecord::makeRecord("Ontology basement created.",&commandRecordRouter);
 					}
 					usedBasementOntology = mBaseOnto;
@@ -109,7 +110,7 @@ namespace Konclude {
 
 				COntologyConfigurationExtension *ontConfig = new COntologyConfigurationExtension(confProvider->getCurrentConfiguration(), 0);
 				CConcreteOntology* baseOnto = getBasementOntology(commandRecordRouter);
-				CConcreteOntology *ont = new CConcreteOntology(baseOnto, ontConfig);
+				CConcreteOntology *ont = createNextOntologyVersion(baseOnto, ontConfig);
 				ont->setOntologyID(ontologyID);
 				ont->setOntologyName(ontologyName);
 
@@ -416,7 +417,7 @@ namespace Konclude {
 							COntologyConfigurationExtension *currOntConfig = currOntologyRev->getOntologyConfiguration();
 							COntologyConfigurationExtension *nextOntConfig = new COntologyConfigurationExtension(currOntConfig,currOntConfig->getAdditionalConfigurationList(),currOntConfig->getConfigurationID()+1);
 
-							CConcreteOntology *nextOnto = new CConcreteOntology(currOnt,nextOntConfig,!isIncrementalRebuildConfigured(nextOntConfig));
+							CConcreteOntology *nextOnto = createNextOntologyVersion(currOnt,nextOntConfig);
 							nextOnto->setOntologyName(currOnt->getOntologyName());
 							nextOnto->setOntologyID(ontologyID);
 
@@ -486,7 +487,7 @@ namespace Konclude {
 						COntologyConfigurationExtension *currOntConfig = currOntologyRev->getOntologyConfiguration();
 						COntologyConfigurationExtension *nextOntConfig = new COntologyConfigurationExtension(currOntConfig, currOntConfig->getAdditionalConfigurationList(), currOntConfig->getConfigurationID() + 1);
 
-						CConcreteOntology *ont = new CConcreteOntology(currOnt, nextOntConfig, !isIncrementalRebuildConfigured(nextOntConfig));
+						CConcreteOntology *ont = createNextOntologyVersion(currOnt, nextOntConfig);
 						kbName = currOnt->getOntologyName();
 						ont->setOntologyName(currOnt->getOntologyName());
 						ont->setOntologyID(ontologyID);
@@ -520,10 +521,19 @@ namespace Konclude {
 			}
 
 
-			bool CSPOntologyRevisionManager::isIncrementalRebuildConfigured(CConfigurationBase* config) {
-				// Without the incremental rebuild, the preprocessing starts every version from the basement ontology. The build of the
-				// current version must then not be copied, since another thread may preprocess the current version at this moment.
-				return CConfigDataReader::readConfigBoolean(config,"Konclude.Ontology.Revision.IncrementalRebuild");
+			CConcreteOntology* CSPOntologyRevisionManager::createNextOntologyVersion(CConcreteOntology* currentOntology, CConfigurationBase* config) {
+				CConcreteOntology* basementOntology = currentOntology->getIncrementalRevisionData()->getBasementOntology();
+				CConcreteOntology* preprocessedOntology = basementOntology;
+				if (CConfigDataReader::readConfigBoolean(config,"Konclude.Ontology.Revision.IncrementalRebuild")) {
+					// another thread may still preprocess the current version, use the latest version that is finished
+					preprocessedOntology = currentOntology;
+					while (preprocessedOntology != basementOntology && !preprocessedOntology->getPublishedPreprocessedData()) {
+						preprocessedOntology = preprocessedOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
+					}
+				}
+				CConcreteOntology* nextOntology = new CConcreteOntology(config);
+				nextOntology->referencePreviousOntologyVersion(currentOntology,preprocessedOntology);
+				return nextOntology;
 			}
 
 

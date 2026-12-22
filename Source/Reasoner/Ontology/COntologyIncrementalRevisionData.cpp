@@ -33,7 +33,7 @@ namespace Konclude {
 				mOntoContext = ontoContext;	
 				mBasementOntology = nullptr;
 				mPreviousVersionOntology = nullptr;
-				mBasementBuildReferenced = false;
+				mPreprocessedVersionOntology = nullptr;
 				mLastChangeCountedAxiom = 0;
 				mPreviousConsistentOntology = nullptr;
 				mPreviousClassesClassifiedOntology = nullptr;
@@ -49,17 +49,9 @@ namespace Konclude {
 			}
 
 
-			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData, COntologyIncrementalRevisionData* countRevData) {
-				mBasementOntology = incRevData->mBasementOntology;
-				mPreviousVersionOntology = incRevData->mPreviousVersionOntology;
-				mLastChangeCountedAxiom = countRevData->mLastChangeCountedAxiom;
-				mPreviousConsistentOntology = incRevData->mPreviousConsistentOntology;
-				mPreviousClassesClassifiedOntology = incRevData->mPreviousClassesClassifiedOntology;
-				mPreviousSameIndividualsRealizedOntology = incRevData->mPreviousSameIndividualsRealizedOntology;
-				mPreviousClassTypesRealizedOntology = incRevData->mPreviousClassTypesRealizedOntology;
-				mPreviousRoleTypesRealizedOntology = incRevData->mPreviousRoleTypesRealizedOntology;
-				mPreviousBuiltOntology = incRevData->mPreviousBuiltOntology;
-				mCummulativeAxiomChangeData.addAxiomChangeData(countRevData->getCummulativeAxiomChangeData());
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceAxiomChangeCounts(COntologyIncrementalAxiomChangeData* cummulativeAxiomChangeData, cint64 lastChangeCountedAxiom) {
+				mCummulativeAxiomChangeData.addAxiomChangeData(cummulativeAxiomChangeData);
+				mLastChangeCountedAxiom = lastChangeCountedAxiom;
 				return this;
 			}
 
@@ -95,12 +87,12 @@ namespace Konclude {
 				return mLastChangeCountedAxiom;
 			}
 
-			bool COntologyIncrementalRevisionData::isBasementBuildReferenced() {
-				return mBasementBuildReferenced;
+			CConcreteOntology* COntologyIncrementalRevisionData::getPreprocessedOntologyVersion() {
+				return mPreprocessedVersionOntology;
 			}
 
-			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setBasementBuildReferenced(bool referenced) {
-				mBasementBuildReferenced = referenced;
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setPreprocessedOntologyVersion(CConcreteOntology* ontology) {
+				mPreprocessedVersionOntology = ontology;
 				return this;
 			}
 

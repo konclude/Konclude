@@ -22,6 +22,7 @@
 #define KONCLUDE_REASONER_ONTOLOGY_CCONCRETEONTOLOGY_H
 
 // Libraries includes
+#include <QAtomicPointer>
 
 
 // Namespace includes
@@ -40,6 +41,7 @@
 #include "COntologyTriplesData.h"
 #include "CIndividualNameResolver.h"
 #include "COntologyLoadData.h"
+#include "COntologyPreprocessedData.h"
 
 // Other includes
 #include "Parser/Expressions/CAxiomExpression.h"
@@ -87,15 +89,25 @@ namespace Konclude {
 				public:
 					//! Constructor
 					CConcreteOntology(CConfigurationBase* configuration);
-					CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration, bool useBasementBuild = false);
+					//! Creates a temporary extension of an ontology version, i.e. with the current data of this version. The preprocessing of
+					//! the referenced version has to be finished for the calling thread.
+					CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration);
 
 					//! Destructor
 					virtual ~CConcreteOntology();
 
-					//! References the data of another ontology version. With useBasementBuild, everything that is built by the preprocessing
-					//! (data boxes, name mappings, structure summary) is taken from the basement ontology, i.e. the other version may be
+					CConcreteOntology* referenceOntology(CConcreteOntology* ontology);
+
+					//! References the loaded data (axioms, expressions, prefixes) of the previous version and continues from the published
+					//! preprocessing data of preprocessedOntology, which is the previous version or an older one. The previous version may be
 					//! preprocessed by another thread at the same time.
-					CConcreteOntology* referenceOntology(CConcreteOntology* ontology, bool useBasementBuild = false);
+					CConcreteOntology* referencePreviousOntologyVersion(CConcreteOntology* previousOntology, CConcreteOntology* preprocessedOntology);
+
+					//! Makes the preprocessing data visible for other ontology versions. Must be called once, after the last preprocessing step.
+					CConcreteOntology* publishPreprocessedData();
+
+					//! The finished preprocessing data, or null as long as the preprocessing of this version is not finished.
+					COntologyPreprocessedData* getPublishedPreprocessedData();
 
 					CConfigurationBase* getConfiguration();
 
@@ -171,6 +183,7 @@ namespace Konclude {
 
 				// protected methods
 				protected:
+					CConcreteOntology* referenceLoadedData(CConcreteOntology* ontology);
 
 				// protected variables
 				protected:
@@ -189,6 +202,7 @@ namespace Konclude {
 					COntologyProcessingSteps* mProcessingSteps;
 					COntologyIncrementalRevisionData* mIncRevisionData;
 					COntologyLoadData* mLoadData;
+					QAtomicPointer<COntologyPreprocessedData> mPublishedPreprocessedData;
 
 					CPrecomputation* mPrecomputation;
 

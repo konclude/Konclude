@@ -123,7 +123,7 @@ namespace Konclude {
 					QString createNewOntology(const QString& ontologyName, QList<CNamePrefix*>* prefixList, CCommandRecordRouter& commandRecordRouter);
 
 					bool checkHasOntology(const QString& ontologyName);
-					bool isIncrementalRebuildConfigured(CConfigurationBase* config);
+					CConcreteOntology* createNextOntologyVersion(CConcreteOntology* currentOntology, CConfigurationBase* config);
 
 				// protected variables
 				protected:

@@ -65,7 +65,7 @@ namespace Konclude {
 			}
 
 
-			CConcreteOntology::CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration, bool useBasementBuild) {
+			CConcreteOntology::CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration) {
 				mStructSumm = nullptr;
 				mStringMapping = nullptr;
 				mDataBoxes = nullptr;
@@ -98,12 +98,13 @@ namespace Konclude {
 				mIndividualNameResolver = new CIndividualNameABoxVectorTriplesAccessorResolver(this);
 
 				if (refOntology) {
-					referenceOntology(refOntology,useBasementBuild);
+					referenceOntology(refOntology);
 				}
 			}
 
 
 			CConcreteOntology::~CConcreteOntology() {
+				delete mPublishedPreprocessedData.loadAcquire();
 				COPADestroyAndRelease(mDataBoxes, CContext::getMemoryAllocationManager(mOntConctext));
 				COPADestroyAndRelease(mLoadData, CContext::getMemoryAllocationManager(mOntConctext));
 				COPADestroyAndRelease(mStructSumm,CContext::getMemoryAllocationManager(mOntConctext));
@@ -128,22 +129,53 @@ namespace Konclude {
 			}
 
 
-			CConcreteOntology* CConcreteOntology::referenceOntology(CConcreteOntology* ontology, bool useBasementBuild) {
-				CConcreteOntology* buildOntology = ontology;
-				if (useBasementBuild && ontology->mIncRevisionData->getBasementOntology()) {
-					buildOntology = ontology->mIncRevisionData->getBasementOntology();
-				}
-				mLoadData->referenceLoadData(ontology->mLoadData);
-				mDataBoxes->referenceDataBoxes(buildOntology->mDataBoxes);
-				mStringMapping->referenceNameMapping(buildOntology->mStringMapping);
-				mStringMapping->referencePrefixMapping(ontology->mStringMapping);
-				mBuildData->referenceBuildData(ontology->mBuildData,buildOntology->mBuildData);
-				mStructSumm->referenceStructureSummary(buildOntology->mStructSumm);
-				mIncRevisionData->referenceIncrementalRevision(ontology->mIncRevisionData,buildOntology->mIncRevisionData);
-				mOntologyTriplesData->referenceTriplesData(ontology->mOntologyTriplesData);
-				mIncRevisionData->setPreviousOntologyVersion(ontology);
-				mIncRevisionData->setBasementBuildReferenced(buildOntology != ontology);
+			CConcreteOntology* CConcreteOntology::referenceOntology(CConcreteOntology* ontology) {
+				referenceLoadedData(ontology);
+				mDataBoxes->referenceDataBoxes(ontology->mDataBoxes);
+				mStringMapping->referenceNameMapping(ontology->mStringMapping);
+				mStructSumm->referenceStructureSummary(ontology->mStructSumm);
+				mBuildData->setDeclarationAxiomSet(*ontology->mBuildData->getDeclarationAxiomSet());
+				mIncRevisionData->referenceAxiomChangeCounts(ontology->mIncRevisionData->getCummulativeAxiomChangeData(),ontology->mIncRevisionData->getLastChangeCountedAxiom());
+				mIncRevisionData->setPreprocessedOntologyVersion(ontology);
 				return this;
+			}
+
+
+			CConcreteOntology* CConcreteOntology::referencePreviousOntologyVersion(CConcreteOntology* previousOntology, CConcreteOntology* preprocessedOntology) {
+				referenceLoadedData(previousOntology);
+				COntologyPreprocessedData* preprocessedData = preprocessedOntology->getPublishedPreprocessedData();
+				mDataBoxes->referenceDataBoxes(preprocessedData->getDataBoxes());
+				mStringMapping->referenceNameMapping(preprocessedData->getStringMapping());
+				mStructSumm->referenceStructureSummary(preprocessedData->getStructureSummary());
+				mBuildData->setDeclarationAxiomSet(preprocessedData->getDeclarationAxiomSet());
+				mIncRevisionData->referenceAxiomChangeCounts(preprocessedData->getCummulativeAxiomChangeData(),preprocessedData->getLastChangeCountedAxiom());
+				mIncRevisionData->setPreprocessedOntologyVersion(preprocessedOntology);
+				return this;
+			}
+
+
+			CConcreteOntology* CConcreteOntology::referenceLoadedData(CConcreteOntology* ontology) {
+				mLoadData->referenceLoadData(ontology->mLoadData);
+				mStringMapping->referencePrefixMapping(ontology->mStringMapping);
+				mBuildData->referenceBuildData(ontology->mBuildData);
+				mIncRevisionData->setBasementOntology(ontology->mIncRevisionData->getBasementOntology());
+				mIncRevisionData->setPreviousOntologyVersion(ontology);
+				mOntologyTriplesData->referenceTriplesData(ontology->mOntologyTriplesData);
+				return this;
+			}
+
+
+			CConcreteOntology* CConcreteOntology::publishPreprocessedData() {
+				if (!mPublishedPreprocessedData.loadAcquire()) {
+					// complete the object first, other threads can read it as soon as the pointer is set
+					mPublishedPreprocessedData.storeRelease(new COntologyPreprocessedData(mOntConctext,mDataBoxes,mStringMapping,mStructSumm,mBuildData,mIncRevisionData));
+				}
+				return this;
+			}
+
+
+			COntologyPreprocessedData* CConcreteOntology::getPublishedPreprocessedData() {
+				return mPublishedPreprocessedData.loadAcquire();
 			}
 
 

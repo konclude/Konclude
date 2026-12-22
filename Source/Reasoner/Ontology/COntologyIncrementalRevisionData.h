@@ -62,9 +62,8 @@ namespace Konclude {
 					virtual ~COntologyIncrementalRevisionData();
 
 
-					//! References the revision data of the previous version; the axiom change counters are taken from the version whose build is
-					//! continued (countRevData), since the preprocessing updates them together with the build.
-					COntologyIncrementalRevisionData* referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData, COntologyIncrementalRevisionData* countRevData);
+					//! Continues the axiom change counters of the version whose preprocessing data is referenced.
+					COntologyIncrementalRevisionData* referenceAxiomChangeCounts(COntologyIncrementalAxiomChangeData* cummulativeAxiomChangeData, cint64 lastChangeCountedAxiom);
 
 
 					CConcreteOntology* getBasementOntology();
@@ -79,9 +78,11 @@ namespace Konclude {
 					cint64 getLastChangeCountedAxiom();
 					COntologyIncrementalRevisionData* setLastChangeCountedAxiom(cint64 lastAxiom);
 
-					//! Whether this version continues from the build of the basement ontology instead of the build of the previous version.
-					bool isBasementBuildReferenced();
-					COntologyIncrementalRevisionData* setBasementBuildReferenced(bool referenced);
+					//! The version from whose preprocessing data this version continues, i.e. the previous version or an older one if the
+					//! preprocessing of the previous version was not finished. Only this version, the version from which it continues and so on
+					//! share the concepts and their tags, i.e. only their reasoning results can be reused.
+					CConcreteOntology* getPreprocessedOntologyVersion();
+					COntologyIncrementalRevisionData* setPreprocessedOntologyVersion(CConcreteOntology* ontology);
 
 
 					bool isBasementOntology();
@@ -126,7 +127,7 @@ namespace Konclude {
 
 					CConcreteOntology* mBasementOntology;
 					CConcreteOntology* mPreviousVersionOntology;
-					bool mBasementBuildReferenced;
+					CConcreteOntology* mPreprocessedVersionOntology;
 
 					CConcreteOntology* mPreviousBuiltOntology;
 					CConcreteOntology* mPreviousConsistentOntology;

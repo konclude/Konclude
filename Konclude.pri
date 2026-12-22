@@ -1820,6 +1820,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/COntologyContext.h \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.h \
    ./Source/Reasoner/Ontology/COntologyBuildData.h \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.h \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.h \
    ./Source/Reasoner/Ontology/COntology.h \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.h \
@@ -4491,6 +4492,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/COntologyContext.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildData.cpp \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.cpp \
    ./Source/Reasoner/Ontology/COntology.cpp \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.cpp \

@@ -299,18 +299,7 @@ namespace Konclude {
 				CConcreteOntology* lastConsOntology = incPreCompItem->getLastConsistentlyTestedVersion();
 				if (!lastConsOntology) {
 					CConcreteOntology* ontology = incPreCompItem->getOntology();
-					CConcreteOntology* prevOntology = ontology->getIncrementalRevisionData()->getPreviousOntologyVersion();
-					while (prevOntology && !lastConsOntology) {
-						CConsistence* prevConsistenceData = prevOntology->getConsistence();
-						if (prevConsistenceData && prevConsistenceData->isOntologyConsistent()) {
-							if (prevConsistenceData->areAllIndividualsRepresentativelyStored() || prevConsistenceData->hasConsistenceModelData()) {
-								lastConsOntology = prevOntology;
-							}
-						}
-						if (!lastConsOntology) {
-							prevOntology = prevOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
-						}
-					}
+					lastConsOntology = ontology->getIncrementalRevisionData()->getPreviousConsistentOntology();
 					incPreCompItem->setLastConsistentlyTestedVersion(lastConsOntology);
 				}
 				return lastConsOntology;

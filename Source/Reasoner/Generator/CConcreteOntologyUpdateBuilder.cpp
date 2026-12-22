@@ -287,9 +287,6 @@ namespace Konclude {
 				CONTOLOGYAXIOMSET<CAxiomExpression*> newTellUpdatedAxiomSet;
 				CONTOLOGYAXIOMSET<CAxiomExpression*> newRetractUpdatedAxiomSet;
 
-				if (!mRetractUpdatedAxiomSet->isEmpty()) {
-					mConstructFlags->setRetractionUsed();
-				}
 				//FOREACHIT (CAxiomExpression* axiomExp, *mRetractUpdatedAxiomSet) {
 				//	mConstructFlags->setRetractionUsed();
 				//	mChangeUpdatedAxiomList->append( QPair<CAxiomExpression*,bool>(axiomExp,false) );
@@ -322,10 +319,15 @@ namespace Konclude {
 						} else {
 							if (!mTellAxiomSet->contains(axiomExp)) {
 								newRetractUpdatedAxiomSet.insert(axiomExp);
+								// the axiom can be retracted in a previous version whose build is not continued by this version
+								mRetractUpdatedAxiomSet->insert(axiomExp);
 							}
 						}
 
 					}
+				}
+				if (!mRetractUpdatedAxiomSet->isEmpty()) {
+					mConstructFlags->setRetractionUsed();
 				}
 
 				if (mLastProcessedInverseProperty <= 0) {
