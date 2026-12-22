@@ -129,6 +129,7 @@ namespace Konclude {
 					mConfLazyNewNominalGeneration = true;
 					mConfMultiplicityIndividualNodes = false;
 					mConfMultiplicityIndividualNodesMinimumCardinality = 3;
+					mNumberRestrictionProcessingIndiID = CINT64_MIN;
 					mConfMultiplicityShiftCheck = false;
 					mConfQualificationExclusionCheck = true;
 					mConfQualificationExclusionCheckLimit = 256;
@@ -944,6 +945,8 @@ namespace Konclude {
 						CProcessTagger* processTagger = calcAlgContext->getUsedProcessTagger();
 
 						CProcessingDataBox* processingDataBox = calcAlgContext->getUsedProcessingDataBox();
+						// a merge branch or a choice whose graph was already clashed when the branch was created
+						CClashedDependencyDescriptor* branchCreationClashDescriptors = processingDataBox->getClashedDescriptorLinker();
 
 						CNodeSwitchHistory* nodeSwitchHistory = processingDataBox->getNodeSwitchHistory(true);
 
@@ -986,6 +989,9 @@ namespace Konclude {
 						CSatisfiableTaskRepresentativeBackendUpdatingAdapter* repCacheUpdAd = satCalcTask->getSatisfiableRepresentativeBackendCacheUpdatingAdapter();
 
 						try {
+							if (branchCreationClashDescriptors) {
+								throw CCalculationClashProcessingException(branchCreationClashDescriptors);
+							}
 							mBackendCacheHandler->setWorkingOntology(satCalcTask->getProcessingDataBox()->getOntology());
 
 
@@ -8297,7 +8303,7 @@ namespace Konclude {
 
 
 
-				CTrackedClashedDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::createTrackedClashesDescriptors(CClashedDependencyDescriptor* clashes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan, bool copyIndependentConceptDescriptors) {
+				CTrackedClashedDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::createTrackedClashesDescriptors(CClashedDependencyDescriptor* clashes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan, bool copyConceptDescriptors) {
 					if (!tmpMemMan) {
 						tmpMemMan = calcAlgContext->getUsedTemporaryMemoryAllocationManager();
 					}
@@ -8306,7 +8312,7 @@ namespace Konclude {
 					CClashedDependencyDescriptor* nextClash = clashes;
 					while (nextClash) {
 						CTrackedClashedDescriptor* newTrackingClash = nullptr;
-						newTrackingClash = createTrackedClashesDescriptor(nextClash,calcAlgContext,tmpMemMan, copyIndependentConceptDescriptors);
+						newTrackingClash = createTrackedClashesDescriptor(nextClash,calcAlgContext,tmpMemMan, copyConceptDescriptors);
 						trackingClashes = newTrackingClash->append(trackingClashes);
 						nextClash = nextClash->getNext();
 					}
@@ -8315,7 +8321,7 @@ namespace Konclude {
 
 
 
-				CTrackedClashedDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::createTrackedClashesDescriptor(CClashedDependencyDescriptor* clashDes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan, bool copyIndependentConceptDescriptors) {
+				CTrackedClashedDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::createTrackedClashesDescriptor(CClashedDependencyDescriptor* clashDes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan, bool copyConceptDescriptors) {
 					if (!tmpMemMan) {
 						tmpMemMan = calcAlgContext->getUsedTemporaryMemoryAllocationManager();
 					}
@@ -8325,7 +8331,9 @@ namespace Konclude {
 					if (clashedTrackDes) {	
 						newTrackingClash = CObjectAllocator< CTrackedClashedDescriptor >::allocateAndConstruct(tmpMemMan);
 						newTrackingClash->initTrackedClashedDescriptor(clashedTrackDes);
-						if (newTrackingClash->isPointingToIndependentDependencyNode() && copyIndependentConceptDescriptors && newTrackingClash->getConceptDescriptor()) {
+						if (copyConceptDescriptors && newTrackingClash->getConceptDescriptor()) {
+							// the concept can have been added in a task that is released before the branch is (e.g., the implication that
+							// replaces a disjunction or the initial concepts of a node have the dependency of the ancestor task)
 							CConceptDescriptor* conDes = newTrackingClash->getConceptDescriptor();
 							CConceptDescriptor* conDesCopy = CObjectAllocator< CConceptDescriptor >::allocateAndConstruct(tmpMemMan);
 							conDesCopy->initConceptDescriptor(conDes->getConcept(), conDes->isNegated(), conDes->getDependencyTrackPoint());
@@ -15166,6 +15174,7 @@ namespace Konclude {
 
 				void CCalculationTableauCompletionTaskHandleAlgorithm::applyFUNCTIONALRule(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, bool negate, CCalculationAlgorithmContextBase* calcAlgContext) {
 					STATINC(FUNCTIONALRULEAPPLICATIONCOUNT,calcAlgContext);
+					CScopedValueChange<cint64> numberRestrictionProcessingIndiID(mNumberRestrictionProcessingIndiID,processIndi->getIndividualNodeID());
 					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
 					CConcept* concept = conDes->getConcept();
 					CRole* role = concept->getRole();
@@ -15343,6 +15352,7 @@ namespace Konclude {
 
 				void CCalculationTableauCompletionTaskHandleAlgorithm::applyATMOSTRule(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, bool negate, CCalculationAlgorithmContextBase* calcAlgContext) {
 					STATINC(ATMOSTRULEAPPLICATIONCOUNT,calcAlgContext);
+					CScopedValueChange<cint64> numberRestrictionProcessingIndiID(mNumberRestrictionProcessingIndiID,processIndi->getIndividualNodeID());
 					CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 					CProcessContext* processContext = calcAlgContext->getUsedProcessContext();
 					CConceptDescriptor* conDes = conProDes->getConceptDescriptor();
@@ -15610,6 +15620,37 @@ namespace Konclude {
 				}
 
 
+				void CCalculationTableauCompletionTaskHandleAlgorithm::addDistinctSlotMergeClash(CIndividualProcessNode* processIndi, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The merge target is only a slot (with its concepts and links) because of this merge, i.e., the merge belongs to the
+					// clashes of all candidates that are handled later. Otherwise, the backjumping skips the alternatives of the merge.
+					CClashedDependencyDescriptor* slotClashDescriptors = branchingMergingProcRest->getMultipleMergingNodesInitializationClashesDescriptors();
+					if (slotClashDescriptors) {
+						branchingMergingProcRest->setMultipleMergingNodesInitializationClashesDescriptors(createClashedConceptDescriptor(slotClashDescriptors,processIndi,nullptr,mergeDepTrackPoint,calcAlgContext));
+					} else {
+						slotClashDescriptors = branchingMergingProcRest->getMergingNodesInitializationClashesDescriptors();
+						branchingMergingProcRest->setMergingNodesInitializationClashesDescriptors(createClashedConceptDescriptor(slotClashDescriptors,processIndi,nullptr,mergeDepTrackPoint,calcAlgContext));
+					}
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::addMergedAwayDistinctSlotClashes(CIndividualProcessNode* processIndi, cint64 slotIndiID, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CIndividualProcessNode* slotIndi = getUpToDateIndividual(slotIndiID,calcAlgContext);
+					while (slotIndi && slotIndi->hasMergedIntoIndividualNodeID()) {
+						addDistinctSlotMergeClash(processIndi,slotIndi->getMergedDependencyTrackPoint(),branchingMergingProcRest,calcAlgContext);
+						slotIndi = getUpToDateIndividual(slotIndi->getMergedIntoIndividualNodeID(),calcAlgContext);
+					}
+				}
+
+
+				CClashedDependencyDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::getDistinctSlotClashDescriptors(CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest) {
+					CClashedDependencyDescriptor* slotClashDescriptors = branchingMergingProcRest->getMultipleMergingNodesInitializationClashesDescriptors();
+					if (!slotClashDescriptors) {
+						slotClashDescriptors = branchingMergingProcRest->getMergingNodesInitializationClashesDescriptors();
+					}
+					return slotClashDescriptors;
+				}
+
+
 				cint64 CCalculationTableauCompletionTaskHandleAlgorithm::initializeNominalMergingDistinctNodes(CIndividualProcessNode* processIndi, CRole* role, CPROCESSSET<cint64>* distinctMergedSet, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// the set is changed while the distinct nodes are checked, so they are collected first
 					CPROCESSINGLIST<cint64> distinctIDList(calcAlgContext->getUsedTaskProcessorContext());
@@ -15623,6 +15664,7 @@ namespace Konclude {
 						CIndividualLinkEdge* disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,distinctIndiID,true);
 						if (!disIndiLink) {
 							// a distinct node that was merged away is replaced by the node it was merged into
+							addMergedAwayDistinctSlotClashes(processIndi,distinctIndiID,branchingMergingProcRest,calcAlgContext);
 							CIndividualProcessNode* mergedIntoNode = getCorrectedNominalIndividualNode(distinctIndiID,calcAlgContext);
 							disIndiLink = processIndi->getRoleSuccessorToIndividualLink(role,mergedIntoNode->getIndividualNodeID(),true);
 						}
@@ -15719,6 +15761,9 @@ namespace Konclude {
 						}
 					}
 
+					// The first slots are neighbours that are pairwise distinct by their distinct edges, no branching makes them distinct. That a
+					// candidate cannot be merged is, therefore, also caused by these edges (and by the links and concepts of the slots), i.e.,
+					// they belong to the clashes of every candidate, also of the ones that are handled in later branches.
 					CClashedDependencyDescriptor* initClashDescriptors = nullptr;
 
 					// with the multiplicity shift check, the merging only decides which parts of the neighbours share individuals and the check
@@ -15789,7 +15834,7 @@ namespace Konclude {
 									locDistinctMergedSet = branchingMergingProcRest->getDistinctMergedNodesSet(true);
 									distinctMergedSet = locDistinctMergedSet;
 								}
-								initClashDescriptors = branchingMergingProcRest->getMultipleMergingNodesInitializationClashesDescriptors();
+								initClashDescriptors = getDistinctSlotClashDescriptors(branchingMergingProcRest);
 								CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker = branchingMergingProcRest->takeNextMergingCandidateNodeLinker();
 								while (mergeCandLinker) {
 									CIndividualProcessNode* mergeCandIndiNode = mergeCandLinker->getMergingIndividualNodeCandidate();
@@ -15811,9 +15856,6 @@ namespace Konclude {
 									++distinctCount;
 									if (distinctCount+initializationSurplus > tmpCardinality) {
 										// clash, not able to merge 
-										if (!initClashDescriptors) {
-											initClashDescriptors = branchingMergingProcRest->getMergingNodesInitializationClashesDescriptors();
-										}
 										initClashDescriptors = createClashedConceptDescriptor(initClashDescriptors,processIndi,nullptr,baseDepTrackPoint,calcAlgContext);
 										throw CCalculationClashProcessingException(initClashDescriptors);
 									}
@@ -15853,6 +15895,7 @@ namespace Konclude {
 									distinctMergedSet = locDistinctMergedSet;
 								}
 								locDistinctMergedSet->remove(distinctIndiID);
+								addMergedAwayDistinctSlotClashes(processIndi,distinctIndiID,branchingMergingProcRest,calcAlgContext);
 								relocated = true;
 								// a pruned successor (its creator was merged away) is not merged into another node, i.e., it is no longer a successor and
 								// it is only removed from the distinct nodes
@@ -15875,7 +15918,9 @@ namespace Konclude {
 
 
 
-						while (branchingMergingProcRest->hasRemainingMergingCandidates()) {
+						// A node that is its own neighbour (by a Self loop) can be the candidate or the slot that is merged into another neighbour.
+						// The merge target takes over the restriction with all neighbours, i.e., nothing more is merged for the node that is gone.
+						while (branchingMergingProcRest->hasRemainingMergingCandidates() && !processIndi->hasMergedIntoIndividualNodeID()) {
 
 							++deterministicMergingAttempt;
 							bool createNewNodesAsNominals = false;
@@ -15922,7 +15967,7 @@ namespace Konclude {
 								CIndividualProcessNode* mergingIndiNode = getUpToDateIndividual(mergeCandIndiNode,calcAlgContext);
 
 								// TODO: collect clashes and update distinct node set
-								CClashedDependencyDescriptor* clashDescriptors = initClashDescriptors;
+								CClashedDependencyDescriptor* clashDescriptors = initClashDescriptors ? initClashDescriptors : getDistinctSlotClashDescriptors(branchingMergingProcRest);
 								initClashDescriptors = nullptr;
 								clashDescriptors = createIndividualMergeCausingDescriptors(clashDescriptors,mergingIndiNode,mergeCandLinker->getMergingIndividualLink(),conceptOpLinkerIt,calcAlgContext);
 
@@ -16075,6 +16120,7 @@ namespace Konclude {
 										}
 										distinctMergedSet->remove(locDisIndiNode->getIndividualNodeID());
 										distinctMergedSet->insert(locMergedIndiNode->getIndividualNodeID());
+										addDistinctSlotMergeClash(processIndi,mergeNonDetDepTrackPoint,branchingMergingProcRest,calcAlgContext);
 										branchingMergingProcRest->setDistinctSetNodeRelocated(true);
 									}
 
@@ -16142,6 +16188,9 @@ namespace Konclude {
 						}
 
 					}
+					if (processIndi->hasMergedIntoIndividualNodeID()) {
+						return false;
+					}
 					if (shiftMerging) {
 						// the restriction holds for the merged neighbours, it becomes a group that keeps their numbers of individuals within the
 						// cardinality while other restrictions change them
@@ -16189,49 +16238,54 @@ namespace Konclude {
 					CPROCESSSET<cint64>* locDistinctMergedSet = newBranchingMergingProcRest->getDistinctMergedNodesSet(true);
 
 
-					// a node that is its own neighbour by a Self loop keeps its place (see mergeMergingIndividualNodes)
-					if ((mConfMinimizeMerging || createAsNominal) && !newLocDistinctIndiNode->isNominalIndividualNode() && newLocDistinctIndiNode->getIndividualNodeID() != processIndiNode->getIndividualNodeID()) {
-						if (createAsNominal) {
-							newBranchingMergingProcRest->decRemainingNominalCreationCount();
+					try {
+						// a node that is its own neighbour by a Self loop keeps its place (see mergeMergingIndividualNodes)
+						if ((mConfMinimizeMerging || createAsNominal) && !newLocDistinctIndiNode->isNominalIndividualNode() && newLocDistinctIndiNode->getIndividualNodeID() != processIndiNode->getIndividualNodeID()) {
+							if (createAsNominal) {
+								newBranchingMergingProcRest->decRemainingNominalCreationCount();
+							}
+
+							CIndividualProcessNode* mergedIntoEmptyIndiNode = getIntoEmptyMergedIndividualNode(newLocDistinctIndiNode,createAsNominal,processIndiNode,mergeNonDetDepTrackPoint,newCalcAlgContext);
+							locDistinctMergedSet->insert(mergedIntoEmptyIndiNode->getIndividualNodeID());
+
+							CRoleSuccessorLinkIterator roleSuccIt(locProcessIndiNode->getRoleSuccessorHistoryLinkIterator(role,newBranchingMergingProcRest->getLastIndividualLink()));
+							if (roleSuccIt.hasNext()) {
+								CIndividualLinkEdge* link = roleSuccIt.next();
+								newBranchingMergingProcRest->setLastIndividualLink(link);
+							}
+							addIndividualToProcessingQueue(mergedIntoEmptyIndiNode,newCalcAlgContext);
+
+							KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mDebugIndiModelString = generateDebugIndiModelStringList(newCalcAlgContext));
+
+						} else {
+							// a nominal that becomes distinct takes one of the new nominals of the NN-rule, as in the deterministic case
+							// (mergeMergingIndividualNodes), otherwise distinct nodes and remaining new nominals exceed the cardinality
+							if (createAsNominal) {
+								newBranchingMergingProcRest->decRemainingNominalCreationCount();
+							}
+							newBranchingMergingProcRest->initMergingDependencyNode(mergeDependencyNode);
+							newBranchingMergingProcRest->initDependencyTracker(mergeNonDetDepTrackPoint);
+
+							locDistinctMergedSet->insert(newLocDistinctIndiNode->getIndividualNodeID());
 						}
 
-						CIndividualProcessNode* mergedIntoEmptyIndiNode = getIntoEmptyMergedIndividualNode(newLocDistinctIndiNode,createAsNominal,processIndiNode,mergeNonDetDepTrackPoint,newCalcAlgContext);
-						locDistinctMergedSet->insert(mergedIntoEmptyIndiNode->getIndividualNodeID());
 
-						CRoleSuccessorLinkIterator roleSuccIt(locProcessIndiNode->getRoleSuccessorHistoryLinkIterator(role,newBranchingMergingProcRest->getLastIndividualLink()));
-						if (roleSuccIt.hasNext()) {
-							CIndividualLinkEdge* link = roleSuccIt.next();
-							newBranchingMergingProcRest->setLastIndividualLink(link);
+						if (newBranchingMergingProcRest->isDistinctSetNodeRelocated()) {
+							newBranchingMergingProcRest->setDistinctSetNodeRelocated(false);
+							newBranchingMergingProcRest->initMergingDependencyNode(mergeDependencyNode);
+							newBranchingMergingProcRest->initDependencyTracker(mergeNonDetDepTrackPoint);
 						}
-						addIndividualToProcessingQueue(mergedIntoEmptyIndiNode,newCalcAlgContext);
 
-						KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mDebugIndiModelString = generateDebugIndiModelStringList(newCalcAlgContext));
 
-					} else {
-						// a nominal that becomes distinct takes one of the new nominals of the NN-rule, as in the deterministic case
-						// (mergeMergingIndividualNodes), otherwise distinct nodes and remaining new nominals exceed the cardinality
-						if (createAsNominal) {
-							newBranchingMergingProcRest->decRemainingNominalCreationCount();
-						}
-						newBranchingMergingProcRest->initMergingDependencyNode(mergeDependencyNode);
-						newBranchingMergingProcRest->initDependencyTracker(mergeNonDetDepTrackPoint);
+						// continue merging
+						CConceptProcessingQueue* conProQueu = locProcessIndiNode->getConceptProcessingQueue(true);
+						addConceptRestrictedToProcessingQueue(conDes,mergeNonDetDepTrackPoint,conProQueu,locProcessIndiNode,true,newBranchingMergingProcRest,newCalcAlgContext);
 
-						locDistinctMergedSet->insert(newLocDistinctIndiNode->getIndividualNodeID());
+						prepareBranchedTaskProcessing(locProcessIndiNode,newSatCalcTask,newCalcAlgContext);
+					} catch (const CCalculationClashProcessingException& clashProcException) {
+						// only this alternative is clashed, its own task reports the clash
+						newProcessingDataBox->setClashedDescriptorLinker(clashProcException.getClashedDependencyDescriptor());
 					}
-
-
-					if (newBranchingMergingProcRest->isDistinctSetNodeRelocated()) {
-						newBranchingMergingProcRest->setDistinctSetNodeRelocated(false);
-						newBranchingMergingProcRest->initMergingDependencyNode(mergeDependencyNode);
-						newBranchingMergingProcRest->initDependencyTracker(mergeNonDetDepTrackPoint);
-					}
-
-
-					// continue merging
-					CConceptProcessingQueue* conProQueu = locProcessIndiNode->getConceptProcessingQueue(true);
-					addConceptRestrictedToProcessingQueue(conDes,mergeNonDetDepTrackPoint,conProQueu,locProcessIndiNode,true,newBranchingMergingProcRest,newCalcAlgContext);
-
-					prepareBranchedTaskProcessing(locProcessIndiNode,newSatCalcTask,newCalcAlgContext);
 
 					KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mDebugIndiModelString = generateDebugIndiModelStringList(newCalcAlgContext));
 
@@ -16278,26 +16332,32 @@ namespace Konclude {
 						newBranchingMergingProcRest->initDependencyTracker(mergeNonDetDepTrackPoint);
 					}
 
-					CIndividualProcessNode* locMergedIndiNode = getMergedIndividualNodes(newLocDistinctIndiNode,newLocMergingIndiNode,mergeNonDetDepTrackPoint,newCalcAlgContext);
-					if (locMergedIndiNode->getIndividualNodeID() != newLocDistinctIndiNode->getIndividualNodeID()) {
-						CPROCESSSET<cint64>* locDistinctMergedSet = newBranchingMergingProcRest->getDistinctMergedNodesSet(true);
-						locDistinctMergedSet->remove(newLocDistinctIndiNode->getIndividualNodeID());
-						locDistinctMergedSet->insert(locMergedIndiNode->getIndividualNodeID());
-						newBranchingMergingProcRest->setDistinctSetNodeRelocated(true);
+					try {
+						CIndividualProcessNode* locMergedIndiNode = getMergedIndividualNodes(newLocDistinctIndiNode,newLocMergingIndiNode,mergeNonDetDepTrackPoint,newCalcAlgContext);
+						if (locMergedIndiNode->getIndividualNodeID() != newLocDistinctIndiNode->getIndividualNodeID()) {
+							CPROCESSSET<cint64>* locDistinctMergedSet = newBranchingMergingProcRest->getDistinctMergedNodesSet(true);
+							locDistinctMergedSet->remove(newLocDistinctIndiNode->getIndividualNodeID());
+							locDistinctMergedSet->insert(locMergedIndiNode->getIndividualNodeID());
+							addDistinctSlotMergeClash(processIndiNode,mergeNonDetDepTrackPoint,newBranchingMergingProcRest,newCalcAlgContext);
+							newBranchingMergingProcRest->setDistinctSetNodeRelocated(true);
+						}
+
+
+						// continue merging
+						CIndividualProcessNode* locProcessIndiNode = getLocalizedIndividual(processIndiNode,true,newCalcAlgContext);
+						CConceptProcessingQueue* conProQueu = locProcessIndiNode->getConceptProcessingQueue(true);
+						addConceptRestrictedToProcessingQueue(conDes,mergeNonDetDepTrackPoint,conProQueu,locProcessIndiNode,true,newBranchingMergingProcRest,newCalcAlgContext);
+
+
+						if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForMergedIndividualNodes(conProDes,locProcessIndiNode,locMergedIndiNode)) {
+							addIndividualNodeForCacheUnsatisfiableRetrieval(locMergedIndiNode,newCalcAlgContext);
+						}
+
+						prepareBranchedTaskProcessing(locProcessIndiNode,newSatCalcTask,newCalcAlgContext);
+					} catch (const CCalculationClashProcessingException& clashProcException) {
+						// only this alternative is clashed, its own task reports the clash
+						newProcessingDataBox->setClashedDescriptorLinker(clashProcException.getClashedDependencyDescriptor());
 					}
-
-
-					// continue merging
-					CIndividualProcessNode* locProcessIndiNode = getLocalizedIndividual(processIndiNode,true,newCalcAlgContext);
-					CConceptProcessingQueue* conProQueu = locProcessIndiNode->getConceptProcessingQueue(true);
-					addConceptRestrictedToProcessingQueue(conDes,mergeNonDetDepTrackPoint,conProQueu,locProcessIndiNode,true,newBranchingMergingProcRest,newCalcAlgContext);
-
-
-					if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForMergedIndividualNodes(conProDes,locProcessIndiNode,locMergedIndiNode)) {
-						addIndividualNodeForCacheUnsatisfiableRetrieval(locMergedIndiNode,newCalcAlgContext);
-					}
-
-					prepareBranchedTaskProcessing(locProcessIndiNode,newSatCalcTask,newCalcAlgContext);
 
 					KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mDebugIndiModelString = generateDebugIndiModelStringList(newCalcAlgContext));
 
@@ -16442,31 +16502,36 @@ namespace Konclude {
 										// ATMOST reapplication in new tasks
 										addConceptRestrictedToProcessingQueue(conDes,depTrackPoint,newConProcQueue,newLocIndiNode,true,branchingMergingProcRest,newCalcAlgContext);
 
-										// qualify
-										if (!qualNeg && splitQualifiedIndividual) {
-											materializeMultiplicityIndividualNode(newLocQualifyIndiNode,true,newCalcAlgContext);
-											newLocQualifyIndiNode = getLocalizedIndividual(upQualifyIndiNode,false,newCalcAlgContext);
-										}
-										if (splitVariableIndividuals && branchNumber == 3) {
-											// the part without the qualification is a copy with at least one individual, its existence depends on this branch
-											if (newLocQualifyIndiNode->getRepresentedIndividualCount() < 2) {
-												newLocQualifyIndiNode = setMultiplicityWitness(newLocQualifyIndiNode,2,newCalcAlgContext);
+										try {
+											// qualify
+											if (!qualNeg && splitQualifiedIndividual) {
+												materializeMultiplicityIndividualNode(newLocQualifyIndiNode,true,newCalcAlgContext);
+												newLocQualifyIndiNode = getLocalizedIndividual(upQualifyIndiNode,false,newCalcAlgContext);
 											}
-											CIndividualProcessNode* unqualifiedPartIndiNode = splitMultiplicityIndividualNode(newLocQualifyIndiNode,newLocQualifyIndiNode->getRepresentedIndividualCount()-1,true,newCalcAlgContext,newDependencyTrackPoint);
-											newLocQualifyIndiNode = getLocalizedIndividual(upQualifyIndiNode,false,newCalcAlgContext);
-											if (unqualifiedPartIndiNode) {
-												addConceptsToIndividual(conceptOpLinkerIt,true,unqualifiedPartIndiNode,newDependencyTrackPoint,false,true,nullptr,newCalcAlgContext);
-												addIndividualToProcessingQueue(unqualifiedPartIndiNode,newCalcAlgContext);
+											if (splitVariableIndividuals && branchNumber == 3) {
+												// the part without the qualification is a copy with at least one individual, its existence depends on this branch
+												if (newLocQualifyIndiNode->getRepresentedIndividualCount() < 2) {
+													newLocQualifyIndiNode = setMultiplicityWitness(newLocQualifyIndiNode,2,newCalcAlgContext);
+												}
+												CIndividualProcessNode* unqualifiedPartIndiNode = splitMultiplicityIndividualNode(newLocQualifyIndiNode,newLocQualifyIndiNode->getRepresentedIndividualCount()-1,true,newCalcAlgContext,newDependencyTrackPoint);
+												newLocQualifyIndiNode = getLocalizedIndividual(upQualifyIndiNode,false,newCalcAlgContext);
+												if (unqualifiedPartIndiNode) {
+													addConceptsToIndividual(conceptOpLinkerIt,true,unqualifiedPartIndiNode,newDependencyTrackPoint,false,true,nullptr,newCalcAlgContext);
+													addIndividualToProcessingQueue(unqualifiedPartIndiNode,newCalcAlgContext);
+												}
 											}
-										}
-										addConceptsToIndividual(conceptOpLinkerIt,qualNeg,newLocQualifyIndiNode,newDependencyTrackPoint,false,true,nullptr,newCalcAlgContext);
-										addIndividualToProcessingQueue(newLocQualifyIndiNode,newCalcAlgContext);
+											addConceptsToIndividual(conceptOpLinkerIt,qualNeg,newLocQualifyIndiNode,newDependencyTrackPoint,false,true,nullptr,newCalcAlgContext);
+											addIndividualToProcessingQueue(newLocQualifyIndiNode,newCalcAlgContext);
 
-										if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForQualifiedIndividualNodes(conProDes,newLocIndiNode,newLocQualifyIndiNode)) {
-											addIndividualNodeForCacheUnsatisfiableRetrieval(newLocQualifyIndiNode,newCalcAlgContext);
-										}
+											if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForQualifiedIndividualNodes(conProDes,newLocIndiNode,newLocQualifyIndiNode)) {
+												addIndividualNodeForCacheUnsatisfiableRetrieval(newLocQualifyIndiNode,newCalcAlgContext);
+											}
 
-										prepareBranchedTaskProcessing(newLocIndiNode,newTaskIt,newCalcAlgContext);
+											prepareBranchedTaskProcessing(newLocIndiNode,newTaskIt,newCalcAlgContext);
+										} catch (const CCalculationClashProcessingException& clashProcException) {
+											// only this alternative is clashed, its own task reports the clash
+											newProcessingDataBox->setClashedDescriptorLinker(clashProcException.getClashedDependencyDescriptor());
+										}
 
 										// set new task priority
 										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg,qualificationBranchStats);
@@ -16832,8 +16897,20 @@ namespace Konclude {
 						CATLEASTDependencyNode* atleastDepNode = createATLEASTDependency(nextDepTrackPoint,processIndi,conDes,depTrackPoint,calcAlgContext);
 
 						CPROCESSINGLIST<CIndividualProcessNode*> indiList(calcAlgContext->getUsedTaskProcessorContext());
-						bool createMultiplicityNode = isMultiplicityIndividualNodeCreationPossible(processIndi,role,cardinality,calcAlgContext);
-						createDistinctSuccessorIndividuals(processIndi, conDes,indiList,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,nextDepTrackPoint,createMultiplicityNode ? 1 : cardinality,calcAlgContext);
+						bool createMultiplicityNode = isMultiplicityIndividualNodeCreationPossible(processIndi,role,conceptOpLinkerIt,cardinality,calcAlgContext);
+						CPROCESSINGLIST<cint64> existingIndiIDList(calcAlgContext->getUsedTaskProcessorContext());
+						if (processIndi->getMultiplicityData()->hasExplicitSuccessors()) {
+							// the former multiplicity successors remain as single individuals and count for the restriction
+							collectDistinctQualifiedNeighbours(processIndi,role,conceptOpLinkerIt,existingIndiIDList,calcAlgContext);
+						}
+						createDistinctSuccessorIndividuals(processIndi, conDes,indiList,role->getIndirectSuperRoleList(),role,conceptOpLinkerIt,false,nextDepTrackPoint,createMultiplicityNode ? 1 : cardinality-existingIndiIDList.count(),calcAlgContext);
+						for (CPROCESSINGLIST<cint64>::const_iterator existIt = existingIndiIDList.constBegin(), existItEnd = existingIndiIDList.constEnd(); existIt != existItEnd; ++existIt) {
+							CIndividualProcessNode* existingIndi = getLocalizedIndividual(*existIt,calcAlgContext);
+							for (CPROCESSINGLIST<CIndividualProcessNode*>::const_iterator it = indiList.constBegin(), itEnd = indiList.constEnd(); it != itEnd; ++it) {
+								CIndividualProcessNode* succIndi = *it;
+								createIndividualsDistinct(existingIndi,succIndi,nextDepTrackPoint,calcAlgContext);
+							}
+						}
 						if (createMultiplicityNode) {
 							STATINC(MULTIPLICITYINDINODECREATIONCOUNT,calcAlgContext);
 							indiList.first()->getMultiplicityData()->initMultiplicityData(cardinality,concept,conDes->isNegated());
@@ -16873,7 +16950,10 @@ namespace Konclude {
 
 					if (!negate && processIndi->hasMultiplicity()) {
 						// the represented individuals are distinct, i.e., at most one of them can be the nominal individual
-						materializeMultiplicityIndividualNode(processIndi,true,calcAlgContext);
+						makeVariableMultiplicityExplicit(processIndi,calcAlgContext);
+						if (processIndi->hasMultiplicity()) {
+							materializeMultiplicityIndividualNode(processIndi,true,calcAlgContext);
+						}
 					}
 
 					CIndividualProcessNode* nominalNode = getCorrectedNominalIndividualNode(-indi->getIndividualID(),calcAlgContext);
@@ -19630,6 +19710,9 @@ namespace Konclude {
 
 					}
 
+					if (!blocked) {
+						blockData->setAncestorDependentCandidateRefused(true);
+					}
 					return blocked;
 				}
 
@@ -19947,7 +20030,7 @@ namespace Konclude {
 						return;
 					}
 					CIndividualProcessNode* locExcludedIndi = getLocalizedIndividual(excludedIndi,true,calcAlgContext);
-					CDependencyTrackPoint* negQualDepTrackPoint = nullptr;
+					CDependencyTrackPoint* negQualDepTrackPoint = calcAlgContext->getBaseDependencyNode()->getContinueDependencyTrackPoint();
 					if (labelConDes) {
 						createANDDependency(negQualDepTrackPoint,locExcludedIndi,labelConDes,labelDepTrackPoint,calcAlgContext);
 					}
@@ -20100,6 +20183,8 @@ namespace Konclude {
 					} else if (mConfPairwiseEqualSetBlocking) {
 						if (isLabelConceptEqualPairwiseBlocking(testIndi,blockingIndi,blockData,testContinueBlocking,blockAltData,calcAlgContext)) {
 							blockingConcepts = true;
+						} else {
+							blockData->setAncestorDependentCandidateRefused(true);
 						}
 					}
 
@@ -20110,6 +20195,10 @@ namespace Konclude {
 						} else {
 							blockingPropBindings = isNominalVariablePropagationBindingSubSet(testIndi, blockingIndi, blockData, testContinueBlocking, blockAltData, calcAlgContext);
 						}
+					}
+
+					if (blockingConcepts && !blockingPropBindings) {
+						blockData->setAncestorDependentCandidateRefused(true);
 					}
 
 					return blockingConcepts && blockingPropBindings;
@@ -20283,6 +20372,21 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isSameOrDescendantIndividualNode(CIndividualProcessNode* testIndi, CIndividualProcessNode* ancestorIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CIndividualProcessNode* ancTestIndi = testIndi;
+					while (ancTestIndi && ancTestIndi->getIndividualAncestorDepth() >= ancestorIndi->getIndividualAncestorDepth()) {
+						if (ancTestIndi->getIndividualNodeID() == ancestorIndi->getIndividualNodeID()) {
+							return true;
+						}
+						if (!ancTestIndi->hasIndividualAncestor()) {
+							return false;
+						}
+						ancTestIndi = getAncestorIndividual(ancTestIndi, calcAlgContext);
+					}
+					return false;
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::continueIndividualNodeBlock(CIndividualProcessNode*& indi, CIndividualNodeBlockingTestData* blockData, CIndividualProcessNode*& blockerIndiNode, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CIndividualProcessNode* blockingIndiNode = nullptr;
 					if (blockData) {
@@ -20299,7 +20403,11 @@ namespace Konclude {
 								CIndividualNodeBlockingTestData* candidateBlockData = (CIndividualNodeBlockingTestData*)blockingIndiNode->getIndividualBlockData(false);
 								if (candidateBlockData) {
 									CIndividualProcessNode* candidateBlockingIndiNode = candidateBlockData->getBlockingIndividualNode();
-									if (candidateBlockingIndiNode && candidateBlockingIndiNode->isBlockableIndividual() && isIndividualNodeValidBlocker(candidateBlockingIndiNode, calcAlgContext)) {
+									if (candidateBlockingIndiNode) {
+										// the stored node can be an older version, e.g., from before the node was merged
+										candidateBlockingIndiNode = getUpToDateIndividual(candidateBlockingIndiNode, calcAlgContext);
+									}
+									if (candidateBlockingIndiNode && candidateBlockingIndiNode->isBlockableIndividual() && isIndividualNodeValidBlocker(candidateBlockingIndiNode, calcAlgContext) && !isSameOrDescendantIndividualNode(candidateBlockingIndiNode, indi, calcAlgContext)) {
 										if (isIndividualNodeBlocking(indi, candidateBlockingIndiNode, blockData, true, blockAltData, calcAlgContext)) {
 											blockerIndiNode = candidateBlockingIndiNode;
 											blockData->setBlockingIndividualNode(candidateBlockingIndiNode);
@@ -20358,6 +20466,11 @@ namespace Konclude {
 					}
 					cint64 prevNodeSwitchTag = locBlockData->getNodeSwitchTag();
 					cint64 prevNodeConceptLabelModTag = locBlockData->getConceptLabelSetModificationTag();
+					if (requiresCompleteBlockerSearch(blockingTestIndi,locBlockData,calcAlgContext)) {
+						prevNodeSwitchTag = 0;
+						prevNodeConceptLabelModTag = 0;
+						locBlockData->setAncestorDependentCandidateRefused(false);
+					}
 					cint64 minTestIndiNodeID = 0;
 					cint64 minTestAncIndiDepth = 0;
 					locBlockData->updateNodeSwitchTag(calcAlgContext->getUsedProcessTagger());
@@ -20395,6 +20508,19 @@ namespace Konclude {
 				}
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::requiresCompleteBlockerSearch(CIndividualProcessNode* blockingTestIndi, CIndividualNodeBlockingTestData* blockData, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// a repeated blocker search only tests the candidates that have been modified since the last search. This is not sufficient if
+					// a candidate has been refused due to the label of the ancestor of the tested node (e.g., a universal restriction of the
+					// candidate, whose filler the ancestor gets later from the tested node) and the ancestor has been modified in the meantime
+					if (blockData->isAncestorDependentCandidateRefused()) {
+						CIndividualProcessNode* ancestorIndi = getAncestorIndividual(blockingTestIndi,calcAlgContext);
+						return ancestorIndi && isIndividualNodeConceptLabelSetModified(ancestorIndi,blockData->getConceptLabelSetModificationTag(),calcAlgContext);
+					}
+					return false;
+				}
+
+
+
 				CIndividualProcessNode* CCalculationTableauCompletionTaskHandleAlgorithm::getAnywhereBlockingIndividualNode(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext) {
 					clearBlockingCache(calcAlgContext);
 					CMemoryAllocationManager* taskMemMan = nullptr;
@@ -20410,6 +20536,11 @@ namespace Konclude {
 					}
 					cint64 prevNodeSwitchTag = locBlockData->getNodeSwitchTag();
 					cint64 prevNodeConceptLabelModTag = locBlockData->getConceptLabelSetModificationTag();
+					if (requiresCompleteBlockerSearch(blockingTestIndi,locBlockData,calcAlgContext)) {
+						prevNodeSwitchTag = 0;
+						prevNodeConceptLabelModTag = 0;
+						locBlockData->setAncestorDependentCandidateRefused(false);
+					}
 					cint64 minTestIndiNodeID = 0;
 					cint64 minTestAncIndiDepth = 0;
 					locBlockData->updateNodeSwitchTag(calcAlgContext->getUsedProcessTagger());
@@ -20626,6 +20757,11 @@ namespace Konclude {
 					}
 					cint64 prevNodeSwitchTag = locBlockData->getNodeSwitchTag();
 					cint64 prevNodeConceptLabelModTag = locBlockData->getConceptLabelSetModificationTag();
+					if (requiresCompleteBlockerSearch(blockingTestIndi,locBlockData,calcAlgContext)) {
+						prevNodeSwitchTag = 0;
+						prevNodeConceptLabelModTag = 0;
+						locBlockData->setAncestorDependentCandidateRefused(false);
+					}
 					cint64 minTestIndiNodeID = 0;
 					cint64 minTestAncIndiDepth = 0;
 
@@ -20942,7 +21078,9 @@ namespace Konclude {
 						CIndividualLinkEdge* succLink = succIt.nextLink(true);
 						CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);						
 						cint64 succAncDepth = succIndi->getIndividualAncestorDepth();
-						if (succAncDepth > ancDepth) {
+						// a nominal that is merged into this node brings neighbours that were created by other nodes (e.g., an anonymous
+						// successor of another individual with a value restriction to the nominal), they are not blocked with this node
+						if (succAncDepth > ancDepth && succIndi->isIndividualAncestor(indi)) {
 							if (!succIndi->hasPartialProcessingRestrictionFlags(whileNotContainsFlags)) {
 								CIndividualProcessNode* locSuccIndi = getLocalizedIndividual(succIndi,false,calcAlgContext);
 								locSuccIndi->addProcessingRestrictionFlags(addRestrictionFlags);
@@ -21370,6 +21508,36 @@ namespace Konclude {
 
 
 
+				void CCalculationTableauCompletionTaskHandleAlgorithm::collectDistinctQualifiedNeighbours(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CPROCESSINGLIST<cint64>& distinctIndiIDList, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// If there are at least n neighbours with the qualification, then at least n-k of them differ from k given individuals, i.e.,
+					// n-k new successors are sufficient if k pairwise distinct neighbours with the qualification exist. A largest set is not
+					// required, but a neighbour that is not yet distinct from other ones is preferred, because it would remain in addition.
+					CPROCESSINGLIST<cint64> candidateIDList(calcAlgContext->getUsedTaskProcessorContext());
+					CRoleSuccessorLinkIterator roleSuccIt(processIndi->getRoleSuccessorLinkIterator(role));
+					while (roleSuccIt.hasNext()) {
+						CIndividualProcessNode* neighbourIndi = getSuccessorIndividual(processIndi,roleSuccIt.next(),calcAlgContext);
+						if (!neighbourIndi->hasMultiplicity() && neighbourIndi->isIndividualAncestor(processIndi) && containsIndividualNodeConcepts(neighbourIndi,qualification,false,calcAlgContext)) {
+							if (neighbourIndi->getDistinctHash(false)) {
+								candidateIDList.append(neighbourIndi->getIndividualNodeID());
+							} else {
+								candidateIDList.prepend(neighbourIndi->getIndividualNodeID());
+							}
+						}
+					}
+					for (CPROCESSINGLIST<cint64>::const_iterator candIt = candidateIDList.constBegin(), candItEnd = candidateIDList.constEnd(); candIt != candItEnd; ++candIt) {
+						CIndividualProcessNode* candidateIndi = getUpToDateIndividual(*candIt,calcAlgContext);
+						CDistinctHash* distinctHash = candidateIndi->getDistinctHash(false);
+						bool distinctToAll = true;
+						for (CPROCESSINGLIST<cint64>::const_iterator disIt = distinctIndiIDList.constBegin(), disItEnd = distinctIndiIDList.constEnd(); disIt != disItEnd && distinctToAll; ++disIt) {
+							distinctToAll = distinctHash && distinctHash->isIndividualDistinct(*disIt);
+						}
+						if (distinctToAll) {
+							distinctIndiIDList.append(*candIt);
+						}
+					}
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasDistinctRoleSuccessorConcepts(CIndividualProcessNode*& processIndi, CRole* role, CSortedNegLinker<CConcept*>* conceptLinker, bool negate, cint64 distinctCount, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CReapplyRoleSuccessorHash* roleSuccHash = processIndi->getReapplyRoleSuccessorHash(false);
 					if (roleSuccHash) {
@@ -21383,23 +21551,31 @@ namespace Konclude {
 							if (disHash) {
 								cint64 maxSuccDisCount = disHash->getDistinctCount()+1;
 								if (maxSuccDisCount >= distinctCount && containsIndividualNodeConcepts(succIndi,conceptLinker,negate,calcAlgContext)) {
+									// the neighbours have to be pairwise distinct, it is not enough that each of them is distinct from the first one (the
+									// other ones could still be merged); if no such set is found, new successors are created, which is always correct
+									CPROCESSINGLIST<CDistinctHash*> foundDisHashList(calcAlgContext->getUsedTaskProcessorContext());
 									cint64 succDisCount = 1;
 									cint64 failDisCount = 0;
 									CDistinctIterator disIt = disHash->getDistinctIterator();
 									while (disIt.hasNext() && maxSuccDisCount-failDisCount >= distinctCount && succDisCount < distinctCount) {
 										cint64 disIndiID = disIt.nextDistinctIndividualID();
-										if (disIndiID != succIndiID && processIndi->hasRoleSuccessorToIndividual(role,disIndiID,true)) {
+										// combinations with a smaller ID have already been checked, where that successor individual node was the first one
+										bool suitableDistinctIndi = disIndiID > succIndiID && processIndi->hasRoleSuccessorToIndividual(role,disIndiID,true);
+										for (CPROCESSINGLIST<CDistinctHash*>::const_iterator it = foundDisHashList.constBegin(), itEnd = foundDisHashList.constEnd(); suitableDistinctIndi && it != itEnd; ++it) {
+											suitableDistinctIndi = (*it)->isIndividualDistinct(disIndiID);
+										}
+										if (suitableDistinctIndi) {
 											// check has necessary concept
-											if (disIndiID < succIndiID) {
-												// the combination has been already checked, where successor individual node had the smaller ID
-												break;
-											}											
 											CIndividualProcessNode* disIndi = getUpToDateIndividual(disIndiID,calcAlgContext);
-											if (containsIndividualNodeConcepts(disIndi,conceptLinker,negate,calcAlgContext)) {
+											CDistinctHash* foundDisHash = disIndi->getDistinctHash(false);
+											if (foundDisHash && containsIndividualNodeConcepts(disIndi,conceptLinker,negate,calcAlgContext)) {
+												foundDisHashList.append(foundDisHash);
 												++succDisCount;
 											} else {
 												++failDisCount;
 											}
+										} else {
+											++failDisCount;
 										}
 									}
 									if (succDisCount >= distinctCount) {
@@ -22204,6 +22380,19 @@ namespace Konclude {
 					CMemoryAllocationManager* taskMemMan = nullptr;
 					STATINC(INDINODEMERGECOUNT,calcAlgContext);
 
+					if (mConfMultiplicityShiftCheck) {
+						// the variable numbers of individuals only hold for the merging decisions of the predecessor, a merge by another node changes them
+						if (individual->getMultiplicityGroupLinker()) {
+							makeMultiplicitySuccessorsExplicit(individual,false,calcAlgContext);
+						}
+						if (!multiplicityPieces) {
+							makeVariableMultiplicityExplicit(individual,calcAlgContext);
+							if (!individual->isIndividualAncestor(mergeIntoIndividualNode)) {
+								makeVariableMultiplicityExplicit(mergeIntoIndividualNode,calcAlgContext);
+							}
+						}
+					}
+
 					// a node that stands for several distinct individuals is only merged as one of them, only a successor of such a node can be
 					// merged into it since each represented individual has its own successors, two such nodes with the same number of individuals
 					// can also be merged piece by piece, i.e., each individual with one of the other node, since the individuals are interchangeable
@@ -22286,6 +22475,22 @@ namespace Konclude {
 					individual->setMergedDependencyTrackPoint(mergeDepTrackPoint);
 
 					bool newLinksAdded = false;
+					QSet<cint64> mergeIntoNeighbourIDSet;
+					if (mConfMultiplicityShiftCheck) {
+						CConnectionSuccessorSet* individualConnSet = individual->getConnectionSuccessorSet(false);
+						CConnectionSuccessorSet* mergeIntoConnSet = mergeIntoIndividualNode->getConnectionSuccessorSet(false);
+						if (individualConnSet && mergeIntoConnSet) {
+							CConnectionSuccessorSetIterator individualConnIt = individualConnSet->getConnectionSuccessorIterator();
+							while (individualConnIt.hasNext()) {
+								cint64 connID = individualConnIt.next();
+								if (mergeIntoConnSet->hasConnectionSuccessor(connID)) {
+									mergeIntoNeighbourIDSet.insert(connID);
+								}
+							}
+						}
+					}
+					// neighbours that count both nodes as distinct individuals for their variable numbers of successors
+					CPROCESSINGLIST<cint64> multiplicityGroupNeighbourIDList(calcAlgContext->getUsedTaskProcessorContext());
 
 					taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 					// merge concept label set
@@ -22510,6 +22715,9 @@ namespace Konclude {
 
 
 										locConnIndi->removeIndividualConnection(individual);
+										if (locConnIndi->getMultiplicityGroupLinker() && locConnIndi->getIndividualNodeID() != mNumberRestrictionProcessingIndiID && mergeIntoNeighbourIDSet.contains(locConnIndi->getIndividualNodeID())) {
+											multiplicityGroupNeighbourIDList.append(locConnIndi->getIndividualNodeID());
+										}
 									}
 								}
 							}
@@ -22520,6 +22728,10 @@ namespace Konclude {
 						CIndividual* nominalIndividual = individual->getNominalIndividual();
 						if (!mergeIntoIndividualNode->isNominalIndividualNode()) {
 							mergeIntoIndividualNode->setIndividualType(CIndividualProcessNode::NOMINALINDIVIDUALTYPE);
+							if (mergeIntoIndividualNode->getMultiplicityGroupLinker()) {
+								// a nominal counts every individual
+								multiplicityGroupNeighbourIDList.append(mergeIntoIndividualNode->getIndividualNodeID());
+							}
 							// a nominal is no blocker, the nodes blocked by this node have to be tested again
 							reactivateBlockedIndividuals(mergeIntoIndividualNode, calcAlgContext);
 						}
@@ -22785,6 +22997,10 @@ namespace Konclude {
 					}
 					addIndividualToProcessingQueue(mergeIntoIndividualNode, calcAlgContext);
 
+					for (CPROCESSINGLIST<cint64>::const_iterator it = multiplicityGroupNeighbourIDList.constBegin(), itEnd = multiplicityGroupNeighbourIDList.constEnd(); it != itEnd; ++it) {
+						makeMultiplicitySuccessorsExplicit(getUpToDateIndividual(*it,calcAlgContext),true,calcAlgContext);
+					}
+
 
 					KONCLUCE_TASK_ALGORITHM_MODEL_STRING_INSTRUCTION(mAfterMergingTaskDebugIndiModelString = generateDebugIndiModelStringList(calcAlgContext));
 
@@ -22878,7 +23094,9 @@ namespace Konclude {
 					if (mConfExpandCreatedSuccessorsFromSaturation) {
 						tryExpansionFromSaturatedData(indi,succIndi,conDes,nextDepTrackPoint,saturationIndiNode,&satCachingPossible,&lastSatCachPossibleConDes,calcAlgContext);
 					}
-					CIndividualLinkEdge* ancLink = createNewIndividualsLinksReapplyed(indi,succIndi,roleLinkerIt,ancRole,nextDepTrackPoint,false,calcAlgContext);
+					// the expansion from the saturated label can already have linked the new node to its creator (has-value restriction to the creator)
+					bool existingLinks = succIndi->getReapplyRoleSuccessorHash(false) != nullptr;
+					CIndividualLinkEdge* ancLink = createNewIndividualsLinksReapplyed(indi,succIndi,roleLinkerIt,ancRole,nextDepTrackPoint,existingLinks,calcAlgContext);
 					succIndi->setAncestorLink(ancLink);
 					succIndi->setIndividualAncestorDepth(indi->getIndividualAncestorDepth()+1);
 					if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSATISFIABLECACHED | CIndividualProcessNode::PRFANCESTORSATISFIABLECACHED)) {
@@ -23403,7 +23621,9 @@ namespace Konclude {
 						}
 
 
-						CIndividualLinkEdge* ancLink = createNewIndividualsLinksReapplyed(indi,succIndi,roleLinkerIt,ancRole,depTrackPoint,false,calcAlgContext);
+						// the expansion from the saturated label can already have linked the new node to its creator (has-value restriction to the creator)
+						bool existingLinks = succIndi->getReapplyRoleSuccessorHash(false) != nullptr;
+						CIndividualLinkEdge* ancLink = createNewIndividualsLinksReapplyed(indi,succIndi,roleLinkerIt,ancRole,depTrackPoint,existingLinks,calcAlgContext);
 						succIndi->setAncestorLink(ancLink);
 						succIndi->setIndividualAncestorDepth(indi->getIndividualAncestorDepth()+1);
 						if (indi->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFSATISFIABLECACHED | CIndividualProcessNode::PRFANCESTORSATISFIABLECACHED)) {
@@ -23428,12 +23648,65 @@ namespace Konclude {
 
 
 
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::isMultiplicityIndividualNodeCreationPossible(CIndividualProcessNode*& indi, CRole* role, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext) {
-					if (!mConfMultiplicityIndividualNodes || cardinality < mConfMultiplicityIndividualNodesMinimumCardinality || role->isDataRole() || indi->isNominalIndividualNode()) {
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isMultiplicityIndividualNodeCreationPossible(CIndividualProcessNode*& indi, CRole* role, CSortedNegLinker<CConcept*>* qualification, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext) {
+					if (!mConfMultiplicityIndividualNodes || cardinality < mConfMultiplicityIndividualNodesMinimumCardinality || role->isDataRole() || indi->isNominalIndividualNode() || indi->getMultiplicityData()->hasExplicitSuccessors()) {
 						return false;
 					}
+					// If every successor has to be a nominal, the node would give up its multiplicity successors anyway (see
+					// makeMultiplicitySuccessorsExplicit), but only after some choices and, therefore, again for each of their alternatives.
+					cint64 remainingTestCount = 100;
+					for (CSortedNegLinker<CConcept*>* qualificationIt = qualification; qualificationIt; qualificationIt = qualificationIt->getNext()) {
+						if (isNominalRequired(qualificationIt->getData(),qualificationIt->isNegated(),remainingTestCount)) {
+							return false;
+						}
+					}
 					// at-most restrictions over the role (in the label now or added later) are handled when they are applied
-					return true;
+					return !isNominalRequiredByUniversalRestriction(indi,role);
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalRequiredByUniversalRestriction(CIndividualProcessNode* indi, CRole* role) {
+					CReapplyConceptLabelSet* conSet = indi->getReapplyConceptLabelSet(false);
+					if (!conSet) {
+						return false;
+					}
+					cint64 remainingTestCount = 100;
+					for (CConceptDescriptor* conDes = conSet->getAddingSortedConceptDescriptionLinker(); conDes && remainingTestCount > 0; conDes = conDes->getNext()) {
+						CConcept* concept = conDes->getConcept();
+						bool negated = conDes->getNegation();
+						cint64 opCode = concept->getOperatorCode();
+						CSortedNegLinker<CConcept*>* operandIt = concept->getOperandList();
+						if ((!negated && opCode == CCALL || negated && opCode == CCSOME) && operandIt && !operandIt->getNext()) {
+							if (isNominalRequired(operandIt->getData(),operandIt->isNegated() ^ negated,remainingTestCount) && (concept->getRole() == role || role->hasIndirectSuperRoleTag(concept->getRole()->getRoleTag(),false))) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalRequired(CConcept* concept, bool negated, cint64& remainingTestCount) {
+					if (--remainingTestCount < 0) {
+						return false;
+					}
+					cint64 opCode = concept->getOperatorCode();
+					if (opCode == CCNOMINAL) {
+						return !negated;
+					}
+					bool conjunction = !negated && (opCode == CCAND || opCode == CCEQ || opCode == CCSUB) || negated && opCode == CCOR;
+					bool disjunction = negated && (opCode == CCAND || opCode == CCEQ) || !negated && opCode == CCOR;
+					if (!conjunction && !disjunction || !concept->getOperandList()) {
+						return false;
+					}
+					for (CSortedNegLinker<CConcept*>* operandIt = concept->getOperandList(); operandIt; operandIt = operandIt->getNext()) {
+						bool operandNominalRequired = isNominalRequired(operandIt->getData(),operandIt->isNegated() ^ negated,remainingTestCount);
+						if (operandNominalRequired == conjunction) {
+							// one operand is enough for a conjunction and a disjunction needs all of them
+							return conjunction;
+						}
+					}
+					return disjunction;
 				}
 
 
@@ -23603,6 +23876,10 @@ namespace Konclude {
 						CIndividualLinkEdge* link = roleSuccIt.next();
 						CIndividualProcessNode* neighbourIndi = getSuccessorIndividual(processIndi,link,calcAlgContext);
 						// a Self loop of a multiplicity node relates each represented individual to itself, i.e., it is one neighbour
+						if (nominalNode && neighbourIndi->hasMultiplicity()) {
+							makeVariableMultiplicityExplicit(neighbourIndi,calcAlgContext);
+							neighbourIndi = getUpToDateIndividual(neighbourIndi,calcAlgContext);
+						}
 						if (neighbourIndi->hasMultiplicity() && (nominalNode || !processIndi->isIndividualAncestor(neighbourIndi)) && neighbourIndi->getIndividualNodeID() != processIndi->getIndividualNodeID()) {
 							cint64 multiplicity = neighbourIndi->getMultiplicityData()->getMultiplicity();
 							if (!nominalNode && multiplicity > cardinality && hasMultiplicityIndividualNodeQualification(neighbourIndi,conceptOpLinkerIt)) {
@@ -23686,6 +23963,10 @@ namespace Konclude {
 				void CCalculationTableauCompletionTaskHandleAlgorithm::addNewMergingCandidateIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, bool qualify, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// the neighbours that were linked after the last link the merging knows (e.g., by a merge or a split) become candidates, the
 					// qualification can create branches and is, therefore, only applied if the current merging step is completed
+					if (processIndi->hasMergedIntoIndividualNodeID()) {
+						// the node itself was merged (it is its own neighbour), its neighbours are handled by the merge target
+						return;
+					}
 					CRole* role = conProDes->getConceptDescriptor()->getConcept()->getRole();
 					CSortedNegLinker<CConcept*>* conceptOpLinkerIt = conProDes->getConceptDescriptor()->getConcept()->getOperandList();
 					CReapplyRoleSuccessorHash* roleSuccHash = processIndi->getReapplyRoleSuccessorHash(false);
@@ -23849,6 +24130,7 @@ namespace Konclude {
 					if (locMergedIndiNode->getIndividualNodeID() != locSlotIndiNode->getIndividualNodeID()) {
 						distinctMergedSet->remove(locSlotIndiNode->getIndividualNodeID());
 						distinctMergedSet->insert(locMergedIndiNode->getIndividualNodeID());
+						addDistinctSlotMergeClash(processIndi,mergeDepTrackPoint,branchingMergingProcRest,calcAlgContext);
 						branchingMergingProcRest->setDistinctSetNodeRelocated(true);
 					}
 					if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForMergedIndividualNodes(conProDes,processIndi,locMergedIndiNode)) {
@@ -23902,9 +24184,66 @@ namespace Konclude {
 				}
 
 
+				void CCalculationTableauCompletionTaskHandleAlgorithm::makeVariableMultiplicityExplicit(CIndividualProcessNode* multiplicityIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					if (multiplicityIndi->hasMultiplicity() && multiplicityIndi->getMultiplicityData()->isVariableMultiplicity()) {
+						CIndividualProcessNode* ancIndi = getAncestorIndividual(multiplicityIndi,calcAlgContext);
+						ancIndi = ancIndi ? getUpToDateIndividual(ancIndi,calcAlgContext) : nullptr;
+						if (ancIndi && ancIndi->getMultiplicityGroupLinker() && ancIndi->getIndividualNodeID() != mNumberRestrictionProcessingIndiID) {
+							makeMultiplicitySuccessorsExplicit(ancIndi,true,calcAlgContext);
+						}
+					}
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::makeMultiplicitySuccessorsExplicit(CIndividualProcessNode* processIndi, bool reapplyRestrictions, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// The variable numbers of individuals are chosen for the neighbours as they are, i.e., it is only assumed that neighbours are distinct
+					// that have not been merged. Nominals (or a number restriction of another node) can identify such neighbours later, for which the
+					// merging decisions of this node have no alternatives. Then the node gives up the variable numbers: each multiplicity successor
+					// remains as one individual (there is at least one) and the at-least restrictions are applied again with explicitly distinct
+					// successors, on which the at-most restrictions decide as usual. This happens at most once for a node.
+					if (!processIndi || !processIndi->getMultiplicityGroupLinker()) {
+						return;
+					}
+					CIndividualProcessNode* locProcessIndi = getLocalizedIndividual(processIndi,false,calcAlgContext);
+					CIndividualMultiplicityGroupData* groupLinker = locProcessIndi->getMultiplicityGroupLinker();
+					locProcessIndi->setMultiplicityGroupLinker(nullptr);
+					locProcessIndi->getMultiplicityData()->setExplicitSuccessors(true);
+
+					QSet<quintptr> seenRestrictionSet;
+					for (CIndividualMultiplicityGroupData* groupData = groupLinker; groupData; groupData = groupData->getNext()) {
+						CConceptDescriptor* conDes = groupData->getConceptDescriptor();
+						quintptr restrictionKey = (quintptr)conDes->getConcept() | (quintptr)conDes->isNegated();
+						if (!groupData->isAtLeastGroup() || seenRestrictionSet.contains(restrictionKey)) {
+							continue;
+						}
+						seenRestrictionSet.insert(restrictionKey);
+
+						CPROCESSINGLIST<cint64> variableIndiIDList(calcAlgContext->getUsedTaskProcessorContext());
+						CRoleSuccessorLinkIterator roleSuccIt(locProcessIndi->getRoleSuccessorLinkIterator(conDes->getConcept()->getRole()));
+						while (roleSuccIt.hasNext()) {
+							CIndividualProcessNode* neighbourIndi = getSuccessorIndividual(locProcessIndi,roleSuccIt.next(),calcAlgContext);
+							if (isVariableMultiplicityNeighbour(locProcessIndi,neighbourIndi)) {
+								variableIndiIDList.append(neighbourIndi->getIndividualNodeID());
+							}
+						}
+						for (CPROCESSINGLIST<cint64>::const_iterator it = variableIndiIDList.constBegin(), itEnd = variableIndiIDList.constEnd(); it != itEnd; ++it) {
+							getLocalizedIndividual(*it,calcAlgContext)->getMultiplicityData()->clearMultiplicityData();
+						}
+
+						if (reapplyRestrictions) {
+							CConceptProcessingQueue* conProQueue = locProcessIndi->getConceptProcessingQueue(true);
+							addConceptToProcessingQueue(conDes,groupData->getDependencyTrackPoint(),conProQueue,locProcessIndi,true,calcAlgContext);
+						}
+					}
+					if (reapplyRestrictions) {
+						addIndividualToProcessingQueue(locProcessIndi,calcAlgContext);
+					}
+				}
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::isMultiplicityShiftMerging(CIndividualProcessNode* processIndi) {
 					// the numbers of individuals of the multiplicity successors of a blockable node are variables, nominals count every individual
-					return mConfMultiplicityShiftCheck && !mConfPairwiseMerging && !processIndi->isNominalIndividualNode();
+					return mConfMultiplicityShiftCheck && !mConfPairwiseMerging && !processIndi->isNominalIndividualNode() && !processIndi->getMultiplicityData()->hasExplicitSuccessors();
 				}
 
 
@@ -24343,6 +24682,7 @@ namespace Konclude {
 					if (locMergedIndiNode->getIndividualNodeID() != locSlotIndiNode->getIndividualNodeID()) {
 						distinctMergedSet->remove(locSlotIndiNode->getIndividualNodeID());
 						distinctMergedSet->insert(locMergedIndiNode->getIndividualNodeID());
+						addDistinctSlotMergeClash(processIndi,mergeDepTrackPoint,branchingMergingProcRest,calcAlgContext);
 						branchingMergingProcRest->setDistinctSetNodeRelocated(true);
 					}
 					if (calcAlgContext->getUsedUnsatisfiableCacheRetrievalStrategy()->testUnsatisfiableCacheForMergedIndividualNodes(conProDes,processIndi,locMergedIndiNode)) {
@@ -24552,6 +24892,8 @@ namespace Konclude {
 						CIndividualLinkEdge* ancLink = createNewIndividualsLinksReapplyed(indi,succIndi,roleLinkerIt,ancRole,depTrackPoint,false,calcAlgContext);
 						succIndi->setIndividualType(CIndividualProcessNode::NOMINALINDIVIDUALTYPE);
 						succIndi->setIndividualNominalLevel(indi->getIndividualNominalLevel()+1);
+						// the new nominals are the neighbours with the qualification, the ones that are merged into them have to be qualified
+						addConceptsToIndividual(conceptLinkerIt,negate,succIndi,depTrackPoint,true,true,nullptr,calcAlgContext);
 
 						addIndividualToProcessingQueue(succIndi,calcAlgContext);
 					}
@@ -24704,6 +25046,8 @@ namespace Konclude {
 									addConceptsToIndividual(domainConLinkerIt,false,indiSource,depTrackPoint,true,false,nullptr,calcAlgContext);
 								}
 								applyReapplyQueueConceptsRestricted(indiSource,&reapplyIterator,individualLink,calcAlgContext);
+							} else {
+								individualLink = indiSource->getRoleSuccessorToIndividualLink(role,indiDestination,true);
 							}
 						} else {
 							if (!checkRoleExisting || !hasIndividualsLink(indiDestination,indiSource,role,true,calcAlgContext)) {
@@ -24720,6 +25064,8 @@ namespace Konclude {
 									addConceptsToIndividual(domainConLinkerIt,false,indiDestination,depTrackPoint,true,false,nullptr,calcAlgContext);
 								}
 								applyReapplyQueueConceptsRestricted(indiDestination,&reapplyIterator,individualLink,calcAlgContext);
+							} else {
+								individualLink = indiDestination->getRoleSuccessorToIndividualLink(role,indiSource,true);
 							}
 						}
 						if (ancRole == role) {
@@ -26666,7 +27012,10 @@ namespace Konclude {
 						//}, calcAlgContext);
 
 
-						visitNewlyMergedOnlyDeterministicRepresentativeIndividualsBackendSynchronisationData(indiNode, backendSyncData->getMergedIndividualNodeLinker(), backendSyncData->getLastDirectExpansionHandledMergedNodeLinker(), !backendSyncData->getLastDirectExpansionHandledMergedNodeLinker(), [&](CIndividualProcessNode* baseIndiNode, CIndividualProcessNode* mergedLocBackendSyncDataIndiNode, CDependencyTrackPoint* mergedBackSyncDepTrackPoint)->bool {
+						// deterministic mergings that were handled before have only expanded the inferring neighbours, i.e., the first expansion of all
+						// neighbours has to consider the node itself and all individuals that are already merged into it
+						CXLinker<CIndividualProcessNode*>* allNeighbourExpandedMergingsLinker = backendSyncData->hasMergedIndividualsAllNeighbourExpanded() ? checkingMergingsLinker : nullptr;
+						visitNewlyMergedOnlyDeterministicRepresentativeIndividualsBackendSynchronisationData(indiNode, backendSyncData->getMergedIndividualNodeLinker(), allNeighbourExpandedMergingsLinker, !allNeighbourExpandedMergingsLinker, [&](CIndividualProcessNode* baseIndiNode, CIndividualProcessNode* mergedLocBackendSyncDataIndiNode, CDependencyTrackPoint* mergedBackSyncDepTrackPoint)->bool {
 
 							mergedLocBackendSyncDataIndiNode = getLocalizedIndividual(mergedLocBackendSyncDataIndiNode, false, calcAlgContext);
 							expandIndividualAllNeighboursFromBackendCache(indiNode, mergedLocBackendSyncDataIndiNode, true, false, mergedBackSyncDepTrackPoint, calcAlgContext);

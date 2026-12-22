@@ -80,6 +80,10 @@ namespace Konclude {
 						CCoreConceptDescriptor* getLastAddedCoreConceptDescriptor();
 						CIndividualNodeBlockingTestData* setLastAddedCoreConceptDescriptor(CCoreConceptDescriptor* lastCoreConDes);
 
+						//! whether a candidate with a sufficient label has been refused due to the ancestor of the tested node, i.e., it can become a blocker if the ancestor is modified
+						bool isAncestorDependentCandidateRefused();
+						CIndividualNodeBlockingTestData* setAncestorDependentCandidateRefused(bool refused);
+
 
 					// protected methods
 					protected:
@@ -92,6 +96,7 @@ namespace Konclude {
 						CConceptDescriptor* mLastCoreBlockCandConDes;
 						CCoreConceptDescriptor* mLastAddedCoreConDes;
 						cint64 mLastCoreBlockCandNodeDiff;
+						bool mAncestorDependentCandidateRefused;
 						
 					// private methods
 					private:

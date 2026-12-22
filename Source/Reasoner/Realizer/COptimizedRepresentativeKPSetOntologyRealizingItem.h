@@ -433,6 +433,9 @@ namespace Konclude {
 
 
 
+					bool hasConceptInstancesInitialized(COptimizedKPSetIndividualItem* individualItem);
+					COptimizedKPSetIndividualItem* getConceptInstancesItem(const CRealizationIndividualInstanceItemReference& indiRealItemRef);
+					CBackendRepresentativeMemoryLabelCacheItem* getConceptSetCacheLabelItem(const CRealizationIndividualInstanceItemReference& indiRealItemRef);
 					virtual bool visitTypes(const CRealizationIndividualInstanceItemReference& indiRealItemRef, function<bool(COptimizedKPSetConceptInstancesItem* conceptInstancesItem)> visitFunc, bool visitDirectTypesOnly);
 
 

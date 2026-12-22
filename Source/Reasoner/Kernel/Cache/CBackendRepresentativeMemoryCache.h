@@ -177,6 +177,8 @@ namespace Konclude {
 						CBackendRepresentativeMemoryLabelCacheItem* getAdditionMergedLabel(cint64 labelType, CBackendRepresentativeMemoryLabelCacheItem* additionLabel, CBackendRepresentativeMemoryLabelCacheItem* associatedlabel, CBackendRepresentativeMemoryCacheOntologyData* ontologyData);
 						CBackendRepresentativeMemoryLabelCacheItem* getReducedLabel(cint64 labelType, CBackendRepresentativeMemoryLabelCacheItem* label, function<bool(const CCacheValue& cacheValue)> reduceCheckFunction, CBackendRepresentativeMemoryCacheOntologyData* ontologyData);
 						CBackendRepresentativeMemoryLabelCacheItem* getExtendedLabel(cint64 labelType, CBackendRepresentativeMemoryLabelCacheItem* label, CCacheValue extendingCacheValue, CBackendRepresentativeMemoryCacheOntologyData* ontologyData);
+						//! extends the combination label by the labels of written neighbour links that it does not contain, such that each link has a position in the neighbour array
+						CBackendRepresentativeMemoryLabelCacheItem* getLinksCoveringNeighbourCombinationLabel(CBackendRepresentativeMemoryLabelCacheItem* combinationLabel, CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* neighbourUpdateDataLinker, CBackendRepresentativeMemoryCacheOntologyData* ontologyData);
 						CBackendRepresentativeMemoryCache* addCreatedLabelStatistics(cint64 labelType, CBackendRepresentativeMemoryLabelCacheItem* label, CBackendRepresentativeMemoryCacheOntologyData* ontologyData);
 
 

@@ -2204,11 +2204,49 @@ namespace Konclude {
 
 
 
+			bool COptimizedRepresentativeKPSetOntologyRealizingItem::hasConceptInstancesInitialized(COptimizedKPSetIndividualItem* individualItem) {
+				// items that are created on demand (e.g., for possibly same individuals or possible role neighbours) do not have concept instances,
+				// i.e., all types of the individual are known and have to be read from the concept set label of the representative cache
+				return individualItem && !individualItem->getKnownPossibleInstancesHash()->isEmpty();
+			}
+
+
+			COptimizedKPSetIndividualItem* COptimizedRepresentativeKPSetOntologyRealizingItem::getConceptInstancesItem(const CRealizationIndividualInstanceItemReference& indiRealItemRef) {
+				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiRealItemRef.getRealizationInstanceItem();
+				if (!hasConceptInstancesInitialized(individualItem) && mBackendAssocCacheReader) {
+					// only the individual that represents deterministically same individuals gets an item for possible types, i.e., the test
+					// results of the possible types are only available there
+					CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssocCacheReader->getIndividualAssociationData(indiRealItemRef.getIndividualID());
+					if (indiAssData && indiAssData->getRepresentativeSameIndividualId() != indiRealItemRef.getIndividualID()) {
+						COptimizedKPSetIndividualItem* representativeItem = getInstanceItem(CIndividualReference(indiAssData->getRepresentativeSameIndividualId()),true);
+						if (hasConceptInstancesInitialized(representativeItem)) {
+							return representativeItem;
+						}
+					}
+				}
+				return individualItem;
+			}
+
+
+			CBackendRepresentativeMemoryLabelCacheItem* COptimizedRepresentativeKPSetOntologyRealizingItem::getConceptSetCacheLabelItem(const CRealizationIndividualInstanceItemReference& indiRealItemRef) {
+				cint64 indiId = indiRealItemRef.getIndividualID();
+				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiRealItemRef.getRealizationInstanceItem();
+				if (individualItem && individualItem->getIndividualId() != indiId) {
+					// the types of same individuals are those of the individual that represents them
+					CBackendRepresentativeMemoryLabelCacheItem* labelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(individualItem->getIndividualId(), CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+					if (labelItem) {
+						return labelItem;
+					}
+				}
+				return mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiId, CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+			}
+
+
+
 			bool COptimizedRepresentativeKPSetOntologyRealizingItem::isConceptInstance(const CRealizationIndividualInstanceItemReference& indiRealItemRef, CConceptInstantiatedItem* conItem) {
-				CConceptInstanceItem* indiItem = (CConceptInstanceItem*)indiRealItemRef.getRealizationInstanceItem();
 				COptimizedKPSetConceptInstancesItem* conceptItem = (COptimizedKPSetConceptInstancesItem*)conItem;
-				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiItem;
-				if (indiItem) {
+				COptimizedKPSetIndividualItem* individualItem = getConceptInstancesItem(indiRealItemRef);
+				if (hasConceptInstancesInitialized(individualItem)) {
 					COptimizedKPSetConceptInstancesHash* knownPossibleInstancesHash = individualItem->getKnownPossibleInstancesHash();
 					if (knownPossibleInstancesHash) {
 						const COptimizedKPSetConceptInstancesHashData& hashData = knownPossibleInstancesHash->value(conceptItem);
@@ -2218,7 +2256,7 @@ namespace Konclude {
 						}
 					}
 				} else {
-					CBackendRepresentativeMemoryLabelCacheItem* labelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+					CBackendRepresentativeMemoryLabelCacheItem* labelItem = getConceptSetCacheLabelItem(indiRealItemRef);
 					if (labelItem) {
 						COptimizedRepresentativeKPSetConceptSetCacheLabelItemData* labelItemData = getRepresentativeCacheConceptSetLabelItemData(labelItem, false);
 						if (labelItemData) {
@@ -2237,10 +2275,9 @@ namespace Konclude {
 				if (!conItem) {
 					return requiresConceptInstanceRealization(indiRealItemRef);
 				}
-				CConceptInstanceItem* indiItem = (CConceptInstanceItem*)indiRealItemRef.getRealizationInstanceItem();
 				COptimizedKPSetConceptInstancesItem* conceptItem = (COptimizedKPSetConceptInstancesItem*)conItem;
-				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiItem;
-				if (indiItem) {
+				COptimizedKPSetIndividualItem* individualItem = getConceptInstancesItem(indiRealItemRef);
+				if (hasConceptInstancesInitialized(individualItem)) {
 					COptimizedKPSetConceptInstancesHash* knownPossibleInstancesHash = individualItem->getKnownPossibleInstancesHash();
 					if (knownPossibleInstancesHash) {
 						const COptimizedKPSetConceptInstancesHashData& hashData = knownPossibleInstancesHash->value(conceptItem);
@@ -2252,7 +2289,7 @@ namespace Konclude {
 						}
 					}
 				} else {
-					CBackendRepresentativeMemoryLabelCacheItem* labelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+					CBackendRepresentativeMemoryLabelCacheItem* labelItem = getConceptSetCacheLabelItem(indiRealItemRef);
 					if (labelItem) {
 						COptimizedRepresentativeKPSetConceptSetCacheLabelItemData* labelItemData = getRepresentativeCacheConceptSetLabelItemData(labelItem, false);
 						if (labelItemData) {
@@ -2269,9 +2306,8 @@ namespace Konclude {
 
 
 			bool COptimizedRepresentativeKPSetOntologyRealizingItem::requiresConceptInstanceRealization(const CRealizationIndividualInstanceItemReference& indiRealItemRef) {
-				CConceptInstanceItem* indiItem = (CConceptInstanceItem*)indiRealItemRef.getRealizationInstanceItem();
-				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiItem;
-				if (indiItem) {
+				COptimizedKPSetIndividualItem* individualItem = getConceptInstancesItem(indiRealItemRef);
+				if (hasConceptInstancesInitialized(individualItem)) {
 					COptimizedKPSetConceptInstancesHash* knownPossibleInstancesHash = individualItem->getKnownPossibleInstancesHash();
 					for (QHash<COptimizedKPSetConceptInstancesItem*, COptimizedKPSetConceptInstancesHashData>::const_iterator it = knownPossibleInstancesHash->constBegin(), itEnd = knownPossibleInstancesHash->constEnd(); it != itEnd; ++it) {
 						const COptimizedKPSetConceptInstancesHashData& hashData = it.value();
@@ -2283,7 +2319,7 @@ namespace Konclude {
 						}
 					}					
 				} else {
-					CBackendRepresentativeMemoryLabelCacheItem* labelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+					CBackendRepresentativeMemoryLabelCacheItem* labelItem = getConceptSetCacheLabelItem(indiRealItemRef);
 					if (labelItem) {
 						COptimizedRepresentativeKPSetConceptSetCacheLabelItemData* labelItemData = getRepresentativeCacheConceptSetLabelItemData(labelItem, false);
 						if (labelItemData) {
@@ -2320,8 +2356,8 @@ namespace Konclude {
 			bool COptimizedRepresentativeKPSetOntologyRealizingItem::visitTypes(const CRealizationIndividualInstanceItemReference& indiRealItemRef, function<bool(COptimizedKPSetConceptInstancesItem* conceptInstancesItem)> visitFunc, bool visitDirectTypesOnly) {
 
 				bool continueVisiting = true;
-				COptimizedKPSetIndividualItem* individualItem = (COptimizedKPSetIndividualItem*)indiRealItemRef.getRealizationInstanceItem();
-				if (individualItem) {
+				COptimizedKPSetIndividualItem* individualItem = getConceptInstancesItem(indiRealItemRef);
+				if (hasConceptInstancesInitialized(individualItem)) {
 					COptimizedKPSetConceptInstancesHash* knownPossibleInstancesHash = individualItem->getKnownPossibleInstancesHash();
 					if (knownPossibleInstancesHash) {
 
@@ -2336,7 +2372,7 @@ namespace Konclude {
 
 					}
 				} else {
-					CBackendRepresentativeMemoryLabelCacheItem* labelItem = mBackendAssocCacheReader->getIndividualAssociatedCacheLabelItem(indiRealItemRef.getIndividualID(), CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL);
+					CBackendRepresentativeMemoryLabelCacheItem* labelItem = getConceptSetCacheLabelItem(indiRealItemRef);
 					if (labelItem) {
 						COptimizedRepresentativeKPSetConceptSetCacheLabelItemData* labelItemData = getRepresentativeCacheConceptSetLabelItemData(labelItem, false);
 						if (labelItemData) {

@@ -166,6 +166,22 @@ namespace Konclude {
 			namespace Algorithm {
 
 
+				//! Changes a value until the end of the scope, also if an exception (e.g., for a clash) leaves it
+				template<class T>
+				class CScopedValueChange {
+					public:
+						CScopedValueChange(T& value, const T& newValue) : mValue(value), mPrevValue(value) {
+							mValue = newValue;
+						}
+						~CScopedValueChange() {
+							mValue = mPrevValue;
+						}
+					private:
+						T& mValue;
+						T mPrevValue;
+				};
+
+
 				/*! 
 				 *
 				 *		\class		CCalculationTableauCompletionTaskHandleAlgorithm
@@ -319,8 +335,8 @@ namespace Konclude {
 						CTrackedClashedDescriptor* getBacktrackedDeterministicClashedDescriptors(CTrackedClashedDescriptor* trackedClashedDes, CTrackedClashedDependencyLine* trackingLine, cint64* minIndiLevel, CCalculationAlgorithmContextBase* calcAlgContext);
 						CTrackedClashedDescriptor* tryGetInvalidSameIndividualNodeLevelBacktrackedDeterministicClashedDescriptors(CTrackedClashedDescriptor* trackedClashedDes, CTrackedClashedDependencyLine* trackingLine, cint64* minIndiLevel, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool initializeTrackingLine(CTrackedClashedDependencyLine* trackingLine, CTrackedClashedDescriptor* trackingClashes, CCalculationAlgorithmContextBase* calcAlgContext);
-						CTrackedClashedDescriptor* createTrackedClashesDescriptors(CClashedDependencyDescriptor* clashes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan = nullptr, bool copyIndependentConceptDescriptors = false);
-						CTrackedClashedDescriptor* createTrackedClashesDescriptor(CClashedDependencyDescriptor* clashDes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan = nullptr, bool copyIndependentConceptDescriptors = false);
+						CTrackedClashedDescriptor* createTrackedClashesDescriptors(CClashedDependencyDescriptor* clashes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan = nullptr, bool copyConceptDescriptors = false);
+						CTrackedClashedDescriptor* createTrackedClashesDescriptor(CClashedDependencyDescriptor* clashDes, CCalculationAlgorithmContextBase* calcAlgContext, CMemoryAllocationManager* tmpMemMan = nullptr, bool copyConceptDescriptors = false);
 						CIndividualProcessNode* getCoresspondingIndividualNodeFromDependency(CDependencyTrackPoint* depTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getCoresspondingIndividualNodeFromDependency(CDependencyNode* depNode, CCalculationAlgorithmContextBase* calcAlgContext);
 
@@ -692,6 +708,11 @@ namespace Konclude {
 						void initializeMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, CRoleSuccessorLinkIterator* roleSuccIt, CIndividualLinkEdge* usingLastLink, CSortedNegLinker<CConcept*>* conceptOpLinkerIt, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool qualifyMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						cint64 countMergedAwayMergingCandidates(CIndividualProcessNode* processIndi, CRole* role, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest);
+						/// adds the merge of a distinct slot into another node to the clashes of the slots
+						void addDistinctSlotMergeClash(CIndividualProcessNode* processIndi, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						/// adds all merges by which the slot was merged away (by other restrictions) to the clashes of the slots
+						void addMergedAwayDistinctSlotClashes(CIndividualProcessNode* processIndi, cint64 slotIndiID, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						CClashedDependencyDescriptor* getDistinctSlotClashDescriptors(CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest);
 						cint64 initializeNominalMergingDistinctNodes(CIndividualProcessNode* processIndi, CRole* role, CPROCESSSET<cint64>* distinctMergedSet, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool mergeMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 linkCount, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool mergeMergingIndividualNodesPairwise(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64 linkCount, cint64 cardinality, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -792,6 +813,8 @@ namespace Konclude {
 						bool hasRoleSuccessorConcept(CIndividualProcessNode*& processIndi, CRole* role, CConcept* concept, bool conceptNegation, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool hasRoleSuccessorConcepts(CIndividualProcessNode*& processIndi, CRole* role, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getRoleSuccessorWithConcepts(CIndividualProcessNode*& processIndi, CRole* role, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CCalculationAlgorithmContextBase* calcAlgContext);
+						/// collects pairwise distinct successors that have the qualification
+						void collectDistinctQualifiedNeighbours(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CPROCESSINGLIST<cint64>& distinctIndiIDList, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool hasDistinctRoleSuccessorConcepts(CIndividualProcessNode*& processIndi, CRole* role, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, cint64 distinctCount, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool hasAncestorIndividualNode(CIndividualProcessNode*& processIndi, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -879,6 +902,7 @@ namespace Konclude {
 						bool detectIndividualNodeBlockedStatus(CIndividualProcessNode*& testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getBlockingIndividualNode(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getAncestorBlockingIndividualNode(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool requiresCompleteBlockerSearch(CIndividualProcessNode* blockingTestIndi, CIndividualNodeBlockingTestData* blockData, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getAnywhereBlockingIndividualNode(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getAnywhereBlockingIndividualNodeCanidateHashed(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* getAnywhereBlockingIndividualNodeLinkedCanidateHashed(CIndividualProcessNode* blockingTestIndi, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -902,6 +926,7 @@ namespace Konclude {
 
 
 						bool signatureCachedIndividualNodeBlock(CIndividualProcessNode*& indi, CIndividualNodeBlockingTestData* blockData, CIndividualProcessNode*& blockerIndiNode, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isSameOrDescendantIndividualNode(CIndividualProcessNode* testIndi, CIndividualProcessNode* ancestorIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool continueIndividualNodeBlock(CIndividualProcessNode*& indi, CIndividualNodeBlockingTestData* blockData, CIndividualProcessNode*& blockerIndiNode, CBlockingAlternativeData** blockAltData, CCalculationAlgorithmContextBase* calcAlgContext);
 						void reactivateIndirectBlockedSuccessors(CIndividualProcessNode*& indi, bool recursive, CCalculationAlgorithmContextBase* calcAlgContext);
 
@@ -935,7 +960,10 @@ namespace Konclude {
 						CIndividualProcessNode* createSuccessorIndividual(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, CIndividualSaturationProcessNode* saturationIndiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* tryExtendFunctionalSuccessorIndividual(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, CIndividualSaturationProcessNode* saturationIndiNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						void createDistinctSuccessorIndividuals(CIndividualProcessNode*& indi, CConceptDescriptor* conDes, CPROCESSINGLIST<CIndividualProcessNode*>& indiList, CSortedNegLinker<CRole*>* roleLinkerIt, CRole* ancRole, CSortedNegLinker<CConcept*>* conceptLinkerIt, bool negate, CDependencyTrackPoint* depTrackPoint, cint64 succCardCount, CCalculationAlgorithmContextBase* calcAlgContext);
-						bool isMultiplicityIndividualNodeCreationPossible(CIndividualProcessNode*& indi, CRole* role, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext);
+						/// whether each instance of the concept is a nominal, by its operands (at most as many concepts as given are tested)
+						bool isNominalRequired(CConcept* concept, bool negated, cint64& remainingTestCount);
+						bool isNominalRequiredByUniversalRestriction(CIndividualProcessNode* indi, CRole* role);
+						bool isMultiplicityIndividualNodeCreationPossible(CIndividualProcessNode*& indi, CRole* role, CSortedNegLinker<CConcept*>* qualification, cint64 cardinality, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* materializeMultiplicityIndividualNode(CIndividualProcessNode* multiplicityIndi, bool splitOnly, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* splitMultiplicityIndividualNode(CIndividualProcessNode* multiplicityIndi, cint64 keptCount, bool copyLabel, CCalculationAlgorithmContextBase* calcAlgContext, CDependencyTrackPoint* splitDepTrackPoint = nullptr);
 						CIndividualProcessNode* splitMultiplicityIndividualNodeByCopy(CIndividualProcessNode* locMultiplicityIndi, cint64 keptCount, bool keepVariable, CDependencyTrackPoint* splitDepTrackPoint, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -952,6 +980,8 @@ namespace Konclude {
 						bool hasSameOriginVariableMultiplicityNeighbour(CIndividualProcessNode* processIndi, CRole* role, CSortedNegLinker<CConcept*>* qualification, CCalculationAlgorithmContextBase* calcAlgContext);
 						CIndividualProcessNode* setMultiplicityWitness(CIndividualProcessNode* indi, cint64 multiplicity, CCalculationAlgorithmContextBase* calcAlgContext);
 						void addMultiplicityGroup(CIndividualProcessNode*& processIndi, CConceptDescriptor* conDes, CDependencyTrackPoint* depTrackPoint, bool atLeast, cint64 bound, CCalculationAlgorithmContextBase* calcAlgContext);
+						void makeVariableMultiplicityExplicit(CIndividualProcessNode* multiplicityIndi, CCalculationAlgorithmContextBase* calcAlgContext);
+						void makeMultiplicitySuccessorsExplicit(CIndividualProcessNode* processIndi, bool reapplyRestrictions, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool checkMultiplicityShifting(CIndividualProcessNode*& processIndi, CConceptDescriptor* processingConDes, CPROCESSSET<cint64>* processingSlots, cint64 processingBound, bool boundEachProcessingMember, CClashedDependencyDescriptor* clashDescriptors, CDependencyTrackPoint* processingDepTrackPoint, bool throwClash, CCalculationAlgorithmContextBase* calcAlgContext);
 						void mergeShiftedMultiplicityCandidate(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, cint64 cardinality, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CClashedDependencyDescriptor* clashDescriptors, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						void executeShiftedMultiplicityMerge(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, cint64& linkCount, cint64& distinctCount, CBranchingMergingIndividualNodeCandidateLinker* mergeCandLinker, CIndividualProcessNode* mergingIndiNode, CIndividualProcessNode* slotIndiNode, CBranchingMergingProcessingRestrictionSpecification::MULTIPLICITYMERGINGSTRUCTURE structure, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -1291,6 +1321,8 @@ namespace Konclude {
 						bool mConfDisjunctSaturationExclusionCheck;
 						bool mConfDeferQualificationChoicesOrdering;
 						CIndividualMultiplicityShiftChecker mMultiplicityShiftChecker;
+						// node whose at-most or functionality restriction is processed, its merging decisions consider the variable numbers of individuals
+						cint64 mNumberRestrictionProcessingIndiID;
 						bool mConfConsRestrictedNonStrictIndiNodeProcessing;
 						bool mConfUniqueNameAssumption;
 						bool mConfPairwiseMerging;

@@ -5124,7 +5124,14 @@ namespace Konclude {
 			COptimizedRepresentativeKPSetOntologyRealizingThread* COptimizedRepresentativeKPSetOntologyRealizingThread::mergeSameIndividualItems(COptimizedKPSetIndividualItem* instantiatedItem1, COptimizedKPSetIndividualItem* instantiatedItem2, COptimizedRepresentativeKPSetOntologyRealizingItem* reqConfPreCompItem) {
 				COptimizedKPSetIndividualItem* mergedIntoInstantiatedItem = instantiatedItem1;
 				COptimizedKPSetIndividualItem* mergingInstantiatedItem = instantiatedItem2;
-				if (instantiatedItem2->getPossibleInstantiatedCount() + instantiatedItem2->getPossibleSameInstantiatedItemSet() < instantiatedItem1->getPossibleInstantiatedCount() + instantiatedItem1->getPossibleSameInstantiatedItemSet()) {
+				bool typesInitialized1 = !instantiatedItem1->getKnownPossibleInstancesHash()->isEmpty();
+				bool typesInitialized2 = !instantiatedItem2->getKnownPossibleInstancesHash()->isEmpty();
+				bool mergeIntoItem2 = instantiatedItem2->getPossibleInstantiatedCount() + instantiatedItem2->getPossibleSameInstantiatedItemSet() < instantiatedItem1->getPossibleInstantiatedCount() + instantiatedItem1->getPossibleSameInstantiatedItemSet();
+				if (typesInitialized1 != typesInitialized2) {
+					// the item with the (possible) types has to represent the same individuals, an item that is created on demand does not have them
+					mergeIntoItem2 = typesInitialized2;
+				}
+				if (mergeIntoItem2) {
 					mergedIntoInstantiatedItem = instantiatedItem2;
 					mergingInstantiatedItem = instantiatedItem1;
 				}

@@ -884,6 +884,28 @@ namespace Konclude {
 
 
 
+				CBackendRepresentativeMemoryLabelCacheItem* CBackendRepresentativeMemoryCache::getLinksCoveringNeighbourCombinationLabel(CBackendRepresentativeMemoryLabelCacheItem* combinationLabel, CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* neighbourUpdateDataLinker, CBackendRepresentativeMemoryCacheOntologyData* ontologyData) {
+					if (!combinationLabel) {
+						return combinationLabel;
+					}
+					for (CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* neighbourUpdateDataLinkerIt = neighbourUpdateDataLinker; neighbourUpdateDataLinkerIt; neighbourUpdateDataLinkerIt = neighbourUpdateDataLinkerIt->getNext()) {
+						CBackendRepresentativeMemoryLabelCacheItem* neighbourLabel = neighbourUpdateDataLinkerIt->getNeighbourRoleInstantiatedCompinationLabelReference().getReferredLabelData();
+						if (!neighbourLabel) {
+							CBackendRepresentativeMemoryCacheTemporaryLabelWriteDataLinker* tmpNeighbourLabel = neighbourUpdateDataLinkerIt->getNeighbourRoleInstantiatedCompinationLabelReference().getReferredTemporaryLabelData();
+							if (tmpNeighbourLabel) {
+								neighbourLabel = (CBackendRepresentativeMemoryLabelCacheItem*)tmpNeighbourLabel->getTemporaryData();
+							}
+						}
+						if (neighbourLabel && !combinationLabel->hasCachedTagValue(neighbourLabel->getCacheEntryID())) {
+							CCacheValue extendingCacheValue;
+							extendingCacheValue.initCacheValue(neighbourLabel->getCacheEntryID(), (cint64)neighbourLabel, CCacheValue::CACHE_VALUE_TAG_AND_ENTRY);
+							combinationLabel = getExtendedLabel(CBackendRepresentativeMemoryLabelCacheItem::NEIGHBOUR_INSTANTIATED_ROLE_SET_COMBINATION_LABEL, combinationLabel, extendingCacheValue, ontologyData);
+						}
+					}
+					return combinationLabel;
+				}
+
+
 				CBackendRepresentativeMemoryLabelCacheItem* CBackendRepresentativeMemoryCache::getAdditionMergedLabel(cint64 labelType, CBackendRepresentativeMemoryLabelCacheItem* additionLabel, CBackendRepresentativeMemoryLabelCacheItem* associatedlabel, CBackendRepresentativeMemoryCacheOntologyData* ontologyData) {
 					CBackendRepresentativeMemoryCacheContext* context = ontologyData->getOntologyContext();
 					if (!additionLabel) {
@@ -2016,6 +2038,15 @@ namespace Konclude {
 							CBackendRepresentativeMemoryLabelCacheItem* propMarkLabelItem = ontologyData->getPrioritizedPropagationMarkedNeighbourLabelItem();
 							CBackendRepresentativeMemoryCacheTemporaryIndividualRoleSetNeighbourUpdateDataLinker* roleSetNeighbourUpdateDataLinker = tempAssWriteDataLinkerIt->getRoleSetNeighbourUpdateDataLinker();
 							// create role set neighbour array and neighbour role set hash, if addition, then copy previous data
+
+							// the writer omits the combination label if the label that it has read already covers its links, but the label may have been replaced in the meantime
+							CBackendRepresentativeMemoryLabelCacheItem* linksCoveringNeighbourRoleSetCompLabel = getLinksCoveringNeighbourCombinationLabel(newNeighbourRoleSetCompLabel, roleSetNeighbourUpdateDataLinker, ontologyData);
+							if (linksCoveringNeighbourRoleSetCompLabel != newNeighbourRoleSetCompLabel) {
+								CBackendRepresentativeMemoryLabelCacheItem* uncoveringNeighbourRoleSetCompLabel = newNeighbourRoleSetCompLabel;
+								newNeighbourRoleSetCompLabel = linksCoveringNeighbourRoleSetCompLabel;
+								locAssociationData->setLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::NEIGHBOUR_INSTANTIATED_ROLE_SET_COMBINATION_LABEL, newNeighbourRoleSetCompLabel);
+								updateIndexedAssociationCount(locAssociationData, uncoveringNeighbourRoleSetCompLabel, CBackendRepresentativeMemoryLabelCacheItem::NEIGHBOUR_INSTANTIATED_ROLE_SET_COMBINATION_LABEL, ontologyData);
+							}
 
 							CBackendRepresentativeMemoryLabelCacheItemIndividualRoleSetNeighbourArrayIndexExtensionData* newArrayIndexData = getIndividualNeighbourArrayIndexExtensionData(newNeighbourRoleSetCompLabel, ontologyData);
 

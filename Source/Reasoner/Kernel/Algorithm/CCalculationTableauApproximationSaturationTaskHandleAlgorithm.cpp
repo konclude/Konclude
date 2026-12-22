@@ -3190,8 +3190,8 @@ namespace Konclude {
 														if (succRoleData) {
 															if (succRoleData->mActiveCount <= 0) {
 																ancestorInsufficient = false;
-															} else {
-
+															} else if (functionallyRestrictedSuccessorNode) {
+																// without a successor node (e.g., the successor is a nominal of a has-value restriction) the ancestor stays insufficient
 
 																bool funcSuccAllRolePredMerged = false;
 																CSaturationIndividualNodeSuccessorExtensionData* succExtData = functionallyRestrictedSuccessorNode->getSuccessorExtensionData(false);
@@ -5292,11 +5292,57 @@ namespace Konclude {
 							}
 							return false;
 						} else {
+							// the nominal is only in the representative cache
+							bool insufficient = false;
+							CReapplyConceptSaturationLabelSet* satIndiNodeConSet = indiProcSatNode->getReapplyConceptSaturationLabelSet(false);
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssCaceHandler->getIndividualAssociationData(nominal,calcAlgContext);
+							if (indiAssData) {
+								mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* nominalConcept, bool nominalConceptNegation, bool deterministic)->bool {
+									insufficient = !satIndiNodeConSet->containsConcept(nominalConcept,nominalConceptNegation);
+									return !insufficient;
+								}, false, true, calcAlgContext);
+							}
+							return insufficient;
+						}
+					} else {
+						return true;
+					}
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasNonDeterministicCachedConcept(CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData, CCalculationAlgorithmContextBase* calcAlgContext) {
+					bool nonDeterministic = false;
+					mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* concept, bool conceptNegation, bool deterministic)->bool {
+						nonDeterministic = true;
+						return false;
+					}, false, true, calcAlgContext);
+					return nonDeterministic;
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isNominalRestrictionPropagatingNewConcept(CConcept* reapplyConcept, bool reapplyConceptNegation, CRole* role, CIndividualSaturationProcessNode*& satIndiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// Does the restriction of a nominal add something to the label of the new neighbour that is connected over the role?
+					CReapplyConceptSaturationLabelSet* satConSet = satIndiNode->getReapplyConceptSaturationLabelSet(false);
+					cint64 reapplyConceptCode = reapplyConcept->getOperatorCode();
+					CConceptOperator* reapplyConceptOperator = reapplyConcept->getConceptOperator();
+					if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_PROPAGATION_ALL_TYPE)) {
+						return true;
+					} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE) || reapplyConceptNegation && reapplyConceptCode == CCSOME) {
+						for (CSortedNegLinker<CConcept*>* reapplyConceptOpLinkerIt = reapplyConcept->getOperandList(); reapplyConceptOpLinkerIt; reapplyConceptOpLinkerIt = reapplyConceptOpLinkerIt->getNext()) {
+							CConcept* reapplyOperandConcept = reapplyConceptOpLinkerIt->getData();
+							bool reapplyOperandConceptNegation = reapplyConceptOpLinkerIt->isNegated()^reapplyConceptNegation;
+							if (!satConSet->containsConcept(reapplyOperandConcept,reapplyOperandConceptNegation)) {
+								return true;
+							}
+						}
+					} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_AQAND_TYPE)) {
+						if (testAutomateTransitionOperandsAddable(satIndiNode,reapplyConcept,role,calcAlgContext)) {
 							return true;
 						}
 					} else {
 						return true;
 					}
+					return false;
 				}
 
 
@@ -5311,16 +5357,14 @@ namespace Konclude {
 						CIndividualProcessNode* detNominalProcessNode = getCorrectedNode(nominalID,mDetCachedCGIndiVector,mCalcAlgContext);
 						if (detNominalProcessNode) {
 							CIndividualProcessNode* nonDetNominalProcessNode = getCorrectedNode(nominalID,mNonDetCachedCGIndiVector,mCalcAlgContext);
-							CReapplyConceptLabelSet* detNominalReapplyConSet = detNominalProcessNode->getReapplyConceptLabelSet(false);
 							CReapplyRoleSuccessorHash* nonDetNominalReapplyRoleSuccHash = nonDetNominalProcessNode->getReapplyRoleSuccessorHash(false);
-
-							CReapplyConceptSaturationLabelSet* satIndiNodeConSet = indiProcSatNode->getReapplyConceptSaturationLabelSet(false);
 
 							if (nonDetNominalReapplyRoleSuccHash) {
 								for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
 									CRole* superRole = superRoleIt->getData();
 									bool inversedSuperRole = superRoleIt->isNegated();
-									if (!inversedSuperRole) {
+									// the nominal sees the new neighbour over the inverse of the role (see the VALUE rule)
+									if (inversedSuperRole) {
 										// the cached completion graph is shared, so its dynamic reapply entries must not be consumed
 										CReapplyQueueIterator reapplyRoleIt(nonDetNominalReapplyRoleSuccHash->getRoleReapplyIterator(superRole, false));
 										while (reapplyRoleIt.hasNext()) {
@@ -5328,31 +5372,30 @@ namespace Konclude {
 											CConceptDescriptor* reapplyConDes = reapplyDes->getConceptDescriptor();
 											CConcept* reapplyConcept = reapplyConDes->getConcept();
 											bool reapplyConceptNegation = reapplyConDes->isNegated();
-											if (!reapplyConceptNegation && detNominalReapplyConSet->containsConcept(reapplyConcept,reapplyConceptNegation)) {
-
-												cint64 reapplyConceptCode = reapplyConcept->getOperatorCode();
-												CConceptOperator* reapplyConceptOperator = reapplyConcept->getConceptOperator();
-												if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_PROPAGATION_ALL_TYPE)) {
-													return true;
-												} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE) || reapplyConceptNegation && reapplyConceptCode == CCSOME) {
-													for (CSortedNegLinker<CConcept*>* reapplyConceptOpLinkerIt = reapplyConcept->getOperandList(); reapplyConceptOpLinkerIt; reapplyConceptOpLinkerIt = reapplyConceptOpLinkerIt->getNext()) {
-														CConcept* reapplyOperandConcept = reapplyConceptOpLinkerIt->getData();
-														bool reapplyOperandConceptNegation = reapplyConceptOpLinkerIt->isNegated()^reapplyConceptNegation;
-														if (!satIndiNodeConSet->containsConcept(reapplyOperandConcept,reapplyOperandConceptNegation)) {
-															return true;
-														}
-													}
-												} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_AQAND_TYPE)) {
-													testAutomateTransitionOperandsAddable(indiProcSatNode,reapplyConcept,role,mCalcAlgContext);
-												} else {
-													return true;
-												}
-												return false;
+											if (isNominalRestrictionPropagatingNewConcept(reapplyConcept,reapplyConceptNegation,role,indiProcSatNode,calcAlgContext)) {
+												return true;
 											}
 										}
 									}
 								}
 							}
+						} else {
+							// the nominal is only in the representative cache
+							bool insufficient = false;
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssCaceHandler->getIndividualAssociationData(nominal,calcAlgContext);
+							if (indiAssData) {
+								mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* nominalConcept, bool nominalConceptNegation, bool deterministic)->bool {
+									if (nominalConcept->getRole() && !isNeighbourIndependentConcept(nominalConcept,nominalConceptNegation)) {
+										for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt && !insufficient; superRoleIt = superRoleIt->getNext()) {
+											if (superRoleIt->isNegated() && superRoleIt->getData() == nominalConcept->getRole()) {
+												insufficient = isNominalRestrictionPropagatingNewConcept(nominalConcept,nominalConceptNegation,role,indiProcSatNode,calcAlgContext);
+											}
+										}
+									}
+									return !insufficient;
+								}, false, true, calcAlgContext);
+							}
+							return insufficient;
 						}
 						return false;
 					} else {
@@ -7484,6 +7527,9 @@ namespace Konclude {
 									setInsufficientNodeOccured(mCalcAlgContext);
 								}
 
+								if (indiAssData && hasNonDeterministicCachedConcept(indiAssData,mCalcAlgContext)) {
+									addCriticalConceptDescriptor(conDes,CCriticalSaturationConceptTypeQueues::CCT_VALUE,processIndi,mCalcAlgContext);
+								}
 								addNominalDependentIndividualNode(nominalID,processIndi,CSaturationNominalDependentNodeData::VALUECONNECTION,mCalcAlgContext);
 							}
 
@@ -7677,6 +7723,9 @@ namespace Konclude {
 											return true;
 										}, true, false, mCalcAlgContext);
 
+										if (hasNonDeterministicCachedConcept(indiAssData,mCalcAlgContext)) {
+											addCriticalConceptDescriptor(conDes,CCriticalSaturationConceptTypeQueues::CCT_NOMINAL,processIndi,mCalcAlgContext);
+										}
 									}
 								}
 							}
