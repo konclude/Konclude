@@ -49,6 +49,11 @@ namespace Konclude {
 									CIndividualProcessNodeVector* compGraphCachedProcNodeVec = compGraphCachedCalcTask->getProcessingDataBox()->getIndividualProcessNodeVector();
 									if (indiProcessNode->getIndividualNodeID() <= compGraphCachedProcNodeVec->getItemMaxIndex()) {
 										CIndividualProcessNode* compIndiProcNode = compGraphCachedProcNodeVec->getData(indiProcessNode->getIndividualNodeID());
+										// a node that the cached graph merged into another one is represented by that node, its own label stays
+										// at the state before the merge
+										while (compIndiProcNode && compIndiProcNode->getMergedIntoIndividualNodeID() != compIndiProcNode->getIndividualNodeID()) {
+											compIndiProcNode = compGraphCachedProcNodeVec->getData(compIndiProcNode->getMergedIntoIndividualNodeID());
+										}
 										if (compIndiProcNode && compIndiProcNode->getReapplyConceptLabelSet(false)->containsConcept(branchedConcept,branchedConceptNegated)) {
 											disjunctCached = true;
 										}
@@ -67,7 +72,8 @@ namespace Konclude {
 					double priority = 0.;
 					double maxBranchCount = branchingConcept->getConcept()->getOperandCount();
 
-					// the cached model bonus (at most 0.1) is weighted with how often the preferred disjunct of this disjunction led to a
+					// the cached model bonus (at most 0.2, as much as the learned offsets of two disjuncts can differ, so that a reliable cached
+					// choice, on which other cached nodes rely, is not outranked by learned records) is weighted with how often the preferred disjunct of this disjunction led to a
 					// model rather than to a clash in tasks of the same purpose (consistency, classification, realization, answering)
 					double prioritySubOffset = 0.2;
 					if (cachedModelContainsDisjunct) {
@@ -80,7 +86,7 @@ namespace Konclude {
 								cachedModelReliability = disjunctionStats->getCachedModelPreferenceReliability(branchingTask->getTaskPurpose());
 							}
 						}
-						prioritySubOffset = 0.2 + 0.1 * cachedModelReliability;
+						prioritySubOffset = 0.2 + 0.2 * cachedModelReliability;
 					}
 
 					// the learned offset (at most 0.1 in each direction) is smoothed, so that a few lucky tries do not outrank a long record,

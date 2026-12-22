@@ -16476,6 +16476,22 @@ namespace Konclude {
 
 
 
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isQualificationContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* qualifyIndiNode, CSortedNegLinker<CConcept*>* conceptOpLinker, bool negated, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CCalculationConfigurationExtension* config = branchingTask->getCalculationConfiguration();
+					if (!conceptOpLinker || config && !config->isCachedModelQualificationPreferenceActivated()) {
+						return false;
+					}
+					CTaskProcessingPriorityStrategy* taskPriorityStrategy = calcAlgContext->getUsedTaskPriorityStrategy();
+					for (CSortedNegLinker<CConcept*>* conceptOpLinkerIt = conceptOpLinker; conceptOpLinkerIt; conceptOpLinkerIt = conceptOpLinkerIt->getNext()) {
+						if (!taskPriorityStrategy->isBranchedConceptContainedInCachedModel(branchingTask,qualifyIndiNode,conceptOpLinkerIt->getData(),conceptOpLinkerIt->isNegated() ^ negated)) {
+							return false;
+						}
+					}
+					return true;
+				}
+
+
+
 				bool CCalculationTableauCompletionTaskHandleAlgorithm::qualifyMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext) {
 					CMemoryAllocationManager* taskMemMan = calcAlgContext->getUsedProcessTaskMemoryAllocationManager();
 					CProcessContext* processContext = calcAlgContext->getUsedProcessContext();
@@ -16640,7 +16656,8 @@ namespace Konclude {
 										}
 
 										// set new task priority
-										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg,qualificationBranchStats);
+										bool cachedModelContainsQualification = isQualificationContainedInCachedModel(newSatCalcTask,upQualifyIndiNode,conceptOpLinkerIt,qualNeg,calcAlgContext);
+										double newTaskPriority = calcAlgContext->getUsedTaskPriorityStrategy()->getPriorityForTaskQualifing(newSatCalcTask,calcAlgContext->getUsedSatisfiableCalculationTask(),qualNeg,cachedModelContainsQualification,qualificationBranchStats);
 										newSatCalcTask->setTaskPriority(newTaskPriority);
 
 										++branchNumber;

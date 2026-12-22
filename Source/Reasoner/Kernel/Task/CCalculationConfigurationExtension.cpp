@@ -56,6 +56,7 @@ namespace Konclude {
 					mConfLearnedDisjunctionOrderingChecked = false;
 					mConfLearnedCachedModelPreferenceReliabilityChecked = false;
 					mConfLearnedQualificationOrderingChecked = false;
+					mConfCachedModelQualificationPreferenceChecked = false;
 					mConfBranchTriggeringChecked = false;
 					mConfStrictIndiNodeProcessingChecked = false;
 					mConfDepthOrientedIndiNodeProcessingChecked = false;
@@ -377,6 +378,14 @@ namespace Konclude {
 						mConfLearnedQualificationOrderingChecked = true;
 					}
 					return mConfLearnedQualificationOrderingActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isCachedModelQualificationPreferenceActivated() {
+					if (!mConfCachedModelQualificationPreferenceChecked) {
+						mConfCachedModelQualificationPreferenceActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.CachedModelQualificationPreference",true);
+						mConfCachedModelQualificationPreferenceChecked = true;
+					}
+					return mConfCachedModelQualificationPreferenceActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isBranchTriggeringActivated() {

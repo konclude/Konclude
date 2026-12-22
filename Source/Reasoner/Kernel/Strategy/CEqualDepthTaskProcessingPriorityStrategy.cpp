@@ -46,7 +46,7 @@ namespace Konclude {
 				}
 
 
-				double CEqualDepthTaskProcessingPriorityStrategy::getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, CDisjunctBranchingStatistics* qualificationBranchStats) {
+				double CEqualDepthTaskProcessingPriorityStrategy::getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, bool cachedModelContainsQualification, CDisjunctBranchingStatistics* qualificationBranchStats) {
 					double parentDepth = parentTask->getTaskDepth();
 					double priority = 0.;
 					double parentPriority = parentTask->getTaskPriority();
@@ -54,7 +54,12 @@ namespace Konclude {
 					if (qualifingNegated) {
 						priority += 0.1;
 					}
-					// the learned offset is in [-0.1, 0.1] for each alternative, so the negated qualification stays first unless the records
+					// the choice of the cached consistency model is known to be compatible with the other choices of that model, on which the
+					// cached nodes rely, so it is tried first; only clearly different learned records of the two alternatives change that
+					if (cachedModelContainsQualification) {
+						priority += 0.2;
+					}
+					// the learned offset is in [-0.1, 0.1] for each alternative, so without a cached choice the negated qualification stays first unless the records
 					// of the two alternatives clearly differ (e.g., the negated one mostly clashed and the other one mostly led to models)
 					if (qualificationBranchStats) {
 						priority += qualificationBranchStats->getLearnedPriorityOffset();
