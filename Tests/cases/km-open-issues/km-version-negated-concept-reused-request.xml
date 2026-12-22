@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ∃s⁻.{a} is stored as a negated ∀ in the first version and used again in the second one. Expected, in response order: true, true, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:EquivalentClasses><owl:Class IRI="http://t.konclude.test/version#C"/><owl:ObjectSomeValuesFrom><owl:ObjectInverseOf><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/></owl:ObjectInverseOf><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ObjectOneOf></owl:ObjectSomeValuesFrom></owl:EquivalentClasses><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ObjectPropertyAssertion><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#B"/></owl:Declaration></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectIntersectionOf><owl:ObjectSomeValuesFrom><owl:ObjectInverseOf><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/></owl:ObjectInverseOf><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ObjectOneOf></owl:ObjectSomeValuesFrom><owl:Class IRI="http://t.konclude.test/version#B"/></owl:ObjectIntersectionOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ClassAssertion></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsInstanceOf>
+</RequestMessage>

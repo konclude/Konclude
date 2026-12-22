@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- b has absorbed consequences ({b} ⊑ E ⊓ F). The added s(b,b) builds b again, which lost them. Expected, in response order: true, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#E"/></owl:Declaration><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#F"/></owl:Declaration><owl:Declaration><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/></owl:Declaration><owl:SubClassOf><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ObjectOneOf><owl:ObjectIntersectionOf><owl:Class IRI="http://t.konclude.test/version#F"/><owl:Class IRI="http://t.konclude.test/version#E"/></owl:ObjectIntersectionOf></owl:SubClassOf></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ObjectPropertyAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+</RequestMessage>

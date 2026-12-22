@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- C ⊑ ≥2 r.{a,b} is unsatisfiable as long as a = b holds. The cached answer was still used after a = b was retracted. Expected, in response order: false, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#C"/><owl:ObjectMinCardinality cardinality="2"><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ObjectOneOf></owl:ObjectMinCardinality></owl:SubClassOf></Tell>
+  <Tell kb="http://konclude.test/kb/version"><owl:SameIndividual><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:SameIndividual></Tell>
+  <IsClassSatisfiable kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSatisfiable>
+  <Retract kb="http://konclude.test/kb/version"><owl:SameIndividual><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:SameIndividual></Retract>
+  <IsClassSatisfiable kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSatisfiable>
+</RequestMessage>
