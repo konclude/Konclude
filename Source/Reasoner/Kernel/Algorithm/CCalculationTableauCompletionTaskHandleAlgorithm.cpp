@@ -4288,7 +4288,9 @@ namespace Konclude {
 					if (individualNode->isNominalIndividualNode()) {
 						return false;
 					}
-					if (isNominalSuccessorCountedIndividualNode(individualNode,calcAlgContext)) {
+					CIndividualProcessNode* countingNominalNode = nullptr;
+					if (isNominalSuccessorCountedIndividualNode(individualNode,countingNominalNode,calcAlgContext)) {
+						prioritizeCountingNominalProcessing(countingNominalNode,calcAlgContext);
 						return false;
 					}
 					if (individualNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFINVALIDATEBLOCKERFLAGSCOMPINATION)) {
@@ -5801,13 +5803,14 @@ namespace Konclude {
 				}
 
 
-				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CIndividualProcessNode*& countingNominalNode, CCalculationAlgorithmContextBase* calcAlgContext) {
 					// A blockable node that is a neighbour of a nominal whose at-most restriction counts the node exists only in a fixed number.
 					// It must not block other nodes: a blocked node stands for a further copy of the blocker, and the copy has to satisfy the
 					// blocker's restrictions that the blocker satisfies with the nominal (e.g., an existential restriction with the nominal as
 					// filler, satisfied by the predecessor) with its own link to the nominal, which the at-most restriction would count once
 					// more. There are at most as many such nodes as the at-most restrictions of the nominals allow, i.e., refusing them as
-					// blockers does not affect the termination (other than refusing all counted nodes).
+					// blockers does not affect the termination (other than refusing all counted nodes), as long as the nominal applies its
+					// at-most restrictions to new neighbours (see prioritizeCountingNominalProcessing).
 					if (!indiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFNOMINALCARDINALITYCOUNTED)) {
 						return false;
 					}
@@ -5827,11 +5830,30 @@ namespace Konclude {
 								nominalRole = nominalRole->getInverseRole();
 							}
 							if (nominalRole && hasRoleCardinalityRestriction(nominalNode,nominalRole,indiNode,calcAlgContext)) {
+								countingNominalNode = nominalNode;
 								return true;
 							}
 						}
 					}
 					return false;
+				}
+
+
+				void CCalculationTableauCompletionTaskHandleAlgorithm::prioritizeCountingNominalProcessing(CIndividualProcessNode* nominalNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// A nominal that is still presumed cached waits with its new neighbours in the queue for blocked nodes, which is only processed
+					// if no other node can be expanded. The nodes that the nominal counts do not block each other, i.e., a chain of successors that
+					// are all neighbours of the nominal would be expanded forever before the nominal can merge them. Hence, the nominal is
+					// processed before the chain is expanded further.
+					if (!nominalNode->isBlockedReactivationProcessingQueued() || nominalNode->isRegularDepthProcessingQueued()) {
+						return;
+					}
+					CConceptProcessingQueue* conProQueue = nominalNode->getConceptProcessingQueue(false);
+					if (!conProQueue || conProQueue->isEmpty()) {
+						return;
+					}
+					CIndividualProcessNode* locNominalNode = getLocalizedIndividual(nominalNode,true,calcAlgContext);
+					locNominalNode->setRegularDepthProcessingQueued(true);
+					calcAlgContext->getProcessingDataBox()->getNominalProcessingQueue(true)->insertProcessIndiviudal(locNominalNode);
 				}
 
 
@@ -21106,6 +21128,40 @@ namespace Konclude {
 
 
 
+				void CCalculationTableauCompletionTaskHandleAlgorithm::reapplyGeneratingRestrictionsOfPrunedWitness(CIndividualProcessNode*& nominalIndi, CIndividualProcessNode* prunedIndi, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// An existential or at-least restriction of a nominal creates no successors if there are already suitable neighbours, which can
+					// also be successors of other nodes (with a value restriction to the nominal). Such a neighbour disappears if its ancestor is
+					// merged into another node, i.e., the restrictions for which it was suitable have to be applied again.
+					if (nominalIndi->hasPurgedBlockedProcessingRestrictionFlags()) {
+						return;
+					}
+					CReapplyConceptLabelSet* conSet = nominalIndi->getReapplyConceptLabelSet(false);
+					if (!conSet) {
+						return;
+					}
+					bool reapplied = false;
+					for (CConceptDescriptor* conDesIt = conSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNext()) {
+						CConcept* concept = conDesIt->getConcept();
+						bool conNegated = conDesIt->isNegated();
+						cint64 opCode = concept->getOperatorCode();
+						bool existential = !conNegated && (opCode == CCSOME || opCode == CCAQSOME) || conNegated && opCode == CCALL;
+						bool atleast = !conNegated && opCode == CCATLEAST || conNegated && opCode == CCATMOST;
+						if (!existential && !atleast) {
+							continue;
+						}
+						if (nominalIndi->hasRoleSuccessorToIndividual(concept->getRole(),prunedIndi,true)
+								&& containsIndividualNodeConcepts(prunedIndi,concept->getOperandList(),existential && conNegated,calcAlgContext)) {
+							CConceptProcessingQueue* conProQueue = nominalIndi->getConceptProcessingQueue(true);
+							addConceptToProcessingQueue(conDesIt,conDesIt->getDependencyTrackPoint(),conProQueue,nominalIndi,true,calcAlgContext);
+							reapplied = true;
+						}
+					}
+					if (reapplied) {
+						addIndividualToProcessingQueue(nominalIndi,calcAlgContext);
+					}
+				}
+
+
 				void CCalculationTableauCompletionTaskHandleAlgorithm::pruneSuccessors(CIndividualProcessNode*& indi, CIndividualProcessNode* ancestorIndi, bool removeNominalLinks, CCalculationAlgorithmContextBase* calcAlgContext) {
 					indi->addProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED);
 
@@ -21123,6 +21179,7 @@ namespace Konclude {
 										CIndividualProcessNode* nomIndi = getUpToDateIndividual(connID,calcAlgContext);
 										if (nomIndi->isNominalIndividualNode()) {
 											CIndividualProcessNode* locNomIndi = getLocalizedIndividual(nomIndi,false,calcAlgContext);
+											reapplyGeneratingRestrictionsOfPrunedWitness(locNomIndi,indi,calcAlgContext);
 											CSuccessorRoleIterator succRoleIt = locNomIndi->getSuccessorRoleIterator(indi);
 											while (succRoleIt.hasNext()) {
 												CIndividualLinkEdge* link = succRoleIt.next(true);
@@ -21140,6 +21197,7 @@ namespace Konclude {
 							CIndividualProcessNode* succIndi = getSuccessorIndividual(indi,succLink,calcAlgContext);
 							if (succIndi->isNominalIndividualNode() && succIndi->getIndividualNodeID() != ancIndiID) {
 								CIndividualProcessNode* locNomIndi = getLocalizedIndividual(succIndi,false,calcAlgContext);
+								reapplyGeneratingRestrictionsOfPrunedWitness(locNomIndi,indi,calcAlgContext);
 								CSuccessorRoleIterator succRoleIt = locNomIndi->getSuccessorRoleIterator(indi);
 								while (succRoleIt.hasNext()) {
 									CIndividualLinkEdge* link = succRoleIt.next(true);
@@ -26694,7 +26752,6 @@ namespace Konclude {
 					testIndividualNodeBackendCacheNewMergings(indiNode, calcAlgContext);
 					CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* backendSyncData = (CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)indiNode->getIndividualBackendCacheSynchronisationData(false);
 					bool expanded = false;
-					CPROCESSHASH< cint64, CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData >* neighbourExpansionDataHash = backendSyncData->getNeighbourExpansionDataHash(false);
 
 					visitNewlyMergedOnlyDeterministicRepresentativeIndividualsBackendSynchronisationData(indiNode, backendSyncData->getMergedIndividualNodeLinker(), nullptr, true, [&](CIndividualProcessNode* baseIndiNode, CIndividualProcessNode* mergedLocBackendSyncDataIndiNode, CDependencyTrackPoint* mergedBackSyncDepTrackPoint)->bool {
 
@@ -26702,13 +26759,16 @@ namespace Konclude {
 						CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* mergedBackendSyncData = ((CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData*)mergedLocBackendSyncDataIndiNode->getIndividualBackendCacheSynchronisationData(false));
 						CBackendRepresentativeMemoryCacheIndividualAssociationData* mergedAssocData = mergedBackendSyncData->getAssocitaionData();
 						if (mergedAssocData) {
+							CPROCESSHASH< cint64, CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData >* neighbourExpansionDataHash = mergedBackendSyncData->getNeighbourExpansionDataHash(false);
 							CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData neighbourExpansionData;
 							if (neighbourExpansionDataHash) {
 								neighbourExpansionData = neighbourExpansionDataHash->value(neighbourIndiId);
 							}
 							if (!neighbourExpansionData.isNeighbourPossiblyInfluenced()) {
-								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(indiNode, calcAlgContext);
-								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData& locNeighbourExpansionData = (*mergedBackendSyncData->getNeighbourExpansionDataHash(true))[neighbourIndiId];
+								// the expansion is only marked in the data of the current task, the previous version of the data is shared with other
+								// alternatives and tests, which would then miss the neighbour
+								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationData* locMergedBackendSyncData = getLocalizedIndividualBackendCacheSnychronisationData(mergedLocBackendSyncDataIndiNode, calcAlgContext);
+								CIndividualNodeRepresentativeMemoryBackendCacheSynchronisationNeighbourExpansionData& locNeighbourExpansionData = (*locMergedBackendSyncData->getNeighbourExpansionDataHash(true))[neighbourIndiId];
 								expanded |= expandIndividualNeighbourNodeFromBackendCache(indiNode, mergedAssocData, neighbourIndiId, locNeighbourExpansionData, true, true, nullptr, mergedBackSyncDepTrackPoint, calcAlgContext);
 							}
 						}

@@ -382,7 +382,8 @@ namespace Konclude {
 						bool refreshIndividualNodeSignatureBlocking(CIndividualProcessNode*& blockingIndividualNode, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool isNominalCardinalityCountingIndividualNode(CIndividualProcessNode* indiNode);
-						bool isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext);
+						bool isNominalSuccessorCountedIndividualNode(CIndividualProcessNode* indiNode, CIndividualProcessNode*& countingNominalNode, CCalculationAlgorithmContextBase* calcAlgContext);
+						void prioritizeCountingNominalProcessing(CIndividualProcessNode* nominalNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool hasRoleCardinalityRestriction(CIndividualProcessNode* indiNode, CRole* role, CIndividualProcessNode* neighbourNode, CCalculationAlgorithmContextBase* calcAlgContext);
 						void markNominalCardinalityCountedNeighbours(CIndividualProcessNode* indiNode, CRole* role, CCalculationAlgorithmContextBase* calcAlgContext);
 						void markNominalCardinalityCountedMergingCandidates(CIndividualProcessNode* indiNode, CRole* role, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
@@ -906,6 +907,7 @@ namespace Konclude {
 						void propagateClearingProcessingRestrictionToSuccessors(CIndividualProcessNode*& indi, cint64 clearRestrictionFlags, bool recursive, cint64 whileContainsFlags, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						void propagateIndirectSuccessorBlocking(CIndividualProcessNode*& indi, CCalculationAlgorithmContextBase* calcAlgContext);
+						void reapplyGeneratingRestrictionsOfPrunedWitness(CIndividualProcessNode*& nominalIndi, CIndividualProcessNode* prunedIndi, CCalculationAlgorithmContextBase* calcAlgContext);
 						void pruneSuccessors(CIndividualProcessNode*& indi, CIndividualProcessNode* ancestorIndi, bool removeNominalLinks, CCalculationAlgorithmContextBase* calcAlgContext);
 
 						bool detectIndividualNodeBlockedStatus(CIndividualProcessNode*& testIndi, CCalculationAlgorithmContextBase* calcAlgContext);
