@@ -97,7 +97,7 @@ namespace Konclude {
 					//! Destructor
 					virtual ~COntologyBuildData();
 
-					COntologyBuildData* referenceBuildData(COntologyBuildData* buildData);
+					COntologyBuildData* referenceBuildData(COntologyBuildData* buildData, COntologyBuildData* declarationBuildData);
 
 
 					CONTOLOGYAXIOMSET<CAxiomExpression*>* getTellAxiomSet();

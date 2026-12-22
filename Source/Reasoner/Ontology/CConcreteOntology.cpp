@@ -137,7 +137,7 @@ namespace Konclude {
 				mDataBoxes->referenceDataBoxes(buildOntology->mDataBoxes);
 				mStringMapping->referenceNameMapping(buildOntology->mStringMapping);
 				mStringMapping->referencePrefixMapping(ontology->mStringMapping);
-				mBuildData->referenceBuildData(ontology->mBuildData);
+				mBuildData->referenceBuildData(ontology->mBuildData,buildOntology->mBuildData);
 				mStructSumm->referenceStructureSummary(buildOntology->mStructSumm);
 				mIncRevisionData->referenceIncrementalRevision(ontology->mIncRevisionData,buildOntology->mIncRevisionData);
 				mOntologyTriplesData->referenceTriplesData(ontology->mOntologyTriplesData);

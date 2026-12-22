@@ -200,7 +200,7 @@ namespace Konclude {
 
 
 
-			COntologyBuildData* COntologyBuildData::referenceBuildData(COntologyBuildData* buildData) {
+			COntologyBuildData* COntologyBuildData::referenceBuildData(COntologyBuildData* buildData, COntologyBuildData* declarationBuildData) {
 				*mTellAxiomSet = *buildData->mTellAxiomSet;
 				*mRetractAxiomSet = *buildData->mRetractAxiomSet;
 
@@ -213,7 +213,8 @@ namespace Konclude {
 				//*mTellUpdatedAxiomSet = *buildData->mTellUpdatedAxiomSet;
 				//*mRetractUpdatedAxiomSet = *buildData->mRetractUpdatedAxiomSet;
 				
-				*mDeclarationAxiomSet = *buildData->mDeclarationAxiomSet;
+				// the build of an ontology version inserts the declarations into this set
+				*mDeclarationAxiomSet = *declarationBuildData->mDeclarationAxiomSet;
 
 
 				mTopClassExpression = buildData->mTopClassExpression;
@@ -570,7 +571,10 @@ namespace Konclude {
 			}	
 
 			COntologyBuildData* COntologyBuildData::setNextAxiomNumber(cint64 axiomNumber) {
-				mAxiomNumber = axiomNumber;
+				// another version can be copied from this data at the same time, an unchanged number is not written
+				if (mAxiomNumber != axiomNumber) {
+					mAxiomNumber = axiomNumber;
+				}
 				return this;
 			}
 
