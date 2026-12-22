@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://t.konclude.test/check">
+<Declaration><Class IRI="http://t#C"/></Declaration>
+<Declaration><NamedIndividual IRI="http://t#a"/></Declaration>
+<Declaration><NamedIndividual IRI="http://t#b"/></Declaration>
+<Declaration><NamedIndividual IRI="http://t#c"/></Declaration>
+<Declaration><NamedIndividual IRI="http://t#d"/></Declaration>
+<Declaration><ObjectProperty IRI="http://t#r"/></Declaration>
+<Declaration><ObjectProperty IRI="http://t#s"/></Declaration>
+<NegativeObjectPropertyAssertion><ObjectProperty IRI="http://t#s"/><NamedIndividual IRI="http://t#c"/><NamedIndividual IRI="http://t#a"/></NegativeObjectPropertyAssertion>
+<SubClassOf><ObjectMaxCardinality cardinality="1"><ObjectProperty IRI="http://t#s"/><ObjectHasValue><ObjectProperty IRI="http://t#r"/><NamedIndividual IRI="http://t#b"/></ObjectHasValue></ObjectMaxCardinality><ObjectAllValuesFrom><ObjectInverseOf><ObjectProperty IRI="http://t#r"/></ObjectInverseOf><ObjectHasValue><ObjectInverseOf><ObjectProperty IRI="http://t#r"/></ObjectInverseOf><NamedIndividual IRI="http://t#c"/></ObjectHasValue></ObjectAllValuesFrom></SubClassOf>
+<ObjectPropertyAssertion><ObjectProperty IRI="http://t#r"/><NamedIndividual IRI="http://t#d"/><NamedIndividual IRI="http://t#a"/></ObjectPropertyAssertion>
+<ObjectPropertyDomain><ObjectProperty IRI="http://t#r"/><ObjectOneOf><NamedIndividual IRI="http://t#a"/><NamedIndividual IRI="http://t#d"/></ObjectOneOf></ObjectPropertyDomain>
+<SubClassOf><ObjectHasSelf><ObjectProperty IRI="http://t#s"/></ObjectHasSelf><ObjectIntersectionOf><Class IRI="http://t#C"/><ObjectSomeValuesFrom><ObjectProperty IRI="http://t#r"/><ObjectOneOf><NamedIndividual IRI="http://t#c"/></ObjectOneOf></ObjectSomeValuesFrom></ObjectIntersectionOf></SubClassOf>
+<SymmetricObjectProperty><ObjectProperty IRI="http://t#s"/></SymmetricObjectProperty>
+<SubObjectPropertyOf><ObjectProperty IRI="http://t#r"/><ObjectProperty IRI="http://t#s"/></SubObjectPropertyOf>
+<SubClassOf><ObjectHasValue><ObjectProperty IRI="http://t#s"/><NamedIndividual IRI="http://t#d"/></ObjectHasValue><ObjectIntersectionOf><ObjectOneOf><NamedIndividual IRI="http://t#a"/><NamedIndividual IRI="http://t#c"/></ObjectOneOf><ObjectSomeValuesFrom><ObjectProperty IRI="http://t#s"/><ObjectOneOf><NamedIndividual IRI="http://t#b"/></ObjectOneOf></ObjectSomeValuesFrom></ObjectIntersectionOf></SubClassOf>
+</Ontology>
