@@ -22,6 +22,7 @@
 #define KONCLUDE_REASONER_ONTOLOGY_CCONCRETEONTOLOGY_H
 
 // Libraries includes
+#include <QAtomicPointer>
 
 
 // Namespace includes
@@ -40,6 +41,7 @@
 #include "COntologyTriplesData.h"
 #include "CIndividualNameResolver.h"
 #include "COntologyLoadData.h"
+#include "COntologyPreprocessedData.h"
 
 // Other includes
 #include "Parser/Expressions/CAxiomExpression.h"
@@ -87,12 +89,32 @@ namespace Konclude {
 				public:
 					//! Constructor
 					CConcreteOntology(CConfigurationBase* configuration);
+					//! Creates a temporary extension of an ontology version, i.e. with the current data of this version. The preprocessing of
+					//! the referenced version has to be finished for the calling thread.
 					CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration);
 
 					//! Destructor
 					virtual ~CConcreteOntology();
 
 					CConcreteOntology* referenceOntology(CConcreteOntology* ontology);
+
+					//! References the loaded data (axioms, expressions, prefixes) of the previous version and continues from the published
+					//! preprocessing data of preprocessedOntology, which is the previous version or an older one. The previous version may be
+					//! preprocessed by another thread at the same time.
+					CConcreteOntology* referencePreviousOntologyVersion(CConcreteOntology* previousOntology, CConcreteOntology* preprocessedOntology);
+
+					//! Replaces the preprocessing data of this version by the published preprocessing data of preprocessedOntology. Only allowed as
+					//! long as the preprocessing of this version has not started.
+					CConcreteOntology* referencePreprocessedData(CConcreteOntology* preprocessedOntology);
+
+					//! Makes the preprocessing data visible for other ontology versions. Must be called once, after the last preprocessing step.
+					CConcreteOntology* publishPreprocessedData();
+
+					//! The finished preprocessing data, or null as long as the preprocessing of this version is not finished.
+					COntologyPreprocessedData* getPublishedPreprocessedData();
+					//! Returns true if later versions can continue with the concepts of this version and the satisfiability of the concepts can
+					//! depend on the assertions, i.e. if it can be different for the later versions.
+					bool hasVersionDependentConceptSatisfiability();
 
 					CConfigurationBase* getConfiguration();
 
@@ -168,6 +190,7 @@ namespace Konclude {
 
 				// protected methods
 				protected:
+					CConcreteOntology* referenceLoadedData(CConcreteOntology* ontology);
 
 				// protected variables
 				protected:
@@ -186,6 +209,7 @@ namespace Konclude {
 					COntologyProcessingSteps* mProcessingSteps;
 					COntologyIncrementalRevisionData* mIncRevisionData;
 					COntologyLoadData* mLoadData;
+					QAtomicPointer<COntologyPreprocessedData> mPublishedPreprocessedData;
 
 					CPrecomputation* mPrecomputation;
 

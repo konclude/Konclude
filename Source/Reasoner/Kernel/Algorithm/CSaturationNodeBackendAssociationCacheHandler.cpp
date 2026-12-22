@@ -368,7 +368,7 @@ namespace Konclude {
 					CConceptData* conceptData = concept->getConceptData();
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* extSatCalcRefLinkData = confSatRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
@@ -387,7 +387,7 @@ namespace Konclude {
 						CConceptData* opConceptData = opConcept->getConceptData();
 						if (opConceptData) {
 							CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-							CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+							CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 							if (conRefLinking) {
 								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 								CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(opConNegation);
@@ -412,7 +412,7 @@ namespace Konclude {
 					CConceptData* opConceptData = opConcept->getConceptData();
 					if (opConceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(opConNegation);

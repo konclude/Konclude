@@ -27,6 +27,7 @@
 // Namespace includes
 #include "OntologySettings.h"
 #include "CConceptSatisfiableReferenceLinkingData.h"
+#include "CReplacementData.h"
 
 
 // Other includes
@@ -72,6 +73,11 @@ namespace Konclude {
 					CSaturationConceptReferenceLinking* getExistentialSuccessorConceptSaturationReferenceLinkingData();
 					CConceptSaturationReferenceLinkingData* setExistentialSuccessorConceptSaturationReferenceLinkingData(CSaturationConceptReferenceLinking* satConRefLinking);
 
+					//! Concepts that are in the saturated labels of all disjuncts of the concept. They depend on the assertions of the ontology
+					//! version, i.e., they are not part of the replacement data of the concept, which is shared by the versions.
+					CXNegLinker<CConcept*>* getCommonDisjunctConceptLinker();
+					CConceptSaturationReferenceLinkingData* addCommonDisjunctConceptLinker(CXNegLinker<CConcept*>* conLinker);
+
 				// protected methods
 				protected:
 
@@ -80,6 +86,7 @@ namespace Konclude {
 					CSaturationConceptReferenceLinking* mPositiveSatConRefLinking;
 					CSaturationConceptReferenceLinking* mNegativeSatConRefLinking;
 					CSaturationConceptReferenceLinking* mExistentialSuccessorSatConRefLinking;
+					CXNegLinker<CConcept*>* mCommonDisjunctConceptLinker;
 
 				// private methods
 				private:

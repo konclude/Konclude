@@ -949,7 +949,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* satIndiNode = nullptr;
 					CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
 					if (conProcData) {
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
@@ -985,7 +985,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* satIndiNode = nullptr;
 					CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
 					if (conProcData) {
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(conceptNegation);
@@ -1158,7 +1158,7 @@ namespace Konclude {
 					if (conData && !mUseAlwaysConRefLinkDataHash) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conData;
 						if (!conProcData->isInvalidatedReferenceLinking()) {
-							conRefLinking = conProcData->getConceptReferenceLinking();
+							conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(testingConcept);
 						}
 					}
 					CClassificationConceptReferenceLinking* classConRefLinkData = nullptr;
@@ -1714,7 +1714,7 @@ namespace Konclude {
 													if (conData && !mUseAlwaysConRefLinkDataHash) {
 														CConceptProcessData* conProcData = (CConceptProcessData*)conData;
 														if (!conProcData->isInvalidatedReferenceLinking()) {
-															conRefLinking = conProcData->getConceptReferenceLinking();
+															conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(analyseConcept);
 														}
 													}
 													CClassificationConceptReferenceLinking* classConRefLinkData = nullptr;
@@ -1850,7 +1850,7 @@ namespace Konclude {
 								if (conData && !mUseAlwaysConRefLinkDataHash) {
 									CConceptProcessData* conProcData = (CConceptProcessData*)conData;
 									if (!conProcData->isInvalidatedReferenceLinking()) {
-										conRefLinking = conProcData->getConceptReferenceLinking();
+										conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(testingConcept);
 									}
 								}
 								CClassificationConceptReferenceLinking* classConRefLinkData = nullptr;

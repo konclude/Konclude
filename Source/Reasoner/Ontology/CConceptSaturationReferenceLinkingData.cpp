@@ -31,6 +31,19 @@ namespace Konclude {
 				mPositiveSatConRefLinking = nullptr;
 				mNegativeSatConRefLinking = nullptr;
 				mExistentialSuccessorSatConRefLinking = nullptr;
+				mCommonDisjunctConceptLinker = nullptr;
+			}
+
+
+			CXNegLinker<CConcept*>* CConceptSaturationReferenceLinkingData::getCommonDisjunctConceptLinker() {
+				return mCommonDisjunctConceptLinker;
+			}
+
+			CConceptSaturationReferenceLinkingData* CConceptSaturationReferenceLinkingData::addCommonDisjunctConceptLinker(CXNegLinker<CConcept*>* conLinker) {
+				if (conLinker) {
+					mCommonDisjunctConceptLinker = conLinker->append(mCommonDisjunctConceptLinker);
+				}
+				return this;
 			}
 
 			CSaturationConceptReferenceLinking* CConceptSaturationReferenceLinkingData::getPositiveConceptSaturationReferenceLinkingData() {

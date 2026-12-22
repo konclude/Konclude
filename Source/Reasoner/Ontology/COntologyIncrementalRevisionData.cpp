@@ -33,6 +33,7 @@ namespace Konclude {
 				mOntoContext = ontoContext;	
 				mBasementOntology = nullptr;
 				mPreviousVersionOntology = nullptr;
+				mPreprocessedVersionOntology = nullptr;
 				mLastChangeCountedAxiom = 0;
 				mPreviousConsistentOntology = nullptr;
 				mPreviousClassesClassifiedOntology = nullptr;
@@ -48,17 +49,10 @@ namespace Konclude {
 			}
 
 
-			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData) {
-				mBasementOntology = incRevData->mBasementOntology;
-				mPreviousVersionOntology = incRevData->mPreviousVersionOntology;
-				mLastChangeCountedAxiom = incRevData->mLastChangeCountedAxiom;
-				mPreviousConsistentOntology = incRevData->mPreviousConsistentOntology;
-				mPreviousClassesClassifiedOntology = incRevData->mPreviousClassesClassifiedOntology;
-				mPreviousSameIndividualsRealizedOntology = incRevData->mPreviousSameIndividualsRealizedOntology;
-				mPreviousClassTypesRealizedOntology = incRevData->mPreviousClassTypesRealizedOntology;
-				mPreviousRoleTypesRealizedOntology = incRevData->mPreviousRoleTypesRealizedOntology;
-				mPreviousBuiltOntology = incRevData->mPreviousBuiltOntology;
-				mCummulativeAxiomChangeData.addAxiomChangeData(incRevData->getCummulativeAxiomChangeData());
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceAxiomChangeCounts(COntologyIncrementalAxiomChangeData* cummulativeAxiomChangeData, cint64 lastChangeCountedAxiom) {
+				mCummulativeAxiomChangeData = COntologyIncrementalAxiomChangeData(mOntoContext);
+				mCummulativeAxiomChangeData.addAxiomChangeData(cummulativeAxiomChangeData);
+				mLastChangeCountedAxiom = lastChangeCountedAxiom;
 				return this;
 			}
 
@@ -92,6 +86,15 @@ namespace Konclude {
 
 			cint64 COntologyIncrementalRevisionData::getLastChangeCountedAxiom() {
 				return mLastChangeCountedAxiom;
+			}
+
+			CConcreteOntology* COntologyIncrementalRevisionData::getPreprocessedOntologyVersion() {
+				return mPreprocessedVersionOntology;
+			}
+
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setPreprocessedOntologyVersion(CConcreteOntology* ontology) {
+				mPreprocessedVersionOntology = ontology;
+				return this;
 			}
 
 			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setLastChangeCountedAxiom(cint64 lastAxiom) {

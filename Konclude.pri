@@ -1820,6 +1820,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/COntologyContext.h \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.h \
    ./Source/Reasoner/Ontology/COntologyBuildData.h \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.h \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.h \
    ./Source/Reasoner/Ontology/COntology.h \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.h \
@@ -1913,6 +1914,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/CConceptProcessData.h \
    ./Source/Reasoner/Ontology/CConceptOperator.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.h \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.h \
    ./Source/Reasoner/Ontology/CConceptNegationPair.h \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.h \
@@ -1945,6 +1947,7 @@ HEADERS += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.h \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.h \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.h \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.h \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.h \
    ./Source/Reasoner/Preprocess/CPreprocessor.h \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.h \
@@ -4491,6 +4494,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/COntologyContext.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildData.cpp \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.cpp \
    ./Source/Reasoner/Ontology/COntology.cpp \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.cpp \
@@ -4582,6 +4586,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/CConceptProcessData.cpp \
    ./Source/Reasoner/Ontology/CConceptOperator.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.cpp \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.cpp \
    ./Source/Reasoner/Ontology/CConceptNegationPair.cpp \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.cpp \
@@ -4611,6 +4616,7 @@ SOURCES += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.cpp \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CDataLiteralNormalizerPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.cpp \

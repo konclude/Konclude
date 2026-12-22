@@ -31,6 +31,13 @@ namespace Konclude {
 			CSaturationCommonDisjunctConceptsExtractor::CSaturationCommonDisjunctConceptsExtractor() {
 			}
 
+			void CSaturationCommonDisjunctConceptsExtractor::addConceptNegationPairs(CXNegLinker<CConcept*>* conceptLinker, QSet< QPair<CConcept*,bool> >* conceptNegationPairSet) {
+				for (CXNegLinker<CConcept*>* conLinkerIt = conceptLinker; conLinkerIt; conLinkerIt = conLinkerIt->getNext()) {
+					conceptNegationPairSet->insert( QPair<CConcept*,bool>(conLinkerIt->getData(),conLinkerIt->isNegated()) );
+				}
+			}
+
+
 			bool CSaturationCommonDisjunctConceptsExtractor::extractCommonDisjunctConcepts(CConcreteOntology* ontology, CSaturationData* saturationData, QSet<CConcept*>* disjunctionConceptSet) {
 				CSaturationTaskData* satTaskData = (CSaturationTaskData*)saturationData;
 				if (satTaskData) {
@@ -38,7 +45,6 @@ namespace Konclude {
 					if (satCalcTask) {
 
 						CMemoryAllocationManager* mMemMan = ontology->getDataBoxes()->getBoxContext()->getMemoryAllocationManager();
-						CImplicationReplacementVector* repVector = ontology->getDataBoxes()->getMBox()->getImplicationReplacementVector(true);
 
 						for (QSet<CConcept*>::const_iterator it = disjunctionConceptSet->constBegin(), itEnd = disjunctionConceptSet->constEnd(); it != itEnd; ++it) {
 							CConcept* disjunctionConcept(*it);
@@ -50,11 +56,14 @@ namespace Konclude {
 							CConceptProcessData* disjConProData = (CConceptProcessData*)disjunctionConcept->getConceptData();
 							if (disjConProData) {
 								CReplacementData* disjReplData = disjConProData->getReplacementData();
-								bool replacementDataInitialized = false;
 								QSet< QPair<CConcept*,bool> > commonConceptNegationPairSet;
 
-								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)disjConProData->getConceptReferenceLinking();
+								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)ontology->getTBox()->getConceptReferenceLinking(disjunctionConcept);
 								if (confSatRefLinkingData) {
+									if (disjReplData) {
+										addConceptNegationPairs(disjReplData->getCommonDisjunctConceptLinker(),&commonConceptNegationPairSet);
+									}
+									addConceptNegationPairs(confSatRefLinkingData->getCommonDisjunctConceptLinker(),&commonConceptNegationPairSet);
 									CSaturationConceptReferenceLinking* disjunctConceptRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(disjunctionNegation);
 									if (disjunctConceptRefLinkData) {
 										CIndividualSaturationProcessNode* satIndiNode = (CIndividualSaturationProcessNode*)disjunctConceptRefLinkData->getIndividualProcessNodeForConcept();
@@ -66,27 +75,11 @@ namespace Konclude {
 													bool negation = conDesIt->isNegated();
 
 													if (concept != disjunctionConcept && concept->getOperatorCode() != CCTOP) {
-														if (!disjReplData) {
-															disjReplData = CObjectAllocator<CReplacementData>::allocateAndConstruct(mMemMan);
-															disjReplData->initReplacementData(nullptr);
-															disjConProData->setReplacementData(disjReplData);
-															repVector->setData(concept->getConceptTag(),disjReplData);
-															replacementDataInitialized = true;
-														}
-
-														if (!replacementDataInitialized) {
-															for (CXNegLinker<CConcept*>* commonConLinkIt = disjReplData->getCommonDisjunctConceptLinker(); commonConLinkIt; commonConLinkIt = commonConLinkIt->getNext()) {
-																CConcept* commonConcept = commonConLinkIt->getData();
-																bool commonConceptNeg = commonConLinkIt->isNegated();
-																commonConceptNegationPairSet.insert( QPair<CConcept*,bool>(commonConcept,commonConceptNeg) );
-															}
-														}
-
 														if (!commonConceptNegationPairSet.contains(QPair<CConcept*,bool>(concept,negation))) {
 															commonConceptNegationPairSet.insert(QPair<CConcept*,bool>(concept,negation));
 															CXNegLinker<CConcept*>* commNegConLinker = CObjectAllocator< CXNegLinker<CConcept*> >::allocateAndConstruct(mMemMan);
 															commNegConLinker->initNegLinker(concept,negation);
-															disjReplData->addCommonDisjunctConceptLinker(commNegConLinker);
+															confSatRefLinkingData->addCommonDisjunctConceptLinker(commNegConLinker);
 														}
 													}
 

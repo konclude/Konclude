@@ -69,7 +69,7 @@ namespace Konclude {
 				COptimizedClassExtractedSaturationSatisfiableTestingItem* item = nullptr;
 				item = mClassSatItemHash.value(satTestConcept);
 				if (!item && create) {
-					item = new COptimizedClassExtractedSaturationSatisfiableTestingItem();
+					item = new COptimizedClassExtractedSaturationSatisfiableTestingItem(getOntology());
 					item->initSatisfiableTestingItem(satTestConcept);
 					mClassSatItemHash.insert(satTestConcept,item);
 					mClassSatTestItemContainer.append(item);

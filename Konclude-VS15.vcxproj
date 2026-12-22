@@ -2697,6 +2697,7 @@
     <ClCompile Include="Source\Reasoner\Ontology\COntology.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildConstructFlags.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildData.cpp" />
+    <ClCompile Include="Source\Reasoner\Ontology\COntologyPreprocessedData.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildExpressionCounter.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyContext.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyCoreConceptCyclesData.cpp" />
@@ -5599,6 +5600,7 @@
     <ClInclude Include="Source\Reasoner\Ontology\COntology.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildConstructFlags.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildData.h" />
+    <ClInclude Include="Source\Reasoner\Ontology\COntologyPreprocessedData.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildExpressionCounter.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyContext.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyCoreConceptCyclesData.h" />

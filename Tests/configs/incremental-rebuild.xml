@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A changed ontology version continues from the preprocessing of an older
+  version instead of preprocessing all axioms again.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Ontology.Revision.IncrementalRebuild'>
+		<Literal>true</Literal>
+	</Set>
+</RequestMessage>

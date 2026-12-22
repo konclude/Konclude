@@ -28,7 +28,8 @@ namespace Konclude {
 		namespace Classifier {
 
 
-			COptimizedKPSetRoleTestingItem::COptimizedKPSetRoleTestingItem() {
+			COptimizedKPSetRoleTestingItem::COptimizedKPSetRoleTestingItem(CConcreteOntology* ontology) {
+				mOntology = ontology;
 			}
 
 
@@ -224,7 +225,7 @@ namespace Konclude {
 			CConceptSubsumerObserver* COptimizedKPSetRoleTestingItem::tellConceptSupsumption(CConcept* subsumedConcept, CConcept* subsumerConcept) {
 				if (subsumerConcept->getOperatorCode() != CCTOP) {
 					CConceptProcessData* conProData = (CConceptProcessData*)subsumerConcept->getConceptData();
-					CConceptSatisfiableReferenceLinkingData* conSatRefLinking = (CConceptSatisfiableReferenceLinkingData*)conProData->getConceptReferenceLinking();
+					CConceptSatisfiableReferenceLinkingData* conSatRefLinking = (CConceptSatisfiableReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(subsumerConcept);
 					if (conSatRefLinking) {
 						COptimizedKPSetRoleTestingItem* subsumerClassSaturationItem = (COptimizedKPSetRoleTestingItem*)conSatRefLinking->getClassifierReferenceLinkingData();
 						addSubsumerRoleItem(subsumerClassSaturationItem);

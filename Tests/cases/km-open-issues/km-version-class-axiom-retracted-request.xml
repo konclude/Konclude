@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A class axiom is retracted that the preprocessing had combined with others. Expected, in response order: true, false, false, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:EquivalentClasses><owl:Class IRI="http://t.konclude.test/version#A"/><owl:ObjectIntersectionOf><owl:Class IRI="http://t.konclude.test/version#B"/><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:ObjectSomeValuesFrom></owl:ObjectIntersectionOf></owl:EquivalentClasses><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#C"/><owl:Class IRI="http://t.konclude.test/version#D"/></owl:SubClassOf><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:Class IRI="http://t.konclude.test/version#D"/></owl:ObjectSomeValuesFrom><owl:Class IRI="http://t.konclude.test/version#E"/></owl:SubClassOf><owl:ClassAssertion><owl:Class IRI="http://t.konclude.test/version#A"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ClassAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+  <Retract kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#C"/><owl:Class IRI="http://t.konclude.test/version#D"/></owl:SubClassOf></Retract>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsClassSubsumedBy>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#E"/></owl:SubClassOf></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+</RequestMessage>

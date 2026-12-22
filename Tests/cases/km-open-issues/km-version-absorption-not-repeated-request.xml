@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ¬E ⊑ D and A ⊑ E, then A(c) is told: b is not an instance of E. Expected, in response order: true, false, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#A"/></owl:Declaration><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#D"/></owl:Declaration><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#E"/></owl:Declaration><owl:SubClassOf><owl:ObjectComplementOf><owl:Class IRI="http://t.konclude.test/version#E"/></owl:ObjectComplementOf><owl:Class IRI="http://t.konclude.test/version#D"/></owl:SubClassOf><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#E"/></owl:SubClassOf><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ObjectPropertyAssertion></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:Class IRI="http://t.konclude.test/version#A"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ClassAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:Class IRI="http://t.konclude.test/version#E"/></IsInstanceOf>
+</RequestMessage>

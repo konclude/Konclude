@@ -70,6 +70,8 @@ namespace Konclude {
 				// protected methods
 				protected:
 					void negateOperandConcepts(CConcept *concept, int firstNegationOperand = 0);
+					//! Returns true if the concept has been negated by this normalisation, i.e. if existing links to it must be corrected.
+					bool isNegationCorrectionRequired(CConcept* concept);
 					void addNormalizeConcept(CConcept *concept);
 					void normalizeListedConcepts();
 					void normalizeConcept(CConcept *concept, bool isLocal);
@@ -106,6 +108,7 @@ namespace Konclude {
 					CConceptTagFlags* processedSet;
 					//! the tags of the concepts in conceptReplaceHash, which only few are, so that the others need no lookup
 					CConceptTagFlags* replacedConceptFlags;
+					CConceptTagFlags* mNegatedConceptFlags;
 					QList<CConcept*>* processingList;
 
 					CMemoryAllocationManager* mBoxMemMan;

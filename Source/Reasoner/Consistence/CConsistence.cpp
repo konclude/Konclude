@@ -33,6 +33,7 @@ namespace Konclude {
 				mConsData = nullptr;
 				mRepresentativelyStored = false;
 				mAllRepresentativelyStored = false;
+				mCompletionGraphComplete = false;
 				mStatsColl = nullptr;
 			}
 
@@ -77,6 +78,15 @@ namespace Konclude {
 
 			CConsistence* CConsistence::setConsistenceModelData(CConsistenceData* consData) {
 				mConsData = consData;
+				return this;
+			}
+
+			bool CConsistence::isCompletionGraphComplete() {
+				return mCompletionGraphComplete;
+			}
+
+			CConsistence* CConsistence::setCompletionGraphComplete(bool complete) {
+				mCompletionGraphComplete = complete;
 				return this;
 			}
 

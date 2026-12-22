@@ -83,6 +83,14 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-annotation-skipping"/><Literal>no-annotation-skipping.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-annotation-skipping"/><Literal>The functional-syntax parser parses annotations completely instead of skipping their content by scanning to the matching close bracket.</Literal></DataPropertyAssertion>
 
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching-four-workers"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching-four-workers"/><Literal>reduced-saturation-no-caching-four-workers.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching-four-workers"/><Literal>reduced-saturation-no-caching.xml with four workers, for answers that depend on the order in which the caches are written.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-incremental-rebuild"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-incremental-rebuild"/><Literal>incremental-rebuild.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-incremental-rebuild"/><Literal>A changed ontology version continues from the preprocessing of an older version (Konclude.Ontology.Revision.IncrementalRebuild) instead of preprocessing all axioms again.</Literal></DataPropertyAssertion>
+
   <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/><Literal>reduced-saturation-no-caching.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/><Literal>Reduced-saturation configuration without completion graph caching: the second oracle of the completion graph caching tests. The saturation-based decision shortcuts and the completion graph caching are switched off, the concept saturation itself stays enabled so that the ABox is prepared (see reduced-saturation.xml for why ConceptSaturation must not be disabled).</Literal></DataPropertyAssertion>

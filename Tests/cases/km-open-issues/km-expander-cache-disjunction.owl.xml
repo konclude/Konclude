@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/45427">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/45427#"/>
+  <Declaration><Class abbreviatedIRI=":C0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":p"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r3"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":x1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":R0"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":R2"/></Declaration>
+  <SubObjectPropertyOf><ObjectProperty abbreviatedIRI=":p"/><ObjectProperty abbreviatedIRI=":r1"/></SubObjectPropertyOf>
+  <SubObjectPropertyOf><ObjectPropertyChain><ObjectInverseOf><ObjectProperty abbreviatedIRI=":p"/></ObjectInverseOf><ObjectProperty abbreviatedIRI=":r1"/></ObjectPropertyChain><ObjectProperty abbreviatedIRI=":r3"/></SubObjectPropertyOf>
+  <SubClassOf><Class abbreviatedIRI=":C0"/><ObjectIntersectionOf><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":p"/><Class abbreviatedIRI=":C0"/></ObjectSomeValuesFrom><ObjectAllValuesFrom><ObjectProperty abbreviatedIRI=":r3"/><Class abbreviatedIRI=":C1"/></ObjectAllValuesFrom></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C0"/><ObjectExactCardinality cardinality="1"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":p"/></ObjectInverseOf><ObjectUnionOf><Class abbreviatedIRI=":C0"/><Class abbreviatedIRI=":C1"/></ObjectUnionOf></ObjectExactCardinality></SubClassOf>
+  <ClassAssertion><ObjectIntersectionOf><Class abbreviatedIRI=":C0"/></ObjectIntersectionOf><NamedIndividual abbreviatedIRI=":x1"/></ClassAssertion>
+  <EquivalentClasses><Class abbreviatedIRI=":R0"/><ObjectSomeValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":p"/></ObjectInverseOf><Class abbreviatedIRI=":C1"/></ObjectSomeValuesFrom></EquivalentClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":R2"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":p"/><Class abbreviatedIRI=":C0"/></ObjectSomeValuesFrom></EquivalentClasses>
+</Ontology>

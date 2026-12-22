@@ -250,6 +250,8 @@ namespace Konclude {
 
 
 					bool absorbNominalConceptsToAssertions(CConcept* concept, bool negated);
+					//! Asserts the implied concept of an absorbed class axiom for the individual, i.e. a role assertion for an existential restriction with a nominal.
+					void addAbsorbedIndividualAssertion(CIndividual* individual, CConcept* impliedCon, bool impliedConNeg);
 					bool absorbNegatedSelfToRoleDomain(CConcept* concept, bool negated);
 					bool absorbNominalSchemaGCIConceptsToTriggeredImplications(CConcept* concept, bool negated);
 

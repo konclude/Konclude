@@ -139,10 +139,10 @@ namespace Konclude {
 									bottomHierNode->addEquivalentConcept(concept);
 								} else {
 									CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-									CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+									CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)ontClassItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 									if (!conRefSatLinking) {
 										conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-										conProcData->setConceptReferenceLinking(conRefSatLinking);
+										ontClassItem->getOntology()->getTBox()->setConceptReferenceLinking(concept,conRefSatLinking);
 										ontClassItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 									}
 									COptimizedClassExtractedSaturationSatisfiableTestingItem* classItem = ontClassItem->getClassSatisfiableTestItem(concept,true);
@@ -180,10 +180,10 @@ namespace Konclude {
 			}
 
 
-			COptimizedClassExtractedSaturationSatisfiableTestingItem* getItemForConcept(CConcept* concept) {
+			COptimizedClassExtractedSaturationSatisfiableTestingItem* getItemForConcept(CConcreteOntology* ontology, CConcept* concept) {
 				CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
 				if (conProcData) {
-					CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+					CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)ontology->getTBox()->getConceptReferenceLinking(concept);
 					if (conRefSatLinking) {
 						COptimizedClassExtractedSaturationSatisfiableTestingItem* classItem = (COptimizedClassExtractedSaturationSatisfiableTestingItem*)conRefSatLinking->getClassifierReferenceLinkingData();
 						return classItem;
@@ -192,11 +192,11 @@ namespace Konclude {
 				return nullptr;
 			}
 
-			bool isDirectSubsumer(CConcept* concept, CConcept* subsumerConcept) {
-				COptimizedClassExtractedSaturationSatisfiableTestingItem* classItem = getItemForConcept(concept);;
+			bool isDirectSubsumer(CConcreteOntology* ontology, CConcept* concept, CConcept* subsumerConcept) {
+				COptimizedClassExtractedSaturationSatisfiableTestingItem* classItem = getItemForConcept(ontology,concept);
 				if (classItem) {
 					cint64 conSubsumerCount = classItem->getExtractionSubsumerCount();					
-					COptimizedClassExtractedSaturationSatisfiableTestingItem* subsumerClassItem = getItemForConcept(subsumerConcept);
+					COptimizedClassExtractedSaturationSatisfiableTestingItem* subsumerClassItem = getItemForConcept(ontology,subsumerConcept);
 					if (subsumerClassItem) {
 						cint64 subsumerConSubsumerCount = subsumerClassItem->getExtractionSubsumerCount();
 						if (subsumerConSubsumerCount == conSubsumerCount-1) {
@@ -393,7 +393,7 @@ namespace Konclude {
 								CConcept* directSubsumerConcept = directSubsumerVec[i];
 								bool requiresDetailedSubsumerSearch = true;
 								if (directSubsumerConcept) {
-									COptimizedClassExtractedSaturationSatisfiableTestingItem* directSubsumerItem = getItemForConcept(directSubsumerConcept);
+									COptimizedClassExtractedSaturationSatisfiableTestingItem* directSubsumerItem = getItemForConcept(ontology,directSubsumerConcept);
 									if (!directSubsumerItem->isEquivalentItem()) {
 										item->setDirectSubsumer(directSubsumerItem);
 										requiresDetailedSubsumerSearch = false;

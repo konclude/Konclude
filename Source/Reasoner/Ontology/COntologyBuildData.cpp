@@ -213,7 +213,7 @@ namespace Konclude {
 				//*mTellUpdatedAxiomSet = *buildData->mTellUpdatedAxiomSet;
 				//*mRetractUpdatedAxiomSet = *buildData->mRetractUpdatedAxiomSet;
 				
-				*mDeclarationAxiomSet = *buildData->mDeclarationAxiomSet;
+				// the preprocessing of an ontology version fills mDeclarationAxiomSet, i.e. it is referenced with the preprocessing data
 
 
 				mTopClassExpression = buildData->mTopClassExpression;
@@ -314,6 +314,11 @@ namespace Konclude {
 
 			CBUILDSET<CDeclarationAxiomExpression*>* COntologyBuildData::getDeclarationAxiomSet() {
 				return mDeclarationAxiomSet;
+			}
+
+			COntologyBuildData* COntologyBuildData::setDeclarationAxiomSet(const CBUILDSET<CDeclarationAxiomExpression*>& declarationAxiomSet) {
+				*mDeclarationAxiomSet = declarationAxiomSet;
+				return this;
 			}
 
 
@@ -570,7 +575,10 @@ namespace Konclude {
 			}	
 
 			COntologyBuildData* COntologyBuildData::setNextAxiomNumber(cint64 axiomNumber) {
-				mAxiomNumber = axiomNumber;
+				// another version can be copied from this data at the same time, an unchanged number is not written
+				if (mAxiomNumber != axiomNumber) {
+					mAxiomNumber = axiomNumber;
+				}
 				return this;
 			}
 

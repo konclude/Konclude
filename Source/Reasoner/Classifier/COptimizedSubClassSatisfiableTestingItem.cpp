@@ -28,7 +28,8 @@ namespace Konclude {
 		namespace Classifier {
 
 
-			COptimizedSubClassSatisfiableTestingItem::COptimizedSubClassSatisfiableTestingItem() {
+			COptimizedSubClassSatisfiableTestingItem::COptimizedSubClassSatisfiableTestingItem(CConcreteOntology* ontology) {
+				mOntology = ontology;
 			}
 
 
@@ -173,7 +174,7 @@ namespace Konclude {
 			CConceptSubsumerObserver* COptimizedSubClassSatisfiableTestingItem::tellConceptSupsumption(CConcept* subsumedConcept, CConcept* subsumerConcept) {
 				if (subsumerConcept->getOperatorCode() != CCTOP) {
 					CConceptProcessData* conProData = (CConceptProcessData*)subsumerConcept->getConceptData();
-					CConceptSatisfiableReferenceLinkingData* conSatRefLinking = (CConceptSatisfiableReferenceLinkingData*)conProData->getConceptReferenceLinking();
+					CConceptSatisfiableReferenceLinkingData* conSatRefLinking = (CConceptSatisfiableReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(subsumerConcept);
 					if (conSatRefLinking) {
 						COptimizedSubClassSatisfiableTestingItem* subsumerClassSaturationItem = (COptimizedSubClassSatisfiableTestingItem*)conSatRefLinking->getClassifierReferenceLinkingData();
 						addSubsumingConceptItem(subsumerClassSaturationItem);

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-openllet-007-anonymous-nominal.owl.xml: Konclude, confirmed by HermiT and FaCT++. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/oracle/openllet-007#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/oracle/openllet-007#B"/><NamedIndividual IRI="http://konclude.test/oracle/openllet-007#a"/></ClassAssertion>
+</Ontology>

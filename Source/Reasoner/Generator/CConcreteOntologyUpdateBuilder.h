@@ -146,6 +146,7 @@ namespace Konclude {
 
 					
 					bool buildIndividualIndi(CIndividualTermExpression* indiTermExp);
+					void updateIndividualAssertionAxiom(CIndividualTermExpression* indiTermExp, CAssertionAxiomExpression* assAxiomExp, bool tellAxiom);
 
 					CRoleChain* buildRoleChainForSubObjectPropertyOfExpression(CSubObjectPropertyOfExpression* subObPropExp);
 					CRoleChain* buildRoleChainForTransetiveObjectPropertyExpression(CTransetiveObjectPropertyExpression* objPropAxiomExp);
@@ -157,6 +158,7 @@ namespace Konclude {
 					
 					CConcept* getConceptForDataRangeTerm(CDataRangeTermExpression* dataRangeExp, bool forceLocalisation = false);
 					CDatatype* getDatatypeForDatatypeExpression(CDatatypeExpression* datatypeExp, bool forceLocalisation = false);
+					CConcept* getExistingNominalConceptForClassTerm(CClassTermExpression* classTermExp);
 					CDataLiteral* getDataLiteralForLiteralExpression(CDataLiteralExpression* dataLiteralExp, bool forceLocalisation = false);
 
 					bool updateName(CNamedItem* item, const QString& name);

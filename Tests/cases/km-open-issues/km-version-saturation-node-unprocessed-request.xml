@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The first version prepares a saturation node for E, but does not need it. The second one took it over although it has no label (crash). Expected, in response order: false, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#F"/></owl:Declaration></Tell>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:Class IRI="http://t.konclude.test/version#A"/></owl:ObjectSomeValuesFrom><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ClassAssertion><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#E"/><owl:Class IRI="http://t.konclude.test/version#A"/></owl:SubClassOf><owl:Declaration><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:Declaration><owl:Declaration><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:Declaration></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:Class IRI="http://t.konclude.test/version#F"/></IsInstanceOf>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:Class IRI="http://t.konclude.test/version#E"/></owl:ObjectSomeValuesFrom><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ClassAssertion><owl:ClassAssertion><owl:ObjectMaxCardinality cardinality="1"><owl:ObjectProperty IRI="http://t.konclude.test/version#r"/><owl:Class IRI="http://t.konclude.test/version#F"/></owl:ObjectMaxCardinality><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ClassAssertion></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+</RequestMessage>
