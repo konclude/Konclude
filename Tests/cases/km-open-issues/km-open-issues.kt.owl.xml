@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/suite/km-open-issues">
+  <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
+  <Import>http://konclude.test/system-configs</Import>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-km-open-issues"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-km-open-issues"/><Literal>Km-open-issues</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteDirectory"/><NamedIndividual abbreviatedIRI="kt:suite-km-open-issues"/><Literal>km-open-issues</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-km-open-issues"/><Literal>Guards of the defects that were still open after the comparison of classifications with and without completion graph caching (suite fuzz-findings). Analysis: Docs/Walkthrough-KM-OpenIssues.md.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:RunConfig"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:timeoutSeconds"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">30</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:repeatCount"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">20</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/><Literal>Twenty repetitions, the wrong answer depended on the order in which the cache was written.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:RunConfig"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:timeoutSeconds"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">30</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:repeatCount"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/><Literal>The time limit is the check, the answers were never wrong.</Literal></DataPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><Literal>km-expander-cache-disjunction.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><Literal>expected/km-expander-cache-disjunction-realization.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><Literal>Seed 45427 of the caching on/off comparison, reduced: x1 has a p-predecessor in C0 or C1. If it is in C0, it is its own r3-successor and in C1 as well, so x1 is an instance of R0. Guard for kt:issue-expander-cache-unchecked-concepts.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching-four-workers"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ClassRealizationTest"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><Literal>km-expander-cache-disjunction-copies.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><Literal>expected/km-expander-cache-disjunction-copies-realization.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><Literal>Six renamed copies of km-expander-cache-disjunction, with four workers a type was missed in 17 of 100 runs. Guard for kt:issue-expander-cache-unchecked-concepts.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-repeat"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching-four-workers"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><NamedIndividual abbreviatedIRI="kt:config-reduced-saturation-no-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><Literal>km-eager-nominals-interchangeable.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><Literal>expected/km-eager-nominals-interchangeable-classification.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><Literal>Seed 46454 of the caching on/off comparison, reduced: a has at most three inverse(s)-neighbours and several classes need new ones. The classification took 7 s before the fix, 0.3 s after it. Guard for kt:issue-eager-new-nominals-symmetric-branches.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><Literal>km-eager-nominals-interchangeable-four.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><Literal>expected/km-eager-nominals-interchangeable-four-classification.owl.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><Literal>km-eager-nominals-interchangeable with at most four neighbours: more than 40 s before the fix, 3 s after it. HermiT does not finish, the expected taxonomy is confirmed by FaCT++ and JFact. Guard for kt:issue-eager-new-nominals-symmetric-branches.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><NamedIndividual abbreviatedIRI="kt:run-km-open-issues-time"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><NamedIndividual abbreviatedIRI="kt:config-no-completion-graph-caching"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/><NamedIndividual abbreviatedIRI="kt:reasoner-factpp-1-6-3"/></ObjectPropertyAssertion>
+</Ontology>
