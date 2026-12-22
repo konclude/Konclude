@@ -16136,15 +16136,29 @@ namespace Konclude {
 									CSatisfiableCalculationTask* newTaskList = nullptr;
 
 									setIndividualNodeConceptLabelSetModified(processIndi,calcAlgContext);
+									// with the eager creation, several of the new nominals can be unused, only one of them has to be tried
+									CIndividualProcessNode* unusedNewNominalNode = nullptr;
 									if (firstMergeableIt != disItEnd) {
 										CIndividualProcessNode* firstDistinctIndiNode = getUpToDateIndividual(*firstMergeableIt,calcAlgContext);
+										if (!mConfLazyNewNominalGeneration && areInterchangeableNewNominals(processIndi,concept,firstDistinctIndiNode,firstDistinctIndiNode)) {
+											unusedNewNominalNode = firstDistinctIndiNode;
+										}
 										CSatisfiableCalculationTask* newTask = createMergeBranchingTask(processIndi,conProDes,firstDistinctIndiNode,mergingIndiNode,mergeDependencyNode,branchingMergingProcRest,calcAlgContext);
 										newTaskList = (CSatisfiableCalculationTask*)newTask->append(newTaskList);
 									}
 									if (secondMergeableIt != disItEnd) {
 										CIndividualProcessNode* secondDistinctIndiNode = getUpToDateIndividual(*secondMergeableIt,calcAlgContext);
-										CSatisfiableCalculationTask* newTask = createMergeBranchingTask(processIndi,conProDes,secondDistinctIndiNode,mergingIndiNode,mergeDependencyNode,branchingMergingProcRest,calcAlgContext);
-										newTaskList = (CSatisfiableCalculationTask*)newTask->append(newTaskList);
+										if (unusedNewNominalNode && areInterchangeableNewNominals(processIndi,concept,unusedNewNominalNode,secondDistinctIndiNode)) {
+											if (mergeDependencyNode) {
+												mergeDependencyNode->addBranchClashes(createConceptLabelClashDescriptors(nullptr,secondDistinctIndiNode,calcAlgContext));
+											}
+										} else {
+											if (!mConfLazyNewNominalGeneration && !unusedNewNominalNode && areInterchangeableNewNominals(processIndi,concept,secondDistinctIndiNode,secondDistinctIndiNode)) {
+												unusedNewNominalNode = secondDistinctIndiNode;
+											}
+											CSatisfiableCalculationTask* newTask = createMergeBranchingTask(processIndi,conProDes,secondDistinctIndiNode,mergingIndiNode,mergeDependencyNode,branchingMergingProcRest,calcAlgContext);
+											newTaskList = (CSatisfiableCalculationTask*)newTask->append(newTaskList);
+										}
 
 										CPROCESSSET<cint64>::const_iterator mergeableIt = secondMergeableIt;
 										while (++mergeableIt != disItEnd) {
@@ -16157,7 +16171,13 @@ namespace Konclude {
 
 												CClashedDependencyDescriptor* moreClashDescriptors = createIndividualMergeCausingDescriptors(nullptr,distinctIndiNode,disIndiLink,conceptOpLinkerIt,calcAlgContext);
 
-												if (isIndividualNodesMergeable(distinctIndiNode,mergingIndiNode,moreClashDescriptors,calcAlgContext)) {
+												CIndividualProcessNode* currentDistinctIndiNode = getUpToDateIndividual(distinctIndiID,calcAlgContext);
+												if (unusedNewNominalNode && areInterchangeableNewNominals(processIndi,concept,unusedNewNominalNode,currentDistinctIndiNode)) {
+													moreClashDescriptors = createConceptLabelClashDescriptors(moreClashDescriptors,currentDistinctIndiNode,calcAlgContext);
+												} else if (isIndividualNodesMergeable(distinctIndiNode,mergingIndiNode,moreClashDescriptors,calcAlgContext)) {
+													if (!mConfLazyNewNominalGeneration && !unusedNewNominalNode && areInterchangeableNewNominals(processIndi,concept,currentDistinctIndiNode,currentDistinctIndiNode)) {
+														unusedNewNominalNode = currentDistinctIndiNode;
+													}
 													CSatisfiableCalculationTask* newTask = createMergeBranchingTask(processIndi,conProDes,distinctIndiNode,mergingIndiNode,mergeDependencyNode,branchingMergingProcRest,calcAlgContext);
 													newTaskList = (CSatisfiableCalculationTask*)newTask->append(newTaskList);
 												}
@@ -16202,6 +16222,92 @@ namespace Konclude {
 						checkMultiplicityShifting(processIndi,nullptr,nullptr,0,false,nullptr,branchingMergingProcRest->getDependencyTrackPoint(),true,calcAlgContext);
 					}
 					return false;
+				}
+
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasOtherAtmostRestrictionForNewNominal(CIndividualProcessNode* processIndi, CConcept* atmostConcept, CIndividualProcessNode* newNominalNode) {
+					CSuccessorRoleIterator roleIt(processIndi->getSuccessorRoleIterator(newNominalNode));
+					while (roleIt.hasNext()) {
+						CIndividualLinkEdge* link = roleIt.next();
+						CReapplyQueueIterator reapplyQueueIt = processIndi->getRoleReapplyIterator(link->getLinkRole(),false);
+						while (reapplyQueueIt.hasNext()) {
+							CConceptDescriptor* conDes = reapplyQueueIt.next()->getConceptDescriptor();
+							cint64 opCode = conDes->getConcept()->getOperatorCode();
+							bool negated = conDes->isNegated();
+							if ((!negated && opCode == CCATMOST || negated && opCode == CCATLEAST) && conDes->getConcept() != atmostConcept) {
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::hasSameLinksToNewNominals(CIndividualProcessNode* processIndi, CIndividualProcessNode* newNominalNode1, CIndividualProcessNode* newNominalNode2) {
+					cint64 linkCount1 = 0;
+					CSuccessorRoleIterator roleIt1(processIndi->getSuccessorRoleIterator(newNominalNode1));
+					while (roleIt1.hasNext()) {
+						CIndividualLinkEdge* link = roleIt1.next();
+						++linkCount1;
+						if (!processIndi->hasRoleSuccessorToIndividual(link->getLinkRole(),newNominalNode2,true)) {
+							return false;
+						}
+					}
+					cint64 linkCount2 = 0;
+					CSuccessorRoleIterator roleIt2(processIndi->getSuccessorRoleIterator(newNominalNode2));
+					while (roleIt2.hasNext()) {
+						roleIt2.next();
+						++linkCount2;
+					}
+					return linkCount1 == linkCount2;
+				}
+
+
+				bool CCalculationTableauCompletionTaskHandleAlgorithm::areInterchangeableNewNominals(CIndividualProcessNode* processIndi, CConcept* atmostConcept, CIndividualProcessNode* newNominalNode1, CIndividualProcessNode* newNominalNode2) {
+					CIndividualProcessNode* newNominalNodes[2] = {newNominalNode1,newNominalNode2};
+					for (cint64 i = 0; i < 2; ++i) {
+						CIndividualProcessNode* node = newNominalNodes[i];
+						// only the nominal node itself may be connected to an unused new nominal
+						if (!node->isNominalIndividualNode() || node->getNominalIndividual() || node->hasMergedIntoIndividualNodeID() || node->hasMultiplicity()) {
+							return false;
+						}
+						if (node->getIndividualNominalLevel() != processIndi->getIndividualNominalLevel()+1 || node->hasDisjointRoleConnections()) {
+							return false;
+						}
+						CConnectionSuccessorSet* connSet = node->getConnectionSuccessorSet(false);
+						if (!connSet || connSet->getConnectionSuccessorCount() != 1 || !connSet->hasConnectionSuccessor(processIndi->getIndividualNodeID())) {
+							return false;
+						}
+						CDistinctHash* distinctHash = node->getDistinctHash(false);
+						if (distinctHash && distinctHash->getDistinctCount() > 0) {
+							return false;
+						}
+					}
+					if (newNominalNode1 == newNominalNode2) {
+						return !hasOtherAtmostRestrictionForNewNominal(processIndi,atmostConcept,newNominalNode1);
+					}
+					CReapplyConceptLabelSet* conSet1 = newNominalNode1->getReapplyConceptLabelSet(false);
+					CReapplyConceptLabelSet* conSet2 = newNominalNode2->getReapplyConceptLabelSet(false);
+					if (!conSet1 || !conSet2 || conSet1->getConceptCount() != conSet2->getConceptCount() || conSet1->getConceptSignatureValue() != conSet2->getConceptSignatureValue()) {
+						return false;
+					}
+					for (CConceptDescriptor* conDesIt = conSet1->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNextConceptDesciptor()) {
+						if (!conSet2->containsConcept(conDesIt->getConcept(),conDesIt->isNegated())) {
+							return false;
+						}
+					}
+					return hasSameLinksToNewNominals(processIndi,newNominalNode1,newNominalNode2);
+				}
+
+
+				CClashedDependencyDescriptor* CCalculationTableauCompletionTaskHandleAlgorithm::createConceptLabelClashDescriptors(CClashedDependencyDescriptor* prevClashes, CIndividualProcessNode* indiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					CClashedDependencyDescriptor* clashDes = prevClashes;
+					CReapplyConceptLabelSet* conSet = indiNode->getReapplyConceptLabelSet(false);
+					for (CConceptDescriptor* conDesIt = conSet->getAddingSortedConceptDescriptionLinker(); conDesIt; conDesIt = conDesIt->getNextConceptDesciptor()) {
+						clashDes = createClashedConceptDescriptor(clashDes,indiNode,conDesIt,conDesIt->getDependencyTrackPoint(),calcAlgContext);
+					}
+					return clashDes;
 				}
 
 
