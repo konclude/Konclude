@@ -707,6 +707,8 @@ namespace Konclude {
 
 						void initializeMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, CRoleSuccessorLinkIterator* roleSuccIt, CIndividualLinkEdge* usingLastLink, CSortedNegLinker<CConcept*>* conceptOpLinkerIt, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
 						bool qualifyMergingIndividualNodes(CIndividualProcessNode*& processIndi, CConceptProcessDescriptor*& conProDes, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);
+						/// whether the node has the qualification (or its negation) of an at-most restriction in the cached completion graph
+						bool isQualificationContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* qualifyIndiNode, CSortedNegLinker<CConcept*>* conceptOpLinker, bool negated, CCalculationAlgorithmContextBase* calcAlgContext);
 						cint64 countMergedAwayMergingCandidates(CIndividualProcessNode* processIndi, CRole* role, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest);
 						/// adds the merge of a distinct slot into another node to the clashes of the slots
 						void addDistinctSlotMergeClash(CIndividualProcessNode* processIndi, CDependencyTrackPoint* mergeDepTrackPoint, CBranchingMergingProcessingRestrictionSpecification* branchingMergingProcRest, CCalculationAlgorithmContextBase* calcAlgContext);

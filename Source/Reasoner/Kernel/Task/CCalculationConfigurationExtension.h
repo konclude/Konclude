@@ -90,6 +90,7 @@ namespace Konclude {
 						bool isLearnedDisjunctionOrderingActivated();
 						bool isLearnedCachedModelPreferenceReliabilityActivated();
 						bool isLearnedQualificationOrderingActivated();
+						bool isCachedModelQualificationPreferenceActivated();
 						bool isBranchTriggeringActivated();
 						bool isStrictIndiNodeProcessingActivated();
 						bool isDepthOrientedIndiNodeProcessingActivated();
@@ -253,6 +254,7 @@ namespace Konclude {
 						bool mConfLearnedDisjunctionOrderingActivated;
 						bool mConfLearnedCachedModelPreferenceReliabilityActivated;
 						bool mConfLearnedQualificationOrderingActivated;
+						bool mConfCachedModelQualificationPreferenceActivated;
 						bool mConfBranchTriggeringActivated;
 						bool mConfStrictIndiNodeProcessingActivated;
 						bool mConfDepthOrientedIndiNodeProcessingActivated;
@@ -427,6 +429,7 @@ namespace Konclude {
 						bool mConfLearnedDisjunctionOrderingChecked;
 						bool mConfLearnedCachedModelPreferenceReliabilityChecked;
 						bool mConfLearnedQualificationOrderingChecked;
+						bool mConfCachedModelQualificationPreferenceChecked;
 						bool mConfBranchTriggeringChecked;
 						bool mConfStrictIndiNodeProcessingChecked;
 						bool mConfDepthOrientedIndiNodeProcessingChecked;
