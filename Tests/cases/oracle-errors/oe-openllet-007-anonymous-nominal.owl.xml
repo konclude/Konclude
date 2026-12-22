@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/oracle/openllet-007">
+  <Prefix name="" IRI="http://konclude.test/oracle/openllet-007#"/>
+  <Declaration><Class abbreviatedIRI=":B"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":t"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI=":a"/></Declaration>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI=":t"/></InverseFunctionalObjectProperty>
+  <ClassAssertion><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":t"/><ObjectOneOf><NamedIndividual abbreviatedIRI=":a"/></ObjectOneOf></ObjectSomeValuesFrom></ObjectSomeValuesFrom><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI=":B"/><NamedIndividual abbreviatedIRI=":a"/></ClassAssertion>
+</Ontology>

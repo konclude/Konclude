@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization of oe-openllet-008-merged-individuals.owl.xml: Konclude, confirmed by FaCT++ and Pellet. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#a"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#c"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#e"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#f"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#g"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/60422#F1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/60422#T1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#b"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/60422#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#c"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/60422#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#e"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/60422#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/60422#f"/></ClassAssertion>
+</Ontology>
