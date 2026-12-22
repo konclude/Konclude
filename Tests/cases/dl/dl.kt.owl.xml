@@ -865,7 +865,6 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/><Literal>Classification of the seed 420008 ontology: T4 must not be equivalent to owl:Nothing.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/><Literal>subrole-count-seed420008-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/><Literal>expected/subrole-count-seed420008-classification.owl.xml</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-seed420008-classification"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
@@ -886,7 +885,6 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:ClassClassificationTest"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/><Literal>Classification of the seed 420008 shape family: the S classes (counts of sub-roles that share an extension node, with and without a further at-most restriction on r1 or r) are satisfiable, the U classes (at-least on the same role or a sub-role of the at-most role, at-most on the common super role, empty filler) are equivalent to owl:Nothing.</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/><Literal>class-classification</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/><Literal>subrole-count-extension-ontology.owl.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedFile"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/><Literal>expected/subrole-count-extension-classification.owl.xml</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:dl-subrole-count-extension-classification"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>

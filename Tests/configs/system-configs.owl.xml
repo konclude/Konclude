@@ -47,6 +47,10 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-individuals-backend-cache-loading"/><Literal>no-individuals-backend-cache-loading.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-individuals-backend-cache-loading"/><Literal>The individuals are not loaded lazily from the backend representative cache of the consistency check; a test only reuses the completion graph of the consistency check (completion graph caching). Used by tests that cover the paths for nodes without backend data.</Literal></DataPropertyAssertion>
 
+  <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-multiplicity-nodes"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-multiplicity-nodes"/><Literal>no-multiplicity-nodes.xml</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-multiplicity-nodes"/><Literal>Multiplicity nodes are switched off, so an at-least restriction creates one node for each successor. Used to compare the counting with multiplicity nodes with explicit successors.</Literal></DataPropertyAssertion>
+
   <ClassAssertion><Class abbreviatedIRI="kt:SystemConfig"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:configFile"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/><Literal>no-lazy-new-nominal-creation.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:config-no-lazy-new-nominal-creation"/><Literal>The NN-rule creates all new nominals for an at-most restriction of a nominal at once instead of lazily when a merge needs them. Used by tests that cover the merges into these new nominals.</Literal></DataPropertyAssertion>

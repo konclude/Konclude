@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/9854">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/9854#" />
+  <Declaration>
+    <Class abbreviatedIRI=":F1" />
+  </Declaration>
+  <Declaration>
+    <ObjectProperty abbreviatedIRI=":s" />
+  </Declaration>
+  <Declaration>
+    <ObjectProperty abbreviatedIRI=":t2" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":a" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":b" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":c" />
+  </Declaration>
+  <Declaration>
+    <Class abbreviatedIRI=":T2" />
+  </Declaration>
+  <Declaration>
+    <Class abbreviatedIRI=":T4" />
+  </Declaration>
+  <ClassAssertion>
+    <Class abbreviatedIRI=":F1" />
+    <NamedIndividual abbreviatedIRI=":c" />
+  </ClassAssertion>
+  <ClassAssertion>
+    <ObjectMaxCardinality cardinality="1">
+      <ObjectProperty abbreviatedIRI=":s" />
+      <Class abbreviatedIRI=":F1" />
+    </ObjectMaxCardinality>
+    <NamedIndividual abbreviatedIRI=":b" />
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI=":F1" />
+    <NamedIndividual abbreviatedIRI=":a" />
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI=":s" />
+    <NamedIndividual abbreviatedIRI=":b" />
+    <NamedIndividual abbreviatedIRI=":a" />
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI=":s" />
+    <NamedIndividual abbreviatedIRI=":b" />
+    <NamedIndividual abbreviatedIRI=":c" />
+  </ObjectPropertyAssertion>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":T2" />
+    <ObjectHasValue>
+      <ObjectProperty abbreviatedIRI=":t2" />
+      <NamedIndividual abbreviatedIRI=":c" />
+    </ObjectHasValue>
+  </EquivalentClasses>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":T4" />
+    <ObjectHasValue>
+      <ObjectProperty abbreviatedIRI=":t2" />
+      <NamedIndividual abbreviatedIRI=":a" />
+    </ObjectHasValue>
+  </EquivalentClasses>
+</Ontology>

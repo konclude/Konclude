@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/dlfuzz/306">
+  <Prefix name="" IRI="http://konclude.test/dlfuzz/306#" />
+  <Declaration>
+    <Class abbreviatedIRI=":C1" />
+  </Declaration>
+  <Declaration>
+    <ObjectProperty abbreviatedIRI=":t" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":a" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":e" />
+  </Declaration>
+  <Declaration>
+    <NamedIndividual abbreviatedIRI=":g" />
+  </Declaration>
+  <Declaration>
+    <Class abbreviatedIRI=":T0" />
+  </Declaration>
+  <ClassAssertion>
+    <ObjectAllValuesFrom>
+      <ObjectProperty abbreviatedIRI=":t" />
+      <Class abbreviatedIRI=":C1" />
+    </ObjectAllValuesFrom>
+    <NamedIndividual abbreviatedIRI=":e" />
+  </ClassAssertion>
+  <InverseFunctionalObjectProperty>
+    <ObjectProperty abbreviatedIRI=":t" />
+  </InverseFunctionalObjectProperty>
+  <ClassAssertion>
+    <ObjectUnionOf>
+      <Class abbreviatedIRI=":C1" />
+      <ObjectHasValue>
+        <ObjectInverseOf>
+          <ObjectProperty abbreviatedIRI=":t" />
+        </ObjectInverseOf>
+        <NamedIndividual abbreviatedIRI=":e" />
+      </ObjectHasValue>
+    </ObjectUnionOf>
+    <NamedIndividual abbreviatedIRI=":a" />
+  </ClassAssertion>
+  <ClassAssertion>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty abbreviatedIRI=":t" />
+      <ObjectHasValue>
+        <ObjectInverseOf>
+          <ObjectProperty abbreviatedIRI=":t" />
+        </ObjectInverseOf>
+        <NamedIndividual abbreviatedIRI=":e" />
+      </ObjectHasValue>
+    </ObjectSomeValuesFrom>
+    <NamedIndividual abbreviatedIRI=":g" />
+  </ClassAssertion>
+  <EquivalentClasses>
+    <Class abbreviatedIRI=":T0" />
+    <ObjectIntersectionOf>
+      <ObjectOneOf>
+        <NamedIndividual abbreviatedIRI=":a" />
+      </ObjectOneOf>
+      <ObjectComplementOf>
+        <Class abbreviatedIRI=":C1" />
+      </ObjectComplementOf>
+    </ObjectIntersectionOf>
+  </EquivalentClasses>
+</Ontology>

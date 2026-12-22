@@ -2786,16 +2786,130 @@
 
   <!-- issue-km-neighbour-cursor-crash: 1 test(s) -->
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/></ClassAssertion>
-  <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><Literal>Rare crash while a test reads a cached neighbour list of the representative cache with one individual per saturation round (seed 889 of campaign kmm1); not analysed. Analysis: Docs/Walkthrough-KM-Motif-Campaign-Issues.md.</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><Literal>Fixed. Rare crash while a test reads a cached neighbour list of the representative cache with one individual per saturation round (seed 889 of campaign kmm1). An update of the cache that added links to an individual could install a combination label that did not cover all roles of its neighbour lists, so a reader used an index outside of the stored array; the installed label is now extended until it covers all links (getLinksCoveringNeighbourCombinationLabel). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><NamedIndividual abbreviatedIRI="kt:km-neighbour-cursor-crash-classification"/></ObjectPropertyAssertion>
 
   <!-- issue-km-cgc-merged-away-node: 2 test(s) -->
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
-  <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><Literal>Completion graph caching with immediate reactivation: rules add concepts and links to a node after it was merged away, so the merge target misses them (wrong subsumption on seed 32774, unsound satisfiability and a classifier crash on seed 46074 of the cgcmg differential run). Analysis: Docs/Walkthrough-KM-CGC-MergeGroups.md section 11.6.</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><Literal>Fixed. Two separate causes. Seed 32774 (wrong subsumption): the first slots of an at-most restriction are distinct neighbours, but the clashes of the later candidates did not depend on the distinct edges, so backjumping skipped alternatives. Seed 46074 (a satisfiable answer for an unsatisfiable class and a crash of the classifier): a nominal with a self loop that was merged into its own neighbour while its at-most restriction was processed continued the merging with the node that was gone. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-merge-branch-classification"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-cycle-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-new-nominals-without-qualification (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/><Literal>Fixed. With no-lazy-new-nominal-creation, the new nominals that the NN-rule creates for an at-most restriction did not get the qualification of the restriction, so they were no neighbours that the restriction counts and a node merged into them was not known to be qualified. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/><NamedIndividual abbreviatedIRI="kt:ff-new-nominals-qualification"/></ObjectPropertyAssertion>
+
+  <!-- issue-excluded-qualification-base-dependency (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/><Literal>Fixed. The exclusion check adds the negated qualification of an at-most restriction to a neighbour that cannot have the qualification; the added concept did not depend on the at-most restriction, so backjumping skipped alternatives. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/><NamedIndividual abbreviatedIRI="kt:ff-excluded-qualification-dependency"/></ObjectPropertyAssertion>
+
+  <!-- issue-clashed-merge-branch-never-reported (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/><Literal>Fixed. A clash while an alternative of a merge was created was thrown in the parent task, the created alternatives were never reported and the parent waited forever. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/><NamedIndividual abbreviatedIRI="kt:ff-clashed-merge-branch"/></ObjectPropertyAssertion>
+
+  <!-- issue-blocker-search-refused-candidate (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/><Literal>Fixed. The incremental blocker search did not test a candidate again that had been refused only because of the ancestor of the tested node, so a chain of successors was never blocked (non-termination). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/><NamedIndividual abbreviatedIRI="kt:ff-blocker-search-refused-candidate"/></ObjectPropertyAssertion>
+
+  <!-- issue-saturation-atmost-ancestor-functional (fixed): 3 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><Literal>Fixed. The saturation skipped the insufficiency mark of an ancestor that is counted by an at-most restriction of its successor although the shortcut only holds for a functionally restricted successor, so a subsumption was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-1"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-2"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-3"/></ObjectPropertyAssertion>
+
+  <!-- issue-realizer-merged-uninitialised-item (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/><Literal>Fixed. When the realizer merged the items of two same individuals, it could keep an item that was created on demand and not yet filled from the cache, so types of the individual were missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/><NamedIndividual abbreviatedIRI="kt:ff-same-individual-items"/></ObjectPropertyAssertion>
+
+  <!-- issue-multiplicity-nodes-nominal-interference (fixed): 6 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><Literal>Fixed. A node with multiplicity groups counted its variable neighbours itself, although a nominal or an at-most restriction of another node also limited or merged them; an unsatisfiable class was reported as satisfiable. Such a node now creates explicit successors instead (at once if the qualification of the at-least restriction only allows nominals). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-merged-neighbours"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-at-most-complement"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-universal"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-several-restrictions"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-search-size"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-universal-restriction"/></ObjectPropertyAssertion>
+
+  <!-- issue-stale-transitive-blocker (fixed): 6 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><Literal>Fixed. When the blocker of a node was itself blocked, the blocker of the blocker was read from a stored version of the node, which could have been merged away in the meantime, so the node stayed blocked by a node that does not exist any more and an unsatisfiable class was reported as satisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-1"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-2"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-3"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-4"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-stale-blocker-value-restriction"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-stale-blocker-sub-role"/></ObjectPropertyAssertion>
+
+  <!-- issue-realizer-types-of-representative (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/><Literal>Fixed. Only the individual that represents a group of same individuals gets a realizer item with the results of the type tests. For another individual of the group the types were read from the cache label, where a tested type is still only possible, so the type was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/><NamedIndividual abbreviatedIRI="kt:ff-types-of-represented-individual"/></ObjectPropertyAssertion>
+
+  <!-- issue-first-full-neighbour-expansion (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/><Literal>Fixed. A deterministic merge only expands the cached neighbours that are already known. When a nondeterministic merge followed, only the cached neighbours of the newly merged individual were expanded, but the node was marked as completely expanded, so its own cached neighbours were never counted by its at-most restrictions and same individuals and types were missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/><NamedIndividual abbreviatedIRI="kt:ff-first-full-neighbour-expansion"/></ObjectPropertyAssertion>
+
+  <!-- issue-clash-descriptor-released-memory (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/><Literal>Fixed. A clash that was given to the parent branch kept a pointer to a concept descriptor in the memory of the clashed alternative, which was released before the clash was written to the unsatisfiable cache (crash). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/><NamedIndividual abbreviatedIRI="kt:ff-clash-descriptor-memory"/></ObjectPropertyAssertion>
+
+  <!-- issue-told-subsumer-of-negated-class (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/><Literal>Fixed. The classifier collected told subsumers from the build data without saturation data and read not D, with D subClassOf not C, as if it implied C. If C is unsatisfiable, the class was reported as unsatisfiable without a test. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/><NamedIndividual abbreviatedIRI="kt:ff-told-subsumer-negated-class"/></ObjectPropertyAssertion>
+
+  <!-- issue-signature-blocked-foreign-neighbour (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/><Literal>Fixed. When a node was signature blocked, the mark for its descendants was also given to neighbours that another node had created (they are linked to a nominal that is merged into the blocked node). These nodes were never processed and a subsumption was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/><NamedIndividual abbreviatedIRI="kt:ff-signature-blocked-foreign-neighbour"/></ObjectPropertyAssertion>
+
+  <!-- issue-atleast-not-pairwise-distinct (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/><Literal>Fixed. The at-least rule created no successors if a neighbour had enough distinct neighbours with the qualification, but it did not test that these are distinct from each other. An at-most restriction could merge them afterwards and an unsatisfiable class was reported as satisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/><NamedIndividual abbreviatedIRI="kt:ff-at-least-pairwise-distinct"/></ObjectPropertyAssertion>
+
+  <!-- issue-merged-slot-dependency (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/><Literal>Fixed. When a distinct neighbour (a slot) of an at-most restriction was merged into another node, the later clashes with this slot did not depend on the merge, so backjumping skipped the other alternatives of the merge and a satisfiable class was reported as unsatisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/><NamedIndividual abbreviatedIRI="kt:ff-merged-slot-dependency"/></ObjectPropertyAssertion>
+
+  <!-- issue-saturation-nondeterministic-nominal-consequences (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/><Literal>Fixed. The saturation uses only the deterministic consequences of an individual and has to mark a node as insufficient if a nondeterministic one could add something to it. The check for has-value restrictions used the wrong role direction and skipped the restrictions of the deterministic graph, and individuals that are only in the representative cache were not checked at all, so the classifier trusted an incomplete saturation Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/><NamedIndividual abbreviatedIRI="kt:ff-nondeterministic-value-consequence"/></ObjectPropertyAssertion>
+
+  <!-- issue-double-link-to-creator (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/><Literal>Fixed. A new successor is first filled from the saturated label. If that contains a has-value restriction to the individual that creates the successor, the link between the two nodes was built twice, a functional restriction took the two links for two neighbours and merged the individual with itself, i.e., marked it as merged away, so its restrictions were never applied again Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/><NamedIndividual abbreviatedIRI="kt:ff-double-link-to-creator"/></ObjectPropertyAssertion>
 
   <!-- issue-km-alchiq-missed-clash: 1 test(s) -->
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/></ClassAssertion>

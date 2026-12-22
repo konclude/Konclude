@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://x">
+<EquivalentClasses><Class IRI="http://x#N1"/><ObjectOneOf><NamedIndividual IRI="http://x#a"/><NamedIndividual IRI="http://x#c"/></ObjectOneOf></EquivalentClasses>
+<ClassAssertion><Class IRI="http://x#B"/><NamedIndividual IRI="http://x#a"/></ClassAssertion>
+<SubClassOf><Class IRI="http://x#T1"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="5"><ObjectProperty IRI="http://x#q"/><Class IRI="http://x#B"/></ObjectMinCardinality><ObjectSomeValuesFrom><ObjectProperty IRI="http://x#q"/><Class IRI="http://x#N2"/></ObjectSomeValuesFrom><ObjectMaxCardinality cardinality="2"><ObjectProperty IRI="http://x#q"/><ObjectComplementOf><Class IRI="http://x#N1"/></ObjectComplementOf></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>
