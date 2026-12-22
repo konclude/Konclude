@@ -62,7 +62,9 @@ namespace Konclude {
 					virtual ~COntologyIncrementalRevisionData();
 
 
-					COntologyIncrementalRevisionData* referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData);
+					//! References the revision data of the previous version; the axiom change counters are taken from the version whose build is
+					//! continued (countRevData), since the preprocessing updates them together with the build.
+					COntologyIncrementalRevisionData* referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData, COntologyIncrementalRevisionData* countRevData);
 
 
 					CConcreteOntology* getBasementOntology();
@@ -76,6 +78,10 @@ namespace Konclude {
 					COntologyIncrementalAxiomChangeData* getAxiomChangeData();
 					cint64 getLastChangeCountedAxiom();
 					COntologyIncrementalRevisionData* setLastChangeCountedAxiom(cint64 lastAxiom);
+
+					//! Whether this version continues from the build of the basement ontology instead of the build of the previous version.
+					bool isBasementBuildReferenced();
+					COntologyIncrementalRevisionData* setBasementBuildReferenced(bool referenced);
 
 
 					bool isBasementOntology();
@@ -120,6 +126,7 @@ namespace Konclude {
 
 					CConcreteOntology* mBasementOntology;
 					CConcreteOntology* mPreviousVersionOntology;
+					bool mBasementBuildReferenced;
 
 					CConcreteOntology* mPreviousBuiltOntology;
 					CConcreteOntology* mPreviousConsistentOntology;

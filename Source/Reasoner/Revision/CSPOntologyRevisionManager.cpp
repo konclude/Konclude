@@ -416,7 +416,7 @@ namespace Konclude {
 							COntologyConfigurationExtension *currOntConfig = currOntologyRev->getOntologyConfiguration();
 							COntologyConfigurationExtension *nextOntConfig = new COntologyConfigurationExtension(currOntConfig,currOntConfig->getAdditionalConfigurationList(),currOntConfig->getConfigurationID()+1);
 
-							CConcreteOntology *nextOnto = new CConcreteOntology(currOnt,nextOntConfig);
+							CConcreteOntology *nextOnto = new CConcreteOntology(currOnt,nextOntConfig,!isIncrementalRebuildConfigured(nextOntConfig));
 							nextOnto->setOntologyName(currOnt->getOntologyName());
 							nextOnto->setOntologyID(ontologyID);
 
@@ -486,7 +486,7 @@ namespace Konclude {
 						COntologyConfigurationExtension *currOntConfig = currOntologyRev->getOntologyConfiguration();
 						COntologyConfigurationExtension *nextOntConfig = new COntologyConfigurationExtension(currOntConfig, currOntConfig->getAdditionalConfigurationList(), currOntConfig->getConfigurationID() + 1);
 
-						CConcreteOntology *ont = new CConcreteOntology(currOnt, nextOntConfig);
+						CConcreteOntology *ont = new CConcreteOntology(currOnt, nextOntConfig, !isIncrementalRebuildConfigured(nextOntConfig));
 						kbName = currOnt->getOntologyName();
 						ont->setOntologyName(currOnt->getOntologyName());
 						ont->setOntologyID(ontologyID);
@@ -517,6 +517,13 @@ namespace Konclude {
 				}
 
 				return nullptr;
+			}
+
+
+			bool CSPOntologyRevisionManager::isIncrementalRebuildConfigured(CConfigurationBase* config) {
+				// Without the incremental rebuild, the preprocessing starts every version from the basement ontology. The build of the
+				// current version must then not be copied, since another thread may preprocess the current version at this moment.
+				return CConfigDataReader::readConfigBoolean(config,"Konclude.Ontology.Revision.IncrementalRebuild");
 			}
 
 

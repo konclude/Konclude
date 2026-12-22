@@ -65,7 +65,7 @@ namespace Konclude {
 			}
 
 
-			CConcreteOntology::CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration) {
+			CConcreteOntology::CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration, bool useBasementBuild) {
 				mStructSumm = nullptr;
 				mStringMapping = nullptr;
 				mDataBoxes = nullptr;
@@ -98,7 +98,7 @@ namespace Konclude {
 				mIndividualNameResolver = new CIndividualNameABoxVectorTriplesAccessorResolver(this);
 
 				if (refOntology) {
-					referenceOntology(refOntology);
+					referenceOntology(refOntology,useBasementBuild);
 				}
 			}
 
@@ -128,15 +128,21 @@ namespace Konclude {
 			}
 
 
-			CConcreteOntology* CConcreteOntology::referenceOntology(CConcreteOntology* ontology) {
+			CConcreteOntology* CConcreteOntology::referenceOntology(CConcreteOntology* ontology, bool useBasementBuild) {
+				CConcreteOntology* buildOntology = ontology;
+				if (useBasementBuild && ontology->mIncRevisionData->getBasementOntology()) {
+					buildOntology = ontology->mIncRevisionData->getBasementOntology();
+				}
 				mLoadData->referenceLoadData(ontology->mLoadData);
-				mDataBoxes->referenceDataBoxes(ontology->mDataBoxes);
-				mStringMapping->referenceStringMapping(ontology->mStringMapping);
+				mDataBoxes->referenceDataBoxes(buildOntology->mDataBoxes);
+				mStringMapping->referenceNameMapping(buildOntology->mStringMapping);
+				mStringMapping->referencePrefixMapping(ontology->mStringMapping);
 				mBuildData->referenceBuildData(ontology->mBuildData);
-				mStructSumm->referenceStructureSummary(ontology->mStructSumm);
-				mIncRevisionData->referenceIncrementalRevision(ontology->mIncRevisionData);
+				mStructSumm->referenceStructureSummary(buildOntology->mStructSumm);
+				mIncRevisionData->referenceIncrementalRevision(ontology->mIncRevisionData,buildOntology->mIncRevisionData);
 				mOntologyTriplesData->referenceTriplesData(ontology->mOntologyTriplesData);
 				mIncRevisionData->setPreviousOntologyVersion(ontology);
+				mIncRevisionData->setBasementBuildReferenced(buildOntology != ontology);
 				return this;
 			}
 

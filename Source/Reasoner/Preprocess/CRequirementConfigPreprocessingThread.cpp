@@ -228,7 +228,8 @@ namespace Konclude {
 				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
 
 
-				CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
+				// const access only: a new version of the ontology may reference the list at the same time, and a non-const access detaches it
+				const CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
 				cint64 newAxiomCount = changeAxiomList->size();
 
 				cint64 lastChangeCountedAxiom = incRevData->getLastChangeCountedAxiom();
@@ -327,7 +328,7 @@ namespace Konclude {
 
 
 
-				bool incRebuild = CConfigDataReader::readConfigBoolean(ontConfig,"Konclude.Ontology.Revision.IncrementalRebuild");
+				bool incRebuild = CConfigDataReader::readConfigBoolean(ontConfig,"Konclude.Ontology.Revision.IncrementalRebuild") && !incRevData->isBasementBuildReferenced();
 				if (!incRebuild && ontology->getIncrementalRevisionData()->getBasementOntology() != ontology) {
 					COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
 					ontology->getDataBoxes()->referenceDataBoxes(incRevData->getBasementOntology()->getDataBoxes());

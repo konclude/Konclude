@@ -87,12 +87,15 @@ namespace Konclude {
 				public:
 					//! Constructor
 					CConcreteOntology(CConfigurationBase* configuration);
-					CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration);
+					CConcreteOntology(CConcreteOntology* refOntology, CConfigurationBase* configuration, bool useBasementBuild = false);
 
 					//! Destructor
 					virtual ~CConcreteOntology();
 
-					CConcreteOntology* referenceOntology(CConcreteOntology* ontology);
+					//! References the data of another ontology version. With useBasementBuild, everything that is built by the preprocessing
+					//! (data boxes, name mappings, structure summary) is taken from the basement ontology, i.e. the other version may be
+					//! preprocessed by another thread at the same time.
+					CConcreteOntology* referenceOntology(CConcreteOntology* ontology, bool useBasementBuild = false);
 
 					CConfigurationBase* getConfiguration();
 

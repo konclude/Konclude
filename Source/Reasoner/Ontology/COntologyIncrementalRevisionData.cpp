@@ -33,6 +33,7 @@ namespace Konclude {
 				mOntoContext = ontoContext;	
 				mBasementOntology = nullptr;
 				mPreviousVersionOntology = nullptr;
+				mBasementBuildReferenced = false;
 				mLastChangeCountedAxiom = 0;
 				mPreviousConsistentOntology = nullptr;
 				mPreviousClassesClassifiedOntology = nullptr;
@@ -48,17 +49,17 @@ namespace Konclude {
 			}
 
 
-			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData) {
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::referenceIncrementalRevision(COntologyIncrementalRevisionData* incRevData, COntologyIncrementalRevisionData* countRevData) {
 				mBasementOntology = incRevData->mBasementOntology;
 				mPreviousVersionOntology = incRevData->mPreviousVersionOntology;
-				mLastChangeCountedAxiom = incRevData->mLastChangeCountedAxiom;
+				mLastChangeCountedAxiom = countRevData->mLastChangeCountedAxiom;
 				mPreviousConsistentOntology = incRevData->mPreviousConsistentOntology;
 				mPreviousClassesClassifiedOntology = incRevData->mPreviousClassesClassifiedOntology;
 				mPreviousSameIndividualsRealizedOntology = incRevData->mPreviousSameIndividualsRealizedOntology;
 				mPreviousClassTypesRealizedOntology = incRevData->mPreviousClassTypesRealizedOntology;
 				mPreviousRoleTypesRealizedOntology = incRevData->mPreviousRoleTypesRealizedOntology;
 				mPreviousBuiltOntology = incRevData->mPreviousBuiltOntology;
-				mCummulativeAxiomChangeData.addAxiomChangeData(incRevData->getCummulativeAxiomChangeData());
+				mCummulativeAxiomChangeData.addAxiomChangeData(countRevData->getCummulativeAxiomChangeData());
 				return this;
 			}
 
@@ -92,6 +93,15 @@ namespace Konclude {
 
 			cint64 COntologyIncrementalRevisionData::getLastChangeCountedAxiom() {
 				return mLastChangeCountedAxiom;
+			}
+
+			bool COntologyIncrementalRevisionData::isBasementBuildReferenced() {
+				return mBasementBuildReferenced;
+			}
+
+			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setBasementBuildReferenced(bool referenced) {
+				mBasementBuildReferenced = referenced;
+				return this;
 			}
 
 			COntologyIncrementalRevisionData* COntologyIncrementalRevisionData::setLastChangeCountedAxiom(cint64 lastAxiom) {
