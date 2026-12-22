@@ -742,6 +742,26 @@ namespace Konclude {
 
 
 
+										// the bounds are not moved by excluded values: if exactly one value between them is not excluded, the node has this value
+										// and the triggers for exactly this value have to be fired as well
+										if (!minValue->isEqualTo(maxValue) && remainingRequiredValuesCount == 1 && !valueCounter.hasValueAchieved(remainingRequiredValuesCount) && triggerIt.hasNext()) {
+											CDatatypeValueSpaceRealValuesCounter possibleValueCounter;
+											if (realValueSpaceMap->countIntervalValues(minValue,minValueInclusive,maxValue,maxValueInclusive,&possibleValueCounter) && !possibleValueCounter.isInfinite() && possibleValueCounter.getValueCount() == 1) {
+												CDatatypeValueSpaceTriggeringIterator singleValueTriggerIt = triggerIt;
+												bool singleValueFound = false;
+												while (!singleValueFound && singleValueTriggerIt.hasNext()) {
+													CDatatypeValueSpaceTriggeringData* triggeringData = singleValueTriggerIt.next();
+													CDataLiteralRealValue* currentValue = dynamic_cast<CDataLiteralRealValue*>(triggeringData->getValue());
+													CDatatypeValueSpaceConceptTriggeringData* directValueTriggeringConceptData = triggeringData->getDirectValueTriggeringData();
+													if (currentValue && directValueTriggeringConceptData->hasCompleteConceptTriggers() && !realValueSpaceMap->isValueExcluded(currentValue, nullptr)) {
+														singleValueFound = true;
+														realValueSpaceMap->addIntervalExclusionDependencies(minValue,minValueInclusive,maxValue,maxValueInclusive,depCollection);
+														conceptTriggerLinker = addConceptLinkerCollectionDependency(indiProcNode,conceptTriggerLinker,directValueTriggeringConceptData->getCompleteConceptTriggerLinker(),depCollection,calcAlgContext);
+													}
+												}
+											}
+										}
+										
 										if (minValue->isEqualTo(maxValue) && remainingRequiredValuesCount == 1 && !valueCounter.hasValueAchieved(remainingRequiredValuesCount) && triggerIt.hasNext()) {
 
 											CDatatypeValueSpaceTriggeringIterator valueDirectionTriggerIt = triggerIt;

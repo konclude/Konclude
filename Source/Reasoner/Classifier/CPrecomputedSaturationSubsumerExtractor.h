@@ -81,7 +81,7 @@ namespace Konclude {
 
 
 					virtual cint64 getSubsumerCount(CConcept* concept);
-					virtual CConcept* getDirectSubsumerCount(CConcept* concept, bool (*isDirectSubsumer)(CConcept*, CConcept*));
+					virtual CConcept* getDirectSubsumerCount(CConcept* concept, bool (*isDirectSubsumer)(CConcreteOntology*, CConcept*, CConcept*));
 
 					virtual bool hasSubsumerConcept(CConcept* concept, CConcept* testSubsumerConcept);
 

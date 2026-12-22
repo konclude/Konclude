@@ -2,11 +2,14 @@
 <!--
   known-issues.owl.xml - the known-divergence model shared by all suites.
 
-  An issue is a first-class individual. Its type records whether it is a
-  reasoner bug, an unsupported feature, a performance issue or a corpus
-  limitation. kt:affectsTest links the issue to every affected test; the
-  same issue can therefore be referenced by many tests. A test links back
-  with kt:knownFailure (see the *.kt.owl.xml control ontologies).
+  An issue is a first-class individual. Its classes record its state
+  (kt:OpenIssue or kt:FixedIssue) and its kind (kt:ReasonerBug,
+  kt:UnsupportedFeature, kt:PerformanceIssue or kt:CorpusLimitation).
+  kt:affectsTest links the issue to every affected test; the same issue can
+  therefore be referenced by many tests. This is the only link between issues
+  and tests: the control ontologies do not repeat it, and kt:knownFailure (the
+  open issues of a test) is derived by a reasoner from this file (see
+  kt-vocabulary.owl.xml). A fixed issue keeps its tests as guards.
 
   The file is not discovered as a test (it is not *.kt.owl.xml and lives
   outside Tests/cases/).
@@ -14,23 +17,19 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/known-issues">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
 
   <!-- issue-datetime-time-zone-offsets: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-datetime-time-zone-offsets"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -51,21 +50,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-webont-description-logic: 6 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-webont-description-logic"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -120,21 +114,16 @@
        so it is no longer listed as affected, and kt:w3c-one-two (no datatype
        test: a counting argument over nominals) passes since signature blocking
        does not use a blocker that a nominal's at-most restriction counts. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-datatypes"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -167,21 +156,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-disjoint-data-properties: 2 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-disjoint-data-properties"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -208,21 +192,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-w3c-xmlliteral: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-w3c-xmlliteral"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -243,21 +222,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-owlxml-has-key-unsupported: 5 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -302,21 +276,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-redland-data-universal-max-restrictions: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-redland-data-universal-max-restrictions"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -331,21 +300,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-owllink-instance-of-complex-class-crash: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owllink-instance-of-complex-class-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -354,21 +318,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-sparql-optional-empty: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-optional-empty"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -389,21 +348,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-sparql-union-empty: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-union-empty"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -424,21 +378,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-sparql-filter-hang: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-filter-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -461,21 +410,16 @@
   <!-- GitHub issue #26: a SPARQL constant that is a string typed literal does not
        match the plain literal of the assertion, although both are xsd:string in
        RDF 1.1. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-typed-string-literal"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -497,21 +441,16 @@
 
   <!-- GitHub issue #26: the declarations of the ontology (rdf:type of classes and
        properties) are not answered as schema triples. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:UnsupportedFeature"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-schema-triples"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -532,21 +471,16 @@
   </ObjectPropertyAssertion>
 
   <!-- GitHub issue #26: a variable in the predicate position crashes the answering. -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-predicate-variable-crash"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -573,21 +507,16 @@
   </ObjectPropertyAssertion>
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ground-data-value"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -607,21 +536,16 @@
     <NamedIndividual abbreviatedIRI="kt:property-ask-data-super-value"/>
   </ObjectPropertyAssertion>
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-entailed-data-value"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -637,21 +561,16 @@
 
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-nondeterministic-data-values"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -665,21 +584,16 @@
     <Literal>A data value that only follows from a non-deterministic branch (for example one branch of a union or an at-most restriction) is treated as a candidate and verified lazily. The realizing item queues a satisfiability test of the individual together with the negated value (individual and not(SOME(dataProperty,{value}))) and caches the result per (individual, data property, value); only values whose negation is unsatisfiable are published. The verification uses temporary SOME concepts in the ontology of the realizing item, so no answerer state is needed. Deterministic values, including TBox-derived hasValue and minimum cardinality values, are answered without a test.</Literal>
   </DataPropertyAssertion>
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cardinality-data-values"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -694,21 +608,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-sparql-ask-class-assertion: 1 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-ask-class-assertion"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -729,21 +638,16 @@
   </ObjectPropertyAssertion>
 
 
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-sparql-variable-predicate"/>
-    <Literal>open</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -770,18 +674,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-nominal-cardinality-equality"/>
@@ -804,18 +703,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-three-nominal-graph"/>
@@ -838,18 +732,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-exact-cardinality-classification"/>
@@ -862,18 +751,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-merge-dependant-reactivation"/>
@@ -901,18 +785,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-classification-fuzz-nontermination"/>
@@ -945,18 +824,13 @@
   </ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/>
@@ -965,18 +839,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-answer"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3203-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-nondeterministic-taxonomy"/>
@@ -984,18 +853,13 @@
   </DataPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/>
@@ -1005,18 +869,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3344-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/>
@@ -1032,18 +891,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-backend-sync-crash"/><NamedIndividual abbreviatedIRI="kt:cgcfz-3344-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-wrong-consistency"/>
@@ -1068,18 +922,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-cgc-fuzz-remaining-hang"/><NamedIndividual abbreviatedIRI="kt:cgcfz-2245-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/>
@@ -1090,18 +939,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-wrong-subsumption"/><NamedIndividual abbreviatedIRI="kt:dlfz-1136-classification"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/>
@@ -1110,18 +954,13 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-dl-fuzz-no-cgc-stale-link"/><NamedIndividual abbreviatedIRI="kt:dlfz-1024-classification-no-cgc"/></ObjectPropertyAssertion>
 
   <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
-  </ClassAssertion>
-  <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
   </ClassAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/>
@@ -1131,9 +970,11 @@
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realization-fuzz-missed-types"/><NamedIndividual abbreviatedIRI="kt:rf-100838-b-r3"/></ObjectPropertyAssertion>
 
   <!-- issue-role-chain-anonymous-nominal: fixed -->
-  <ClassAssertion><Class abbreviatedIRI="kt:Issue"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/></ClassAssertion>
   <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/></ClassAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:status"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>fixed</Literal></DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/>
+  </ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-role-chain-anonymous-nominal"/><Literal>The role realization misses instances of a complex (transitive or chain super) role whose target is a named individual that is reached only through anonymous elements, e.g. r transitive and a : some r.(some r.{b}) entail r(a,b), but the targets of r for a are empty (also with s o s below r). Types and consistency are right; one step (a : some r.{b}) is answered. Found by the role-chain fuzz campaign (seed 200513). Fixed in d113909d: the complex role data were initialized from the neighbour label set twice and never from the existential label set, and the transitive shortcut (links between individuals only) is no longer used when nominals occur and the role has existential starters.</Literal></DataPropertyAssertion>
 
   <!-- issue-owlxml-has-key-unsupported: tests of the owl2dl-combinatorial suite -->
@@ -2410,21 +2251,16 @@
   </ObjectPropertyAssertion>
 
   <!-- issue-universal-role-class-expression: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-class-expression"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2439,21 +2275,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-sub-property: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-sub-property"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2468,21 +2299,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-chain: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-chain"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2497,21 +2323,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-asymmetric-individuals: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-asymmetric-individuals"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2526,21 +2347,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-self-exact-cardinality-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-self-exact-cardinality-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2555,21 +2371,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-data-disjoint-union-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-data-disjoint-union-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2584,21 +2395,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-owl2dl-combinatorial-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-owl2dl-combinatorial-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2613,21 +2419,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-universal-role-crash: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-universal-role-crash"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:tracker"/>
@@ -2642,21 +2443,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-inverse-cardinality-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-inverse-cardinality-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -2665,21 +2461,16 @@
   </DataPropertyAssertion>
 
   <!-- issue-reflexive-at-most-merging-hang: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:PerformanceIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-reflexive-at-most-merging-hang"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
@@ -2688,26 +2479,520 @@
   </DataPropertyAssertion>
 
   <!-- issue-rule-consequences-later-questions: 0 test(s) -->
-  <ClassAssertion>
-    <Class abbreviatedIRI="kt:Issue"/>
-    <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-  </ClassAssertion>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:ReasonerBug"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
   </ClassAssertion>
 
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:status"/>
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
-    <Literal>fixed</Literal>
-  </DataPropertyAssertion>
+  </ClassAssertion>
 
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:issue-rule-consequences-later-questions"/>
     <Literal>Fixed. An OWLlink request that asks several questions about an ontology with a DL-safe rule lost the consequences of the rule after the first questions: with DLSafeRule(Body(ClassAtom(A x) ObjectPropertyAtom(r x y)) Head(ClassAtom(B y))), a : A and r(a,b), b : B was answered false as the third question after IsKBSatisfiable and a : C, or after IsClassSatisfiable(A). Each question is built as its own ontology version, and the update builder rebuilds the individuals of a version in the order of their expressions. A role assertion was built with the individual that was mapped to its target term at that moment; a target that exists in the previous version and is rebuilt later in the same version was localised afterwards, so the assertion kept referring to the individual of the previous version. The reverse assertion generator added the reverse linker to that old object, the new target individual had no neighbour, and the saturation found no node for the pointed-to individual (its process data belongs to the saturation of the other version). The consequences of the rule never reached the new individual. A role assertion that is told to individuals of the loaded ontology (a created before b) showed the same without any rule. CConcreteOntologyUpdateBuilder::resortAndInstallConceptsAndRolesAndIndividuals now lets every role assertion of an individual built in a version refer to the individual that the version uses for its target. Guards: kt:rule-class-later-questions, kt:rule-class-later-questions-class-satisfiable and the kt:owllink-tell-role-assertion-* tests.</Literal>
   </DataPropertyAssertion>
+
+  <!-- issue-rule-cyclic-body: 38 test(s) -->
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+  </ClassAssertion>
+
+  <ClassAssertion>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+  </ClassAssertion>
+
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="kt:description"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <Literal>Fixed. Some DL-safe rules whose body atoms form a cycle over the variables never fired, in functional syntax and in OWL/XML: DLSafeRule(Body(ObjectPropertyAtom(r ?x ?y) ObjectPropertyAtom(s ?x ?y)) Head(ClassAtom(P ?x))) with r(a,b), s(a,b) and a : not P was answered consistent (HermiT: inconsistent), and the same for triangles, squares and cycles away from the head variable. Only a body variable that occurs twice (a cycle) keeps its nominal schema; the rule becomes a nominal schema template that is grounded for every complete variable binding (CConceptNominalSchemaGroundingHandler), and two defects lost the grounding. (1) The grounding skipped a grounded concept that was already in the label and ignored its polarity, so the head P was not added when the label held not P (directly, through a disjointness or through a subclass of not P), which is exactly when the rule must clash; the check now compares the polarity. (2) When every disjunct of the rule is absorbed (a negated head such as not P(x) with P absorbable, kt:rule-same-individual-body-unified), the absorber concluded the clash of a complete binding as the negated top concept directly in the variable binding implication; the binding rules took the top concept of the label for that conclusion and never clashed, and adding it anyway crashed the clash backtracking, which needs the binding path that only the grounding selects. Such rules are now grounded with a template of the bottom concept (CTriggeredImplicationBinaryAbsorberPreProcess::createBindingGroundConcept). Tree-shaped bodies were never affected (their variables need no nominal schema), nor heads whose grounded concept was not in the label (role heads, kt:classic-73-n10-alcov only checks consistency without a negated head). Guards: the kt:rule-cyclic-* tests and their -xml twins.</Literal>
+  </DataPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-body"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-body-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-same-individual-body-unified"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-same-individual-body-unified-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-disjoint-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-head-other-variable-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-class-atom-absent-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-union-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-role-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-negated-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-nothing-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-triangle-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-negated-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-square-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-away-from-head-open-xml"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role"/>
+  </ObjectPropertyAssertion>
+
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+    <NamedIndividual abbreviatedIRI="kt:issue-rule-cyclic-body"/>
+    <NamedIndividual abbreviatedIRI="kt:rule-cyclic-two-cycle-entailed-role-xml"/>
+  </ObjectPropertyAssertion>
+
+  <!-- issue-km-functional-subrole-clash (fixed): 3 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-functional-subrole-clash"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-functional-subrole-clash"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-functional-subrole-clash"/><Literal>Fixed. The saturation merged the two sub-role successors but collected their labels in a hash keyed by the concept tag only, so B from one successor and not B from the other overwrote each other and the merged node never clashed; the key now includes the polarity. A clash through a functional super-role is missed when the node also has a successor on the same functional role that repeats the node's own concept: the two sub-role successors (B and C, disjoint) must be merged by the functional super-role, but the answer is satisfiable. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-self-loop-inverse-universal (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-loop-inverse-universal"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-loop-inverse-universal"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-loop-inverse-universal"/><Literal>Fixed. The ontology was saturated in the EL mode, which does not propagate universal restrictions onto the node itself; the structure inspection now counts a Self restriction as an existential restriction for the role and for its inverse, so forall r-.C makes the ontology non-EL. A universal restriction over an inverse role (forall r-.C) does not reach a node through its own reflexive (Self) r-edge, so the subsumption A subClassOf C is missed. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-inverse-role-missed-subsumption (fixed): 3 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-inverse-role-missed-subsumption"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-inverse-role-missed-subsumption"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-inverse-role-missed-subsumption"/><Literal>Fixed. Two causes: an inverse object property was not marked as a non-EL construct (inverse_top_recognition was saturated in the EL mode), and a has-value restriction was not counted as link creating when the universal restrictions (role chain automaton states) that propagate into created successors are collected, so the automaton state never reached the shared nominal. Subsumptions are missed that need an inverse role together with a nominal or with the top concept: the filler of an inverse role path through a nominal (or exists t.exists t-.D with a TBox-wide D) is not found, although the direct test is entailed by a few tableau steps. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-bottom-role-chain (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-bottom-role-chain"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-bottom-role-chain"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-bottom-role-chain"/><Literal>Fixed. The builder skipped every SubObjectPropertyOf axiom of the bottom role, also a property chain with the bottom role as super property, so the chain never got the empty domain of the bottom role; only the trivial axiom with the bottom role as sub property is skipped now. A role chain that is a sub-property of owl:bottomObjectProperty is ignored: the class with a chain of two successors is reported satisfiable. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-nominal-universal-counting (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-nominal-universal-counting"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-nominal-universal-counting"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-nominal-universal-counting"/><Literal>Fixed. The second s-predecessor of the nominal was blocked by the first one, so it never created its s-edge and the at-most restriction on s- of the nominal never merged them; a node that an at-most restriction of a neighbouring nominal counts is no longer a valid blocker. A nominal with at most 0 s-successors, an at-most restriction on s- and a universal restriction on s- make the whole domain a singleton; the resulting subsumptions (every class below Q1 and Q2) are missed. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-cgc-nominal-merged-by-choice: 5 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><Literal>Fixed. Completion graph caching kept a node cached whose cached state relied on a merge of the cached graph that the test did not repeat: KM motif m5 (73 seeds of campaign kmm1), f : C or exists inverse(t).{a} chose the has-value, the cached graph merged a into f's t-predecessor e, and the test rebuilt a on its own while f stayed cached with a has-value that had no witness any more; seed 568 (motif m7), e : at most 1 r or at most 1 s chose at most 1 r, which holds in the cached graph only because a and c are one node. New caching criterion C13 (CCompletionGraphCacheHandler): an existential, has-value or at-least restriction of a cached node needs enough witnesses that still hold (a witness that is rebuilt, or whose merge group of the cached graph is broken, must have the qualification in the current graph; for a has-value the nominal must be represented by the witness or be a neighbour), and an at-most restriction counts the members of a broken merge group one by one; a merge group is broken when its members are neither all cached nor merged into one current node. The neighbours of a merge group are tested again when a member loses its caching, and a node that is rebuilt by a forced reactivation (C11) reactivates its neighbours like a node that loses its caching. Analysis: Docs/Walkthrough-KM-CGC-MergeGroups.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><NamedIndividual abbreviatedIRI="kt:km-cgc-nominal-merged-by-choice-inverse-functional-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><NamedIndividual abbreviatedIRI="kt:km-cgc-nominal-merged-by-choice-functional-inverse-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><NamedIndividual abbreviatedIRI="kt:km-cgc-nominal-merged-by-choice-inverse-atmost-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><NamedIndividual abbreviatedIRI="kt:km-cgc-nominal-merged-by-choice-inverse-functional-no-saturation-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-nominal-merged-by-choice"/><NamedIndividual abbreviatedIRI="kt:km-cgc-atmost-merged-neighbours-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-km-merged-individuals-cache-check: 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-merged-individuals-cache-check"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-merged-individuals-cache-check"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-merged-individuals-cache-check"/><Literal>Fixed. When two cached individuals were merged into one node, only the cache entry of the first was compared with the node's label by the missing non-deterministic consequence rule, so a merge or a concept that only the second individual's entry has never expanded its neighbours (seed 38 of campaign kmm1, with SuccessorConceptSaturationExpansion=false). The node is queued again for the check when a further cached individual is merged into it, and the check visits the cache data of every merged individual (visitNewlyMergedIndividualsBackendSynchronisationData). Analysis: Docs/Walkthrough-KM-CGC-MergeGroups.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-merged-individuals-cache-check"/><NamedIndividual abbreviatedIRI="kt:km-merged-individuals-cache-check-qualified-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-merged-individuals-cache-check"/><NamedIndividual abbreviatedIRI="kt:km-merged-individuals-cache-check-atomic-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-km-neighbour-cursor-crash: 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><Literal>Fixed. Rare crash while a test reads a cached neighbour list of the representative cache with one individual per saturation round (seed 889 of campaign kmm1). An update of the cache that added links to an individual could install a combination label that did not cover all roles of its neighbour lists, so a reader used an index outside of the stored array; the installed label is now extended until it covers all links (getLinksCoveringNeighbourCombinationLabel). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-neighbour-cursor-crash"/><NamedIndividual abbreviatedIRI="kt:km-neighbour-cursor-crash-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-km-cgc-merged-away-node: 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><Literal>Fixed. Two separate causes. Seed 32774 (wrong subsumption): the first slots of an at-most restriction are distinct neighbours, but the clashes of the later candidates did not depend on the distinct edges, so backjumping skipped alternatives. Seed 46074 (a satisfiable answer for an unsatisfiable class and a crash of the classifier): a nominal with a self loop that was merged into its own neighbour while its at-most restriction was processed continued the merging with the node that was gone. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-merge-branch-classification"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-cgc-merged-away-node"/><NamedIndividual abbreviatedIRI="kt:km-cgc-merged-away-node-cycle-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-new-nominals-without-qualification (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/><Literal>Fixed. With no-lazy-new-nominal-creation, the new nominals that the NN-rule creates for an at-most restriction did not get the qualification of the restriction, so they were no neighbours that the restriction counts and a node merged into them was not known to be qualified. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-new-nominals-without-qualification"/><NamedIndividual abbreviatedIRI="kt:ff-new-nominals-qualification"/></ObjectPropertyAssertion>
+
+  <!-- issue-excluded-qualification-base-dependency (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/><Literal>Fixed. The exclusion check adds the negated qualification of an at-most restriction to a neighbour that cannot have the qualification; the added concept did not depend on the at-most restriction, so backjumping skipped alternatives. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-excluded-qualification-base-dependency"/><NamedIndividual abbreviatedIRI="kt:ff-excluded-qualification-dependency"/></ObjectPropertyAssertion>
+
+  <!-- issue-clashed-merge-branch-never-reported (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/><Literal>Fixed. A clash while an alternative of a merge was created was thrown in the parent task, the created alternatives were never reported and the parent waited forever. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-clashed-merge-branch-never-reported"/><NamedIndividual abbreviatedIRI="kt:ff-clashed-merge-branch"/></ObjectPropertyAssertion>
+
+  <!-- issue-blocker-search-refused-candidate (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/><Literal>Fixed. The incremental blocker search did not test a candidate again that had been refused only because of the ancestor of the tested node, so a chain of successors was never blocked (non-termination). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-blocker-search-refused-candidate"/><NamedIndividual abbreviatedIRI="kt:ff-blocker-search-refused-candidate"/></ObjectPropertyAssertion>
+
+  <!-- issue-saturation-atmost-ancestor-functional (fixed): 3 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><Literal>Fixed. The saturation skipped the insufficiency mark of an ancestor that is counted by an at-most restriction of its successor although the shortcut only holds for a functionally restricted successor, so a subsumption was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-1"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-2"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-atmost-ancestor-functional"/><NamedIndividual abbreviatedIRI="kt:ff-saturation-atmost-functional-3"/></ObjectPropertyAssertion>
+
+  <!-- issue-realizer-merged-uninitialised-item (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/><Literal>Fixed. When the realizer merged the items of two same individuals, it could keep an item that was created on demand and not yet filled from the cache, so types of the individual were missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-merged-uninitialised-item"/><NamedIndividual abbreviatedIRI="kt:ff-same-individual-items"/></ObjectPropertyAssertion>
+
+  <!-- issue-multiplicity-nodes-nominal-interference (fixed): 6 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><Literal>Fixed. A node with multiplicity groups counted its variable neighbours itself, although a nominal or an at-most restriction of another node also limited or merged them; an unsatisfiable class was reported as satisfiable. Such a node now creates explicit successors instead (at once if the qualification of the at-least restriction only allows nominals). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-merged-neighbours"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-at-most-complement"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-universal"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-several-restrictions"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-search-size"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-multiplicity-nodes-nominal-interference"/><NamedIndividual abbreviatedIRI="kt:ff-multiplicity-nominal-universal-restriction"/></ObjectPropertyAssertion>
+
+  <!-- issue-stale-transitive-blocker (fixed): 6 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><Literal>Fixed. When the blocker of a node was itself blocked, the blocker of the blocker was read from a stored version of the node, which could have been merged away in the meantime, so the node stayed blocked by a node that does not exist any more and an unsatisfiable class was reported as satisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-1"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-2"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-3"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-explicit-successors-chain-4"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-stale-blocker-value-restriction"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-stale-transitive-blocker"/><NamedIndividual abbreviatedIRI="kt:ff-stale-blocker-sub-role"/></ObjectPropertyAssertion>
+
+  <!-- issue-realizer-types-of-representative (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/><Literal>Fixed. Only the individual that represents a group of same individuals gets a realizer item with the results of the type tests. For another individual of the group the types were read from the cache label, where a tested type is still only possible, so the type was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-realizer-types-of-representative"/><NamedIndividual abbreviatedIRI="kt:ff-types-of-represented-individual"/></ObjectPropertyAssertion>
+
+  <!-- issue-first-full-neighbour-expansion (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/><Literal>Fixed. A deterministic merge only expands the cached neighbours that are already known. When a nondeterministic merge followed, only the cached neighbours of the newly merged individual were expanded, but the node was marked as completely expanded, so its own cached neighbours were never counted by its at-most restrictions and same individuals and types were missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-first-full-neighbour-expansion"/><NamedIndividual abbreviatedIRI="kt:ff-first-full-neighbour-expansion"/></ObjectPropertyAssertion>
+
+  <!-- issue-clash-descriptor-released-memory (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/><Literal>Fixed. A clash that was given to the parent branch kept a pointer to a concept descriptor in the memory of the clashed alternative, which was released before the clash was written to the unsatisfiable cache (crash). Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-clash-descriptor-released-memory"/><NamedIndividual abbreviatedIRI="kt:ff-clash-descriptor-memory"/></ObjectPropertyAssertion>
+
+  <!-- issue-told-subsumer-of-negated-class (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/><Literal>Fixed. The classifier collected told subsumers from the build data without saturation data and read not D, with D subClassOf not C, as if it implied C. If C is unsatisfiable, the class was reported as unsatisfiable without a test. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-told-subsumer-of-negated-class"/><NamedIndividual abbreviatedIRI="kt:ff-told-subsumer-negated-class"/></ObjectPropertyAssertion>
+
+  <!-- issue-signature-blocked-foreign-neighbour (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/><Literal>Fixed. When a node was signature blocked, the mark for its descendants was also given to neighbours that another node had created (they are linked to a nominal that is merged into the blocked node). These nodes were never processed and a subsumption was missed. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-signature-blocked-foreign-neighbour"/><NamedIndividual abbreviatedIRI="kt:ff-signature-blocked-foreign-neighbour"/></ObjectPropertyAssertion>
+
+  <!-- issue-atleast-not-pairwise-distinct (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/><Literal>Fixed. The at-least rule created no successors if a neighbour had enough distinct neighbours with the qualification, but it did not test that these are distinct from each other. An at-most restriction could merge them afterwards and an unsatisfiable class was reported as satisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-atleast-not-pairwise-distinct"/><NamedIndividual abbreviatedIRI="kt:ff-at-least-pairwise-distinct"/></ObjectPropertyAssertion>
+
+  <!-- issue-merged-slot-dependency (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/><Literal>Fixed. When a distinct neighbour (a slot) of an at-most restriction was merged into another node, the later clashes with this slot did not depend on the merge, so backjumping skipped the other alternatives of the merge and a satisfiable class was reported as unsatisfiable. Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-merged-slot-dependency"/><NamedIndividual abbreviatedIRI="kt:ff-merged-slot-dependency"/></ObjectPropertyAssertion>
+
+  <!-- issue-saturation-nondeterministic-nominal-consequences (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/><Literal>Fixed. The saturation uses only the deterministic consequences of an individual and has to mark a node as insufficient if a nondeterministic one could add something to it. The check for has-value restrictions used the wrong role direction and skipped the restrictions of the deterministic graph, and individuals that are only in the representative cache were not checked at all, so the classifier trusted an incomplete saturation Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-saturation-nondeterministic-nominal-consequences"/><NamedIndividual abbreviatedIRI="kt:ff-nondeterministic-value-consequence"/></ObjectPropertyAssertion>
+
+  <!-- issue-double-link-to-creator (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/><Literal>Fixed. A new successor is first filled from the saturated label. If that contains a has-value restriction to the individual that creates the successor, the link between the two nodes was built twice, a functional restriction took the two links for two neighbours and merged the individual with itself, i.e., marked it as merged away, so its restrictions were never applied again Analysis: Docs/Walkthrough-KM-CGC-FuzzFindings.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-double-link-to-creator"/><NamedIndividual abbreviatedIRI="kt:ff-double-link-to-creator"/></ObjectPropertyAssertion>
+
+  <!-- issue-expander-cache-unchecked-concepts (fixed): 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-expander-cache-unchecked-concepts"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-expander-cache-unchecked-concepts"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-expander-cache-unchecked-concepts"/><Literal>Fixed. An entry of the satisfiable expander cache is shared by several labels. A node with more concepts than the entry (one of them from a disjunction) could mark the entry as satisfiable without critical concepts. A node with only the smaller label then used the entry, was not expanded, and the consequence of the disjunction for its ancestor was missed (4 to 10 % of the runs, only with the reduced saturation and without completion graph caching). Analysis: Docs/Walkthrough-KM-OpenIssues.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-expander-cache-unchecked-concepts"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-expander-cache-unchecked-concepts"/><NamedIndividual abbreviatedIRI="kt:km-expander-cache-disjunction-copies"/></ObjectPropertyAssertion>
+
+  <!-- issue-eager-new-nominals-symmetric-branches (fixed): 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-eager-new-nominals-symmetric-branches"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-eager-new-nominals-symmetric-branches"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-eager-new-nominals-symmetric-branches"/><Literal>Fixed. With no-lazy-new-nominal-creation, the NN-rule creates all new nominals of an at-most restriction at once and tried to merge a neighbour into each of them, although unused new nominals cannot be distinguished. The search repeated the same alternatives and did not finish in time. Analysis: Docs/Walkthrough-KM-OpenIssues.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-eager-new-nominals-symmetric-branches"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-eager-new-nominals-symmetric-branches"/><NamedIndividual abbreviatedIRI="kt:km-eager-nominals-interchangeable-four"/></ObjectPropertyAssertion>
+
+  <!-- issue-ontology-version-copy-race (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-ontology-version-copy-race"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-ontology-version-copy-race"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-ontology-version-copy-race"/><Literal>Fixed. A complex OWLlink query creates a new version of the ontology while the preprocessing of the current version can still build it; the copy read data that was reset at that moment (crash in about 1 of 10 000 to 30 000 runs). The preprocessing data of a version is now published as a separate, unchangeable object when it is finished, and a new version only continues from published data: of the basement ontology, or, with the incremental rebuild, of the latest finished version. No test for the crash, which needs a delay in the build to be reproducible; the test covers an axiom that is retracted in a version whose preprocessing is skipped Analysis: Docs/Walkthrough-KM-OpenIssues.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-ontology-version-copy-race"/><NamedIndividual abbreviatedIRI="kt:km-version-retraction-skipped"/></ObjectPropertyAssertion>
+
+  <!-- issue-incremental-rebuild-wrong-answers (fixed): 18 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><Literal>Fixed. With Konclude.Ontology.Revision.IncrementalRebuild=true (default: false), a version continues from the preprocessing and the reasoning results of an older version. Data that belongs to one version was stored with the concepts, which all versions share (saturation nodes, common disjuncts, unsatisfiability cache), changed individuals were built incompletely, and the older completion graph was continued although nominals had been merged. Answers were wrong and some sessions crashed. Changed class and property axioms are now preprocessed from the start, and with nominals only the preprocessing is continued, not the reasoning results Analysis: Docs/Walkthrough-KM-OpenIssues.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-retraction-indirect"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-individual-assertions-kept"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-assertion-told-again"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-absorption-not-repeated"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-class-axiom-retracted"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-nominal-union-told-later"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-negated-nominal-told-later"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-negative-role-assertion-equal-individuals"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-negated-concept-reused"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-negated-concept-below-universal"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-one-nominal-per-individual"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-saturation-node-unprocessed"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-saturation-node-unprocessed-query"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-saturation-of-nominal-reused"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-common-disjuncts-retracted"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-unsatisfiability-cache-tested-class"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-unsatisfiability-cache-clash"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-incremental-rebuild-wrong-answers"/><NamedIndividual abbreviatedIRI="kt:km-version-previous-graph-with-nominals"/></ObjectPropertyAssertion>
+
+  <!-- issue-absorbed-atmost-inverse-value-missed-clash (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-absorbed-atmost-inverse-value-missed-clash"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-absorbed-atmost-inverse-value-missed-clash"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-absorbed-atmost-inverse-value-missed-clash"/><Literal>Fixed. An at-least (or existential) restriction of a nominal creates no successors if it already has enough suitable neighbours, which can also be successors of another node with a value restriction to the nominal. If that other node was merged, its successors were removed, but the at-least restriction was not applied again: the completion graph missed neighbours and was accepted. The absorption of general class axioms only changed the order. The restrictions that lose a witness are now applied again Analysis: Docs/Walkthrough-KM-OpenIssues-2.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-absorbed-atmost-inverse-value-missed-clash"/><NamedIndividual abbreviatedIRI="kt:km-absorbed-atmost-inverse-value"/></ObjectPropertyAssertion>
+
+  <!-- issue-counting-nominal-waits-behind-chain (fixed): 2 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-counting-nominal-waits-behind-chain"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-counting-nominal-waits-behind-chain"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-counting-nominal-waits-behind-chain"/><Literal>Fixed. Nodes that a nominal counts with an at-most restriction may not block each other, because the nominal merges them. A nominal that was presumed cached waited in the queue for blocked nodes, which is only used if nothing else can be expanded, so that a chain of its neighbours was expanded without end (timeouts of realizations). The nominal is now processed as soon as it is the reason why a node is refused as blocker Analysis: Docs/Walkthrough-KM-OpenIssues-2.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-counting-nominal-waits-behind-chain"/><NamedIndividual abbreviatedIRI="kt:km-chain-counting-nominal"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-counting-nominal-waits-behind-chain"/><NamedIndividual abbreviatedIRI="kt:km-chain-counting-nominal-batch"/></ObjectPropertyAssertion>
+
+  <!-- issue-neighbour-expansion-mark-shared (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-neighbour-expansion-mark-shared"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-neighbour-expansion-mark-shared"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-neighbour-expansion-mark-shared"/><Literal>Fixed. When the check whether two nodes can be merged loaded a neighbour from the representative cache, the mark that the neighbour is loaded was written into the data of an earlier calculation task, which is shared with other alternatives and tests. They took the neighbour for loaded, although they have no link to it, and missed clashes (missed types without completion graph caching). The mark is now written into the data of the current task Analysis: Docs/Walkthrough-KM-OpenIssues-2.md.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-neighbour-expansion-mark-shared"/><NamedIndividual abbreviatedIRI="kt:km-neighbour-mark-shared"/></ObjectPropertyAssertion>
+
+  <!-- issue-km-alchiq-missed-clash: 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/><Literal>Small ALCHIQ ontologies (KM review fixtures a20 and a26) in which HermiT finds a class unsatisfiable that Konclude reports as satisfiable; the clash needs successors that are blocked or merged in an earlier step. The a26 case (km-preexisting-saturation-determinism) is fixed: the saturation merged a successor into its ancestor and gave the new inverse links the count 1, although the merged node stands for two successors of the ancestor. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c); the root cause of the a20 case (km-stale-successor-block) is not yet analysed.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-alchiq-missed-clash"/><NamedIndividual abbreviatedIRI="kt:km-stale-successor-block-classification"/></ObjectPropertyAssertion>
+
+  <!-- issue-km-self-referencing-definition (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-referencing-definition"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-referencing-definition"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-self-referencing-definition"/><Literal>Fixed. A definition whose class occurs in its own body (directly or through other definitions) under an odd number of negations is now built as two subclass axioms instead of a lazily unfolded definition (switch Konclude.Calculation.Preprocessing.DefinitionBuilding.DemoteNegativeDefinitionCycles). A class defined as the complement of an expression over itself (C equivalentTo not (C and B)) seems to be unfolded only for nodes that already contain C or not C, so the top node is never forced to choose, and an ontology that is inconsistent because of the definition is reported consistent. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-atmost-qualified-nominal (fixed): 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-atmost-qualified-nominal"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:FixedIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-atmost-qualified-nominal"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-atmost-qualified-nominal"/><Literal>Fixed. The individual a was a cached neighbour whose cached label did not contain the qualification B of the at-most restriction (the consistency model chose C), so it was never expanded and the branch in which a is a B was never merged with d; a qualification concept that is not in a cached neighbour's label now makes the neighbour expansion critical. A nominal reached by a disjunction (B or C) and a qualified at-most restriction on the role from a neighbour: Konclude misses a subsumption that needs the case split of the disjunction together with the merge of the nominal and the other B-successor. Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c).</Literal></DataPropertyAssertion>
+
+  <!-- issue-km-disjoint-data-properties-value: 1 test(s) -->
+  <ClassAssertion><Class abbreviatedIRI="kt:ReasonerBug"/><NamedIndividual abbreviatedIRI="kt:issue-km-disjoint-data-properties-value"/></ClassAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OpenIssue"/><NamedIndividual abbreviatedIRI="kt:issue-km-disjoint-data-properties-value"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:issue-km-disjoint-data-properties-value"/><Literal>With disjoint data properties the value of one property excludes the value of the other, which is not used to infer the remaining boolean value (A subClassOf C is missed). Found by running the regression inputs of the KM reasoner on Konclude development (06fee27c). A value fixed by excluding another value from a range (xsd:boolean without true) now fires the exact-value trigger; a value excluded by a distinct neighbour (the disjoint q value) is still not seen by the triggers.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:affectsTest"/><NamedIndividual abbreviatedIRI="kt:issue-km-disjoint-data-properties-value"/><NamedIndividual abbreviatedIRI="kt:km-disjoint-data-properties-boolean-classification"/></ObjectPropertyAssertion>
 
 </Ontology>

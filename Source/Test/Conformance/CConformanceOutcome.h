@@ -58,13 +58,15 @@ namespace Konclude {
 					//! All outcomes, in the order used by the reports.
 					static QList<TYPE> allTypes();
 
-					//! Short upper-case identifier (e.g. "PASS"), also used in the
-					//! result ontology and in the console report prefix.
+					//! Short upper-case identifier (e.g. "PASS") of the console report prefix.
 					static QString typeToString(TYPE type);
 
 					//! Human-readable description with the identifier, e.g.
 					//! "passed (PASS)" or "known issues now fixed (FIXED)".
 					static QString typeToDescription(TYPE type);
+
+					//! The result ontology class of the outcome (e.g. "kt:PassedResult").
+					static QString typeToResultClassName(TYPE type);
 
 					//! True when the outcome turns a test run red.
 					static bool typeIsFailing(TYPE type);

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration of the multiplicity tests that cover the qualification choices: like no-saturation.xml
+  (without the saturation-based approximations), and without the qualification exclusion check of the
+  at-most rule, so that every open neighbour gets a qualification choice.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.EquivalentAlternativesSaturationMerging'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Classification.SaturationSubsumerExtraction'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.ConceptSaturation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SuccessorConceptSaturationExpansion'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SaturationCaching'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.SaturationSuccessorExtension'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.NominalSaturationCachingByNodeReactivation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.NominalSaturation'>
+		<Literal>false</Literal>
+	</Set>
+	<Set key='Konclude.Calculation.Optimization.QualificationExclusionCheck'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

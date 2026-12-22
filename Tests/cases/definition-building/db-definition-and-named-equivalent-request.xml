@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-definition-and-named-equivalent. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/definition-and-named-equivalent"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/definition-and-named-equivalent"><OntologyIRI IRI="file:db-definition-and-named-equivalent.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/definition-and-named-equivalent"/>
+  <IsEntailed kb="http://konclude.test/definition-building/definition-and-named-equivalent"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:Class IRI="http://konclude.test/definition-building#M"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/definition-and-named-equivalent"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#M"/><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/definition-and-named-equivalent"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#M"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/definition-and-named-equivalent"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#M"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/definition-and-named-equivalent"/>
+</RequestMessage>

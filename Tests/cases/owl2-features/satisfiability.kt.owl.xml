@@ -3,6 +3,9 @@
           ontologyIRI="http://konclude.test/suite/owl2-features-satisfiability">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
   <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
+  <Import>http://konclude.test/known-issues</Import>
 
   <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-satisfiability-expressions"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-satisfiability-expressions"/><Literal>Satisfiability-class-expressions</Literal></DataPropertyAssertion>
@@ -170,7 +173,6 @@
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>satisfiability-keys-dolls.owl</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:testClass"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>http://konclude.test/features/keys-dolls#FamousNotMostFamous</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><Literal>unsatisfiable</Literal></DataPropertyAssertion>
-  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:knownFailure"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><NamedIndividual abbreviatedIRI="kt:issue-owlxml-has-key-unsupported"/></ObjectPropertyAssertion>
   <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:satisfiability-keys-dolls"/><NamedIndividual abbreviatedIRI="kt:reasoner-hermit-1-4-5-519"/></ObjectPropertyAssertion>
 
 </Ontology>

@@ -4,13 +4,13 @@ namespace Konclude {
 namespace Parser {
 namespace FunctionalJAVACC {
   unsigned int jj_la1_0[] = {
-0x0,0x0,0x200,0x0,0x0,0x800,0x8001000,0x0,0x0,0x100,0x7e00000,0x10000000,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0xf8000,0xf8000,0x100000,0xf8000,0x100000,0x8001000,0x0,0x0,0x0,0x0,0x30000000,0x10000000,0x0,0x0,0x10000000,0x10000000,0x0,0x0,0x0,0x0,0x0,0x0,};
+0x0,0x0,0x200,0x0,0x0,0x800,0x20001000,0x0,0x0,0x100,0x1f800000,0x40000000,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x3f8000,0x3f8000,0x400000,0x400000,0x400000,0x400000,0x400000,0x400000,0x400000,0x400000,0x3f8000,0x400000,0x20001000,0x0,0x0,0x0,0x0,0xc0000000,0x40000000,0x0,0x0,0x40000000,0x40000000,0x0,0x0,0x0,0x0,0x0,0x0,};
   unsigned int jj_la1_1[] = {
-0x0,0x0,0x0,0x0,0x0,0x0,0xffc00000,0x0,0x0,0x0,0x0,0x0,0xf001,0xf001,0x0,0x0,0x3f0ffe,0x0,0x3f0ffe,0x3f0ffe,0x3f0ffe,0xf001,0xf001,0xf001,0x0,0x0,0x0,0x0,0x0,0xffc00000,0x0,0x3c00000,0x3f0ffe,0xfc000000,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,};
+0x0,0x0,0x0,0x0,0x0,0x0,0xff000000,0x0,0x0,0x0,0x0,0x0,0x3c004,0x3c004,0x0,0x0,0xfc3ff8,0x0,0xfc3ff8,0xfc3ff8,0xfc3ff8,0x3c004,0x3c004,0x3c004,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0xff000000,0x0,0xf000000,0xfc3ff8,0xf0000000,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,};
   unsigned int jj_la1_2[] = {
-0x20000000,0x400000,0x0,0x20000000,0x20000000,0x0,0x7bfffff,0xa0000000,0x10000000,0x0,0x0,0x20000000,0x20000000,0x20000000,0x0,0x20000000,0x20000000,0xa0000000,0x20000000,0x20000000,0x20000000,0x20000000,0x20000000,0x20000000,0x0,0x0,0x0,0x0,0x0,0x7bfffff,0x400000,0x0,0x20000000,0x7f,0x20000000,0x20000000,0x1f80,0x20000000,0x20000000,0x20000000,0x3f8000,0xa0000000,0x400000,0xa0000000,0x7800000,0xa0000000,};
+0x80000000,0x1000000,0x0,0x80000000,0x80000000,0x0,0x1effffff,0x80000000,0x40000000,0x0,0x0,0x80000000,0x80000000,0x80000000,0x0,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x0,0x0,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x0,0x80000000,0x1effffff,0x1000000,0x0,0x80000000,0x1ff,0x80000000,0x80000000,0x7e00,0x80000000,0x80000000,0x80000000,0xfe0000,0x80000000,0x1000000,0x80000000,0x1e000000,0x80000000,};
   unsigned int jj_la1_3[] = {
-0x80,0x0,0x0,0x80,0x80,0x0,0x0,0x80,0x0,0x0,0x0,0x80,0x80,0x80,0x800,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x0,0x0,0x800,0x0,0x800,0x0,0x0,0x0,0x80,0x0,0x80,0x80,0x0,0x80,0x80,0x80,0x0,0x80,0x0,0x880,0x0,0x80,};
+0x200,0x0,0x0,0x200,0x200,0x0,0x0,0x202,0x0,0x0,0x0,0x200,0x200,0x200,0x2000,0x200,0x200,0x202,0x200,0x200,0x200,0x200,0x200,0x200,0x0,0x0,0x202,0x202,0x202,0x202,0x202,0x202,0x202,0x2202,0x0,0x2202,0x0,0x0,0x0,0x200,0x0,0x200,0x200,0x0,0x200,0x200,0x200,0x0,0x202,0x0,0x2202,0x0,0x202,};
 
   /** Constructor with user supplied TokenManager. */
 
@@ -360,7 +360,7 @@ void OWL2FunctionalStyleParser::axioms() {CBuildExpressionPtr x;if (!hasError) {
       }
       if (!hasError) {
       
-getBuilder()->tellOntologyAxiom(x);
+getBuilder()->tellOntologyAxiom(x); releaseConsumedTokens();
       }
       
     }
@@ -1862,6 +1862,10 @@ void OWL2FunctionalStyleParser::dLSafeRule() {CParseRuleAtom* atom = nullptr;
     }
     if (!hasError) {
     
+    axiomAnnotations();
+    }
+    if (!hasError) {
+    
     jj_consume_token(RULE_BODY);
     }
     if (!hasError) {
@@ -1876,6 +1880,8 @@ void OWL2FunctionalStyleParser::dLSafeRule() {CParseRuleAtom* atom = nullptr;
       case OBJECT_PROPERTY_ATOM:
       case DATA_PROPERTY_ATOM:
       case DIFFERENT_INDIVIDUALS_ATOM:
+      case SAME_INDIVIDUAL_ATOM:
+      case DATA_RANGE_ATOM:
       case BUILT_IN_ATOM:{
         ;
         break;
@@ -1915,6 +1921,8 @@ if (atom) { bodyAtomList.append(atom); } else { allAtomsSupported = false; }
       case OBJECT_PROPERTY_ATOM:
       case DATA_PROPERTY_ATOM:
       case DIFFERENT_INDIVIDUALS_ATOM:
+      case SAME_INDIVIDUAL_ATOM:
+      case DATA_RANGE_ATOM:
       case BUILT_IN_ATOM:{
         ;
         break;
@@ -1950,6 +1958,8 @@ if (allAtomsSupported) {
                         foreach (CBuildExpression* ruleAxiom, ruleAxioms) {
                                 getBuilder()->tellOntologyAxiom(ruleAxiom);
                         }
+                } else {
+                        skipUnsupportedAxiom(UAT_DLSAFERULE);
                 }
   }
 
@@ -1977,8 +1987,11 @@ assert(false);
 
 
 CParseRuleAtomPtr OWL2FunctionalStyleParser::ruleAtom() {CBuildExpressionPtr expression;
+        CBuildExpressionPtr individual1 = nullptr;
+        CBuildExpressionPtr individual2 = nullptr;
         QString variableName1;
-        QString variableName2;if (!hasError) {
+        QString variableName2;
+        CParseRuleAtom* atom = nullptr;if (!hasError) {
     
     switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
     case CLASS_ATOM:{if (!hasError) {
@@ -1995,7 +2008,28 @@ CParseRuleAtomPtr OWL2FunctionalStyleParser::ruleAtom() {CBuildExpressionPtr exp
       }
       if (!hasError) {
       
-      variableName1 = ruleVariable();
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName1 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual1 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[26] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
       }
       if (!hasError) {
       
@@ -2003,10 +2037,11 @@ CParseRuleAtomPtr OWL2FunctionalStyleParser::ruleAtom() {CBuildExpressionPtr exp
       }
       if (!hasError) {
       
-CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
-                        atom->mVariableName1 = variableName1;
-                        atom->mAtomExpression = expression;
-                        return atom;
+if (!individual1) {
+                                atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+                                atom->mVariableName1 = variableName1;
+                                atom->mAtomExpression = expression;
+                        }
       }
       
       break;
@@ -2025,11 +2060,53 @@ CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
       }
       if (!hasError) {
       
-      variableName1 = ruleVariable();
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName1 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual1 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[27] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
       }
       if (!hasError) {
       
-      variableName2 = ruleVariable();
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName2 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual2 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[28] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
       }
       if (!hasError) {
       
@@ -2037,11 +2114,76 @@ CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
       }
       if (!hasError) {
       
-CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
-                        atom->mVariableName1 = variableName1;
-                        atom->mVariableName2 = variableName2;
-                        atom->mAtomExpression = expression;
-                        return atom;
+atom = createObjectPropertyRuleAtom(getBuilder(), expression, variableName1, individual1, variableName2, individual2);
+      }
+      
+      break;
+      }
+    case SAME_INDIVIDUAL_ATOM:{if (!hasError) {
+      
+      jj_consume_token(SAME_INDIVIDUAL_ATOM);
+      }
+      if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName1 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual1 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[29] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
+      }
+      if (!hasError) {
+      
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName2 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual2 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[30] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
+      }
+      if (!hasError) {
+      
+atom = createIndividualRelationRuleAtom(getBuilder(), true, variableName1, individual1, variableName2, individual2);
       }
       
       break;
@@ -2056,11 +2198,53 @@ CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
       }
       if (!hasError) {
       
-      variableName1 = ruleVariable();
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName1 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual1 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[31] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
       }
       if (!hasError) {
       
-      variableName2 = ruleVariable();
+      switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
+      case RULE_VARIABLE:{if (!hasError) {
+        
+        variableName2 = ruleVariable();
+        }
+        
+        break;
+        }
+      case PNAME_NS:
+      case BLANK_NODE_PREFIX:
+      case FULL_IRI:{if (!hasError) {
+        
+        individual2 = individual();
+        }
+        
+        break;
+        }
+      default:
+        jj_la1[32] = jj_gen;
+        jj_consume_token(-1);
+        errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
+      }
       }
       if (!hasError) {
       
@@ -2068,10 +2252,30 @@ CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
       }
       if (!hasError) {
       
-CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::DIFFERENTINDIVIDUALSATOM);
-                        atom->mVariableName1 = variableName1;
-                        atom->mVariableName2 = variableName2;
-                        return atom;
+atom = createIndividualRelationRuleAtom(getBuilder(), false, variableName1, individual1, variableName2, individual2);
+      }
+      
+      break;
+      }
+    case DATA_RANGE_ATOM:{if (!hasError) {
+      
+      jj_consume_token(DATA_RANGE_ATOM);
+      }
+      if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      expression = dataRange();
+      }
+      if (!hasError) {
+      
+      ruleTerm();
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
       }
       
       break;
@@ -2094,15 +2298,11 @@ CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::DIFFERENTINDIVIDUALSAT
       }
       if (!hasError) {
       
-      variableName2 = ruleVariable();
+      ruleTerm();
       }
       if (!hasError) {
       
       jj_consume_token(CLOSE_BRACKET);
-      }
-      if (!hasError) {
-      
-return nullptr;
       }
       
       break;
@@ -2124,12 +2324,15 @@ return nullptr;
       while (!hasError) {
         switch ((jj_ntk==-1)?jj_ntk_f():jj_ntk) {
         case RULE_VARIABLE:
+        case PNAME_NS:
+        case BLANK_NODE_PREFIX:
+        case FULL_IRI:
         case QUOTED_QString:{
           ;
           break;
           }
         default:
-          jj_la1[26] = jj_gen;
+          jj_la1[33] = jj_gen;
           goto end_label_11;
         }if (!hasError) {
         
@@ -2143,20 +2346,18 @@ return nullptr;
       
       jj_consume_token(CLOSE_BRACKET);
       }
-      if (!hasError) {
-      
-return nullptr;
-      }
       
       break;
       }
     default:
-      jj_la1[27] = jj_gen;
+      jj_la1[34] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
     }
     
+// nullptr: the atom cannot be encoded as a nominal schema, the rule is skipped
+                return atom;
 assert(false);
   }
 
@@ -2179,8 +2380,17 @@ void OWL2FunctionalStyleParser::ruleTerm() {CBuildExpressionPtr x;
       
       break;
       }
+    case PNAME_NS:
+    case BLANK_NODE_PREFIX:
+    case FULL_IRI:{if (!hasError) {
+      
+      x = individual();
+      }
+      
+      break;
+      }
     default:
-      jj_la1[28] = jj_gen;
+      jj_la1[35] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -2285,7 +2495,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::axiom() {CBuildExpressionPtr x = 
       break;
       }
     default:
-      jj_la1[29] = jj_gen;
+      jj_la1[36] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -2305,7 +2515,7 @@ void OWL2FunctionalStyleParser::axiomAnnotations() {if (!hasError) {
         break;
         }
       default:
-        jj_la1[30] = jj_gen;
+        jj_la1[37] = jj_gen;
         goto end_label_12;
       }if (!hasError) {
       
@@ -2351,7 +2561,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::classAxiom() {CBuildExpressionPtr
       break;
       }
     default:
-      jj_la1[31] = jj_gen;
+      jj_la1[38] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -2512,7 +2722,7 @@ v.append(x);
         break;
         }
       default:
-        jj_la1[32] = jj_gen;
+        jj_la1[39] = jj_gen;
         goto end_label_13;
       }
     }
@@ -2619,7 +2829,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::objectPropertyAxiom() {CBuildExpr
       break;
       }
     default:
-      jj_la1[33] = jj_gen;
+      jj_la1[40] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -2663,7 +2873,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::subObjectPropertyOf() {CBuildExpr
       break;
       }
     default:
-      jj_la1[34] = jj_gen;
+      jj_la1[41] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -2776,7 +2986,7 @@ v.append(x);
         break;
         }
       default:
-        jj_la1[35] = jj_gen;
+        jj_la1[42] = jj_gen;
         goto end_label_14;
       }
     }
@@ -3106,7 +3316,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::dataPropertyAxiom() {CBuildExpres
       break;
       }
     default:
-      jj_la1[36] = jj_gen;
+      jj_la1[43] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -3218,7 +3428,7 @@ v.append(x);
         break;
         }
       default:
-        jj_la1[37] = jj_gen;
+        jj_la1[44] = jj_gen;
         goto end_label_15;
       }
     }
@@ -3377,7 +3587,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::hasKey() {if (!hasError) {
         break;
         }
       default:
-        jj_la1[38] = jj_gen;
+        jj_la1[45] = jj_gen;
         goto end_label_16;
       }if (!hasError) {
       
@@ -3406,7 +3616,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::hasKey() {if (!hasError) {
         break;
         }
       default:
-        jj_la1[39] = jj_gen;
+        jj_la1[46] = jj_gen;
         goto end_label_17;
       }if (!hasError) {
       
@@ -3426,7 +3636,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::hasKey() {if (!hasError) {
     }
     
 skipUnsupportedAxiom(UAT_HASKEY);
-return nullptr;
+                return nullptr;
 assert(false);
   }
 
@@ -3484,7 +3694,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::assertion() {CBuildExpressionPtr 
       break;
       }
     default:
-      jj_la1[40] = jj_gen;
+      jj_la1[47] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -3567,7 +3777,7 @@ v.append(x);
         break;
         }
       default:
-        jj_la1[41] = jj_gen;
+        jj_la1[48] = jj_gen;
         goto end_label_18;
       }
     }
@@ -3745,29 +3955,36 @@ assert(false);
   }
 
 
-CBuildExpressionPtr OWL2FunctionalStyleParser::annotation() {if (!hasError) {
+CBuildExpressionPtr OWL2FunctionalStyleParser::annotation() {Token* t;if (!hasError) {
     
-    jj_consume_token(ANNOTATION);
+    t = jj_consume_token(ANNOTATION);
     }
     if (!hasError) {
     
-    jj_consume_token(OPEN_BRACKET);
+    if (!t->isContentSkipped()) {if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      annotationAnnotations();
+      }
+      if (!hasError) {
+      
+      annotationProperty();
+      }
+      if (!hasError) {
+      
+      annotationValue();
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
+      }
+      
+    } else {
+      ;
     }
-    if (!hasError) {
-    
-    annotationAnnotations();
-    }
-    if (!hasError) {
-    
-    annotationProperty();
-    }
-    if (!hasError) {
-    
-    annotationValue();
-    }
-    if (!hasError) {
-    
-    jj_consume_token(CLOSE_BRACKET);
     }
     
 return nullptr;
@@ -3784,7 +4001,7 @@ void OWL2FunctionalStyleParser::annotationAnnotations() {if (!hasError) {
         break;
         }
       default:
-        jj_la1[42] = jj_gen;
+        jj_la1[49] = jj_gen;
         goto end_label_19;
       }if (!hasError) {
       
@@ -3824,7 +4041,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::annotationValue() {if (!hasError)
       break;
       }
     default:
-      jj_la1[43] = jj_gen;
+      jj_la1[50] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -3867,7 +4084,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::annotationAxiom() {if (!hasError)
       break;
       }
     default:
-      jj_la1[44] = jj_gen;
+      jj_la1[51] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -3878,33 +4095,40 @@ assert(false);
   }
 
 
-CBuildExpressionPtr OWL2FunctionalStyleParser::annotationAssertion() {if (!hasError) {
+CBuildExpressionPtr OWL2FunctionalStyleParser::annotationAssertion() {Token* t;if (!hasError) {
     
-    jj_consume_token(ANNOTATION_ASSERTION);
+    t = jj_consume_token(ANNOTATION_ASSERTION);
     }
     if (!hasError) {
     
-    jj_consume_token(OPEN_BRACKET);
+    if (!t->isContentSkipped()) {if (!hasError) {
+      
+      jj_consume_token(OPEN_BRACKET);
+      }
+      if (!hasError) {
+      
+      axiomAnnotations();
+      }
+      if (!hasError) {
+      
+      annotationProperty();
+      }
+      if (!hasError) {
+      
+      annotationSubject();
+      }
+      if (!hasError) {
+      
+      annotationValue();
+      }
+      if (!hasError) {
+      
+      jj_consume_token(CLOSE_BRACKET);
+      }
+      
+    } else {
+      ;
     }
-    if (!hasError) {
-    
-    axiomAnnotations();
-    }
-    if (!hasError) {
-    
-    annotationProperty();
-    }
-    if (!hasError) {
-    
-    annotationSubject();
-    }
-    if (!hasError) {
-    
-    annotationValue();
-    }
-    if (!hasError) {
-    
-    jj_consume_token(CLOSE_BRACKET);
     }
     
 return nullptr;
@@ -3931,7 +4155,7 @@ CBuildExpressionPtr OWL2FunctionalStyleParser::annotationSubject() {if (!hasErro
       break;
       }
     default:
-      jj_la1[45] = jj_gen;
+      jj_la1[52] = jj_gen;
       jj_consume_token(-1);
       errorHandler->handleParseError(token, getToken(1), __FUNCTION__, this), hasError = true;
     }
@@ -4072,7 +4296,7 @@ void OWL2FunctionalStyleParser::ReInit(TokenManager *tm){
     trace_enabled = false;
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 46; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 53; i++) jj_la1[i] = -1;
   }
 
 

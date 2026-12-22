@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- C ≡ {a} and A(a) make C ⊓ ¬A contradictory. The cached clash was still used after A(a) was retracted. Expected, in response order: true, false. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:ObjectAllValuesFrom><owl:Class IRI="http://t.konclude.test/version#E"/></owl:SubClassOf><owl:EquivalentClasses><owl:Class IRI="http://t.konclude.test/version#C"/><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ObjectOneOf></owl:EquivalentClasses><owl:ClassAssertion><owl:Class IRI="http://t.konclude.test/version#A"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ClassAssertion></Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#C"/><owl:Class IRI="http://t.konclude.test/version#A"/></IsClassSubsumedBy>
+  <Retract kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:Class IRI="http://t.konclude.test/version#A"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ClassAssertion></Retract>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ClassAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:Class IRI="http://t.konclude.test/version#A"/></IsInstanceOf>
+</RequestMessage>

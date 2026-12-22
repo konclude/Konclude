@@ -90,8 +90,10 @@ namespace Konclude {
 						bool isLearnedDisjunctionOrderingActivated();
 						bool isLearnedCachedModelPreferenceReliabilityActivated();
 						bool isLearnedQualificationOrderingActivated();
+						bool isCachedModelQualificationPreferenceActivated();
 						bool isBranchTriggeringActivated();
 						bool isStrictIndiNodeProcessingActivated();
+						bool isDepthOrientedIndiNodeProcessingActivated();
 						bool isIDIndiPriorizationActivated();
 						bool isPropagateNodeProcessedActivated();
 						bool isDirectRulePreprocessingActivated();
@@ -99,6 +101,13 @@ namespace Konclude {
 						bool isMultiplicityIndividualNodesActivated();
 						cint64 getMultiplicityIndividualNodesMinimumCardinality();
 						bool isMultiplicityShiftCheckActivated();
+						bool isQualificationExclusionCheckActivated();
+						cint64 getQualificationExclusionCheckLimit();
+						bool isQualificationChoiceDeferringActivated();
+						bool isQualificationExclusionSaturationCheckActivated();
+						bool isQualificationExclusionNegationAdditionActivated();
+						bool isDisjunctSaturationExclusionCheckActivated();
+						bool isQualificationChoiceDeferringOrderingActivated();
 						bool isConsistenceRestrictedNonStictProcessingActivated();
 						bool isUniqueNameAssumptionActivated();
 
@@ -152,6 +161,7 @@ namespace Konclude {
 						bool isSaturationCachingWithNominalsByReactivationActivated();
 
 						bool isSaturationSuccessorExtensionActivated();
+						bool isSaturationUndecidedIndividualQualificationCountingActivated();
 						bool isNominalSaturationActivated();
 						bool isSaturationExpansionSatisfiabilityCacheWritingActivated();
 						bool isSaturationUnsatisfiabilityCacheWritingActivated();
@@ -244,8 +254,10 @@ namespace Konclude {
 						bool mConfLearnedDisjunctionOrderingActivated;
 						bool mConfLearnedCachedModelPreferenceReliabilityActivated;
 						bool mConfLearnedQualificationOrderingActivated;
+						bool mConfCachedModelQualificationPreferenceActivated;
 						bool mConfBranchTriggeringActivated;
 						bool mConfStrictIndiNodeProcessingActivated;
+						bool mConfDepthOrientedIndiNodeProcessingActivated;
 						bool mConfIDIndiPriorizationActivated;
 						bool mConfPropagateNodeProcessedActivated;
 						bool mConfDirectRulePreprocessingActivated;
@@ -253,6 +265,13 @@ namespace Konclude {
 						bool mConfMultiplicityIndividualNodesActivated;
 						cint64 mConfMultiplicityIndividualNodesMinimumCardinality;
 						bool mConfMultiplicityShiftCheckActivated;
+						bool mConfQualificationExclusionCheckActivated;
+						cint64 mConfQualificationExclusionCheckLimit;
+						bool mConfQualificationChoiceDeferringActivated;
+						bool mConfQualificationExclusionSaturationCheckActivated;
+						bool mConfQualificationExclusionNegationAdditionActivated;
+						bool mConfDisjunctSaturationExclusionCheckActivated;
+						bool mConfQualificationChoiceDeferringOrderingActivated;
 						bool mConfConsistenceRestrictedNonStictProcessingActivated;
 						bool mConfUniqueNameAssumptionActivated;
 
@@ -303,6 +322,7 @@ namespace Konclude {
 						bool mConfSaturationDirectCriticalToInsufficientActivated;
 
 						bool mConfSaturationSuccessorExtensionActivated;
+						bool mConfSaturationUndecidedIndividualQualificationCountingActivated;
 						bool mConfSaturationCachingWithNominalsByReactivationActivated;
 						bool mConfNominalSaturationActivated;
 						bool mConfSaturationExpansionSatisfiabilityCacheWritingActivated;
@@ -409,8 +429,10 @@ namespace Konclude {
 						bool mConfLearnedDisjunctionOrderingChecked;
 						bool mConfLearnedCachedModelPreferenceReliabilityChecked;
 						bool mConfLearnedQualificationOrderingChecked;
+						bool mConfCachedModelQualificationPreferenceChecked;
 						bool mConfBranchTriggeringChecked;
 						bool mConfStrictIndiNodeProcessingChecked;
+						bool mConfDepthOrientedIndiNodeProcessingChecked;
 						bool mConfIDIndiPriorizationChecked;
 						bool mConfPropagateNodeProcessedChecked;
 						bool mConfDirectRulePreprocessingChecked;
@@ -418,6 +440,13 @@ namespace Konclude {
 						bool mConfMultiplicityIndividualNodesChecked;
 						bool mConfMultiplicityIndividualNodesMinimumCardinalityChecked;
 						bool mConfMultiplicityShiftCheckChecked;
+						bool mConfQualificationExclusionCheckChecked;
+						bool mConfQualificationExclusionCheckLimitChecked;
+						bool mConfQualificationChoiceDeferringChecked;
+						bool mConfQualificationExclusionSaturationCheckChecked;
+						bool mConfQualificationExclusionNegationAdditionChecked;
+						bool mConfDisjunctSaturationExclusionCheckChecked;
+						bool mConfQualificationChoiceDeferringOrderingChecked;
 						bool mConfConsistenceRestrictedNonStictProcessingChecked;
 						bool mConfUniqueNameAssumptionChecked;
 
@@ -466,6 +495,7 @@ namespace Konclude {
 						bool mConfSaturationCriticalConceptTestingChecked;
 						bool mConfSaturationDirectCriticalToInsufficientChecked;
 						bool mConfSaturationSuccessorExtensionChecked;
+						bool mConfSaturationUndecidedIndividualQualificationCountingChecked;
 						bool mConfSaturationCachingWithNominalsByReactivationChecked;
 						bool mConfNominalSaturationChecked;
 						bool mConfSaturationExpansionSatisfiabilityCacheWritingChecked;

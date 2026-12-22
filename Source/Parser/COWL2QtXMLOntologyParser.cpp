@@ -36,6 +36,7 @@ namespace Konclude {
 			mReportErrorCount = 100;
 			mUnsupportedAnnotationError = false;
 			mSkippedHasKeyAxiomCount = 0;
+			mSkippedDLSafeRuleCount = 0;
 
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
@@ -54,6 +55,7 @@ namespace Konclude {
 			mReportErrorCount = 100;
 			mUnsupportedAnnotationError = false;
 			mSkippedHasKeyAxiomCount = 0;
+			mSkippedDLSafeRuleCount = 0;
 
 			LOG(INFO,getLogDomain(),logTr("Created OWL 2.0 Qt XML Parser."),this);
 
@@ -510,8 +512,26 @@ namespace Konclude {
 					ruleNodePrefix = "owl:";
 				}
 				QDomElement bodyElement = node->firstChildElement(ruleNodePrefix+"Body");
-				bodyVariableAtomList = parseRuleAtomNodes(ruleNodePrefix,bodyElement);
 				QDomElement headElement = node->firstChildElement(ruleNodePrefix+"Head");
+				// dropping an atom would weaken the rule, i.e., a rule with an atom that is not translated is skipped
+				bool unsupportedAtoms = false;
+				QList<QDomElement> atomListElementList;
+				atomListElementList.append(bodyElement);
+				atomListElementList.append(headElement);
+				foreach (const QDomElement& atomListElement, atomListElementList) {
+					for (QDomElement atomNode = atomListElement.firstChildElement(); !atomNode.isNull(); atomNode = atomNode.nextSiblingElement()) {
+						if (atomNode.tagName() != ruleNodePrefix+"ObjectPropertyAtom" && atomNode.tagName() != ruleNodePrefix+"ClassAtom") {
+							unsupportedAtoms = true;
+						}
+					}
+				}
+				if (unsupportedAtoms) {
+					if (mSkippedDLSafeRuleCount++ == 0) {
+						LOG(WARN,getLogDomain(),logTr("Skipped DL-safe rule with an atom other than class and object property atoms, such atoms are not supported by this parser and reasoning results may be incomplete."),this);
+					}
+					return expressionList;
+				}
+				bodyVariableAtomList = parseRuleAtomNodes(ruleNodePrefix,bodyElement);
 				headVariableAtomList = parseRuleAtomNodes(ruleNodePrefix,headElement);
 
 				bodyVariableAtomHash = createVariableAtomHash(bodyVariableAtomList);

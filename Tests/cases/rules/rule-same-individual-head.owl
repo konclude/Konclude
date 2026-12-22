@@ -1,0 +1,14 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+
+Ontology(<http://konclude.test/rules/rule-same-individual-head>
+
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(ObjectProperty(:r))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b)) Declaration(NamedIndividual(:c))
+ClassAssertion(:A :a) ObjectPropertyAssertion(:r :a :b) ObjectPropertyAssertion(:r :a :c)
+ClassAssertion(:B :b) ClassAssertion(ObjectComplementOf(:B) :c)
+DLSafeRule(Body(ClassAtom(:A Variable(:x)) ObjectPropertyAtom(:r Variable(:x) Variable(:y)) ObjectPropertyAtom(:r Variable(:x) Variable(:z))) Head(SameIndividualAtom(Variable(:y) Variable(:z))))
+)

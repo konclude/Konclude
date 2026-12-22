@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://example.org/g">
+    <Declaration>
+        <Class IRI="http://example.org/g#A1"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://example.org/g#Q"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/g#s"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://example.org/g#t2"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/g#a"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/g#b"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/g#c"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+    </Declaration>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="http://example.org/g#b"/>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+    </DifferentIndividuals>
+    <ClassAssertion>
+        <ObjectMaxCardinality cardinality="1">
+            <ObjectProperty IRI="http://example.org/g#s"/>
+            <Class IRI="http://example.org/g#A1"/>
+        </ObjectMaxCardinality>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/g#s"/>
+        <NamedIndividual IRI="http://example.org/g#a"/>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/g#s"/>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+        <NamedIndividual IRI="http://example.org/g#b"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/g#s"/>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+        <NamedIndividual IRI="http://example.org/g#c"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://example.org/g#s"/>
+        <NamedIndividual IRI="http://example.org/g#a"/>
+        <NamedIndividual IRI="http://example.org/g#c"/>
+    </ObjectPropertyAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/g#A1"/>
+        <NamedIndividual IRI="http://example.org/g#b"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://example.org/g#A1"/>
+        <NamedIndividual IRI="http://example.org/g#d"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <ObjectMaxCardinality cardinality="1">
+            <ObjectProperty IRI="http://example.org/g#s"/>
+            <Class IRI="http://example.org/g#A1"/>
+        </ObjectMaxCardinality>
+        <NamedIndividual IRI="http://example.org/g#a"/>
+    </ClassAssertion>
+    <SubClassOf>
+        <Class IRI="http://example.org/g#Q"/>
+        <ObjectIntersectionOf>
+            <ObjectOneOf>
+                <NamedIndividual IRI="http://example.org/g#c"/>
+            </ObjectOneOf>
+            <Class IRI="http://example.org/g#A1"/>
+        </ObjectIntersectionOf>
+    </SubClassOf>
+</Ontology>

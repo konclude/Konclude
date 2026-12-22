@@ -730,7 +730,7 @@ namespace Konclude {
 			CSaturationConceptDataItem* CTotallyOntologyPrecomputationItem::getSaturationConceptDataItem(CConcept* satConcept, bool negated, bool create) {
 				CSaturationConceptDataItem* item = nullptr;
 				CConceptProcessData* conProcData = (CConceptProcessData*)satConcept->getConceptData();
-				CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+				CConceptReferenceLinking* conRefLinking = getOntology()->getTBox()->getConceptReferenceLinking(satConcept);
 				if (conRefLinking) {
 					CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 					item = (CSaturationConceptDataItem*)conRefSatLinking->getConceptSaturationReferenceLinkingData(negated);

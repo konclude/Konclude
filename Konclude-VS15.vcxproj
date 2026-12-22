@@ -1261,6 +1261,7 @@
     <ClCompile Include="Source\Parser\Expressions\CRuleAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRuleClassAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRuleDifferentIndividualsAtomTermExpression.cpp" />
+    <ClCompile Include="Source\Parser\Expressions\CRuleSameIndividualAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CRulePropertyAtomTermExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CSameIndividualExpression.cpp" />
     <ClCompile Include="Source\Parser\Expressions\CSubClassOfExpression.cpp" />
@@ -1646,6 +1647,8 @@
     <ClCompile Include="Source\Reasoner\Consistiser\Events\CRetrievedPrecomputationIndividualsCallbackEvent.cpp" />
     <ClCompile Include="Source\Reasoner\Consistiser\Events\CSaturationPrecomputationCalculatedCallbackEvent.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CActiveEntitySubExpressionVisitorUpdater.cpp" />
+    <ClCompile Include="Source\Reasoner\Generator\CClassDefinitionBuildDecision.cpp" />
+    <ClCompile Include="Source\Reasoner\Generator\CClassTermOccurrenceSubExpressionVisitor.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CApproximatedSaturationCalculationJobGenerator.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CConcreteOntologyBasementBuilder.cpp" />
     <ClCompile Include="Source\Reasoner\Generator\CConcreteOntologyBuildDataUpdater.cpp" />
@@ -2694,6 +2697,7 @@
     <ClCompile Include="Source\Reasoner\Ontology\COntology.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildConstructFlags.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildData.cpp" />
+    <ClCompile Include="Source\Reasoner\Ontology\COntologyPreprocessedData.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyBuildExpressionCounter.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyContext.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\COntologyCoreConceptCyclesData.cpp" />
@@ -2753,6 +2757,7 @@
     <ClCompile Include="Source\Reasoner\Ontology\CTerminology.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\CUnsatisfiableCachingTags.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\CVariable.cpp" />
+    <ClCompile Include="Source\Reasoner\Ontology\CConceptVersionReferenceLinkingTable.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextCollectionMemoryManager.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextCollectionMemoryManagerSingletonProvider.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextMemoryManager.cpp" />
@@ -3504,6 +3509,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\CTriggeredNominalImplicationProcessingRestrictionSpecification.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Task\CSatisfiableTaskAnswererQueryingPropagationAdapter.cpp" />
     <ClCompile Include="Source\Reasoner\Preprocess\CTriggeredImplicationGCIAbsorberPreProcess.cpp" />
+    <ClCompile Include="Source\Reasoner\Preprocess\CIndividualLocalizationPreProcess.cpp" />
     <ClCompile Include="Source\Reasoner\Taxonomy\CPCPrSuIpIsDiHierarchyNode.cpp" />
     <ClCompile Include="Source\Utilities\Memory\CMemoryPoolRecycler.cpp" />
     <ClCompile Include="Source\Utilities\Memory\CSystemAllocatorTuning.cpp" />
@@ -4393,6 +4399,7 @@
     <ClInclude Include="Source\Parser\Expressions\CRuleAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRuleClassAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRuleDifferentIndividualsAtomTermExpression.h" />
+    <ClInclude Include="Source\Parser\Expressions\CRuleSameIndividualAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CRulePropertyAtomTermExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CSameIndividualExpression.h" />
     <ClInclude Include="Source\Parser\Expressions\CSubClassOfExpression.h" />
@@ -4758,6 +4765,8 @@
     <ClInclude Include="Source\Reasoner\Consistiser\Events\CRetrievedPrecomputationIndividualsCallbackEvent.h" />
     <ClInclude Include="Source\Reasoner\Consistiser\Events\CSaturationPrecomputationCalculatedCallbackEvent.h" />
     <ClInclude Include="Source\Reasoner\Generator\CActiveEntitySubExpressionVisitorUpdater.h" />
+    <ClInclude Include="Source\Reasoner\Generator\CClassDefinitionBuildDecision.h" />
+    <ClInclude Include="Source\Reasoner\Generator\CClassTermOccurrenceSubExpressionVisitor.h" />
     <ClInclude Include="Source\Reasoner\Generator\CApproximatedSaturationCalculationJobGenerator.h" />
     <ClInclude Include="Source\Reasoner\Generator\CConcreteOntologyBasementBuilder.h" />
     <ClInclude Include="Source\Reasoner\Generator\CConcreteOntologyBuildDataUpdater.h" />
@@ -5593,6 +5602,7 @@
     <ClInclude Include="Source\Reasoner\Ontology\COntology.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildConstructFlags.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildData.h" />
+    <ClInclude Include="Source\Reasoner\Ontology\COntologyPreprocessedData.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyBuildExpressionCounter.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyContext.h" />
     <ClInclude Include="Source\Reasoner\Ontology\COntologyCoreConceptCyclesData.h" />
@@ -5660,6 +5670,7 @@
     <ClInclude Include="Source\Reasoner\Ontology\Memory\COntologyContextSingleMemoryManagerSingletonProvider.h" />
     <ClInclude Include="Source\Reasoner\Ontology\Memory\MemorySettings.h" />
     <ClInclude Include="Source\Reasoner\Ontology\OntologySettings.h" />
+    <ClInclude Include="Source\Reasoner\Ontology\CConceptVersionReferenceLinkingTable.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CBranchStatisticsExtenderPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CBranchTriggerPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CCommonDisjunctConceptExtractionPreProcess.h" />
@@ -6369,6 +6380,7 @@
     <ClInclude Include="Source\Test\Conformance\CConformanceCliBooleanTaskHandler.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceExecution.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceKnownIssue.h" />
+    <ClInclude Include="Source\Test\Conformance\CConformanceRunInfo.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceOutcome.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceOWLXMLResultWriter.h" />
     <ClInclude Include="Source\Test\Conformance\CConformanceReporter.h" />
@@ -6805,6 +6817,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\Marker\MarkerSettings.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Task\CSatisfiableTaskAnswererQueryingPropagationAdapter.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CTriggeredImplicationGCIAbsorberPreProcess.h" />
+    <ClInclude Include="Source\Reasoner\Preprocess\CIndividualLocalizationPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Taxonomy\CPCPrSuIpIsDiHierarchyNode.h" />
     <ClInclude Include="Source\Utilities\Memory\CMemoryPoolRecycler.h" />
     <ClInclude Include="Source\Utilities\Memory\CSystemAllocatorTuning.h" />

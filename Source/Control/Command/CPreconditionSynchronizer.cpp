@@ -72,7 +72,11 @@ namespace Konclude {
 											preIt = (CLinker<CCommandPrecondition *> *)preIt->getNext();
 										}
 										if (!connCallback) {
-											LOG(ERROR,"::Konclude::Command::PreconditionSynchronizer",logTr("Unprocessable commands which are not depending on their preconditions are not supported."),this);
+											// The last precondition may have been fulfilled after the processable check
+											// above; then the command is processable now and nothing is wrong.
+											if (!preComm->isProcessable()) {
+												LOG(ERROR,"::Konclude::Command::PreconditionSynchronizer",logTr("Unprocessable commands which are not depending on their preconditions are not supported."),this);
+											}
 											delegater->delegateCommand(command);
 										}
 									}

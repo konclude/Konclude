@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://konclude.test/rules/rule-same-individual-body-match"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://konclude.test/rules/rule-same-individual-body-match">
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="http://konclude.test/rules#D"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://konclude.test/rules#P"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://konclude.test/rules#member"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://konclude.test/rules#part"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/rules#d"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/rules#g1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/rules#g2"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="http://konclude.test/rules#m1"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="owl:differentFrom"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="owl:sameAs"/>
+    </Declaration>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/rules#D"/>
+        <NamedIndividual IRI="http://konclude.test/rules#d"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="http://konclude.test/rules#P"/>
+        <NamedIndividual IRI="http://konclude.test/rules#d"/>
+    </ClassAssertion>
+    <DifferentIndividuals>
+        <NamedIndividual IRI="http://konclude.test/rules#g1"/>
+        <NamedIndividual IRI="http://konclude.test/rules#g2"/>
+    </DifferentIndividuals>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://konclude.test/rules#part"/>
+        <NamedIndividual IRI="http://konclude.test/rules#d"/>
+        <NamedIndividual IRI="http://konclude.test/rules#g1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://konclude.test/rules#part"/>
+        <NamedIndividual IRI="http://konclude.test/rules#d"/>
+        <NamedIndividual IRI="http://konclude.test/rules#g2"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://konclude.test/rules#member"/>
+        <NamedIndividual IRI="http://konclude.test/rules#g1"/>
+        <NamedIndividual IRI="http://konclude.test/rules#m1"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="http://konclude.test/rules#member"/>
+        <NamedIndividual IRI="http://konclude.test/rules#g2"/>
+        <NamedIndividual IRI="http://konclude.test/rules#m1"/>
+    </ObjectPropertyAssertion>
+    <DLSafeRule>
+        <Body>
+            <ClassAtom>
+                <Class IRI="http://konclude.test/rules#D"/>
+                <Variable IRI="http://konclude.test/rules#d"/>
+            </ClassAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="http://konclude.test/rules#part"/>
+                <Variable IRI="http://konclude.test/rules#d"/>
+                <Variable IRI="http://konclude.test/rules#g1"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="http://konclude.test/rules#part"/>
+                <Variable IRI="http://konclude.test/rules#d"/>
+                <Variable IRI="http://konclude.test/rules#g2"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="http://konclude.test/rules#member"/>
+                <Variable IRI="http://konclude.test/rules#g1"/>
+                <Variable IRI="http://konclude.test/rules#m1"/>
+            </ObjectPropertyAtom>
+            <ObjectPropertyAtom>
+                <ObjectProperty IRI="http://konclude.test/rules#member"/>
+                <Variable IRI="http://konclude.test/rules#g2"/>
+                <Variable IRI="http://konclude.test/rules#m2"/>
+            </ObjectPropertyAtom>
+            <SameIndividualAtom>
+                <Variable IRI="http://konclude.test/rules#m1"/>
+                <Variable IRI="http://konclude.test/rules#m2"/>
+            </SameIndividualAtom>
+            <DifferentIndividualsAtom>
+                <Variable IRI="http://konclude.test/rules#g1"/>
+                <Variable IRI="http://konclude.test/rules#g2"/>
+            </DifferentIndividualsAtom>
+        </Body>
+        <Head>
+            <ClassAtom>
+                <ObjectComplementOf>
+                    <Class IRI="http://konclude.test/rules#P"/>
+                </ObjectComplementOf>
+                <Variable IRI="http://konclude.test/rules#d"/>
+            </ClassAtom>
+        </Head>
+    </DLSafeRule>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 5.1.20.2022-02-19T16:38:31Z) https://github.com/owlcs/owlapi/ -->
+
+

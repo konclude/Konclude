@@ -1,0 +1,1159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The choose rule of an at-most restriction repeats the choices of the cached completion graph (see the test in branching.kt.owl.xml).
+  a is <=1 r.A1 with the r-neighbours b0 .. b5. For b0 (an X) the choice not A1 fails only after a search (5 pigeons in 4 holes),
+  for the others (Y) it is right. Every class Ci puts a new concept on a, so its test repeats the choices around a.
+-->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://konclude.test/choose" ontologyIRI="http://konclude.test/choose">
+  <Declaration>
+    <Class IRI="#A1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C10"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C11"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C4"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C5"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C6"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C7"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C8"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#C9"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D10"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D11"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D4"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D5"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D6"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D7"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D8"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#D9"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E10"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E11"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E4"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E5"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E6"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E7"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E8"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#E9"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F10"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F11"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F4"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F5"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F6"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F7"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F8"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#F9"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G10"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G11"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G4"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G5"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G6"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G7"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G8"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#G9"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#N"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P0_0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P0_1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P0_2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P0_3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P1_0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P1_1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P1_2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P1_3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P2_0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P2_1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P2_2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P2_3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P3_0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P3_1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P3_2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P3_3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P4_0"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P4_1"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P4_2"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#P4_3"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#X"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#Y"/>
+  </Declaration>
+  <Declaration>
+    <ObjectProperty IRI="#r"/>
+  </Declaration>
+  <Declaration>
+    <ObjectProperty IRI="#s"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#a"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b0"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b1"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b2"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b3"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b4"/>
+  </Declaration>
+  <Declaration>
+    <NamedIndividual IRI="#b5"/>
+  </Declaration>
+  <ClassAssertion>
+    <ObjectMaxCardinality cardinality="1">
+      <ObjectProperty IRI="#r"/>
+      <Class IRI="#A1"/>
+    </ObjectMaxCardinality>
+    <NamedIndividual IRI="#a"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b0"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b1"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b2"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b3"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b4"/>
+  </ObjectPropertyAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty IRI="#r"/>
+    <NamedIndividual IRI="#a"/>
+    <NamedIndividual IRI="#b5"/>
+  </ObjectPropertyAssertion>
+  <DifferentIndividuals>
+    <NamedIndividual IRI="#b0"/>
+    <NamedIndividual IRI="#b1"/>
+    <NamedIndividual IRI="#b2"/>
+    <NamedIndividual IRI="#b3"/>
+    <NamedIndividual IRI="#b4"/>
+    <NamedIndividual IRI="#b5"/>
+  </DifferentIndividuals>
+  <ClassAssertion>
+    <Class IRI="#X"/>
+    <NamedIndividual IRI="#b0"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class IRI="#Y"/>
+    <NamedIndividual IRI="#b1"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class IRI="#Y"/>
+    <NamedIndividual IRI="#b2"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class IRI="#Y"/>
+    <NamedIndividual IRI="#b3"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class IRI="#Y"/>
+    <NamedIndividual IRI="#b4"/>
+  </ClassAssertion>
+  <ClassAssertion>
+    <Class IRI="#Y"/>
+    <NamedIndividual IRI="#b5"/>
+  </ClassAssertion>
+  <EquivalentClasses>
+    <Class IRI="#A1"/>
+    <ObjectUnionOf>
+      <ObjectIntersectionOf>
+        <ObjectComplementOf>
+          <Class IRI="#P0_0"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P0_1"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P0_2"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P0_3"/>
+        </ObjectComplementOf>
+      </ObjectIntersectionOf>
+      <ObjectIntersectionOf>
+        <ObjectComplementOf>
+          <Class IRI="#P1_0"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P1_1"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P1_2"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P1_3"/>
+        </ObjectComplementOf>
+      </ObjectIntersectionOf>
+      <ObjectIntersectionOf>
+        <ObjectComplementOf>
+          <Class IRI="#P2_0"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P2_1"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P2_2"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P2_3"/>
+        </ObjectComplementOf>
+      </ObjectIntersectionOf>
+      <ObjectIntersectionOf>
+        <ObjectComplementOf>
+          <Class IRI="#P3_0"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P3_1"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P3_2"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P3_3"/>
+        </ObjectComplementOf>
+      </ObjectIntersectionOf>
+      <ObjectIntersectionOf>
+        <ObjectComplementOf>
+          <Class IRI="#P4_0"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P4_1"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P4_2"/>
+        </ObjectComplementOf>
+        <ObjectComplementOf>
+          <Class IRI="#P4_3"/>
+        </ObjectComplementOf>
+      </ObjectIntersectionOf>
+    </ObjectUnionOf>
+  </EquivalentClasses>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P1_0"/>
+      <Class IRI="#P0_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_0"/>
+      <Class IRI="#P0_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_0"/>
+      <Class IRI="#P1_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_0"/>
+      <Class IRI="#P0_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_0"/>
+      <Class IRI="#P1_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_0"/>
+      <Class IRI="#P2_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_0"/>
+      <Class IRI="#P0_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_0"/>
+      <Class IRI="#P1_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_0"/>
+      <Class IRI="#P2_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_0"/>
+      <Class IRI="#P3_0"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P1_1"/>
+      <Class IRI="#P0_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_1"/>
+      <Class IRI="#P0_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_1"/>
+      <Class IRI="#P1_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_1"/>
+      <Class IRI="#P0_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_1"/>
+      <Class IRI="#P1_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_1"/>
+      <Class IRI="#P2_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_1"/>
+      <Class IRI="#P0_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_1"/>
+      <Class IRI="#P1_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_1"/>
+      <Class IRI="#P2_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_1"/>
+      <Class IRI="#P3_1"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P1_2"/>
+      <Class IRI="#P0_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_2"/>
+      <Class IRI="#P0_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_2"/>
+      <Class IRI="#P1_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_2"/>
+      <Class IRI="#P0_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_2"/>
+      <Class IRI="#P1_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_2"/>
+      <Class IRI="#P2_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_2"/>
+      <Class IRI="#P0_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_2"/>
+      <Class IRI="#P1_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_2"/>
+      <Class IRI="#P2_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_2"/>
+      <Class IRI="#P3_2"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P1_3"/>
+      <Class IRI="#P0_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_3"/>
+      <Class IRI="#P0_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P2_3"/>
+      <Class IRI="#P1_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_3"/>
+      <Class IRI="#P0_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_3"/>
+      <Class IRI="#P1_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P3_3"/>
+      <Class IRI="#P2_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_3"/>
+      <Class IRI="#P0_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_3"/>
+      <Class IRI="#P1_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_3"/>
+      <Class IRI="#P2_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf>
+      <Class IRI="#X"/>
+      <Class IRI="#P4_3"/>
+      <Class IRI="#P3_3"/>
+    </ObjectIntersectionOf>
+    <Class IRI="http://www.w3.org/2002/07/owl#Nothing"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C0"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C0"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D0"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D0"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E0"/>
+        <Class IRI="#F0"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E0"/>
+    <Class IRI="#G0"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F0"/>
+    <Class IRI="#G0"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C1"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C1"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D1"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D1"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E1"/>
+        <Class IRI="#F1"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E1"/>
+    <Class IRI="#G1"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F1"/>
+    <Class IRI="#G1"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C2"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C2"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D2"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D2"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E2"/>
+        <Class IRI="#F2"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E2"/>
+    <Class IRI="#G2"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F2"/>
+    <Class IRI="#G2"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C3"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C3"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D3"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D3"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E3"/>
+        <Class IRI="#F3"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E3"/>
+    <Class IRI="#G3"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F3"/>
+    <Class IRI="#G3"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C4"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C4"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D4"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D4"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E4"/>
+        <Class IRI="#F4"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E4"/>
+    <Class IRI="#G4"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F4"/>
+    <Class IRI="#G4"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C5"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C5"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D5"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D5"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E5"/>
+        <Class IRI="#F5"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E5"/>
+    <Class IRI="#G5"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F5"/>
+    <Class IRI="#G5"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C6"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C6"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D6"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D6"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E6"/>
+        <Class IRI="#F6"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E6"/>
+    <Class IRI="#G6"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F6"/>
+    <Class IRI="#G6"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C7"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C7"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D7"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D7"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E7"/>
+        <Class IRI="#F7"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E7"/>
+    <Class IRI="#G7"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F7"/>
+    <Class IRI="#G7"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C8"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C8"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D8"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D8"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E8"/>
+        <Class IRI="#F8"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E8"/>
+    <Class IRI="#G8"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F8"/>
+    <Class IRI="#G8"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C9"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C9"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D9"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D9"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E9"/>
+        <Class IRI="#F9"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E9"/>
+    <Class IRI="#G9"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F9"/>
+    <Class IRI="#G9"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C10"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C10"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D10"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D10"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E10"/>
+        <Class IRI="#F10"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E10"/>
+    <Class IRI="#G10"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F10"/>
+    <Class IRI="#G10"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C11"/>
+    <ObjectSomeValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <ObjectOneOf>
+        <NamedIndividual IRI="#a"/>
+      </ObjectOneOf>
+    </ObjectSomeValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#C11"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#s"/>
+      <Class IRI="#D11"/>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#D11"/>
+    <ObjectAllValuesFrom>
+      <ObjectProperty IRI="#r"/>
+      <ObjectUnionOf>
+        <Class IRI="#E11"/>
+        <Class IRI="#F11"/>
+      </ObjectUnionOf>
+    </ObjectAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#E11"/>
+    <Class IRI="#G11"/>
+  </SubClassOf>
+  <SubClassOf>
+    <Class IRI="#F11"/>
+    <Class IRI="#G11"/>
+  </SubClassOf>
+</Ontology>

@@ -195,6 +195,10 @@ namespace Konclude {
 						"Determines whether the reasoner processes only one individual node at one time.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.DepthOrientedIndividualNodeProcessing",
+						"Determines whether the reasoner processes blockable individual nodes depth first (a new successor is processed before its siblings) instead of in the order of the priorities of their next concepts.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.BranchTriggering",
 						"Determines whether the reasoner uses triggers to delay and avoid branches.",
 						new CBooleanConfigType(true)),
@@ -209,6 +213,10 @@ namespace Konclude {
 						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedQualificationOrdering",
 						"Determines whether the choose rule of qualified at-most restrictions learns which of its alternatives (negated qualification or qualification) tended to clash and moves the order of the two branches accordingly.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.CachedModelQualificationPreference",
+						"Determines whether the choose rule of qualified at-most restrictions first tries the alternative (qualification or negated qualification) that the node has in the cached completion graph of the consistency test.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.LearnedCachedModelPreferenceReliability",
@@ -269,6 +277,34 @@ namespace Konclude {
 						new CIntegerConfigType(3));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.MultiplicityShiftCheck",
 						"Determines whether the numbers of individuals of multiplicity nodes are variables that are chosen by a check of the number restrictions of their predecessor, i.e., merging only decides which parts of the multiplicity nodes share individuals, otherwise the merging branches over the numbers of shared individuals.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionCheck",
+						"Determines whether the at-most rule leaves out the neighbours whose label contains the complement of a concept that the qualification implies (an operand, a told superclass or a told disjoint class), i.e., they need neither a qualification choice nor merging.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionCheckLimit",
+						"Specifies how many concepts the qualification exclusion check (for one neighbour) and the disjunct exclusion check (for one disjunct) look up.",
+						new CIntegerConfigType(256)),
+						new CIntegerConfigType(256));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationChoiceDeferring",
+						"Determines whether a qualified at-most restriction that needs qualification choices goes back once into the processing queue with a lower priority, so that the deterministic rules and the merging of the other at-most restrictions of the node are applied first.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionSaturationCheck",
+						"Determines whether the qualification exclusion check of the at-most rule takes the concepts that the qualification implies from its saturated label (for a role with ranges: from the saturated label of a successor with the qualification) and uses the walk over the told operands only for qualifications without a saturated label.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationExclusionNegationAddition",
+						"Determines whether a neighbour that the qualification exclusion check rules out gets the negated qualification added deterministically (depending on the concept of its label whose complement the qualification implies), as the choose rule would add it, so that all rules and checks that read the negated qualification (multiplicity groups, triggers, blocking, cache compatibility) see it. If deactivated, the neighbour is only left out of the at-most rule and the multiplicity groups skip it explicitly.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.DisjunctSaturationExclusionCheck",
+						"Determines whether the disjunction rule leaves out the disjuncts whose saturated label contains the complement of a concept of the node, i.e., which would clash as soon as they are chosen; the remaining disjuncts depend on that concept of the node.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.QualificationChoiceDeferringOrdering",
+						"Determines whether the deferred qualified at-most restrictions of a node are ordered among themselves: the ones whose qualification choices tended to clash (learned branching statistics) and the ones with fewer open neighbours come first.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.ConsistenceRestrictedNonStrictProcessing",
@@ -481,6 +517,10 @@ namespace Konclude {
 						"Determines whether the reasoner directly marks nodes with critical concepts as insufficiently saturated.",
 						new CBooleanConfigType(false)),
 						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.SaturationUndecidedIndividualQualificationCounting",
+						"Determines whether the saturation of an at-most restriction counts an individual neighbour that has neither the qualification nor its negation as possibly qualified, i.e., whether the restriction makes the node insufficient if such neighbours could exceed it (otherwise they count as not qualified, and the cached model of the node can miss a merge that a later choice of the qualification needs).",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Optimization.SaturationSuccessorExtension",
 						"Determines whether successors are extended in the saturation with concepts that are propagated into successor directions.",
 						new CBooleanConfigType(true)),
@@ -993,6 +1033,22 @@ namespace Konclude {
 						"Determines whether the lexical normalization is skipped for EL ontologies.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms",
+						"Determines whether SubClassOf(A owl:Thing) axioms are ignored when the ontology is built, so that they do not turn a definition of A into a general concept inclusion.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms",
+						"Determines whether SubClassOf(A C) and SubClassOf(A D) axioms are ignored when A is defined by EquivalentClasses(A C) and D is a conjunct of C, so that they do not turn the definition into a general concept inclusion. Off by default: on large EL-like ontologies the saturation then cannot derive the defined classes any more and the classification gets slower.",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.DemoteNegativeDefinitionCycles",
+						"Determines whether a definition EquivalentClasses(A C) is built as SubClassOf(A C) and SubClassOf(C A) if A occurs in C, directly or through other definitions, under an odd number of negations (or at-most restrictions). Lazy unfolding of such a definition is unsound: a node that contains neither A nor not A is not a valid state for it.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",
+						"Determines whether the first of several definitions EquivalentClasses(A C1), EquivalentClasses(A C2), ... stays lazily unfolded, while the further ones are built as C1 = C2, ... (if A has no other axioms).",
+						new CBooleanConfigType(false)),
+						new CBooleanConfigType(false));
 				addConfigProperty(new CConfigDescription("Konclude.Calculation.Preprocessing.BranchTriggerExtraction.SkipForELFragment",
 						"Determines whether the extraction of branch triggers is skipped for EL ontologies.",
 						new CBooleanConfigType(true)),
@@ -2909,6 +2965,11 @@ namespace Konclude {
 
 				addConfigProperty(new CConfigDescription("Konclude.Parser.UTF8CompatibilityEnforcedXMLStreamParsing",
 						"Determines whether UTF-8 compatibility is enforced for stream-based XML parsing.",
+						new CBooleanConfigType(true)),
+						new CBooleanConfigType(true));
+
+				addConfigProperty(new CConfigDescription("Konclude.Parser.OFN.AnnotationSkipping",
+						"Determines whether the OWL 2 functional-style parser skips the content of annotations and annotation assertions by scanning to the matching close bracket, without creating tokens, IRIs or literals for it. Annotations are not used for reasoning; without skipping, they are parsed and checked, but also discarded. The OWL 2 XML parsers always discard annotation elements, the Redland RDF parsers keep annotation triples in the triple store.",
 						new CBooleanConfigType(true)),
 						new CBooleanConfigType(true));
 

@@ -1,0 +1,19 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://konclude.test/rules/rule-cyclic-two-cycle-union-head>
+
+Declaration(Class(:P))
+Declaration(Class(:R))
+Declaration(ObjectProperty(:r))
+Declaration(ObjectProperty(:s))
+Declaration(NamedIndividual(:a))
+Declaration(NamedIndividual(:b))
+ObjectPropertyAssertion(:r :a :b)
+ObjectPropertyAssertion(:s :a :b)
+ClassAssertion(ObjectComplementOf(:P) :a)
+ClassAssertion(ObjectComplementOf(:R) :a)
+DLSafeRule(Body(ObjectPropertyAtom(:r Variable(:x) Variable(:y)) ObjectPropertyAtom(:s Variable(:x) Variable(:y))) Head(ClassAtom(ObjectUnionOf(:P :R) Variable(:x))))
+)

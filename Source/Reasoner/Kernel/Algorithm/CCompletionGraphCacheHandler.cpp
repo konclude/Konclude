@@ -123,51 +123,64 @@ namespace Konclude {
 						CIndividualProcessNode* detCompGraphCachedIndiNode = mDetSatProcNodeVec->getData(indiID);
 
 						if (compGraphCachedIndiNode && compGraphCachedIndiNode != detCompGraphCachedIndiNode) {
-							cint64 detSatIndiCount = getDeterministicMaxIndividualNodeID();
-
 							addedReactivationIndi |= addMergeDependentReactivationIndividuals(indiID, compGraphCachedIndiNode, reactProcQueue);
+							addedReactivationIndi |= addConnectedReactivationIndividuals(compGraphCachedIndiNode, reactProcQueue, calcAlgContext);
 
-							CPROCESSINGLIST<cint64> reactivateComplGraphCachedIndiList(calcAlgContext->getTaskProcessorContext());
-							CPROCESSINGSET<cint64> reactivateComplGraphCachedIndiSet(calcAlgContext->getTaskProcessorContext());
+							// C13: the neighbours of a merge group of the cached graph may rely on the merge (e.g. a has-value or
+							// at-most restriction that is satisfied because the cached graph merged this node into its
+							// representative), so they are tested again when a member of the group loses its caching
+							CIndividualProcessNode* compGraphCachedRepIndiNode = getCompletionGraphCachedRepresentativeNode(indiID);
+							if (compGraphCachedRepIndiNode && compGraphCachedRepIndiNode != compGraphCachedIndiNode) {
+								addedReactivationIndi |= addConnectedReactivationIndividuals(compGraphCachedRepIndiNode, reactProcQueue, calcAlgContext);
+							}
+						}
+					}
+					return addedReactivationIndi;
+				}
 
-							CConnectionSuccessorSetIterator connSuccSetIt(compGraphCachedIndiNode->getConnectionSuccessorIterator());
+
+				bool CCompletionGraphCacheHandler::addConnectedReactivationIndividuals(CIndividualProcessNode* compGraphCachedConnectedNode, CIndividualReactivationProcessingQueue* reactProcQueue, CCalculationAlgorithmContext* calcAlgContext) {
+					bool addedReactivationIndi = false;
+					cint64 detSatIndiCount = getDeterministicMaxIndividualNodeID();
+					CPROCESSINGLIST<cint64> reactivateComplGraphCachedIndiList(calcAlgContext->getTaskProcessorContext());
+					CPROCESSINGSET<cint64> reactivateComplGraphCachedIndiSet(calcAlgContext->getTaskProcessorContext());
+
+					CConnectionSuccessorSetIterator connSuccSetIt(compGraphCachedConnectedNode->getConnectionSuccessorIterator());
+					while (connSuccSetIt.hasNext()) {
+						cint64 connIndiID = connSuccSetIt.next();
+						CIndividualProcessNode* detSatConnIndiNode = nullptr;
+						if (connIndiID <= detSatIndiCount) {
+							detSatConnIndiNode = mDetSatProcNodeVec->getData(connIndiID);
+						}
+						if (detSatConnIndiNode) {
+							CIndividualProcessNode* compGraphCachedConnIndiNode = mCompGraphCachedProcNodeVec->getData(connIndiID);
+							if (compGraphCachedConnIndiNode != detSatConnIndiNode) {
+								addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatConnIndiNode,false);
+							}
+						} else {
+							reactivateComplGraphCachedIndiList.append(connIndiID);
+							reactivateComplGraphCachedIndiSet.insert(connIndiID);
+						}
+					}
+
+					while (!reactivateComplGraphCachedIndiList.isEmpty()) {
+						cint64 connIndiID = reactivateComplGraphCachedIndiList.takeFirst();
+						CIndividualProcessNode* detSatConnIndiNode = nullptr;
+						if (connIndiID <= detSatIndiCount) {
+							detSatConnIndiNode = mDetSatProcNodeVec->getData(connIndiID);
+						}
+						if (!detSatConnIndiNode) {
+							CIndividualProcessNode* compGraphCachedConnIndiNode = mCompGraphCachedProcNodeVec->getData(connIndiID);
+							CConnectionSuccessorSetIterator connSuccSetIt(compGraphCachedConnIndiNode->getConnectionSuccessorIterator());
 							while (connSuccSetIt.hasNext()) {
 								cint64 connIndiID = connSuccSetIt.next();
-								CIndividualProcessNode* detSatConnIndiNode = nullptr;
-								if (connIndiID <= detSatIndiCount) {
-									detSatConnIndiNode = mDetSatProcNodeVec->getData(connIndiID);
-								}
-								if (detSatConnIndiNode) {
-									CIndividualProcessNode* compGraphCachedConnIndiNode = mCompGraphCachedProcNodeVec->getData(connIndiID);
-									if (compGraphCachedConnIndiNode != detSatConnIndiNode) {
-										addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatConnIndiNode,false);
-									}
-								} else {
-									reactivateComplGraphCachedIndiList.append(connIndiID);
+								if (!reactivateComplGraphCachedIndiSet.contains(connIndiID)) {
 									reactivateComplGraphCachedIndiSet.insert(connIndiID);
+									reactivateComplGraphCachedIndiList.append(connIndiID);
 								}
 							}
-
-							while (!reactivateComplGraphCachedIndiList.isEmpty()) {
-								cint64 connIndiID = reactivateComplGraphCachedIndiList.takeFirst();
-								CIndividualProcessNode* detSatConnIndiNode = nullptr;
-								if (connIndiID <= detSatIndiCount) {
-									detSatConnIndiNode = mDetSatProcNodeVec->getData(connIndiID);
-								}
-								if (!detSatConnIndiNode) {
-									CIndividualProcessNode* compGraphCachedConnIndiNode = mCompGraphCachedProcNodeVec->getData(connIndiID);
-									CConnectionSuccessorSetIterator connSuccSetIt(compGraphCachedConnIndiNode->getConnectionSuccessorIterator());
-									while (connSuccSetIt.hasNext()) {
-										cint64 connIndiID = connSuccSetIt.next();
-										if (!reactivateComplGraphCachedIndiSet.contains(connIndiID)) {
-											reactivateComplGraphCachedIndiSet.insert(connIndiID);
-											reactivateComplGraphCachedIndiList.append(connIndiID);
-										}
-									}
-								} else {
-									addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatConnIndiNode,true);
-								}
-							}
+						} else {
+							addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatConnIndiNode,true);
 						}
 					}
 					return addedReactivationIndi;
@@ -232,7 +245,34 @@ namespace Konclude {
 					if (!compGraphCachedIndiNode || compGraphCachedIndiNode == mDetSatProcNodeVec->getData(indiID)) {
 						return false;
 					}
-					return addMergeDependentReactivationIndividuals(indiID, compGraphCachedIndiNode, reactProcQueue);
+					bool addedReactivationIndi = addMergeDependentReactivationIndividuals(indiID, compGraphCachedIndiNode, reactProcQueue);
+					addedReactivationIndi |= addPurgedSuccessorsReactivation(indiID, reactProcQueue);
+					return addedReactivationIndi;
+				}
+
+
+				bool CCompletionGraphCacheHandler::addPurgedSuccessorsReactivation(cint64 indiID, CIndividualReactivationProcessingQueue* reactProcQueue) {
+					// A successor that the deterministic graph created for the node, but that the cached graph pruned (e.g. the
+					// node was merged into another node, which created its own successors), has no cached state: it is only
+					// left out while the node keeps the cached state. If the node is rebuilt without a caching loss of its own
+					// (forced reactivation, C11), such a successor is tested again, otherwise it would stay presumed cached with
+					// unprocessed concepts (e.g. an at-most restriction that merges two nominals).
+					bool addedReactivationIndi = false;
+					cint64 detSatIndiCount = getDeterministicMaxIndividualNodeID();
+					CIndividualProcessNode* detSatIndiNode = indiID <= detSatIndiCount ? mDetSatProcNodeVec->getData(indiID) : nullptr;
+					if (!detSatIndiNode) {
+						return false;
+					}
+					CSuccessorIterator detSuccIt = detSatIndiNode->getSuccessorIterator();
+					while (detSuccIt.hasNext()) {
+						cint64 succIndiID = detSuccIt.nextIndividualID(true);
+						CIndividualProcessNode* detSatSuccIndiNode = succIndiID <= detSatIndiCount ? mDetSatProcNodeVec->getData(succIndiID) : nullptr;
+						CIndividualProcessNode* compGraphCachedSuccIndiNode = mCompGraphCachedProcNodeVec->getData(succIndiID);
+						if (detSatSuccIndiNode && compGraphCachedSuccIndiNode && compGraphCachedSuccIndiNode->hasPartialProcessingRestrictionFlags(CIndividualProcessNode::PRFPURGEDBLOCKED)) {
+							addedReactivationIndi |= reactProcQueue->insertReactivationIndiviudal(detSatSuccIndiNode, false);
+						}
+					}
+					return addedReactivationIndi;
 				}
 
 
@@ -618,6 +658,16 @@ namespace Konclude {
 							return testCriticalB2AutomateTransitionOperands(individualNode,detSatIndiNode,compGraphCachedIndiNode,concept, conNegation,calcAlgContext);
 						}
 					}
+					if (!conNegation && (opCode == CCSOME || opCode == CCVALUE || opCode == CCATLEAST) || conNegation && (opCode == CCALL || opCode == CCATMOST)) {
+						if (testCriticalExistentialWitnesses(individualNode, compGraphCachedIndiNode, concept, conNegation, calcAlgContext)) {
+							return true;
+						}
+					}
+					if (!conNegation && opCode == CCATMOST || conNegation && opCode == CCATLEAST) {
+						if (testCriticalAtMostMergeGroups(compGraphCachedIndiNode, concept, conNegation)) {
+							return true;
+						}
+					}
 					if (!conNegation && opCode == CCATMOST || conNegation && opCode == CCATLEAST) {
 						// check cardinality
 						cint64 cardinality = concept->getParameter() - 1*conNegation;
@@ -670,9 +720,12 @@ namespace Konclude {
 										// a neighbour that is also an r-neighbour in the cached graph is counted with the cached
 										// neighbours below; any other one, e.g. an individual whose link was only expanded from the
 										// backend cache in this test, is counted here
+										// (only if the cached graph counts it there, i.e. its cached label has the qualification: a
+										// neighbour that excluded the qualification in the cached graph, e.g. by the choice not C, and
+										// has it again after it was rebuilt, is counted here)
 										CIndividualProcessNode* corrCachedSuccIndi = mCompGraphCachedProcNodeVec->getData(succIndi->getIndividualNodeID());
 										if (!corrCachedSuccIndi || corrCachedSuccIndi->getMergedIntoIndividualNodeID() != succIndi->getIndividualNodeID() || corrCachedSuccIndi->getLastMergedIntoIndividualNode() != succIndi->getLastMergedIntoIndividualNode()
-												|| !compGraphCachedIndiNode->hasRoleSuccessorToIndividual(role, corrCachedSuccIndi, false)) {
+												|| !compGraphCachedIndiNode->hasRoleSuccessorToIndividual(role, corrCachedSuccIndi, false) || !hasCachedQualification(corrCachedSuccIndi, concept)) {
 											++updatedCardinality;
 										}
 									}
@@ -791,6 +844,217 @@ namespace Konclude {
 
 
 
+
+
+				bool CCompletionGraphCacheHandler::testCriticalExistentialWitnesses(CIndividualProcessNode* individualNode, CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext) {
+					// C13: an existential restriction (some, has-value, at-least) of the cached node is satisfied in the
+					// cached graph by its witnesses, i.e. its neighbours over the role with the qualification. The node may
+					// keep its cached state only while enough of these witnesses still hold in the current graph. A witness
+					// no longer holds if it is rebuilt in this test without the qualification or the link, or if a merge of
+					// the cached graph that it belongs to is not repeated, e.g. a nominal that the cached graph merged into
+					// the witness by a choice of the node is rebuilt on its own.
+					cint64 requiredCount = 1;
+					cint64 opCode = concept->getOperatorCode();
+					if (!conNegation && opCode == CCATLEAST) {
+						requiredCount = concept->getParameter();
+					} else if (conNegation && opCode == CCATMOST) {
+						requiredCount = concept->getParameter() + 1;
+					}
+					if (requiredCount <= 0) {
+						return false;
+					}
+					CReapplyRoleSuccessorHash* cachedSuccHash = compGraphCachedIndiNode->getReapplyRoleSuccessorHash(false);
+					if (!cachedSuccHash) {
+						return false;
+					}
+					CRole* role = concept->getRole();
+					cint64 linkCount = 0;
+					CRoleSuccessorLinkIterator succLinkIt = cachedSuccHash->getRoleSuccessorLinkIterator(role, &linkCount);
+					cint64 compGraphCachedIndiID = compGraphCachedIndiNode->getIndividualNodeID();
+					cint64 supportedCount = 0;
+					bool unsupportedWitness = false;
+					while (succLinkIt.hasNext()) {
+						CIndividualLinkEdge* link = succLinkIt.next();
+						CIndividualProcessNode* witnessNode = getCompletionGraphCachedRepresentativeNode(link->getOppositeIndividualID(compGraphCachedIndiID));
+						if (!witnessNode || !hasWitnessQualification(witnessNode, concept, conNegation)) {
+							continue;
+						}
+						if (isExistentialWitnessSupported(individualNode, witnessNode, concept, conNegation, calcAlgContext)) {
+							if (++supportedCount >= requiredCount) {
+								return false;
+							}
+						} else {
+							unsupportedWitness = true;
+						}
+					}
+					// without a lost witness, the restriction is satisfied as in the cached graph (e.g. by the backend cache)
+					return unsupportedWitness;
+				}
+
+
+				bool CCompletionGraphCacheHandler::hasWitnessQualification(CIndividualProcessNode* witnessNode, CConcept* concept, bool conNegation) {
+					cint64 opCode = concept->getOperatorCode();
+					if (opCode == CCVALUE) {
+						CIndividual* indi = concept->getNominalIndividual();
+						if (!indi) {
+							return false;
+						}
+						CIndividualProcessNode* nominalRepNode = getCompletionGraphCachedRepresentativeNode(-indi->getIndividualID());
+						return nominalRepNode == witnessNode;
+					}
+					// the operand of a negated universal restriction is negated, the qualification of a negated at-most
+					// restriction keeps its polarity
+					bool flipNegation = conNegation && opCode == CCALL;
+					CReapplyConceptLabelSet* conSet = witnessNode->getReapplyConceptLabelSet(false);
+					for (CSortedNegLinker<CConcept*>* opConLinkerIt = concept->getOperandList(); opConLinkerIt; opConLinkerIt = opConLinkerIt->getNext()) {
+						if (!conSet || !conSet->containsConcept(opConLinkerIt->getData(), opConLinkerIt->isNegated() ^ flipNegation)) {
+							return false;
+						}
+					}
+					return true;
+				}
+
+
+				bool CCompletionGraphCacheHandler::hasCachedQualification(CIndividualProcessNode* compGraphCachedNode, CConcept* concept) {
+					// whether C4 counts the node as a cached neighbour of an at-most restriction, i.e. its cached label contains some
+					// operand of the qualification (with the same polarity), as in the count of the cached neighbours
+					CSortedNegLinker<CConcept*>* opConLinkerIt = concept->getOperandList();
+					if (!opConLinkerIt) {
+						return true;
+					}
+					CReapplyConceptLabelSet* conSet = compGraphCachedNode->getReapplyConceptLabelSet(false);
+					for (; opConLinkerIt; opConLinkerIt = opConLinkerIt->getNext()) {
+						if (conSet && conSet->containsConcept(opConLinkerIt->getData(), opConLinkerIt->isNegated())) {
+							return true;
+						}
+					}
+					return false;
+				}
+
+
+				bool CCompletionGraphCacheHandler::isExistentialWitnessSupported(CIndividualProcessNode* individualNode, CIndividualProcessNode* witnessCompGraphCachedNode, CConcept* concept, bool conNegation, CCalculationAlgorithmContext* calcAlgContext) {
+					cint64 witnessID = witnessCompGraphCachedNode->getIndividualNodeID();
+					if (witnessID > getDeterministicMaxIndividualNodeID() || !mDetSatProcNodeVec->getData(witnessID)) {
+						// a node that only the cached graph has, e.g. a successor that the node created itself, belongs to
+						// the cached state of the node
+						return true;
+					}
+					if (isCompletionGraphCachedMergeGroupIntact(witnessCompGraphCachedNode) && isCurrentNodeCompletionGraphCacheValid(witnessID)) {
+						return true;
+					}
+					// the witness is rebuilt or its merge group is broken: it has to be a witness in the current graph (the
+					// links between individuals are not checked, they may only be available from the backend cache, a link
+					// that the cached graph added to a rebuilt neighbour is covered by the neighbour test C8)
+					CIndividualProcessNode* currentWitnessNode = getCurrentRepresentativeNode(witnessID);
+					if (!currentWitnessNode) {
+						return false;
+					}
+					if (concept->getOperatorCode() == CCVALUE) {
+						// the nominal has to be represented by the witness or be a neighbour of the node in the current graph
+						CIndividualProcessNode* currentNominalNode = getCurrentRepresentativeNode(-concept->getNominalIndividual()->getIndividualID());
+						if (!currentNominalNode) {
+							return false;
+						}
+						return currentNominalNode == currentWitnessNode || individualNode->hasRoleSuccessorToIndividual(concept->getRole(), currentNominalNode, false);
+					}
+					return hasWitnessQualification(currentWitnessNode, concept, conNegation);
+				}
+
+
+				bool CCompletionGraphCacheHandler::testCriticalAtMostMergeGroups(CIndividualProcessNode* compGraphCachedIndiNode, CConcept* concept, bool conNegation) {
+					// C13: the cached graph may satisfy an at-most restriction of the node by merging neighbours. If such a
+					// merge is not repeated in the current graph, the members of the merge group are separate neighbours
+					// again and are counted one by one.
+					CReapplyRoleSuccessorHash* cachedSuccHash = compGraphCachedIndiNode->getReapplyRoleSuccessorHash(false);
+					if (!cachedSuccHash) {
+						return false;
+					}
+					cint64 cardinality = concept->getParameter() - 1 * conNegation;
+					cint64 linkCount = 0;
+					CRoleSuccessorLinkIterator succLinkIt = cachedSuccHash->getRoleSuccessorLinkIterator(concept->getRole(), &linkCount);
+					cint64 compGraphCachedIndiID = compGraphCachedIndiNode->getIndividualNodeID();
+					cint64 count = 0;
+					bool brokenGroup = false;
+					QSet<CIndividualProcessNode*> countedCurrentNodes;
+					while (succLinkIt.hasNext()) {
+						CIndividualLinkEdge* link = succLinkIt.next();
+						CIndividualProcessNode* neighbourNode = getCompletionGraphCachedRepresentativeNode(link->getOppositeIndividualID(compGraphCachedIndiID));
+						if (!neighbourNode || !hasWitnessQualification(neighbourNode, concept, false)) {
+							continue;
+						}
+						if (isCompletionGraphCachedMergeGroupIntact(neighbourNode)) {
+							++count;
+						} else {
+							brokenGroup = true;
+							countedCurrentNodes.clear();
+							visitCompletionGraphCachedMergeGroupMembers(neighbourNode, [&](cint64 memberID) {
+								countedCurrentNodes.insert(getCurrentRepresentativeNode(memberID));
+							});
+							count += countedCurrentNodes.size();
+						}
+					}
+					return brokenGroup && count > cardinality;
+				}
+
+
+				void CCompletionGraphCacheHandler::visitCompletionGraphCachedMergeGroupMembers(CIndividualProcessNode* compGraphCachedRepNode, function<void(cint64 memberID)> visitFunc) {
+					// the members of a merge group of the cached graph that the deterministic graph has: the representative,
+					// the blockable nodes merged into it (directly or through a chain) and the merged nominals
+					cint64 repID = compGraphCachedRepNode->getIndividualNodeID();
+					cint64 detSatIndiCount = getDeterministicMaxIndividualNodeID();
+					auto visitMember = [&](cint64 memberID) {
+						if (memberID <= detSatIndiCount && mDetSatProcNodeVec->getData(memberID)) {
+							visitFunc(memberID);
+						}
+					};
+					visitMember(repID);
+					for (cint64 mergedIndiID : getMergedBlockableNodeIDs(repID)) {
+						visitMember(mergedIndiID);
+					}
+					CIndividualMergingHash* mergingHash = compGraphCachedRepNode->getIndividualMergingHash(false);
+					if (mergingHash) {
+						for (CIndividualMergingHash::const_iterator it = mergingHash->constBegin(), itEnd = mergingHash->constEnd(); it != itEnd; ++it) {
+							cint64 mergedNodeID = -it.key();
+							if (it.value().isMergedWithIndividual() && mergedNodeID != repID) {
+								visitMember(mergedNodeID);
+							}
+						}
+					}
+				}
+
+
+				bool CCompletionGraphCacheHandler::isCompletionGraphCachedMergeGroupIntact(CIndividualProcessNode* compGraphCachedRepNode) {
+					// The cached graph merged the members of the group into one node. The merge still holds if every member
+					// keeps its cached state (it is represented by the cached graph) or if the current graph merged all
+					// members into one node as well; a group with rebuilt and cached members, or with members in different
+					// current nodes, is broken.
+					cint64 memberCount = 0;
+					bool allCacheValid = true;
+					bool allMergedTogether = true;
+					CIndividualProcessNode* commonRepNode = getCurrentRepresentativeNode(compGraphCachedRepNode->getIndividualNodeID());
+					visitCompletionGraphCachedMergeGroupMembers(compGraphCachedRepNode, [&](cint64 memberID) {
+						++memberCount;
+						if (!isCurrentNodeCompletionGraphCacheValid(memberID)) {
+							allCacheValid = false;
+						}
+						if (getCurrentRepresentativeNode(memberID) != commonRepNode) {
+							allMergedTogether = false;
+						}
+					});
+					return memberCount <= 1 || allCacheValid || allMergedTogether;
+				}
+
+
+				bool CCompletionGraphCacheHandler::isCurrentNodeCompletionGraphCacheValid(cint64 indiID) {
+					CIndividualProcessNode* indiNode = mIndiProcNodeVec->getData(indiID);
+					if (!indiNode) {
+						return true;
+					}
+					if (indiNode->getMergedIntoIndividualNodeID() != indiNode->getIndividualNodeID()) {
+						return false;
+					}
+					return !isCompletionGraphCachingInvalid(indiNode);
+				}
 
 
 				bool CCompletionGraphCacheHandler::visitMergedIndividualsBackendSynchronisationData(CIndividualProcessNode* indiNode, function<bool(CIndividualProcessNode* baseIndiNode, CIndividualProcessNode* mergedDataIndiNode)> visitFunc, CCalculationAlgorithmContext* calcAlgContext) {

@@ -72,8 +72,9 @@ namespace Konclude {
 						//! Whether the cached consistency model contains the disjunct that the branch adds (with the polarity it is added in) on the node
 						virtual bool isBranchedConceptContainedInCachedModel(CSatisfiableCalculationTask* branchingTask, CIndividualProcessNode* indiProcessNode, CConcept* branchedConcept, bool branchedConceptNegated);
 						virtual double getPriorityForTaskBranching(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, CConceptDescriptor* branchingConcept, bool cachedModelContainsDisjunct, cint64 branchNumber, CDisjunctBranchingStatistics* branchStats) = 0;
+						//! cachedModelContainsQualification tells whether the node has the chosen alternative in the cached consistency model;
 						//! qualificationBranchStats is the learned record of the chosen alternative (negated qualification or qualification), nullptr if not learned
-						virtual double getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, CDisjunctBranchingStatistics* qualificationBranchStats) = 0;
+						virtual double getPriorityForTaskQualifing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool qualifingNegated, bool cachedModelContainsQualification, CDisjunctBranchingStatistics* qualificationBranchStats) = 0;
 						virtual double getPriorityForTaskMerging(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask) = 0;
 						virtual double getPriorityForTaskReusing(CSatisfiableCalculationTask* branchingTask, CSatisfiableCalculationTask* parentTask, bool reusingAlternative) = 0;
 

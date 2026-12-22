@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-top-without-definition. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/top-without-definition"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/top-without-definition"><OntologyIRI IRI="file:db-top-without-definition.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/top-without-definition"/>
+  <IsEntailed kb="http://konclude.test/definition-building/top-without-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-without-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:Class IRI="http://konclude.test/definition-building#C"/></owl:SubClassOf></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/top-without-definition"><owl:Class IRI="http://konclude.test/definition-building#N"/></IsClassSatisfiable>
+  <IsEntailed kb="http://konclude.test/definition-building/top-without-definition"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:NamedIndividual IRI="http://konclude.test/definition-building#a"/></owl:ClassAssertion></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/top-without-definition"/>
+</RequestMessage>

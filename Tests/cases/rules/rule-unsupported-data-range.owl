@@ -1,0 +1,12 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+
+Ontology(<http://konclude.test/rules/rule-unsupported-data-range>
+
+Declaration(Class(:A)) Declaration(Class(:B)) Declaration(DataProperty(:age)) Declaration(NamedIndividual(:a))
+ClassAssertion(:A :a) DataPropertyAssertion(:age :a "5"^^xsd:integer) ClassAssertion(ObjectComplementOf(:B) :a)
+DLSafeRule(Body(ClassAtom(:A Variable(:x)) DataPropertyAtom(:age Variable(:x) Variable(:v)) DataRangeAtom(DatatypeRestriction(xsd:integer xsd:minExclusive "10"^^xsd:integer) Variable(:v))) Head(ClassAtom(:B Variable(:x))))
+)

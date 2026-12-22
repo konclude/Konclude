@@ -51,6 +51,13 @@ namespace Konclude {
 
 
 			COntologyStringMapping* COntologyStringMapping::referenceStringMapping(COntologyStringMapping* stringMapping) {
+				referenceNameMapping(stringMapping);
+				referencePrefixMapping(stringMapping);
+				return this;
+			}
+
+
+			COntologyStringMapping* COntologyStringMapping::referenceNameMapping(COntologyStringMapping* stringMapping) {
 				if (stringMapping->mClassNameConceptMapHash) {
 					(*getClassNameConceptMappingHash(true)) = *stringMapping->mClassNameConceptMapHash;
 				} else {
@@ -72,6 +79,11 @@ namespace Konclude {
 						mIndividualNameIndividualMapHash->clear();
 					}
 				}
+				return this;
+			}
+
+
+			COntologyStringMapping* COntologyStringMapping::referencePrefixMapping(COntologyStringMapping* stringMapping) {
 				if (stringMapping->mAbbreviatedNamePrefixMapHash) {
 					(*getAbbreviatedNamePrefixHash(true)) = *stringMapping->mAbbreviatedNamePrefixMapHash;
 				} else {

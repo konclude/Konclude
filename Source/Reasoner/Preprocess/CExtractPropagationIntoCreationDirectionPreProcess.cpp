@@ -52,12 +52,15 @@ namespace Konclude {
 
 					cint64 markedPropagationIntoCreationDirectionConceptCount = 0;
 
+					// a has-value restriction links the node to the nominal of the individual over its role, so a universal
+					// restriction over this role has to propagate into the nominal like into a created successor
+					const cint64 creationOperatorFlags = CConceptOperator::CCFS_POSSIBLE_ROLE_CREATION_TYPE | CConceptOperator::CCF_VALUE;
 					QHash<CRole*,bool> creationRoleHash;
 					for (cint64 conIdx = 0; conIdx < conceptCount; ++conIdx) {
 						CConcept* concept = conceptVec->getData(conIdx);
 						if (concept) {
 							CConceptOperator* conOperator = concept->getConceptOperator();
-							if (conOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_POSSIBLE_ROLE_CREATION_TYPE)) {
+							if (conOperator->hasPartialOperatorCodeFlag(creationOperatorFlags)) {
 								CRole* role = concept->getRole();
 								if (!creationRoleHash.contains(role)) {
 									for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
@@ -80,7 +83,7 @@ namespace Konclude {
 						CConcept* concept = conceptVec->getData(conIdx);
 						if (concept) {
 							CConceptOperator* conOperator = concept->getConceptOperator();
-							if (conOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE | CConceptOperator::CCFS_POSSIBLE_ROLE_CREATION_TYPE)) {
+							if (conOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE | creationOperatorFlags)) {
 								CRole* role = concept->getRole();
 								if (creationRoleHash.contains(role)) {
 									CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();

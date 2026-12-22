@@ -3,6 +3,7 @@
           ontologyIRI="http://konclude.test/suite/owllink-disjointness">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
   <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Import>http://konclude.test/vocabulary</Import>
 
   <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-owllink-disjointness"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-owllink-disjointness"/><Literal>OWLlink-AreClassesDisjoint</Literal></DataPropertyAssertion>
@@ -11,104 +12,108 @@
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/><Literal>two classes, declared disjoint -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/><Literal>classes-disjoint-two-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-classes"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/><Literal>subclass overlap: B is a subclass of A -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/><Literal>classes-disjoint-overlap-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-overlapping-subclass"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/><Literal>equivalent classes: A and B are the same -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/><Literal>classes-disjoint-equivalent-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-equivalent-classes"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/><Literal>common asserted instance: a1 is an A and a B -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/><Literal>classes-disjoint-shared-instance-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-shared-instance"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/><Literal>one unsatisfiable and one satisfiable class -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/><Literal>classes-disjoint-unsatisfiable-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-unsatisfiable-class"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/><Literal>two different unsatisfiable classes -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/><Literal>classes-disjoint-two-unsatisfiable-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-two-unsatisfiable"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/><Literal>the same class twice in the list: the pair is (A, A) and A is satisfiable -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/><Literal>classes-disjoint-duplicate-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-duplicate-class"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><Literal>two requests in one message: (owl:Thing, A) -&gt; false, (owl:Nothing, A) -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><Literal>classes-disjoint-builtins-request.xml</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><Literal>false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><Literal>true</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-1"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-1"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">1</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-1"/><Literal>false</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-2"/></ObjectPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:responseIndex"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-2"/><Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#positiveInteger">2</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-builtins-response-2"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/><Literal>three classes, pairwise disjoint -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/><Literal>classes-disjoint-three-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-three-classes"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/><Literal>three classes, one overlapping pair (G is a subclass of A) -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/><Literal>classes-disjoint-mixed-three-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-mixed-three"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/><Literal>four classes, pairwise disjoint -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/><Literal>classes-disjoint-four-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-four-classes"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/><Literal>three classes declared disjoint by one n-ary DisjointClasses axiom -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/><Literal>classes-disjoint-nary-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-nary-axiom"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/><Literal>(A and E) and A: the intersection is empty -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/><Literal>classes-disjoint-complex-empty-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-intersection"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/><Literal>(A and B) and A with B a subclass of A: the intersection is B -&gt; false</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/><Literal>classes-disjoint-complex-overlap-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-complex-overlap"/><Literal>false</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/><Literal>A and not-A -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/><Literal>classes-disjoint-complement-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-complement"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/><Literal>B and C are members of the disjoint union A -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/><Literal>classes-disjoint-union-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-union"/><Literal>true</Literal></DataPropertyAssertion>
 
   <ClassAssertion><Class abbreviatedIRI="kt:SatisfiabilityTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/><Literal>functional r with disjoint fillers C and D makes A and B disjoint -&gt; true</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:task"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/><Literal>owllink</Literal></DataPropertyAssertion>
+  <ClassAssertion><Class abbreviatedIRI="kt:OWLlinkTest"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/></ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/><Literal>classes-disjoint-entailed-functional-request.xml</Literal></DataPropertyAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:disjoint-entailed-by-functionality"/><Literal>true</Literal></DataPropertyAssertion>
 

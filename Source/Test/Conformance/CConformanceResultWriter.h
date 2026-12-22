@@ -27,6 +27,7 @@
 
 // Namespace includes
 #include "CConformanceTestResult.h"
+#include "CConformanceRunInfo.h"
 
 // Logger includes
 #include "Logger/CLogIdentifier.h"
@@ -56,9 +57,9 @@ namespace Konclude {
 					CConformanceResultWriter();
 					virtual ~CConformanceResultWriter();
 
-					//! Writes all results to filePath. Returns false and logs the reason
-					//! when the file cannot be written.
-					virtual bool writeResults(const QString& filePath, const QList<CConformanceTestResult>& results) = 0;
+					//! Writes the run and all its results to filePath. Returns false and logs
+					//! the reason when the file cannot be written.
+					virtual bool writeResults(const QString& filePath, const CConformanceRunInfo& runInfo, const QList<CConformanceTestResult>& results) = 0;
 			};
 
 		}; // end namespace Conformance

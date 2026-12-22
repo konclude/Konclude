@@ -42,7 +42,7 @@ namespace Konclude {
 					CProcessingDataBox* procDataBox = mSatCalcTask->getProcessingDataBox();
 					CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
 					if (conProData) {
-						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 						if (conSatRefLinking) {
 							CSaturationConceptReferenceLinking* saturationConceptRefLinkingData = (CSaturationConceptReferenceLinking*)conSatRefLinking->getPositiveConceptSaturationReferenceLinkingData();
 							if (saturationConceptRefLinkingData) {
@@ -137,7 +137,7 @@ namespace Konclude {
 					CProcessingDataBox* procDataBox = mSatCalcTask->getProcessingDataBox();
 					CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
 					if (conProData) {
-						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 						if (conSatRefLinking) {
 							CSaturationConceptReferenceLinking* saturationConceptRefLinkingData = (CSaturationConceptReferenceLinking*)conSatRefLinking->getPositiveConceptSaturationReferenceLinkingData();
 							if (saturationConceptRefLinkingData) {
@@ -182,7 +182,7 @@ namespace Konclude {
 					CProcessingDataBox* procDataBox = mSatCalcTask->getProcessingDataBox();
 					CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
 					if (conProData) {
-						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 						if (conSatRefLinking) {
 							CSaturationConceptReferenceLinking* saturationConceptRefLinkingData = (CSaturationConceptReferenceLinking*)conSatRefLinking->getPositiveConceptSaturationReferenceLinkingData();
 							if (saturationConceptRefLinkingData) {
@@ -217,12 +217,12 @@ namespace Konclude {
 
 
 
-			CConcept* CPrecomputedSaturationSubsumerExtractor::getDirectSubsumerCount(CConcept* concept, bool (*isDirectSubsumer)(CConcept*, CConcept*)) {
+			CConcept* CPrecomputedSaturationSubsumerExtractor::getDirectSubsumerCount(CConcept* concept, bool (*isDirectSubsumer)(CConcreteOntology*, CConcept*, CConcept*)) {
 				if (mSatCalcTask) {
 					CProcessingDataBox* procDataBox = mSatCalcTask->getProcessingDataBox();
 					CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
 					if (conProData) {
-						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 						if (conSatRefLinking) {
 							CSaturationConceptReferenceLinking* saturationConceptRefLinkingData = (CSaturationConceptReferenceLinking*)conSatRefLinking->getPositiveConceptSaturationReferenceLinkingData();
 							if (saturationConceptRefLinkingData) {
@@ -235,7 +235,7 @@ namespace Konclude {
 											if (!subsumerSatConDataItem->getSaturationNegation() && !subsumerSatConDataItem->getSaturationRoleRanges()) {
 												CConcept* subsumerConcept = subsumerSatConDataItem->getSaturationConcept();
 												if (subsumerConcept != concept && subsumerConcept->hasClassName()) {
-													if (isDirectSubsumer(concept,subsumerConcept)) {
+													if (isDirectSubsumer(mOntology,concept,subsumerConcept)) {
 														return subsumerConcept;
 													}
 												}
@@ -249,7 +249,7 @@ namespace Konclude {
 											if (!conSatDesIt->isNegated()) {
 												CConcept* subsumerConcept = conSatDesIt->getConcept();
 												if (subsumerConcept != concept && subsumerConcept->hasClassName()) {
-													if (isDirectSubsumer(concept,subsumerConcept)) {
+													if (isDirectSubsumer(mOntology,concept,subsumerConcept)) {
 														return subsumerConcept;
 													}
 												}
@@ -270,7 +270,7 @@ namespace Konclude {
 					CProcessingDataBox* procDataBox = mSatCalcTask->getProcessingDataBox();
 					CConceptProcessData* conProData = (CConceptProcessData*)concept->getConceptData();
 					if (conProData) {
-						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conSatRefLinking = (CConceptSaturationReferenceLinkingData*)mOntology->getTBox()->getConceptReferenceLinking(concept);
 						if (conSatRefLinking) {
 							CSaturationConceptReferenceLinking* saturationConceptRefLinkingData = (CSaturationConceptReferenceLinking*)conSatRefLinking->getPositiveConceptSaturationReferenceLinkingData();
 							if (saturationConceptRefLinkingData) {

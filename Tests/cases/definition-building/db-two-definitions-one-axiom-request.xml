@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-two-definitions-one-axiom. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/two-definitions-one-axiom"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/two-definitions-one-axiom"><OntologyIRI IRI="file:db-two-definitions-one-axiom.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/two-definitions-one-axiom"/>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-one-axiom"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-one-axiom"><owl:SubClassOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-one-axiom"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/two-definitions-one-axiom"><owl:ObjectIntersectionOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <ReleaseKB kb="http://konclude.test/definition-building/two-definitions-one-axiom"/>
+</RequestMessage>

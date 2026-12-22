@@ -86,6 +86,10 @@ namespace Konclude {
 						CIndividualNodeAnalizedConceptExpansionData* setAnalysedNonDeterministicConceptExpansionLinker(CXLinker<CConceptDescriptor*>* linker);
 						CIndividualNodeAnalizedConceptExpansionData* addAnalysedNonDeterministicConceptExpansionLinker(CXLinker<CConceptDescriptor*>* linker);
 
+						//! The at-most restrictions of the node that a node mirroring it must check against its own and the node's neighbours.
+						CXLinker<CConceptDescriptor*>* getAnalysedAtMostConceptLinker();
+						CIndividualNodeAnalizedConceptExpansionData* addAnalysedAtMostConceptLinker(CXLinker<CConceptDescriptor*>* linker);
+
 					// protected methods
 					protected:
 
@@ -99,6 +103,7 @@ namespace Konclude {
 						cint64 mExpCount;
 						bool mInvalidBlocker;
 						CXLinker<CConceptDescriptor*>* mNonDetExpansionLinker;
+						CXLinker<CConceptDescriptor*>* mAtMostConceptLinker;
 
 					// private methods
 					private:

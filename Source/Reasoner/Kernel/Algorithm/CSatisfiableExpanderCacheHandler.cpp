@@ -677,7 +677,11 @@ namespace Konclude {
 					cint64 conCode = concept->getOperatorCode();
 					if (!conNeg && (conCode == CCATMOST) || conNeg && (conCode == CCATLEAST)) {
 						cint64 cardinality = concept->getParameter() - 1*conNeg;
-						if (cardinality > 1) {
+						// A node that reuses the entry does not create its successors. If the cached node already has as many neighbours
+						// as the restriction allows, then a predecessor of the reusing node that also has the qualification would be one
+						// neighbour too many, e.g., for (<= 1 inverse(R).F) a successor over inverse(R) has to be merged into such a
+						// predecessor. Thus, the restriction is stored as critical and checked against the ancestor on reuse.
+						if (cardinality >= 1) {
 							CRole* role = concept->getRole();
 							if (role) {
 								cint64 succCount = individualNode->getRoleSuccessorCount(role);

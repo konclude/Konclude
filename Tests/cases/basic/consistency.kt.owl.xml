@@ -2,6 +2,7 @@
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
           ontologyIRI="http://konclude.test/suite/basic/consistency">
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
 
   <ClassAssertion>
     <Class abbreviatedIRI="kt:TestSuite"/>
@@ -20,7 +21,7 @@
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:description"/>
     <NamedIndividual abbreviatedIRI="kt:suite-basic"/>
-    <Literal>Control ontology: describes two consistency tests (one consistent, one inconsistent case). (*.kt.owl.xml under Tests/cases/). Flat format, easy to read with QDomDocument: - test individual typed via ClassAssertion(kt:ConsistencyTest, test) - kt:task as DataPropertyAssertion -&gt; "consistency" - kt:usesOntology as DataPropertyAssertion -&gt; relative ontology file name - kt:expectedResult as DataPropertyAssertion -&gt; "consistent"/"inconsistent"</Literal>
+    <Literal>Control ontology: describes two consistency tests (one consistent, one inconsistent case). (*.kt.owl.xml under Tests/cases/). Flat format, easy to read with QDomDocument: - the vocabulary is imported by its ontology IRI http://konclude.test/vocabulary - test individual typed via ClassAssertion(kt:ConsistencyTest, test), the class says what is tested - kt:usesOntology as DataPropertyAssertion -&gt; relative ontology file name - kt:expectedResult as DataPropertyAssertion -&gt; "consistent"/"inconsistent"</Literal>
   </DataPropertyAssertion>
 
   <ClassAssertion>
@@ -28,11 +29,6 @@
     <NamedIndividual abbreviatedIRI="kt:basic-consistent"/>
   </ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:basic-consistent"/><Literal>Test 1: consistent ontology</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:task"/>
-    <NamedIndividual abbreviatedIRI="kt:basic-consistent"/>
-    <Literal>consistency</Literal>
-  </DataPropertyAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:usesOntology"/>
     <NamedIndividual abbreviatedIRI="kt:basic-consistent"/>
@@ -49,11 +45,6 @@
     <NamedIndividual abbreviatedIRI="kt:basic-inconsistent"/>
   </ClassAssertion>
   <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:basic-inconsistent"/><Literal>Test 2: inconsistent ontology</Literal></DataPropertyAssertion>
-  <DataPropertyAssertion>
-    <DataProperty abbreviatedIRI="kt:task"/>
-    <NamedIndividual abbreviatedIRI="kt:basic-inconsistent"/>
-    <Literal>consistency</Literal>
-  </DataPropertyAssertion>
   <DataPropertyAssertion>
     <DataProperty abbreviatedIRI="kt:usesOntology"/>
     <NamedIndividual abbreviatedIRI="kt:basic-inconsistent"/>

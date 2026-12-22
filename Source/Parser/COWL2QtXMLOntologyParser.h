@@ -308,6 +308,7 @@ namespace Konclude {
 
 				bool mUnsupportedAnnotationError;
 				cint64 mSkippedHasKeyAxiomCount;
+				cint64 mSkippedDLSafeRuleCount;
 
 
 				CCommandRecordRouter recordRouter;

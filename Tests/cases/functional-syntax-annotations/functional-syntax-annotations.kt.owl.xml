@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+          ontologyIRI="http://konclude.test/suite/functional-syntax-annotations">
+  <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
+  <Import>http://konclude.test/vocabulary</Import>
+  <Import>http://konclude.test/reasoners</Import>
+  <Import>http://konclude.test/system-configs</Import>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:TestSuite"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteName"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/><Literal>Functional-syntax-annotations</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:suiteDirectory"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/><Literal>functional-syntax-annotations</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/><Literal>Annotations are not used for reasoning. With Konclude.Parser.OFN.AnnotationSkipping (default), the token manager of the functional-syntax parser consumes the content of an annotation (Annotation) or annotation assertion (AnnotationAssertion) by scanning to the matching close bracket, outside of quoted strings (with escaped quotes and backslashes), full IRIs and comments, without creating tokens. Each ontology hides close and open brackets, quotes, comment signs and axiom text in literals, IRIs, comments and nested annotations between three logical axioms (a : A, A subClassOf B, B subClassOf C) and DisjointClasses(A C): a scan that stops too early leaves a parse error, a scan that stops too late swallows an axiom and the ontology looks consistent. The control ontology is consistent and has the disjointness only inside literals. Every test runs with the default configuration (skipping) and with no-annotation-skipping.xml (complete parsing); the answers must be the same.</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/><NamedIndividual abbreviatedIRI="kt:config-konclude-default"/></ObjectPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><NamedIndividual abbreviatedIRI="kt:suite-functional-syntax-annotations"/><NamedIndividual abbreviatedIRI="kt:config-no-annotation-skipping"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-literal-brackets"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-literal-brackets"/><Literal>Annotation assertions whose literals contain unbalanced close and open brackets, an escaped quote followed by a close bracket, an escaped backslash at the end of the string, a datatype and a language tag.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-literal-brackets"/><Literal>fsa-literal-brackets.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-literal-brackets"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-literal-brackets"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-multiline-literal"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-multiline-literal"/><Literal>Literals that span several lines and contain a close bracket at the start of a line, an axiom text with escaped quotes, a number sign and the text of the final DisjointClasses axiom.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-multiline-literal"/><Literal>fsa-multiline-literal.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-multiline-literal"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-multiline-literal"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-iri-brackets"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-iri-brackets"/><Literal>Full IRIs with open and close brackets and a number sign as annotation property, subject and value.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-iri-brackets"/><Literal>fsa-iri-brackets.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-iri-brackets"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-iri-brackets"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-comments"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-comments"/><Literal>Comments with brackets between the AnnotationAssertion keyword and its open bracket, inside the annotation assertion and after it.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-comments"/><Literal>fsa-comments.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-comments"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-comments"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-axiom-annotations"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-axiom-annotations"/><Literal>Ontology annotations, nested annotations, an anonymous individual as annotation value and annotations inside the declaration, class assertion, subclass and disjointness axioms, with brackets and escaped quotes in their literals and IRIs.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-axiom-annotations"/><Literal>fsa-axiom-annotations.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-axiom-annotations"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-axiom-annotations"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-annotation-axioms"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-annotation-axioms"/><Literal>An annotation property declaration, the annotation axioms SubAnnotationPropertyOf (annotated), AnnotationPropertyDomain and AnnotationPropertyRange, an annotated annotation assertion and annotation assertions with an anonymous individual as subject and as value.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-annotation-axioms"/><Literal>fsa-annotation-axioms.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-annotation-axioms"/><Literal>inconsistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-annotation-axioms"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+  <ClassAssertion><Class abbreviatedIRI="kt:ConsistencyTest"/><NamedIndividual abbreviatedIRI="kt:fsa-consistent-control"/></ClassAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:description"/><NamedIndividual abbreviatedIRI="kt:fsa-consistent-control"/><Literal>Negative control: the text of DisjointClasses axioms (and of an annotation assertion with escaped quotes) occurs only inside literals of annotations, so the ontology is consistent.</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:usesOntology"/><NamedIndividual abbreviatedIRI="kt:fsa-consistent-control"/><Literal>fsa-consistent-control.ofn</Literal></DataPropertyAssertion>
+  <DataPropertyAssertion><DataProperty abbreviatedIRI="kt:expectedResult"/><NamedIndividual abbreviatedIRI="kt:fsa-consistent-control"/><Literal>consistent</Literal></DataPropertyAssertion>
+  <ObjectPropertyAssertion><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><NamedIndividual abbreviatedIRI="kt:fsa-consistent-control"/><NamedIndividual abbreviatedIRI="kt:reasoner-openllet-2-6-5"/></ObjectPropertyAssertion>
+
+</Ontology>

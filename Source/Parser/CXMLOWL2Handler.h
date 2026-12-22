@@ -292,6 +292,7 @@ namespace Konclude {
 
 				void jumpFunctionParseIgnoredNode(CParseStackObject* parseStackObj);
 				void jumpFunctionUnsupportedHasKeyNode(CParseStackObject* parseStackObj);
+				void jumpFunctionUnsupportedRuleAtomNode(CParseStackObject* parseStackObj);
 
 				bool initializeAnnotationNodeSet();
 
@@ -324,6 +325,8 @@ namespace Konclude {
 				cint64 mParseIgnoreDepth;
 				bool mUnsupportedAnnotationError;
 				cint64 mSkippedHasKeyAxiomCount;
+				cint64 mUnsupportedRuleAtomCount;
+				cint64 mSkippedDLSafeRuleCount;
 
 				QList<CBuildExpression*> mRuleExpContainer;
 

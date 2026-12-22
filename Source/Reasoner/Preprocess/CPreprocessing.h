@@ -22,6 +22,7 @@
 #define KONCLUDE_REASONER_PREPROCESS_CPREPROCESSING_H
 
 // Libraries includes
+#include <QAtomicInt>
 
 
 // Namespace includes
@@ -63,7 +64,7 @@ namespace Konclude {
 
 				// protected variables
 				protected:
-					bool mPreprocessed;
+					QAtomicInt mPreprocessed;
 
 				// private methods
 				private:

@@ -221,14 +221,62 @@ namespace Konclude {
 			}
 
 
+			bool CRequirementConfigPreprocessingThread::restartFromBasementForTerminologyChanges(CConcreteOntology* ontology) {
+				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				CConcreteOntology* basementOntology = incRevData->getBasementOntology();
+				CConcreteOntology* preprocessedOntology = incRevData->getPreprocessedOntologyVersion();
+				if (preprocessedOntology && preprocessedOntology != basementOntology) {
+					const CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
+					for (cint64 currAxiom = incRevData->getLastChangeCountedAxiom(); currAxiom < changeAxiomList->size(); ++currAxiom) {
+						if (!isAssertionalAxiom((*changeAxiomList)[currAxiom].first)) {
+							LOG(INFO,getDomain(),logTr("Terminological axioms have changed, preprocessing all axioms."),this);
+							ontology->referencePreprocessedData(basementOntology);
+							return true;
+						}
+					}
+				}
+				return false;
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::removePreviousReasoningResultsForNominals(CConcreteOntology* ontology) {
+				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				CConcreteOntology* prevConsistentOntology = incRevData->getPreviousConsistentOntology();
+				if (prevConsistentOntology && (usesNominals(ontology) || usesNominals(prevConsistentOntology))) {
+					LOG(INFO,getDomain(),logTr("Ontology uses nominals, reasoning results of the previous version are not reused."),this);
+					incRevData->setPreviousConsistentOntology(nullptr);
+					incRevData->setPreviousClassesClassifiedOntology(nullptr);
+					incRevData->setPreviousClassTypesRealizedOntology(nullptr);
+					return true;
+				}
+				return false;
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::usesNominals(CConcreteOntology* ontology) {
+				return ontology->getStructureSummary()->hasNominalIndividualOccurrence() || ontology->getTBox()->getUniversalConnectionNominalValueConcept();
+			}
+
+
+			bool CRequirementConfigPreprocessingThread::isAssertionalAxiom(CAxiomExpression* axiom) {
+				cint64 kind = axiom->getExpressionKindFlags();
+				if (kind & CBuildExpression::EKFDECLARATIONAXIOM) {
+					CExpressionEntity* entityExp = static_cast<CDeclarationAxiomExpression*>(axiom)->getEntity();
+					return dynamic_cast<CNamedIndividualExpression*>(entityExp) || dynamic_cast<CAnonymousIndividualExpression*>(entityExp);
+				}
+				return kind & CBuildExpression::EKFASSERTIONAXIOM;
+			}
+
+
 			bool CRequirementConfigPreprocessingThread::countActiveEntites(CRequirementConfigPreprocessingItem* reqConfPreCompItem) {
 
 				CConcreteOntology* ontology = reqConfPreCompItem->getOntology();
-				CConfiguration* ontConfig = ontology->getConfiguration();
 				COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
+				restartFromBasementForTerminologyChanges(ontology);
 
 
-				CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
+				// const access only: a new version of the ontology may reference the list at the same time, and a non-const access detaches it
+				const CONTOLOGYAXIOMLIST< QPair<CAxiomExpression*,bool> >* changeAxiomList = ontology->getBuildData()->getChangeAxiomList();
 				cint64 newAxiomCount = changeAxiomList->size();
 
 				cint64 lastChangeCountedAxiom = incRevData->getLastChangeCountedAxiom();
@@ -327,16 +375,20 @@ namespace Konclude {
 
 
 
-				bool incRebuild = CConfigDataReader::readConfigBoolean(ontConfig,"Konclude.Ontology.Revision.IncrementalRebuild");
-				if (!incRebuild && ontology->getIncrementalRevisionData()->getBasementOntology() != ontology) {
-					COntologyIncrementalRevisionData* incRevData = ontology->getIncrementalRevisionData();
-					ontology->getDataBoxes()->referenceDataBoxes(incRevData->getBasementOntology()->getDataBoxes());
-				} else {
-					incRevData->setPreviousBuiltOntology(searchPreviousBuiltOntologyVersion(incRevData,reqConfPreCompItem));
+				CConcreteOntology* preprocessedOntology = incRevData->getPreprocessedOntologyVersion();
+				if (preprocessedOntology && preprocessedOntology != incRevData->getBasementOntology()) {
+					incRevData->setPreviousBuiltOntology(preprocessedOntology);
 					incRevData->setPreviousConsistentOntology(searchPreviousConsistentOntologyVersion(incRevData,reqConfPreCompItem));
 					incRevData->setPreviousClassesClassifiedOntology(searchPreviousClassesClassifiedOntologyVersion(incRevData,reqConfPreCompItem));
 					incRevData->setPreviousClassTypesRealizedOntology(searchPreviousClassRealizedOntologyVersion(incRevData,reqConfPreCompItem));
 
+					CConcreteOntology* prevConsistentOntology = incRevData->getPreviousConsistentOntology();
+					if (prevConsistentOntology) {
+						// the completion graph of the previous version can contain concepts that were created after its preprocessing, their
+						// tags must not be used for the concepts of this version
+						CTBox* tBox = ontology->getTBox();
+						tBox->setMinimalNextConceptID(qMax(tBox->getMinimalNextConceptID(),prevConsistentOntology->getTBox()->getMinimalNextConceptID()));
+					}
 				}
 
 
@@ -375,7 +427,7 @@ namespace Konclude {
 						lastRealizedOntology = prevOntology;
 					}
 					if (!lastRealizedOntology) {
-						prevOntology = prevOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
+						prevOntology = prevOntology->getIncrementalRevisionData()->getPreprocessedOntologyVersion();
 					}
 				}
 				return lastRealizedOntology;
@@ -393,7 +445,7 @@ namespace Konclude {
 						lastClassifiedOntology = prevOntology;
 					}
 					if (!lastClassifiedOntology) {
-						prevOntology = prevOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
+						prevOntology = prevOntology->getIncrementalRevisionData()->getPreprocessedOntologyVersion();
 					}
 				}
 				return lastClassifiedOntology;
@@ -403,35 +455,18 @@ namespace Konclude {
 
 
 
-			CConcreteOntology* CRequirementConfigPreprocessingThread::searchPreviousBuiltOntologyVersion(COntologyIncrementalRevisionData* incRevData, CRequirementConfigPreprocessingItem* reqConfPreCompItem) {
-				CConcreteOntology* lastBuiltOntology = nullptr;
-				CConcreteOntology* prevOntology = incRevData->getPreviousOntologyVersion();
-				while (prevOntology && !lastBuiltOntology) {
-					bool prevBuiltData = prevOntology->getDataBoxes()->isIterationBuild();
-					if (prevBuiltData) {
-						lastBuiltOntology = prevOntology;
-					}
-					if (!lastBuiltOntology) {
-						prevOntology = prevOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
-					}
-				}
-				return lastBuiltOntology;
-			}
-
-
-
 			CConcreteOntology* CRequirementConfigPreprocessingThread::searchPreviousConsistentOntologyVersion(COntologyIncrementalRevisionData* incRevData, CRequirementConfigPreprocessingItem* reqConfPreCompItem) {
 				CConcreteOntology* lastConsOntology = nullptr;
-				CConcreteOntology* prevOntology = incRevData->getPreviousOntologyVersion();
+				CConcreteOntology* prevOntology = incRevData->getPreprocessedOntologyVersion();
 				while (prevOntology && !lastConsOntology) {
 					CConsistence* prevConsistenceData = prevOntology->getConsistence();
 					if (prevConsistenceData && prevConsistenceData->isOntologyConsistent()) {
-						if (prevConsistenceData->areAllIndividualsRepresentativelyStored() || prevConsistenceData->hasConsistenceModelData()) {
+						if (prevConsistenceData->hasConsistenceModelData() && prevConsistenceData->isCompletionGraphComplete()) {
 							lastConsOntology = prevOntology;
 						}
 					}
 					if (!lastConsOntology) {
-						prevOntology = prevOntology->getIncrementalRevisionData()->getPreviousOntologyVersion();
+						prevOntology = prevOntology->getIncrementalRevisionData()->getPreprocessedOntologyVersion();
 					}
 				}
 				return lastConsOntology;
@@ -475,8 +510,15 @@ namespace Konclude {
 					reqConfPreCompItem->setPreprocessingFinished(true);
 					CConcreteOntology* ontology = reqConfPreCompItem->getOntology();
 
+					removePreviousReasoningResultsForNominals(ontology);
+
 					CPreprocessing* preprocessing = ontology->getPreprocessing();
 					preprocessing->setPreprocessed(true);
+
+					if (CConfigDataReader::readConfigBoolean(ontology->getConfiguration(),"Konclude.Ontology.Revision.IncrementalRebuild")) {
+						// without the incremental rebuild, the next version starts from the basement ontology and does not use this data
+						ontology->publishPreprocessedData();
+					}
 				}
 
 				mActiveOntItemSet.remove(reqConfPreCompItem);

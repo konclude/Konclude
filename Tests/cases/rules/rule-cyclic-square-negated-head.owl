@@ -1,0 +1,23 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://konclude.test/rules/rule-cyclic-square-negated-head>
+
+Declaration(Class(:P))
+Declaration(ObjectProperty(:r))
+Declaration(ObjectProperty(:r2))
+Declaration(ObjectProperty(:s))
+Declaration(ObjectProperty(:s2))
+Declaration(NamedIndividual(:a))
+Declaration(NamedIndividual(:b))
+Declaration(NamedIndividual(:c))
+Declaration(NamedIndividual(:d))
+ObjectPropertyAssertion(:r :a :b)
+ObjectPropertyAssertion(:r2 :a :c)
+ObjectPropertyAssertion(:s :b :d)
+ObjectPropertyAssertion(:s2 :c :d)
+ClassAssertion(:P :a)
+DLSafeRule(Body(ObjectPropertyAtom(:r Variable(:x) Variable(:y)) ObjectPropertyAtom(:r2 Variable(:x) Variable(:z)) ObjectPropertyAtom(:s Variable(:y) Variable(:w)) ObjectPropertyAtom(:s2 Variable(:z) Variable(:w))) Head(ClassAtom(ObjectComplementOf(:P) Variable(:x))))
+)

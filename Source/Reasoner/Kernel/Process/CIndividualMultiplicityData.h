@@ -91,6 +91,11 @@ namespace Konclude {
 						bool hasMergedPieces();
 						CIndividualMultiplicityData* setMergedPieces(bool mergedPieces);
 
+						//! Whether the at-least restrictions of the node itself create explicitly distinct successors, i.e., the node has given up the
+						//! multiplicity successors since a nominal or another node identifies its neighbours (kept by clearMultiplicityData)
+						bool hasExplicitSuccessors();
+						CIndividualMultiplicityData* setExplicitSuccessors(bool explicitSuccessors);
+
 					// protected methods
 					protected:
 
@@ -101,6 +106,7 @@ namespace Konclude {
 						bool mOriginConceptNegated;
 						bool mMergedPieces;
 						bool mVariableMultiplicity;
+						bool mExplicitSuccessors;
 
 					// private methods
 					private:

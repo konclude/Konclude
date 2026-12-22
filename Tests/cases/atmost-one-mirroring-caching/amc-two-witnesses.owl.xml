@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://konclude.test/atmost-one-mirroring-caching/amc-two-witnesses">
+  <Prefix name="" IRI="http://konclude.test/atmost-one-mirroring-caching/amc-two-witnesses#"/>
+  <!-- A1 <= B1 and r some A1 and inverse(r) some C1 and inverse(r) some D1 and (<= 2 inverse(r) B1), C1, D1 <= B1, C1 disjoint D1, E1 = C1 or D1 -->
+  <Declaration><Class abbreviatedIRI=":A1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":B1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":C1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":D1"/></Declaration>
+  <Declaration><Class abbreviatedIRI=":E1"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI=":r"/></Declaration>
+  <SubClassOf><Class abbreviatedIRI=":A1"/><ObjectIntersectionOf><Class abbreviatedIRI=":B1"/><ObjectSomeValuesFrom><ObjectProperty abbreviatedIRI=":r"/><Class abbreviatedIRI=":A1"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":C1"/></ObjectSomeValuesFrom><ObjectSomeValuesFrom><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":D1"/></ObjectSomeValuesFrom><ObjectMaxCardinality cardinality="2"><ObjectInverseOf><ObjectProperty abbreviatedIRI=":r"/></ObjectInverseOf><Class abbreviatedIRI=":B1"/></ObjectMaxCardinality></ObjectIntersectionOf></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":C1"/><Class abbreviatedIRI=":B1"/></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI=":D1"/><Class abbreviatedIRI=":B1"/></SubClassOf>
+  <DisjointClasses><Class abbreviatedIRI=":C1"/><Class abbreviatedIRI=":D1"/></DisjointClasses>
+  <EquivalentClasses><Class abbreviatedIRI=":E1"/><ObjectUnionOf><Class abbreviatedIRI=":C1"/><Class abbreviatedIRI=":D1"/></ObjectUnionOf></EquivalentClasses>
+</Ontology>

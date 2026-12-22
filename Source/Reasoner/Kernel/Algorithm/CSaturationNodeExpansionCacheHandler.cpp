@@ -46,7 +46,7 @@ namespace Konclude {
 					CIndividualSaturationProcessNode* saturationIndiNode = nullptr;
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(false);

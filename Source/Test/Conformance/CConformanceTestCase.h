@@ -68,10 +68,12 @@ namespace Konclude {
 					QString mTestClass;                      // class IRI for satisfiability (as declared in the ontology)
 					QString mTestIndividual;                 // individual IRI for a restricted realization (optional)
 					QString mControlFile;                    // originating *.kt.owl.xml (for messages)
+					QString mControlOntologyIRI;             // ontology IRI of the control ontology (imported by the result ontology)
 					QString mSuiteId;                        // suite the control ontology declares/derives
 					QString mDescription;                    // what the test checks (kt:description)
-					bool mKnownFailure;                      // marked via kt:knownFailure
-					bool mFlaky;                             // kt:flaky: a failure is tolerated, a pass stays PASS
+					bool mKnownFailure;                      // affected by an open issue of known-issues.owl.xml (or an explicit kt:knownFailure)
+					bool mFlaky;                             // kt:FlakyTest: a failure is tolerated, a pass stays PASS
+					QString mInvalidReason;                  // why the description cannot be executed (e.g. an unknown system configuration), empty when valid
 					QStringList mKnownIssueIds;              // issues the test is linked to
 					QStringList mStatisticBoundIds;          // kt:hasStatisticBound: bounds the processing statistics must satisfy
 			};

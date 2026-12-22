@@ -24,12 +24,17 @@
 #include <QThread>
 #include <QSet>
 #include <QTemporaryDir>
+#include <QUrl>
+#include <QXmlStreamReader>
 
 #include "CConformanceTaskHandler.h"
 #include "CConformanceTaskHandlerFactory.h"
 #include "CConformanceStatisticsTaskHandler.h"
 #include "CConformanceResultWriter.h"
 #include "CConformanceResultWriterFactory.h"
+#include "CConformanceRunInfo.h"
+
+#include "CKoncludeInfo.h"
 
 
 namespace Konclude {
@@ -163,16 +168,44 @@ namespace Konclude {
 				QDir caseDirectory = QFileInfo(filePath).absoluteDir();
 				QDomElement root = document.documentElement();
 
+				// The system configurations come from the imported ontologies (or from the
+				// control ontology itself), so they are known before the assignments are read.
+				loadImportedOntologies(root, filePath);
+				parseSystemConfigDeclarations(root, filePath);
+
 				QString suiteId;
 				parseSuiteDeclaration(root, filePath, relativeDirectory, suiteId);
 				parseRunConfigDeclarations(root);
 
+				QHash<QString, QMap<qint64, QString> > responsesByTest;
+				QSet<QString> responseIds;
+				parseExpectedResponses(root, responsesByTest, responseIds);
+
 				QHash<QString, CConformanceTestCase> caseById;
 				parseTaskClassAssertions(root, filePath, suiteId, caseById);
-				parseDataPropertyAssertions(root, filePath, caseDirectory, suiteId, caseById);
-				parseObjectPropertyAssertions(root, filePath, caseDirectory, suiteId, caseById);
+				parseDataPropertyAssertions(root, filePath, caseDirectory, suiteId, responseIds, caseById);
+				parseObjectPropertyAssertions(root, filePath, suiteId, caseById);
 
+				QString controlOntologyIRI = root.attribute("ontologyIRI");
 				for (CConformanceTestCase& testCase : caseById) {
+					testCase.mControlOntologyIRI = controlOntologyIRI;
+					if (responsesByTest.contains(testCase.mId)) {
+						// The ordered answers of a request with several responses.
+						QMap<qint64, QString> responses = responsesByTest.value(testCase.mId);
+						if (!testCase.mExpectedResultTexts.isEmpty()) {
+							testCase.mInvalidReason = QString("it declares kt:expectedResult and kt:expectedResponse");
+						} else if (responses.firstKey() != 1 || responses.lastKey() != responses.count()) {
+							testCase.mInvalidReason = QString("the kt:responseIndex values of its responses are not 1..%1").arg(responses.count());
+						}
+						testCase.mExpectedResultTexts = responses.values();
+					}
+					QStringList invalidCandidateIds;
+					invalidCandidateIds << testCase.mId << testCase.mSuiteId;
+					for (const QString& subjectId : invalidCandidateIds) {
+						if (testCase.mInvalidReason.isEmpty() && mInvalidSubjects.contains(subjectId)) {
+							testCase.mInvalidReason = mInvalidSubjects.value(subjectId);
+						}
+					}
 					if (finalizeTestCase(testCase)) {
 						for (const QString& issueId : mKnownIssuesByTest.value(testCase.mId)) {
 							appendUnique(testCase.mKnownIssueIds, issueId);
@@ -292,8 +325,8 @@ namespace Konclude {
 			}
 
 			void CConformanceRunner::parseTaskClassAssertions(const QDomElement& root, const QString& filePath, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById) {
-				// ClassAssertion(kt:ConsistencyTest, individual) and the sibling markers
-				// declare the task kind of a test individual.
+				// ClassAssertion(kt:ConsistencyTest, individual) and the sibling classes
+				// declare the task kind of a test individual; kt:FlakyTest marks a flaky test.
 				QDomNodeList classAssertions = root.elementsByTagName("ClassAssertion");
 				for (int i = 0; i < classAssertions.count(); ++i) {
 					QDomElement assertion = classAssertions.at(i).toElement();
@@ -303,19 +336,87 @@ namespace Konclude {
 						continue;
 					}
 
+					if (QString::compare(CConformanceTask::localName(className), "FlakyTest", Qt::CaseInsensitive) == 0) {
+						testCaseFor(caseById, individualName, filePath, suiteId).mFlaky = true;
+						continue;
+					}
+
 					CConformanceTask::TYPE taskType;
 					if (!CConformanceTask::typeFromTestClassName(className, taskType)) {
 						continue;
 					}
 
+					// A request class (kt:OWLlinkTest, kt:SparqlTest) says how the question is
+					// asked and wins over a question class (kt:SatisfiabilityTest) of the same test.
 					CConformanceTestCase& testCase = testCaseFor(caseById, individualName, filePath, suiteId);
+					if (testCase.mHasTask && testCase.mTask != taskType) {
+						bool knownIsRequest = CConformanceTask::typeIsRequestKind(testCase.mTask);
+						bool newIsRequest = CConformanceTask::typeIsRequestKind(taskType);
+						if (knownIsRequest == newIsRequest) {
+							testCase.mInvalidReason = QString("it has the task classes %1 and %2").arg(CConformanceTask::typeToTestClassName(testCase.mTask)).arg(className);
+						}
+						if (knownIsRequest) {
+							continue;
+						}
+					}
 					testCase.mTask = taskType;
 					testCase.mHasTask = true;
 				}
 			}
 
 
-			void CConformanceRunner::parseDataPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById) {
+			void CConformanceRunner::parseExpectedResponses(const QDomElement& root, QHash<QString, QMap<qint64, QString> >& responsesByTest, QSet<QString>& responseIds) {
+				// ObjectPropertyAssertion(kt:expectedResponse, test, response) names the
+				// response individuals; their kt:responseIndex and kt:expectedResult give the
+				// expected answer of each response in order.
+				QHash<QString, QString> testByResponse;
+				QDomNodeList objectAssertions = root.elementsByTagName("ObjectPropertyAssertion");
+				for (int i = 0; i < objectAssertions.count(); ++i) {
+					QDomElement assertion = objectAssertions.at(i).toElement();
+					if (CConformanceTask::localName(elementIRI(assertion.firstChildElement("ObjectProperty"))) != QString("expectedResponse")) {
+						continue;
+					}
+					QDomElement subject = assertion.firstChildElement("NamedIndividual");
+					QDomElement target = subject.nextSiblingElement("NamedIndividual");
+					if (!subject.isNull() && !target.isNull()) {
+						testByResponse.insert(elementIRI(target), elementIRI(subject));
+						responseIds.insert(elementIRI(target));
+					}
+				}
+				if (testByResponse.isEmpty()) {
+					return;
+				}
+
+				QHash<QString, qint64> indexByResponse;
+				QHash<QString, QString> resultByResponse;
+				QDomNodeList dataAssertions = root.elementsByTagName("DataPropertyAssertion");
+				for (int i = 0; i < dataAssertions.count(); ++i) {
+					QDomElement assertion = dataAssertions.at(i).toElement();
+					QString responseId = elementIRI(assertion.firstChildElement("NamedIndividual"));
+					QDomElement literal = assertion.firstChildElement("Literal");
+					if (!testByResponse.contains(responseId) || literal.isNull()) {
+						continue;
+					}
+					QString propertyName = CConformanceTask::localName(elementIRI(assertion.firstChildElement("DataProperty")));
+					if (propertyName == QString("responseIndex")) {
+						indexByResponse.insert(responseId, literal.text().trimmed().toLongLong());
+					} else if (propertyName == QString("expectedResult")) {
+						resultByResponse.insert(responseId, literal.text().trimmed());
+					}
+				}
+				for (auto it = testByResponse.constBegin(); it != testByResponse.constEnd(); ++it) {
+					qint64 index = indexByResponse.value(it.key(), 0);
+					if (index <= 0 || !resultByResponse.contains(it.key())) {
+						LOG(WARN, getLogDomain(), logTr("Response '%1' of test '%2' needs a positive kt:responseIndex and a kt:expectedResult.").arg(it.key()).arg(it.value()), this);
+						mInvalidSubjects.insert(it.value(), QString("its response '%1' is incomplete").arg(it.key()));
+						continue;
+					}
+					responsesByTest[it.value()].insert(index, resultByResponse.value(it.key()));
+				}
+			}
+
+
+			void CConformanceRunner::parseDataPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, const QSet<QString>& responseIds, QHash<QString, CConformanceTestCase>& caseById) {
 				// DataPropertyAssertion(kt:<name>, individual, literal) carries the test data.
 				QDomNodeList dataAssertions = root.elementsByTagName("DataPropertyAssertion");
 				// Statistic bounds are individuals of their own (kt:statisticName, kt:statisticMaximum, kt:statisticMinimum,
@@ -335,8 +436,10 @@ namespace Konclude {
 					if (propertyName.isEmpty() || individualName.isEmpty() || literal.isNull()) {
 						continue;
 					}
-					// Suite and run configuration individuals have their own properties.
-					if (mSuites.contains(individualName) || mRunConfigs.contains(individualName)) {
+					// Suite, run configuration, system configuration and response individuals
+					// have their own properties.
+					if (mSuites.contains(individualName) || mRunConfigs.contains(individualName) || responseIds.contains(individualName)
+							|| mSystemConfigFiles.contains(CConformanceTask::localName(individualName))) {
 						continue;
 					}
 					if (boundIds.contains(individualName)) {
@@ -345,46 +448,41 @@ namespace Konclude {
 					}
 
 					QString value = literal.text().trimmed();
+					QString localPropertyName = CConformanceTask::localName(propertyName);
 					CConformanceTestCase& testCase = testCaseFor(caseById, individualName, filePath, suiteId);
 
-					if (propertyName.endsWith("task")) {
-						CConformanceTask::TYPE taskType;
-						if (CConformanceTask::typeFromString(value, taskType)) {
-							testCase.mTask = taskType;
-							testCase.mHasTask = true;
-						} else {
-							LOG(WARN, getLogDomain(), logTr("Unknown task '%1' in '%2'; test '%3' is skipped.").arg(value).arg(filePath).arg(individualName), this);
-						}
-					} else if (propertyName.endsWith("usesOntology")) {
+					if (localPropertyName == QString("usesOntology")) {
 						testCase.mOntologyFile = resolveCaseFilePath(caseDir, value);
-					} else if (propertyName.endsWith("usesDataset")) {
+					} else if (localPropertyName == QString("usesDataset")) {
 						// Ontology a SPARQL test loads before the query is answered.
 						testCase.mDatasetFile = resolveCaseFilePath(caseDir, value);
-					} else if (propertyName.endsWith("expectedFile")) {
+					} else if (localPropertyName == QString("expectedFile")) {
 						testCase.mExpectedFile = resolveCaseFilePath(caseDir, value);
-					} else if (propertyName.endsWith("expectedResult")) {
-						// Repeated assertions describe one expected answer per response;
-						// OWLlink requests may produce several responses.
+					} else if (localPropertyName == QString("expectedResult")) {
+						// One expected answer; a request with several responses lists them as
+						// kt:expectedResponse individuals instead (a value set has no order).
 						testCase.mExpectedResultTexts.append(value);
-					} else if (propertyName.endsWith("testClass")) {
+					} else if (localPropertyName == QString("testClass")) {
 						testCase.mTestClass = value;
-					} else if (propertyName.endsWith("testIndividual")) {
+					} else if (localPropertyName == QString("testIndividual")) {
 						// Optional restriction for a realization test: only this
 						// individual is realized ('realization -x').
 						testCase.mTestIndividual = value;
-					} else if (propertyName.endsWith("description")) {
+					} else if (localPropertyName == QString("description")) {
 						// What the test checks, as a data literal (not as a comment).
 						testCase.mDescription = value;
-					} else if (propertyName.endsWith("timeoutSeconds")) {
+					} else if (localPropertyName == QString("timeoutSeconds")) {
 						LOG(WARN, getLogDomain(), logTr("kt:timeoutSeconds on test '%1' in '%2' is ignored; declare a kt:RunConfig and assign it with kt:usesTestRunConfig.").arg(individualName).arg(filePath), this);
-					} else if (propertyName.endsWith("flaky")) {
-						testCase.mFlaky = (QString::compare(value, "true", Qt::CaseInsensitive) == 0);
+					} else if (localPropertyName == QString("task")) {
+						LOG(WARN, getLogDomain(), logTr("kt:task on test '%1' in '%2' is no longer read; type the test with its test class (e.g. kt:ConsistencyTest, kt:OWLlinkTest).").arg(individualName).arg(filePath), this);
+					} else if (localPropertyName == QString("flaky")) {
+						LOG(WARN, getLogDomain(), logTr("kt:flaky on test '%1' in '%2' is no longer read; type the test with kt:FlakyTest.").arg(individualName).arg(filePath), this);
 					}
 				}
 			}
 
 
-			void CConformanceRunner::parseObjectPropertyAssertions(const QDomElement& root, const QString& filePath, const QDir& caseDir, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById) {
+			void CConformanceRunner::parseObjectPropertyAssertions(const QDomElement& root, const QString& filePath, const QString& suiteId, QHash<QString, CConformanceTestCase>& caseById) {
 				// ObjectPropertyAssertion(kt:<name>, individual, <target individual>)
 				QDomNodeList objectAssertions = root.elementsByTagName("ObjectPropertyAssertion");
 				for (int i = 0; i < objectAssertions.count(); ++i) {
@@ -417,8 +515,18 @@ namespace Konclude {
 						// Execution configuration for a test or for a whole suite.
 						appendUnique(mRunConfigAssignments[individualName], elementIRI(target));
 					} else if (propertyName.endsWith("usesTestSystemConfig") && !target.isNull()) {
-						// Reasoner configuration ('-c') for a test or for a whole suite.
-						appendUnique(mSystemConfigAssignments[individualName], resolveCaseFilePath(caseDir, elementIRI(target)));
+						// Reasoner configuration ('-c') for a test or for a whole suite: a
+						// kt:SystemConfig individual of an imported ontology (normally
+						// Tests/configs/system-configs.owl.xml) that names the file.
+						QString configId = elementIRI(target);
+						QString configPath = mSystemConfigFiles.value(CConformanceTask::localName(configId));
+						if (configPath.isEmpty()) {
+							LOG(WARN, getLogDomain(), logTr("System configuration '%1' of '%2' in '%3' is not declared in an imported ontology (kt:SystemConfig with kt:configFile).").arg(configId).arg(individualName).arg(filePath), this);
+							mInvalidSubjects.insert(individualName, QString("its system configuration '%1' is not declared").arg(configId));
+						} else {
+							appendUnique(mSystemConfigAssignments[individualName], configPath);
+							mSystemConfigIdByPath.insert(configPath, configId);
+						}
 					} else if (propertyName.endsWith("onChannel") && !target.isNull()) {
 						// Transport the test runs on: kt:CommandLine, kt:OWLlink,
 						// kt:OWLlinkServer, kt:SPARQL or kt:SPARQLServer.
@@ -430,6 +538,112 @@ namespace Konclude {
 						} else {
 							LOG(WARN, getLogDomain(), logTr("Unknown channel '%1' for test '%2' in '%3'.").arg(elementIRI(target)).arg(individualName).arg(filePath), this);
 						}
+					}
+				}
+			}
+
+
+			void CConformanceRunner::mapOntologyDocuments(const QStringList& controlFiles) {
+				// The shared ontologies live next to the known issues: in the input directory
+				// or one of its ancestors (Tests/ for Tests/cases and Tests/redland-cases).
+				QStringList sharedDirectories;
+				if (!mKnownIssuesFile.isEmpty()) {
+					sharedDirectories.append(QFileInfo(mKnownIssuesFile).absolutePath());
+				}
+				QDir searchDirectory(QFileInfo(mInputDirectory).absoluteFilePath());
+				for (int level = 0; level < 4; ++level) {
+					sharedDirectories.append(searchDirectory.absolutePath());
+					if (searchDirectory.isRoot() || !searchDirectory.cdUp()) {
+						break;
+					}
+				}
+				QStringList candidateFiles;
+				for (const QString& directoryPath : sharedDirectories) {
+					QDir directory(directoryPath);
+					candidateFiles << directory.absoluteFilePath("kt-vocabulary.owl.xml") << directory.absoluteFilePath("known-issues.owl.xml")
+							<< directory.absoluteFilePath("reasoner-descriptions.owl.xml") << directory.absoluteFilePath("configs/system-configs.owl.xml");
+				}
+				candidateFiles << controlFiles;
+				for (const QString& candidateFile : candidateFiles) {
+					if (!QFile::exists(candidateFile)) {
+						continue;
+					}
+					QString ontologyIRI = readOntologyIRI(candidateFile);
+					if (!ontologyIRI.isEmpty() && !mOntologyDocuments.contains(ontologyIRI)) {
+						mOntologyDocuments.insert(ontologyIRI, QFileInfo(candidateFile).absoluteFilePath());
+					}
+				}
+			}
+
+
+			QString CConformanceRunner::readOntologyIRI(const QString& filePath) {
+				QFile file(filePath);
+				if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+					return QString();
+				}
+				QXmlStreamReader reader(&file);
+				while (!reader.atEnd()) {
+					if (reader.readNext() == QXmlStreamReader::StartElement) {
+						return reader.attributes().value("ontologyIRI").toString();
+					}
+				}
+				return QString();
+			}
+
+
+			void CConformanceRunner::loadImportedOntologies(const QDomElement& root, const QString& filePath) {
+				QDomNodeList imports = root.elementsByTagName("Import");
+				for (int i = 0; i < imports.count(); ++i) {
+					QString importIRI = imports.at(i).toElement().text().trimmed();
+					QString importFile = mOntologyDocuments.value(importIRI);
+					if (importFile.isEmpty()) {
+						QUrl importUrl(importIRI);
+						if (importUrl.isLocalFile()) {
+							importFile = importUrl.toLocalFile();
+						}
+					}
+					if (importFile.isEmpty() || !QFile::exists(importFile)) {
+						LOG(WARN, getLogDomain(), logTr("Import '%1' of '%2' is not a known control ontology; its declarations are not read.").arg(importIRI).arg(filePath), this);
+						continue;
+					}
+					if (mLoadedImportDocuments.contains(importFile)) {
+						continue;
+					}
+					mLoadedImportDocuments.insert(importFile);
+
+					QFile file(importFile);
+					QDomDocument document;
+					if (!file.open(QIODevice::ReadOnly | QIODevice::Text) || !document.setContent(&file)) {
+						LOG(WARN, getLogDomain(), logTr("Cannot read the imported ontology '%1'.").arg(importFile), this);
+						continue;
+					}
+					QDomElement importedRoot = document.documentElement();
+					parseSystemConfigDeclarations(importedRoot, importFile);
+					loadImportedOntologies(importedRoot, importFile);
+				}
+			}
+
+
+			void CConformanceRunner::parseSystemConfigDeclarations(const QDomElement& root, const QString& filePath) {
+				// ClassAssertion(kt:SystemConfig, kt:config-...) and kt:configFile, relative to
+				// the declaring ontology.
+				QSet<QString> configIds;
+				QDomNodeList classAssertions = root.elementsByTagName("ClassAssertion");
+				for (int i = 0; i < classAssertions.count(); ++i) {
+					QDomElement assertion = classAssertions.at(i).toElement();
+					if (CConformanceTask::localName(elementIRI(assertion.firstChildElement("Class"))) == QString("SystemConfig")) {
+						configIds.insert(CConformanceTask::localName(elementIRI(assertion.firstChildElement("NamedIndividual"))));
+					}
+				}
+				QDir declaringDirectory = QFileInfo(filePath).absoluteDir();
+				QDomNodeList dataAssertions = root.elementsByTagName("DataPropertyAssertion");
+				for (int i = 0; i < dataAssertions.count(); ++i) {
+					QDomElement assertion = dataAssertions.at(i).toElement();
+					QString configId = CConformanceTask::localName(elementIRI(assertion.firstChildElement("NamedIndividual")));
+					QDomElement literal = assertion.firstChildElement("Literal");
+					if (configIds.contains(configId) && !literal.isNull()
+							&& CConformanceTask::localName(elementIRI(assertion.firstChildElement("DataProperty"))) == QString("configFile")) {
+						mSystemConfigFiles.insert(configId, resolveCaseFilePath(declaringDirectory, literal.text().trimmed()));
 					}
 				}
 			}
@@ -498,6 +712,9 @@ namespace Konclude {
 					issue.mId = issueName;
 					if (issueTypes.contains(className)) {
 						issue.mType = className;
+					} else {
+						// kt:OpenIssue / kt:FixedIssue: whether the issue still affects its tests.
+						CConformanceKnownIssue::stateFromClassName(className, issue.mState);
 					}
 					issues.insert(issueName, issue);
 				}
@@ -515,7 +732,7 @@ namespace Konclude {
 					issue.mId = issueName;
 					QString value = literal.text().trimmed();
 					if (QString::compare(propertyName, "status", Qt::CaseInsensitive) == 0) {
-						issue.mStatus = value.toLower();
+						LOG(WARN, getLogDomain(), logTr("kt:status of issue '%1' in '%2' is no longer read; type the issue with kt:OpenIssue or kt:FixedIssue.").arg(issueName).arg(knownIssuesFile), this);
 					} else if (QString::compare(propertyName, "description", Qt::CaseInsensitive) == 0) {
 						issue.mDescription = value;
 					} else if (QString::compare(propertyName, "tracker", Qt::CaseInsensitive) == 0) {
@@ -538,8 +755,7 @@ namespace Konclude {
 					if (issueName.isEmpty() || target.isNull()) {
 						continue;
 					}
-					QString status = issues.value(issueName).mStatus;
-					if (status == QString("fixed") || status == QString("closed")) {
+					if (issues.value(issueName).mState == CConformanceKnownIssue::STATE::FIXED) {
 						continue;
 					}
 					appendUnique(issuesByTest[elementIRI(target)], issueName);
@@ -554,6 +770,10 @@ namespace Konclude {
 
 
 			bool CConformanceRunner::finalizeTestCase(CConformanceTestCase& testCase) {
+				if (!testCase.mInvalidReason.isEmpty()) {
+					LOG(WARN, getLogDomain(), logTr("Test '%1' in '%2' is skipped: %3.").arg(testCase.mId).arg(testCase.mControlFile).arg(testCase.mInvalidReason), this);
+					return false;
+				}
 				if (!testCase.mHasTask || testCase.mOntologyFile.isEmpty()) {
 					return false;
 				}
@@ -786,6 +1006,7 @@ namespace Konclude {
 				result.mWorkerIndex = workerIndex;
 				result.mThreadId = threadId;
 				result.mId = execution.mTestCase.mId;
+				result.mControlOntologyIRI = execution.mTestCase.mControlOntologyIRI;
 				result.mTask = execution.mTestCase.mTask;
 				result.mInterface = execution.mTestCase.mInterface;
 				result.mExpectedVerdict = execution.mTestCase.mExpectedVerdict;
@@ -796,6 +1017,7 @@ namespace Konclude {
 				result.mRunConfigId = execution.mRunConfig.mId;
 				result.mRunConfigName = execution.mRunConfig.getDisplayName();
 				result.mSystemConfigPath = execution.mSystemConfigPath;
+				result.mSystemConfigId = mSystemConfigIdByPath.value(execution.mSystemConfigPath);
 				result.mSystemConfigName = execution.getSystemConfigName();
 				for (const QString& issueId : execution.mTestCase.mKnownIssueIds) {
 					CConformanceKnownIssue issue = mKnownIssues.value(issueId);
@@ -975,7 +1197,11 @@ namespace Konclude {
 					LOG(ERROR, getLogDomain(), logTr("Unsupported result ontology format for '%1'.").arg(mOutputFile), this);
 					return;
 				}
-				writer->writeResults(mOutputFile, results);
+				CConformanceRunInfo runInfo;
+				runInfo.mStartTime = mRunStartTime;
+				runInfo.mReasonerVersion = CKoncludeInfo::getKoncludeVersionString();
+				runInfo.mInputDirectory = QFileInfo(mInputDirectory).absoluteFilePath();
+				writer->writeResults(mOutputFile, runInfo, results);
 			}
 
 			void CConformanceRunner::reportProgress(int completedCount, qint64 runStartMSecs, qint64& lastProgressMSecs) {
@@ -1052,9 +1278,11 @@ namespace Konclude {
 			int CConformanceRunner::run() {
 
 				LOG(INFO, getLogDomain(), logTr("Starting conformance run in '%1'.").arg(mInputDirectory), this);
+				mRunStartTime = QDateTime::currentDateTimeUtc();
 
 				loadKnownIssues();
 				QStringList controlFiles = discoverControlOntologies();
+				mapOntologyDocuments(controlFiles);
 				LOG(INFO, getLogDomain(), logTr("Discovered %1 control ontologies (*.kt.owl.xml).").arg(controlFiles.count()), this);
 				for (const QString& controlFile : controlFiles) {
 					parseControlOntology(controlFile);

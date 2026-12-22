@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/definition-building#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/definition-building/top-negative-definition>
+Declaration(Class(:N)) Declaration(Class(:M)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D)) Declaration(Class(:E))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(ObjectProperty(:t))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+EquivalentClasses(:N ObjectComplementOf(ObjectSomeValuesFrom(:r :B))) SubClassOf(:N owl:Thing) SubClassOf(:C ObjectAllValuesFrom(:r ObjectComplementOf(:B))) SubClassOf(:D ObjectSomeValuesFrom(:r :B)) ClassAssertion(ObjectAllValuesFrom(:r ObjectComplementOf(:B)) :a)
+)

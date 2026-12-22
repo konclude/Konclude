@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Multiplicity nodes are switched off, so an at-least restriction creates one
+  node for each successor.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Calculation.Optimization.MultiplicityIndividualNodes'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

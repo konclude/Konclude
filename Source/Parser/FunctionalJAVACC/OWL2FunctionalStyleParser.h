@@ -265,7 +265,7 @@ CBuildExpressionPtr annotationPropertyRange();
   private: bool jj_lookingAhead;
   private: bool jj_semLA;
   private: int jj_gen;
-  private: int jj_la1[47];
+  private: int jj_la1[54];
   private: ErrorHandler *errorHandler;
   private: bool errorHandlerCreated;
   protected: bool hasError;
@@ -306,6 +306,22 @@ public: void disable_tracing();
 public:
                 inline COntologyBuilder* getBuilder() {
                         return mBuilder;
+                }
+
+                // The generated parser keeps the consumed tokens in a list that starts at head, which would hold
+                // every token of the document until the parser is destroyed. After an axiom, no production
+                // refers to an earlier token, so the consumed tokens before the current one are released.
+                inline void releaseConsumedTokens() {
+                        if (token == head) {
+                                return;
+                        }
+                        Token* releaseToken = head->next;
+                        while (releaseToken && releaseToken != token) {
+                                Token* nextToken = releaseToken->next;
+                                delete releaseToken;
+                                releaseToken = nextToken;
+                        }
+                        head->next = token;
                 }
 
         protected:

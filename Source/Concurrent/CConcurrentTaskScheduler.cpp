@@ -25,7 +25,35 @@ namespace Konclude {
 
 	namespace Concurrent {
 
+		QMutex CConcurrentTaskScheduler::mRunningTaskMutex;
+		QWaitCondition CConcurrentTaskScheduler::mRunningTaskFinishedCondition;
+		qint64 CConcurrentTaskScheduler::mRunningTaskCount = 0;
+
+
 		CConcurrentTaskScheduler::CConcurrentTaskScheduler() {
+		}
+
+
+		void CConcurrentTaskScheduler::waitForRunningTasks() {
+			QMutexLocker locker(&mRunningTaskMutex);
+			while (mRunningTaskCount > 0) {
+				mRunningTaskFinishedCondition.wait(&mRunningTaskMutex);
+			}
+		}
+
+
+		void CConcurrentTaskScheduler::addRunningTask() {
+			QMutexLocker locker(&mRunningTaskMutex);
+			++mRunningTaskCount;
+		}
+
+
+		void CConcurrentTaskScheduler::removeRunningTask() {
+			QMutexLocker locker(&mRunningTaskMutex);
+			--mRunningTaskCount;
+			if (mRunningTaskCount <= 0) {
+				mRunningTaskFinishedCondition.wakeAll();
+			}
 		}
 
 

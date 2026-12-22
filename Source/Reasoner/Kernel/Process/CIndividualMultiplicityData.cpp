@@ -31,6 +31,7 @@ namespace Konclude {
 
 
 				CIndividualMultiplicityData::CIndividualMultiplicityData() {
+					mExplicitSuccessors = false;
 					clearMultiplicityData();
 				}
 
@@ -99,6 +100,17 @@ namespace Konclude {
 
 				CIndividualMultiplicityData* CIndividualMultiplicityData::setMergedPieces(bool mergedPieces) {
 					mMergedPieces = mergedPieces;
+					return this;
+				}
+
+
+				bool CIndividualMultiplicityData::hasExplicitSuccessors() {
+					return mExplicitSuccessors;
+				}
+
+
+				CIndividualMultiplicityData* CIndividualMultiplicityData::setExplicitSuccessors(bool explicitSuccessors) {
+					mExplicitSuccessors = explicitSuccessors;
 					return this;
 				}
 

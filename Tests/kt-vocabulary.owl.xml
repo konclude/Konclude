@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   kt-vocabulary.owl.xml - the vocabulary of the Konclude test control ontologies.
-  Declares the classes and properties used in the *.kt.owl.xml files.
-  No domain reasoning runs over this ontology; it only documents the
-  vocabulary (the runner reads the assertions directly).
+
+  Every control ontology (*.kt.owl.xml), the known-issue ontology, the reasoner and
+  system configuration descriptions and the result ontologies written by the
+  conformance runner import this ontology by its IRI, so each of them is an OWL 2 DL
+  ontology that a reasoner can check and query. The axioms below make the modelling
+  checkable: closed value sets, domains, ranges, functional properties and disjoint
+  classes turn a typo or a contradiction (an issue that is open and fixed, a
+  consistency test that expects "true") into an inconsistency.
+
+  The ontologies import each other by ontology IRI (http://konclude.test/...); the
+  conformance runner and the OWL API check map these IRIs to the files below Tests/.
+
   Namespace: http://konclude.test/vocabulary#   (prefix kt:)
 -->
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
@@ -11,129 +20,446 @@
   <Prefix name="kt" IRI="http://konclude.test/vocabulary#"/>
   <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
   <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Annotation>
+    <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+    <Literal>Vocabulary of the Konclude conformance tests: tests and suites, run and system configurations, statistic bounds, known issues, independent reasoners and the results of a conformance run.</Literal>
+  </Annotation>
 
-  <!-- ===== Test kinds (classes) ===== -->
+  <!-- ===== Tests ===== -->
   <Declaration><Class abbreviatedIRI="kt:Test"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:ConsistencyTest"/></Declaration>
-  <Declaration><Class abbreviatedIRI="kt:ClassClassificationTest"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:SatisfiabilityTest"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:ClassClassificationTest"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:ClassRealizationTest"/></Declaration>
-  <Declaration><Class abbreviatedIRI="kt:EntailmentTest"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:OWLlinkTest"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:SparqlTest"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:FlakyTest"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:Test</AbbreviatedIRI><Literal>A conformance test: one question to the reasoner (kt:usesOntology) with its expected answer. The question kind is the test class; a test needs no other marker.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:ConsistencyTest</AbbreviatedIRI><Literal>Is the ontology kt:usesOntology consistent? kt:expectedResult is "consistent" or "inconsistent".</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:SatisfiabilityTest</AbbreviatedIRI><Literal>Is the class kt:testClass satisfiable? Answered on the command line ("satisfiable"/"unsatisfiable") unless the test is also a kt:OWLlinkTest, whose request asks the question ("true"/"false").</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:ClassClassificationTest</AbbreviatedIRI><Literal>Classification of kt:usesOntology, compared with the taxonomy in kt:expectedFile.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:ClassRealizationTest</AbbreviatedIRI><Literal>Realization of kt:usesOntology (optionally only of kt:testIndividual), compared with the types in kt:expectedFile.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:OWLlinkTest</AbbreviatedIRI><Literal>kt:usesOntology is an OWLlink request. Its boolean answers are compared with kt:expectedResult (one response) or with the ordered kt:expectedResponse individuals (several responses); with kt:expectedFile the whole response is compared. Takes precedence over the question classes when the runner chooses how to execute the test.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:SparqlTest</AbbreviatedIRI><Literal>kt:usesOntology is a SPARQL request (an ASK query unless kt:expectedFile gives the expected result set); kt:usesDataset is the data loaded before a SPARQL server test.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:FlakyTest</AbbreviatedIRI><Literal>A test whose answer is known to vary between runs; a deviating run is reported as FLAKY instead of FAIL.</Literal></AnnotationAssertion>
   <SubClassOf><Class abbreviatedIRI="kt:ConsistencyTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
-  <SubClassOf><Class abbreviatedIRI="kt:ClassClassificationTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:SatisfiabilityTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="kt:ClassClassificationTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:ClassRealizationTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
-  <SubClassOf><Class abbreviatedIRI="kt:EntailmentTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
+  <SubClassOf><Class abbreviatedIRI="kt:OWLlinkTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:SparqlTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:FlakyTest"/><Class abbreviatedIRI="kt:Test"/></SubClassOf>
+  <!-- A test asks one kind of question; only a satisfiability question can be asked through an OWLlink request. -->
+  <DisjointClasses>
+    <Class abbreviatedIRI="kt:ConsistencyTest"/>
+    <Class abbreviatedIRI="kt:SatisfiabilityTest"/>
+    <Class abbreviatedIRI="kt:ClassClassificationTest"/>
+    <Class abbreviatedIRI="kt:ClassRealizationTest"/>
+    <Class abbreviatedIRI="kt:SparqlTest"/>
+  </DisjointClasses>
+  <DisjointClasses>
+    <Class abbreviatedIRI="kt:OWLlinkTest"/>
+    <ObjectUnionOf>
+      <Class abbreviatedIRI="kt:ConsistencyTest"/>
+      <Class abbreviatedIRI="kt:ClassClassificationTest"/>
+      <Class abbreviatedIRI="kt:ClassRealizationTest"/>
+      <Class abbreviatedIRI="kt:SparqlTest"/>
+    </ObjectUnionOf>
+  </DisjointClasses>
 
-  <!-- Groups of tests and their execution configurations -->
+  <!-- ===== Expected answers ===== -->
+  <Declaration><Class abbreviatedIRI="kt:ExpectedResponse"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:expectedResponse"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:expectedResult"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:responseIndex"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:expectedFile"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:ExpectedResponse</AbbreviatedIRI><Literal>The expected boolean answer of one response of a request with several responses: kt:responseIndex (1 = first response) and kt:expectedResult. A property value set has no order and drops repeated values, so the answers of such a request are separate individuals.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:expectedResult</AbbreviatedIRI><Literal>The expected verdict of a test (or of one kt:ExpectedResponse); at most one per individual.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:expectedFile</AbbreviatedIRI><Literal>The expected result file, relative to the control ontology.</Literal></AnnotationAssertion>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:expectedResponse"/><Class abbreviatedIRI="kt:ExpectedResponse"/></ObjectPropertyRange>
+  <InverseFunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:expectedResponse"/></InverseFunctionalObjectProperty>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:expectedResult"/></FunctionalDataProperty>
+  <DataPropertyDomain>
+    <DataProperty abbreviatedIRI="kt:expectedResult"/>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:Test"/><Class abbreviatedIRI="kt:ExpectedResponse"/></ObjectUnionOf>
+  </DataPropertyDomain>
+  <DataPropertyRange>
+    <DataProperty abbreviatedIRI="kt:expectedResult"/>
+    <DataOneOf>
+      <Literal>consistent</Literal><Literal>inconsistent</Literal>
+      <Literal>satisfiable</Literal><Literal>unsatisfiable</Literal>
+      <Literal>true</Literal><Literal>false</Literal>
+    </DataOneOf>
+  </DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:responseIndex"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:responseIndex"/><Class abbreviatedIRI="kt:ExpectedResponse"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:responseIndex"/><Datatype abbreviatedIRI="xsd:positiveInteger"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:expectedFile"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:expectedFile"/><Class abbreviatedIRI="kt:Test"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:expectedFile"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <!-- The verdicts a test kind can expect. -->
+  <SubClassOf>
+    <Class abbreviatedIRI="kt:ConsistencyTest"/>
+    <DataAllValuesFrom><DataProperty abbreviatedIRI="kt:expectedResult"/><DataOneOf><Literal>consistent</Literal><Literal>inconsistent</Literal></DataOneOf></DataAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectIntersectionOf><Class abbreviatedIRI="kt:SatisfiabilityTest"/><ObjectComplementOf><Class abbreviatedIRI="kt:OWLlinkTest"/></ObjectComplementOf></ObjectIntersectionOf>
+    <DataAllValuesFrom><DataProperty abbreviatedIRI="kt:expectedResult"/><DataOneOf><Literal>satisfiable</Literal><Literal>unsatisfiable</Literal></DataOneOf></DataAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:OWLlinkTest"/><Class abbreviatedIRI="kt:SparqlTest"/></ObjectUnionOf>
+    <DataAllValuesFrom><DataProperty abbreviatedIRI="kt:expectedResult"/><DataOneOf><Literal>true</Literal><Literal>false</Literal></DataOneOf></DataAllValuesFrom>
+  </SubClassOf>
+  <SubClassOf>
+    <Class abbreviatedIRI="kt:ExpectedResponse"/>
+    <DataAllValuesFrom><DataProperty abbreviatedIRI="kt:expectedResult"/><DataOneOf><Literal>true</Literal><Literal>false</Literal></DataOneOf></DataAllValuesFrom>
+  </SubClassOf>
+
+  <!-- ===== Test inputs ===== -->
+  <Declaration><DataProperty abbreviatedIRI="kt:usesOntology"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:usesDataset"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:testClass"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:testIndividual"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:sourceCase"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:usesOntology</AbbreviatedIRI><Literal>The input of the test (ontology, OWLlink request or SPARQL request), relative to the control ontology.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:usesDataset</AbbreviatedIRI><Literal>The ontology a SPARQL test loads before its query is answered, relative to the control ontology.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:testClass</AbbreviatedIRI><Literal>The IRI of the class a satisfiability test asks about.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:testIndividual</AbbreviatedIRI><Literal>The IRI of the only individual a realization test realizes.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:sourceCase</AbbreviatedIRI><Literal>Provenance of a generated corpus case (e.g. the W3C test identifier or the original ORE file).</Literal></AnnotationAssertion>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:usesOntology"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:usesOntology"/><Class abbreviatedIRI="kt:Test"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:usesOntology"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:usesDataset"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:usesDataset"/><Class abbreviatedIRI="kt:SparqlTest"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:usesDataset"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:testClass"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:testClass"/><Class abbreviatedIRI="kt:SatisfiabilityTest"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:testClass"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:testIndividual"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:testIndividual"/><Class abbreviatedIRI="kt:ClassRealizationTest"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:testIndividual"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:sourceCase"/><Class abbreviatedIRI="kt:Test"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:sourceCase"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+  <!-- ===== Descriptions (on every kind of individual) ===== -->
+  <Declaration><DataProperty abbreviatedIRI="kt:description"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:description</AbbreviatedIRI><Literal>What a test checks, what a suite covers, what an issue is, ...: one plain-text description per individual (not an XML comment, so that tools and the result ontology can read it).</Literal></AnnotationAssertion>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:description"/></FunctionalDataProperty>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:description"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+  <!-- ===== Suites ===== -->
   <Declaration><Class abbreviatedIRI="kt:TestSuite"/></Declaration>
-  <Declaration><Class abbreviatedIRI="kt:RunConfig"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:memberOfSuite"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:suiteName"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:suiteDirectory"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:TestSuite</AbbreviatedIRI><Literal>The tests of one control ontology (by default: of one folder below the input directory).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:memberOfSuite</AbbreviatedIRI><Literal>The suite of a test when it is not the suite declared in its control ontology.</Literal></AnnotationAssertion>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:memberOfSuite"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:memberOfSuite"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:memberOfSuite"/><Class abbreviatedIRI="kt:TestSuite"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:suiteName"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:suiteName"/><Class abbreviatedIRI="kt:TestSuite"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:suiteName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:suiteDirectory"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:suiteDirectory"/><Class abbreviatedIRI="kt:TestSuite"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:suiteDirectory"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
 
-  <!-- Issue (known failure) and test result -->
+  <!-- ===== Run configurations ===== -->
+  <Declaration><Class abbreviatedIRI="kt:RunConfig"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:runConfigName"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:timeoutSeconds"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:repeatCount"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:RunConfig</AbbreviatedIRI><Literal>How the runner executes a test: time limit and repetitions.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:usesTestRunConfig</AbbreviatedIRI><Literal>A run configuration of a test or of all tests of a suite; each one is a separate execution.</Literal></AnnotationAssertion>
+  <ObjectPropertyDomain>
+    <ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:Test"/><Class abbreviatedIRI="kt:TestSuite"/></ObjectUnionOf>
+  </ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/><Class abbreviatedIRI="kt:RunConfig"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:runConfigName"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:runConfigName"/><Class abbreviatedIRI="kt:RunConfig"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:runConfigName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:timeoutSeconds"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:timeoutSeconds"/><Class abbreviatedIRI="kt:RunConfig"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:timeoutSeconds"/><Datatype abbreviatedIRI="xsd:positiveInteger"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:repeatCount"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:repeatCount"/><Class abbreviatedIRI="kt:RunConfig"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:repeatCount"/><Datatype abbreviatedIRI="xsd:positiveInteger"/></DataPropertyRange>
+
+  <!-- ===== System configurations (the '-c' files, described in Tests/configs/system-configs.owl.xml) ===== -->
+  <Declaration><Class abbreviatedIRI="kt:SystemConfig"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:configFile"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:SystemConfig</AbbreviatedIRI><Literal>A Konclude configuration file passed with '-c'.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:usesTestSystemConfig</AbbreviatedIRI><Literal>A system configuration of a test or of all tests of a suite; each one is a separate execution. Without one the runner's own configuration (or none) is used.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:configFile</AbbreviatedIRI><Literal>The configuration file, relative to the ontology that declares the kt:SystemConfig.</Literal></AnnotationAssertion>
+  <ObjectPropertyDomain>
+    <ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:Test"/><Class abbreviatedIRI="kt:TestSuite"/></ObjectUnionOf>
+  </ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/><Class abbreviatedIRI="kt:SystemConfig"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:configFile"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:configFile"/><Class abbreviatedIRI="kt:SystemConfig"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:configFile"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+  <!-- ===== Channels ===== -->
+  <Declaration><Class abbreviatedIRI="kt:Channel"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:onChannel"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:CommandLine"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:OWLlink"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:OWLlinkServer"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:SPARQL"/></Declaration>
+  <Declaration><NamedIndividual abbreviatedIRI="kt:SPARQLServer"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:Channel</AbbreviatedIRI><Literal>The transport a test runs on; without kt:onChannel the runner picks the default channel of the test kind.</Literal></AnnotationAssertion>
+  <EquivalentClasses>
+    <Class abbreviatedIRI="kt:Channel"/>
+    <ObjectOneOf>
+      <NamedIndividual abbreviatedIRI="kt:CommandLine"/>
+      <NamedIndividual abbreviatedIRI="kt:OWLlink"/>
+      <NamedIndividual abbreviatedIRI="kt:OWLlinkServer"/>
+      <NamedIndividual abbreviatedIRI="kt:SPARQL"/>
+      <NamedIndividual abbreviatedIRI="kt:SPARQLServer"/>
+    </ObjectOneOf>
+  </EquivalentClasses>
+  <DifferentIndividuals>
+    <NamedIndividual abbreviatedIRI="kt:CommandLine"/>
+    <NamedIndividual abbreviatedIRI="kt:OWLlink"/>
+    <NamedIndividual abbreviatedIRI="kt:OWLlinkServer"/>
+    <NamedIndividual abbreviatedIRI="kt:SPARQL"/>
+    <NamedIndividual abbreviatedIRI="kt:SPARQLServer"/>
+  </DifferentIndividuals>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:onChannel"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain>
+    <ObjectProperty abbreviatedIRI="kt:onChannel"/>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:Test"/><Class abbreviatedIRI="kt:TestResult"/></ObjectUnionOf>
+  </ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:onChannel"/><Class abbreviatedIRI="kt:Channel"/></ObjectPropertyRange>
+
+  <!-- ===== Statistic bounds ===== -->
+  <Declaration><Class abbreviatedIRI="kt:StatisticBound"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:hasStatisticBound"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticName"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticMaximum"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:statisticMinimum"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:StatisticBound</AbbreviatedIRI><Literal>Inclusive bounds on a processing statistic of the test's reasoning task (a CountedProcessStatistic name of the OWLlink response statistics, e.g. task-creation-count), checked in an extra statistics run with one worker.</Literal></AnnotationAssertion>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:hasStatisticBound"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:hasStatisticBound"/><Class abbreviatedIRI="kt:StatisticBound"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:statisticName"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:statisticName"/><Class abbreviatedIRI="kt:StatisticBound"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:statisticName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:statisticMaximum"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:statisticMaximum"/><Class abbreviatedIRI="kt:StatisticBound"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:statisticMaximum"/><Datatype abbreviatedIRI="xsd:nonNegativeInteger"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:statisticMinimum"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:statisticMinimum"/><Class abbreviatedIRI="kt:StatisticBound"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:statisticMinimum"/><Datatype abbreviatedIRI="xsd:nonNegativeInteger"/></DataPropertyRange>
+
+  <!-- ===== Independent reasoners (described in reasoner-descriptions.owl.xml) ===== -->
+  <Declaration><Class abbreviatedIRI="kt:Reasoner"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:divergingResultByReasonerOnVersion"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:reasonerName"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:reasonerVersion"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:Reasoner</AbbreviatedIRI><Literal>A reasoner in one version (kt:reasonerName, kt:reasonerVersion).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:verifiedResultByReasonerOnVersion</AbbreviatedIRI><Literal>An independent reasoner whose answer confirmed the expected result of a test.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:divergingResultByReasonerOnVersion</AbbreviatedIRI><Literal>A reasoner whose answer differed from the expected result (a documented error of that reasoner, never set for a passing test).</Literal></AnnotationAssertion>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/><Class abbreviatedIRI="kt:Reasoner"/></ObjectPropertyRange>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:divergingResultByReasonerOnVersion"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:divergingResultByReasonerOnVersion"/><Class abbreviatedIRI="kt:Reasoner"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:reasonerName"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:reasonerName"/><Class abbreviatedIRI="kt:Reasoner"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:reasonerName"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:reasonerVersion"/></FunctionalDataProperty>
+  <DataPropertyDomain>
+    <DataProperty abbreviatedIRI="kt:reasonerVersion"/>
+    <ObjectUnionOf><Class abbreviatedIRI="kt:Reasoner"/><Class abbreviatedIRI="kt:ConformanceRun"/></ObjectUnionOf>
+  </DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:reasonerVersion"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+  <!-- ===== Known issues (described in known-issues.owl.xml) ===== -->
   <Declaration><Class abbreviatedIRI="kt:Issue"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:OpenIssue"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:FixedIssue"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:ReasonerBug"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:UnsupportedFeature"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:PerformanceIssue"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:CorpusLimitation"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:affectsTest"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:affectedByIssue"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:openIssueSelf"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:knownFailure"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:tracker"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:Issue</AbbreviatedIRI><Literal>A known divergence of Konclude. Its state is kt:OpenIssue or kt:FixedIssue, its kind one of kt:ReasonerBug, kt:UnsupportedFeature, kt:PerformanceIssue, kt:CorpusLimitation.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:OpenIssue</AbbreviatedIRI><Literal>An issue that still affects its tests: the runner reports their failures as KNOWN (and a pass as FIXED).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:FixedIssue</AbbreviatedIRI><Literal>An issue that is fixed (or closed); its tests stay as guards and have to pass.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:affectsTest</AbbreviatedIRI><Literal>A test affected by the issue, open or fixed. The only place where issues and tests are linked: the control ontologies do not repeat the link.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:openIssueSelf</AbbreviatedIRI><Literal>Helper role: exactly the open issues have a loop over it, so that the property chain below derives kt:knownFailure only for open issues.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:knownFailure</AbbreviatedIRI><Literal>Derived, not asserted: the open issues affecting a test (kt:affectedByIssue o kt:openIssueSelf). Query it over a control ontology that imports the known issues.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:tracker</AbbreviatedIRI><Literal>Where the issue is tracked or specified (URL or reference).</Literal></AnnotationAssertion>
+  <DisjointUnion>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
+    <Class abbreviatedIRI="kt:FixedIssue"/>
+  </DisjointUnion>
   <SubClassOf><Class abbreviatedIRI="kt:ReasonerBug"/><Class abbreviatedIRI="kt:Issue"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:UnsupportedFeature"/><Class abbreviatedIRI="kt:Issue"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:PerformanceIssue"/><Class abbreviatedIRI="kt:Issue"/></SubClassOf>
   <SubClassOf><Class abbreviatedIRI="kt:CorpusLimitation"/><Class abbreviatedIRI="kt:Issue"/></SubClassOf>
+  <DisjointClasses>
+    <Class abbreviatedIRI="kt:ReasonerBug"/>
+    <Class abbreviatedIRI="kt:UnsupportedFeature"/>
+    <Class abbreviatedIRI="kt:PerformanceIssue"/>
+    <Class abbreviatedIRI="kt:CorpusLimitation"/>
+  </DisjointClasses>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:affectsTest"/><Class abbreviatedIRI="kt:Issue"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:affectsTest"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyRange>
+  <InverseObjectProperties>
+    <ObjectProperty abbreviatedIRI="kt:affectedByIssue"/>
+    <ObjectProperty abbreviatedIRI="kt:affectsTest"/>
+  </InverseObjectProperties>
+  <EquivalentClasses>
+    <Class abbreviatedIRI="kt:OpenIssue"/>
+    <ObjectHasSelf><ObjectProperty abbreviatedIRI="kt:openIssueSelf"/></ObjectHasSelf>
+  </EquivalentClasses>
+  <SubObjectPropertyOf>
+    <ObjectPropertyChain>
+      <ObjectProperty abbreviatedIRI="kt:affectedByIssue"/>
+      <ObjectProperty abbreviatedIRI="kt:openIssueSelf"/>
+    </ObjectPropertyChain>
+    <ObjectProperty abbreviatedIRI="kt:knownFailure"/>
+  </SubObjectPropertyOf>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:knownFailure"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:knownFailure"/><Class abbreviatedIRI="kt:OpenIssue"/></ObjectPropertyRange>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:tracker"/><Class abbreviatedIRI="kt:Issue"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:tracker"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+
+  <!-- ===== Results of a conformance run (written by the runner) ===== -->
+  <Declaration><Class abbreviatedIRI="kt:ConformanceRun"/></Declaration>
   <Declaration><Class abbreviatedIRI="kt:TestResult"/></Declaration>
-  <!-- Default config declaration (used in configs.kt.owl.xml) -->
-  <Declaration><Class abbreviatedIRI="kt:ConfigSet"/></Declaration>
-  <!-- A described reasoner; the individuals live in reasoner-descriptions.owl.xml. -->
-  <Declaration><Class abbreviatedIRI="kt:Reasoner"/></Declaration>
-
-  <!-- ===== Object Properties ===== -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:memberOfSuite"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestRunConfig"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:usesTestSystemConfig"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:onChannel"/></Declaration>
-  <!-- on a test: a bound on a processing statistic of its reasoning task (a kt:StatisticBound individual) -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:hasStatisticBound"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:expectedEntailment"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:knownFailure"/></Declaration>
-  <!-- on an issue: the tests affected by the issue (same issue can affect many tests) -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:affectsTest"/></Declaration>
-  <!-- on a test result: the known issue(s) that made it KNOWN -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:knownIssue"/></Declaration>
-  <Declaration><ObjectProperty abbreviatedIRI="kt:defaultConfig"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:PassedResult"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:KnownFailureResult"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:FailedResult"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:FixedResult"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:TimeoutResult"/></Declaration>
+  <Declaration><Class abbreviatedIRI="kt:FlakyResult"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:partOfRun"/></Declaration>
   <Declaration><ObjectProperty abbreviatedIRI="kt:resultOf"/></Declaration>
-  <!-- on a test result: the suite individual the result belongs to -->
   <Declaration><ObjectProperty abbreviatedIRI="kt:suite"/></Declaration>
-  <!-- on a test: the independent reasoner individual whose answer confirmed the
-       expected result; the individual carries kt:reasonerName and
-       kt:reasonerVersion (see reasoner-descriptions.owl.xml) -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/></Declaration>
-  <ObjectPropertyRange>
-    <ObjectProperty abbreviatedIRI="kt:verifiedResultByReasonerOnVersion"/>
-    <Class abbreviatedIRI="kt:Reasoner"/>
-  </ObjectPropertyRange>
-  <!-- on a test: the reasoner individual whose answer differed from the expected
-       result (only for a documented divergence, never for a passing test) -->
-  <Declaration><ObjectProperty abbreviatedIRI="kt:divergingResultByReasonerOnVersion"/></Declaration>
-  <ObjectPropertyRange>
-    <ObjectProperty abbreviatedIRI="kt:divergingResultByReasonerOnVersion"/>
-    <Class abbreviatedIRI="kt:Reasoner"/>
-  </ObjectPropertyRange>
-
-  <!-- ===== Data Properties ===== -->
-  <Declaration><DataProperty abbreviatedIRI="kt:usesOntology"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:usesDataset"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:task"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:expectedResult"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:testClass"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:testIndividual"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:expectedFile"/></Declaration>
-  <!-- provenance of a generated corpus case (e.g. the W3C test identifier) -->
-  <Declaration><DataProperty abbreviatedIRI="kt:sourceCase"/></Declaration>
-  <!-- on a suite -->
-  <Declaration><DataProperty abbreviatedIRI="kt:suiteName"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:suiteDirectory"/></Declaration>
-  <!-- on a run configuration -->
-  <Declaration><DataProperty abbreviatedIRI="kt:runConfigName"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:timeoutSeconds"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:repeatCount"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:flaky"/></Declaration>
-  <!-- on a kt:StatisticBound: the statistic (a CountedProcessStatistic name of the OWLlink response statistics, e.g. task-creation-count) and its inclusive bounds -->
-  <Declaration><Class abbreviatedIRI="kt:StatisticBound"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:statisticName"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:statisticMaximum"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:statisticMinimum"/></Declaration>
-  <!-- on a test result: a checked statistic bound with the observed value -->
-  <Declaration><DataProperty abbreviatedIRI="kt:observedStatistic"/></Declaration>
-  <!-- on a reasoner individual (reasoner-descriptions.owl.xml) -->
-  <Declaration><DataProperty abbreviatedIRI="kt:reasonerName"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:reasonerDescription"/></Declaration>
-  <!-- on the issue -->
-  <Declaration><DataProperty abbreviatedIRI="kt:description"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:tracker"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:affectsConfig"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:affectsOS"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:knownIssueType"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:knownIssueDescription"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:status"/></Declaration>
-  <!-- on the test result -->
-  <Declaration><DataProperty abbreviatedIRI="kt:outcome"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:runOutcome"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:underConfig"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:onOS"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:underRunConfig"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:underSystemConfig"/></Declaration>
+  <Declaration><ObjectProperty abbreviatedIRI="kt:knownIssue"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:startTime"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:inputDirectory"/></Declaration>
+  <Declaration><DataProperty abbreviatedIRI="kt:systemConfigFile"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:durationMs"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:reasonerVersion"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:interface"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:runConfig"/></Declaration>
-  <Declaration><DataProperty abbreviatedIRI="kt:systemConfig"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:expected"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:actual"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:explanation"/></Declaration>
-  <!-- absolute path of the file with the logged output of the executed Konclude run -->
+  <Declaration><DataProperty abbreviatedIRI="kt:observedStatistic"/></Declaration>
   <Declaration><DataProperty abbreviatedIRI="kt:outputFile"/></Declaration>
-  <!-- absolute path of the answer file written for one execution -->
   <Declaration><DataProperty abbreviatedIRI="kt:responseFile"/></Declaration>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:ConformanceRun</AbbreviatedIRI><Literal>One invocation of 'Konclude conformance' (kt:startTime, kt:reasonerVersion, kt:inputDirectory).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:TestResult</AbbreviatedIRI><Literal>The result of one execution of a test (one run configuration, one system configuration). The outcome is its class.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:PassedResult</AbbreviatedIRI><Literal>PASS: the expected answer, no open issue.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:KnownFailureResult</AbbreviatedIRI><Literal>KNOWN: a wrong or missing answer explained by an open issue (kt:knownIssue).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:FailedResult</AbbreviatedIRI><Literal>FAIL: a wrong or missing answer without an open issue.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:FixedResult</AbbreviatedIRI><Literal>FIXED: the expected answer although an open issue affects the test; the issue may be fixed.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:TimeoutResult</AbbreviatedIRI><Literal>TIMEOUT: no answer within the time limit of the run configuration.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:FlakyResult</AbbreviatedIRI><Literal>FLAKY: a deviating answer of a kt:FlakyTest.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:expected</AbbreviatedIRI><Literal>The expected verdict of the execution (consistent, satisfiable, true, match, ... or their negative forms).</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:actual</AbbreviatedIRI><Literal>The observed verdict; absent when no answer was obtained.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:systemConfigFile</AbbreviatedIRI><Literal>The '-c' file of the execution; absent when Konclude ran with its built-in configuration.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:observedStatistic</AbbreviatedIRI><Literal>A checked statistic bound with the observed value, e.g. "task-creation-count = 4841 (task-creation-count &lt;= 6000)".</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:outputFile</AbbreviatedIRI><Literal>Absolute path of the logged output of the executed Konclude run.</Literal></AnnotationAssertion>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><AbbreviatedIRI>kt:responseFile</AbbreviatedIRI><Literal>Absolute path of the answer written for the execution (the '-o' response or the body of the HTTP response).</Literal></AnnotationAssertion>
+  <DisjointUnion>
+    <Class abbreviatedIRI="kt:TestResult"/>
+    <Class abbreviatedIRI="kt:PassedResult"/>
+    <Class abbreviatedIRI="kt:KnownFailureResult"/>
+    <Class abbreviatedIRI="kt:FailedResult"/>
+    <Class abbreviatedIRI="kt:FixedResult"/>
+    <Class abbreviatedIRI="kt:TimeoutResult"/>
+    <Class abbreviatedIRI="kt:FlakyResult"/>
+  </DisjointUnion>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:partOfRun"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:partOfRun"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:partOfRun"/><Class abbreviatedIRI="kt:ConformanceRun"/></ObjectPropertyRange>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:resultOf"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:resultOf"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:resultOf"/><Class abbreviatedIRI="kt:Test"/></ObjectPropertyRange>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:suite"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:suite"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:suite"/><Class abbreviatedIRI="kt:TestSuite"/></ObjectPropertyRange>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:underRunConfig"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:underRunConfig"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:underRunConfig"/><Class abbreviatedIRI="kt:RunConfig"/></ObjectPropertyRange>
+  <FunctionalObjectProperty><ObjectProperty abbreviatedIRI="kt:underSystemConfig"/></FunctionalObjectProperty>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:underSystemConfig"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:underSystemConfig"/><Class abbreviatedIRI="kt:SystemConfig"/></ObjectPropertyRange>
+  <ObjectPropertyDomain><ObjectProperty abbreviatedIRI="kt:knownIssue"/><Class abbreviatedIRI="kt:TestResult"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty abbreviatedIRI="kt:knownIssue"/><Class abbreviatedIRI="kt:Issue"/></ObjectPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:startTime"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:startTime"/><Class abbreviatedIRI="kt:ConformanceRun"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:startTime"/><Datatype abbreviatedIRI="xsd:dateTime"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:inputDirectory"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:inputDirectory"/><Class abbreviatedIRI="kt:ConformanceRun"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:inputDirectory"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:systemConfigFile"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:systemConfigFile"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:systemConfigFile"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:durationMs"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:durationMs"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:durationMs"/><Datatype abbreviatedIRI="xsd:nonNegativeInteger"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:expected"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:expected"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:actual"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:actual"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange>
+    <DataProperty abbreviatedIRI="kt:expected"/>
+    <DataOneOf>
+      <Literal>consistent</Literal><Literal>inconsistent</Literal>
+      <Literal>satisfiable</Literal><Literal>unsatisfiable</Literal>
+      <Literal>true</Literal><Literal>false</Literal>
+      <Literal>match</Literal><Literal>mismatch</Literal>
+    </DataOneOf>
+  </DataPropertyRange>
+  <DataPropertyRange>
+    <DataProperty abbreviatedIRI="kt:actual"/>
+    <DataOneOf>
+      <Literal>consistent</Literal><Literal>inconsistent</Literal>
+      <Literal>satisfiable</Literal><Literal>unsatisfiable</Literal>
+      <Literal>true</Literal><Literal>false</Literal>
+      <Literal>match</Literal><Literal>mismatch</Literal>
+    </DataOneOf>
+  </DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:explanation"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:explanation"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:explanation"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:observedStatistic"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:observedStatistic"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:outputFile"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:outputFile"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:outputFile"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
+  <FunctionalDataProperty><DataProperty abbreviatedIRI="kt:responseFile"/></FunctionalDataProperty>
+  <DataPropertyDomain><DataProperty abbreviatedIRI="kt:responseFile"/><Class abbreviatedIRI="kt:TestResult"/></DataPropertyDomain>
+  <DataPropertyRange><DataProperty abbreviatedIRI="kt:responseFile"/><Datatype abbreviatedIRI="xsd:string"/></DataPropertyRange>
 
+  <!-- ===== The kinds of individuals do not overlap ===== -->
+  <DisjointClasses>
+    <Class abbreviatedIRI="kt:Test"/>
+    <Class abbreviatedIRI="kt:ExpectedResponse"/>
+    <Class abbreviatedIRI="kt:TestSuite"/>
+    <Class abbreviatedIRI="kt:RunConfig"/>
+    <Class abbreviatedIRI="kt:SystemConfig"/>
+    <Class abbreviatedIRI="kt:Channel"/>
+    <Class abbreviatedIRI="kt:StatisticBound"/>
+    <Class abbreviatedIRI="kt:Reasoner"/>
+    <Class abbreviatedIRI="kt:Issue"/>
+    <Class abbreviatedIRI="kt:ConformanceRun"/>
+    <Class abbreviatedIRI="kt:TestResult"/>
+  </DisjointClasses>
 </Ontology>

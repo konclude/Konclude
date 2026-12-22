@@ -31,6 +31,17 @@ namespace Konclude {
 			COWL2FunctionalJAVACCOntologyStreamParser::COWL2FunctionalJAVACCOntologyStreamParser(COntologyBuilder* ontologyBuilder) : mOntologyBuilder(ontologyBuilder) {
 				mError = false;
 				mParsingError = false;
+				mAnnotationSkipping = false;
+			}
+
+
+			COWL2FunctionalJAVACCOntologyStreamParser* COWL2FunctionalJAVACCOntologyStreamParser::setAnnotationSkipping(bool skipping) {
+				mAnnotationSkipping = skipping;
+				return this;
+			}
+
+			bool COWL2FunctionalJAVACCOntologyStreamParser::isAnnotationSkipping() const {
+				return mAnnotationSkipping;
 			}
 
 
@@ -51,6 +62,7 @@ namespace Konclude {
 				mStreamReader = new CQtIODeviceStreamReader(ioDevice);
 				mCharStream = new CharStream(mStreamReader);
 				mTokenManager = new COWL2FunctionalStyleParserTokenManager(mCharStream);
+				mTokenManager->setAnnotationSkipping(mAnnotationSkipping);
 				mErrorHandler = new COWL2FunctionalStyleParserErrorHandler();
 				mParser = new CConcreteOWL2FunctionalStyleParser(mOntologyBuilder,mTokenManager);
 				mParser->setErrorHandler(mErrorHandler);
@@ -65,7 +77,19 @@ namespace Konclude {
 				if (skippedHasKeyAxiomCount > 0 && !mParsingError) {
 					LOG(WARN,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped %1 HasKey axiom(s), keys are not supported and reasoning results may be incomplete.").arg(skippedHasKeyAxiomCount),this);
 				}
+				cint64 skippedDLSafeRuleCount = mParser->getSkippedDLSafeRuleCount();
+				if (skippedDLSafeRuleCount > 0 && !mParsingError) {
+					LOG(WARN,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped %1 DL-safe rule(s) with unsupported atoms (built-in, data range, data property or class atoms on individuals), reasoning results may be incomplete.").arg(skippedDLSafeRuleCount),this);
+				}
+				cint64 skippedAnnotationCount = mTokenManager->getSkippedAnnotationCount();
+				if (skippedAnnotationCount > 0 && !mParsingError) {
+					LOG(INFO,"::Konclude::Parser::FunctionalJAVACC::OntologyStreamParser",logTr("Skipped the content of %1 annotation(s) without checking it, annotations are not used for reasoning.").arg(skippedAnnotationCount),this);
+				}
+				// the parser deletes the token manager and the token manager the character stream, but the
+				// stream reader and the error handler that are passed in are owned here
 				delete mParser;
+				delete mStreamReader;
+				delete mErrorHandler;
 				return !mParsingError;
 			}
 

@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/definition-building#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/definition-building/repeated-definition-body>
+Declaration(Class(:N)) Declaration(Class(:M)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D)) Declaration(Class(:E))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(ObjectProperty(:t))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+EquivalentClasses(:N ObjectIntersectionOf(:B ObjectAllValuesFrom(:r :E))) SubClassOf(:N ObjectIntersectionOf(:B ObjectAllValuesFrom(:r :E))) SubClassOf(:N :B) SubClassOf(:N ObjectAllValuesFrom(:r :E)) SubClassOf(:C :B) SubClassOf(:C ObjectAllValuesFrom(:r :E)) ClassAssertion(:B :a) ClassAssertion(ObjectAllValuesFrom(:r :E) :a)
+)

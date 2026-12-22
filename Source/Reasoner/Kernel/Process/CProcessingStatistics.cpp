@@ -119,6 +119,7 @@ namespace Konclude {
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYSTRUCTUREMERGEBRANCHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-structure-merge-branch-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statMULTIPLICITYSHIFTCHECKCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"multiplicity-shift-check-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCOUNTEDREFUSEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-counted-refused-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGATMOSTREFUSEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-at-most-refused-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCONCEPTEXPANSIONCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-concept-expansion-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCANDIDATEREGARDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-candidate-regarded-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statSIGNATUREMIRRORINGBLOCKINGCANDIDATEREGARDEDINVALIDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"signature-mirroring-blocking-candidate-regarded-invalid-count");
@@ -161,6 +162,9 @@ namespace Konclude {
 
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGEINITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-initialization-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYCHOOCECOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-choose-qualify-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYEXCLUDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-qualify-excluded-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYDEFERREDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-qualify-deferred-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEQUALIFYSATURATIONEXCLUDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-qualify-saturation-excluded-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGECOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODEMERGENEWNOMINALINITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-merging-new-nominals-initialization-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statINDINODESMERGEABLETESTCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"individual-nodes-mergeable-test-count");
@@ -198,6 +202,7 @@ namespace Konclude {
 
 				const CProcessingStatisticDescription CProcessingStatistics::statOREXECUTIONINITCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-initialization-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statOREXECUTIONCONTINUECOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-continuation-count");
+				const CProcessingStatisticDescription CProcessingStatistics::statORDISJUNCTSATURATIONEXCLUDEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-disjunct-saturation-excluded-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statORINSTANTCONTAINSEXECUTEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-instant-contains-branch-executing-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statORTRIGGEREDDELAYEDEXECUTEDCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-trigger-delayed-executing-count");
 				const CProcessingStatisticDescription CProcessingStatistics::statORTRIGGERSEARCHCOUNT(registratorInstance,++CProcessingStatistics::statisticCount,"or-processing-trigger-search-count");

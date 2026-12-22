@@ -184,9 +184,9 @@ namespace Konclude {
 					void decRemainingPossibleSubsumptionTestingCount(COptimizedKPSetClassOntologyClassificationItem *optKPSetClassificationItem, COptimizedKPSetClassPossibleSubsumptionMap* posSubsumMap, bool subsumptionConfirmed);
 
 
-					CIndividualSaturationProcessNode* getSaturationIndividualNodeForConcept(CConcept* concept, bool negated);
+					CIndividualSaturationProcessNode* getSaturationIndividualNodeForConcept(CConcreteOntology* ontology, CConcept* concept, bool negated);
 					bool hasCachedSaturationIndividualNodeAssociatedExpansionProplematicConcept(CCacheEntry* cacheEntry, CConcept* testingConcept);
-					CCacheEntry* getAssociatedSaturationCacheEntry(COptimizedKPSetClassTestingItem* classConItem);
+					CCacheEntry* getAssociatedSaturationCacheEntry(CConcreteOntology* ontology, COptimizedKPSetClassTestingItem* classConItem);
 
 				// protected variables
 				protected:

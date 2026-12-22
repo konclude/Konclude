@@ -37,23 +37,6 @@ namespace Konclude {
 
 
 
-			bool CReverseRoleAssertionGeneratorPreProcess::isAssertionChanged(CIndividual* indi, CIndividual* prevIndi, CRoleAssertionLinker* roleAssLinker, CPreProcessContext* context) {
-				if (!prevIndi) {
-					return true;
-				} else {
-					CIndividual* destIndi = roleAssLinker->getIndividual();
-					CRole* role = roleAssLinker->getRole();
-					for (CRoleAssertionLinker* prevRoleAssLinkerIt = prevIndi->getAssertionRoleLinker(); prevRoleAssLinkerIt; prevRoleAssLinkerIt = prevRoleAssLinkerIt->getNext()) {
-						if (prevRoleAssLinkerIt->getIndividual()->getIndividualID() == destIndi->getIndividualID() && prevRoleAssLinkerIt->getRole() == role) {
-							return false;
-						}
-					}
-					return true;
-				}
-			}
-
-
-
 			CConcreteOntology *CReverseRoleAssertionGeneratorPreProcess::preprocess(CConcreteOntology *ontology, CPreProcessContext* context) {
 
 
@@ -77,109 +60,18 @@ namespace Konclude {
 
 					if (indiCount > 0) {
 
-						if (ontology->getDataBoxes()->isInitialBuild()) {
+						// all individuals belong to this ontology version, see CIndividualLocalizationPreProcess
+						for (qint64 i = 0; i < indiCount; ++i) {
+							CIndividual* indi = mIndiVec->getLocalData(i);
 
-							for (qint64 i = 0; i < indiCount; ++i) {
-								CIndividual* indi = mIndiVec->getLocalData(i);
-
-								if (indi) {
-									for (CRoleAssertionLinker* roleAssLinkerIt = indi->getAssertionRoleLinker(); roleAssLinkerIt; roleAssLinkerIt = roleAssLinkerIt->getNext()) {
-										CIndividual* otherIndi = roleAssLinkerIt->getIndividual();
-										CReverseRoleAssertionLinker* revAssLinker = CObjectAllocator<CReverseRoleAssertionLinker>::allocateAndConstruct(mBoxMemMan);
-										revAssLinker->initReverseRoleAssertionLinker(roleAssLinkerIt,indi);
-										otherIndi->addReverseAssertionRoleLinker(revAssLinker);
-									}
-								}
-							}
-						} else {
-							bool deletedABoxAssertions = ontology->getIncrementalRevisionData()->getAxiomChangeData()->hasDeletedABoxAxioms();
-							QSet<cint64> directUpdateIndividualSet;
-							QSet<cint64> reverseAssUpdateIndividualSet;
-							QSet<CReverseRoleAssertionLinker*> validAssIndividualSet;
-
-							for (qint64 i = 0; i < indiCount; ++i) {
-								CIndividual* indi = mIndiVec->getLocalData(i);
-								if (indi) {
-									directUpdateIndividualSet.insert(i);
-									if (deletedABoxAssertions) {
-										CIndividual* prevIndividual = mIndiVec->getReferenceData(i);
-										for (CRoleAssertionLinker* roleAssLinkerIt = indi->getAssertionRoleLinker(); roleAssLinkerIt; roleAssLinkerIt = roleAssLinkerIt->getNext()) {
-											CIndividual* otherIndi = roleAssLinkerIt->getIndividual();
-											if (isAssertionChanged(indi,prevIndividual,roleAssLinkerIt,context)) {
-												reverseAssUpdateIndividualSet.insert(otherIndi->getIndividualID());
-											}
-										}
-										if (prevIndividual) {
-											for (CRoleAssertionLinker* prevRoleAssLinkerIt = prevIndividual->getAssertionRoleLinker(); prevRoleAssLinkerIt; prevRoleAssLinkerIt = prevRoleAssLinkerIt->getNext()) {
-												CIndividual* otherIndi = prevRoleAssLinkerIt->getIndividual();
-												if (isAssertionChanged(prevIndividual,indi,prevRoleAssLinkerIt,context)) {
-													reverseAssUpdateIndividualSet.insert(otherIndi->getIndividualID());
-												}
-											}
-										}
-										if (!indi->getIndividualNominalConcept() && prevIndividual->getIndividualNominalConcept()) {
-											indi->setIndividualNominalConcept(prevIndividual->getIndividualNominalConcept());											
-										}
-									}
-								}
-							}
-
-							for (QSet<cint64>::const_iterator indiIt = directUpdateIndividualSet.constBegin(), indiItEnd = directUpdateIndividualSet.constEnd(); indiIt != indiItEnd; ++indiIt) {
-								cint64 indiID = *indiIt;
-								CIndividual* individual = mIndiVec->getLocalData(indiID);
-								CIndividual* prevIndividual = mIndiVec->getReferenceData(individual->getIndividualID());
-								if (prevIndividual) {
-									for (CReverseRoleAssertionLinker* prevRevRoleAssLinkerIt = prevIndividual->getReverseAssertionRoleLinker(); prevRevRoleAssLinkerIt; prevRevRoleAssLinkerIt = prevRevRoleAssLinkerIt->getNext()) {
-										CIndividual* otherIndi = prevRevRoleAssLinkerIt->getIndividual();
-										if (!directUpdateIndividualSet.contains(otherIndi->getIndividualID())) {
-											CReverseRoleAssertionLinker* revAssLinker = CObjectAllocator<CReverseRoleAssertionLinker>::allocateAndConstruct(mBoxMemMan);
-											revAssLinker->initReverseRoleAssertionLinker(prevRevRoleAssLinkerIt->getRoleAssertion(),otherIndi);
-											individual->addReverseAssertionRoleLinker(revAssLinker);
-										}
-									}
-								}
-							}
-
-
-
-							for (QSet<cint64>::const_iterator indiIt = reverseAssUpdateIndividualSet.constBegin(), indiItEnd = reverseAssUpdateIndividualSet.constEnd(); indiIt != indiItEnd; ++indiIt) {
-								cint64 indiID = *indiIt;
-								bool local = false;
-								CIndividual* individual = mIndiVec->getData(indiID,&local);
-								if (!local) {
-									CIndividual* locIndividual = CConceptRoleIndividualLocator::getLocatedIndividual(individual,ontology);
-									locIndividual->setAssertionRoleLinker(individual->getAssertionRoleLinker());
-
-									for (CReverseRoleAssertionLinker* prevRevRoleAssLinkerIt = individual->getReverseAssertionRoleLinker(); prevRevRoleAssLinkerIt; prevRevRoleAssLinkerIt = prevRevRoleAssLinkerIt->getNext()) {
-										CIndividual* otherIndi = prevRevRoleAssLinkerIt->getIndividual();
-										if (!directUpdateIndividualSet.contains(otherIndi->getIndividualID())) {
-											CReverseRoleAssertionLinker* revAssLinker = CObjectAllocator<CReverseRoleAssertionLinker>::allocateAndConstruct(mBoxMemMan);
-											revAssLinker->initReverseRoleAssertionLinker(prevRevRoleAssLinkerIt->getRoleAssertion(),otherIndi);
-											locIndividual->addReverseAssertionRoleLinker(revAssLinker);
-										}
-									}
-								}
-							}
-
-							for (QSet<cint64>::const_iterator indiIt = directUpdateIndividualSet.constBegin(), indiItEnd = directUpdateIndividualSet.constEnd(); indiIt != indiItEnd; ++indiIt) {
-								cint64 indiID = *indiIt;
-								CIndividual* individual = mIndiVec->getLocalData(indiID);
-								CIndividual* prevIndividual = mIndiVec->getReferenceData(indiID);
-								for (CRoleAssertionLinker* roleAssLinkerIt = individual->getAssertionRoleLinker(); roleAssLinkerIt; roleAssLinkerIt = roleAssLinkerIt->getNext()) {
+							if (indi) {
+								for (CRoleAssertionLinker* roleAssLinkerIt = indi->getAssertionRoleLinker(); roleAssLinkerIt; roleAssLinkerIt = roleAssLinkerIt->getNext()) {
 									CIndividual* otherIndi = roleAssLinkerIt->getIndividual();
-									if (directUpdateIndividualSet.contains(otherIndi->getIndividualID()) || reverseAssUpdateIndividualSet.contains(otherIndi->getIndividualID())) {
-
-										//CIndividual* locOtherIndi = mIndiVec->getLocalData(otherIndi->getIndividualID());
-										CIndividual* locOtherIndi = CConceptRoleIndividualLocator::getLocatedIndividual(otherIndi,ontology);
-										CReverseRoleAssertionLinker* revAssLinker = CObjectAllocator<CReverseRoleAssertionLinker>::allocateAndConstruct(mBoxMemMan);
-										revAssLinker->initReverseRoleAssertionLinker(roleAssLinkerIt,individual);
-										locOtherIndi->addReverseAssertionRoleLinker(revAssLinker);
-									}
+									CReverseRoleAssertionLinker* revAssLinker = CObjectAllocator<CReverseRoleAssertionLinker>::allocateAndConstruct(mBoxMemMan);
+									revAssLinker->initReverseRoleAssertionLinker(roleAssLinkerIt,indi);
+									otherIndi->addReverseAssertionRoleLinker(revAssLinker);
 								}
 							}
-
-
-
 						}
 
 					}

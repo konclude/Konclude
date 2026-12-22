@@ -58,6 +58,7 @@ namespace Konclude {
 				// public variables
 				public:
 					QString mId;                            // test individual
+					QString mControlOntologyIRI;            // ontology IRI of the control ontology that describes the test
 					CConformanceTask::TYPE mTask;           // task kind the test asked for
 					QString mInterface;                     // interface the test ran on ("CommandLine" | "OWLlink" | ...)
 					CConformanceOutcome::TYPE mOutcome;     // PASS/KNOWN/FAIL/FIXED/TIMEOUT/FLAKY
@@ -77,6 +78,7 @@ namespace Konclude {
 					QString mRunConfigId;                   // run configuration of this execution
 					QString mRunConfigName;                 // run configuration name used in reports
 					QString mSystemConfigPath;              // '-c' file of this execution, may be empty
+					QString mSystemConfigId;                // kt:SystemConfig individual of this execution, empty for the runner default
 					QString mSystemConfigName;              // system configuration name used in reports
 					QStringList mKnownIssueIds;             // issues linked to the test
 					QStringList mKnownIssueTypes;           // issue types, parallel to mKnownIssueIds

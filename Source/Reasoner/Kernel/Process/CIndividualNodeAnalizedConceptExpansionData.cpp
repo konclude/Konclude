@@ -44,6 +44,7 @@ namespace Konclude {
 						mLastConceptSignature = prevData->mLastConceptSignature;
 						mInvalidBlocker = prevData->mInvalidBlocker;
 						mNonDetExpansionLinker = prevData->mNonDetExpansionLinker;
+						mAtMostConceptLinker = prevData->mAtMostConceptLinker;
 					} else {
 						mLastConceptCount = 0;
 						mLastConDes = nullptr;
@@ -53,6 +54,7 @@ namespace Konclude {
 						mLastConceptSignature = 0;
 						mInvalidBlocker = false;
 						mNonDetExpansionLinker = nullptr;
+						mAtMostConceptLinker = nullptr;
 					}
 					return this;
 				}
@@ -137,6 +139,19 @@ namespace Konclude {
 				CIndividualNodeAnalizedConceptExpansionData* CIndividualNodeAnalizedConceptExpansionData::addAnalysedNonDeterministicConceptExpansionLinker(CXLinker<CConceptDescriptor*>* linker) {
 					if (linker) {
 						mNonDetExpansionLinker = linker->append(mNonDetExpansionLinker);
+					}
+					return this;
+				}
+
+
+				CXLinker<CConceptDescriptor*>* CIndividualNodeAnalizedConceptExpansionData::getAnalysedAtMostConceptLinker() {
+					return mAtMostConceptLinker;
+				}
+
+
+				CIndividualNodeAnalizedConceptExpansionData* CIndividualNodeAnalizedConceptExpansionData::addAnalysedAtMostConceptLinker(CXLinker<CConceptDescriptor*>* linker) {
+					if (linker) {
+						mAtMostConceptLinker = linker->append(mAtMostConceptLinker);
 					}
 					return this;
 				}

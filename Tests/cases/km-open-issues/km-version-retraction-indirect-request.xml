@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A ⊑ B and B ⊑ C are told, then B ⊑ C is retracted. A ⊑ C does not follow any more, but A still uses the old B. Expected, in response order: true, false. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#B"/></owl:SubClassOf><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:SubClassOf></Tell>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSubsumedBy>
+  <Retract kb="http://konclude.test/kb/version"><owl:SubClassOf><owl:Class IRI="http://t.konclude.test/version#B"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:SubClassOf></Retract>
+  <IsClassSubsumedBy kb="http://konclude.test/kb/version"><owl:Class IRI="http://t.konclude.test/version#A"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsClassSubsumedBy>
+</RequestMessage>

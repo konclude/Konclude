@@ -77,6 +77,10 @@ namespace Konclude {
 					CConsistence* setConsistenceModelData(CConsistenceData* consData);
 
 
+					//! True if the completion graphs of the consistency data contain all individuals, i.e. if a later ontology version can continue them.
+					bool isCompletionGraphComplete();
+					CConsistence* setCompletionGraphComplete(bool complete);
+
 					bool areIndividualsRepresentativelyStored();
 					bool areAllIndividualsRepresentativelyStored();
 
@@ -99,6 +103,7 @@ namespace Konclude {
 					CConsistenceData* mConsData;
 					bool mRepresentativelyStored;
 					bool mAllRepresentativelyStored;
+					bool mCompletionGraphComplete;
 
 					CConsistenceStatistics* mStatsColl;
 

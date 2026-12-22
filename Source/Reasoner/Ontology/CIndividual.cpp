@@ -157,6 +157,14 @@ namespace Konclude {
 					addAssertionConceptLinker(assLinker);
 					assConIt = assConIt->getNext();
 				}
+				// the other individual of a role assertion can be replaced for the ontology version of the copy, i.e. the linkers are copied
+				for (CRoleAssertionLinker* assRoleIt = individual->mAssertionRoleLinker; assRoleIt; assRoleIt = assRoleIt->getNext()) {
+					CRoleAssertionLinker* assLinker = CObjectAllocator< CRoleAssertionLinker >::allocateAndConstruct(memMan);
+					assLinker->initRoleAssertionLinker(assRoleIt->getRole(),assRoleIt->getIndividual());
+					addAssertionRoleLinker(assLinker);
+				}
+				// data assertion linkers are not changed and added ones are prepended, i.e. they can be shared
+				mAssertionDataLinker = individual->mAssertionDataLinker;
 
 				mNominalConcept = individual->mNominalConcept;
 				mAnonymousIndividual = individual->mAnonymousIndividual;

@@ -32,6 +32,8 @@
 #include "CConcreteOntologyBuildDataUpdater.h"
 #include "CExpressionSplitter.h"
 #include "CExpressionHasher.h"
+#include "CClassDefinitionBuildDecision.h"
+#include "CClassTermOccurrenceSubExpressionVisitor.h"
 
 
 // Other includes
@@ -112,6 +114,16 @@ namespace Konclude {
 					bool setIndividualAssertionDataFromDataLiteralTerm(CIndividual* individual, CDataPropertyTermExpression* dataPropTermExp, CDataLiteralExpression* dataLitExp);
 
 					bool buildClassConcept(CClassTermExpression* classTermExp);
+					bool buildClassAxiom(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom);
+
+					bool readDefinitionBuildingConfiguration();
+					bool demoteNegativeDefinitionCycles();
+					void collectDefinitionCycleEdges(CConcept* concept, bool negated, cint64 sourceIndex, QHash<CConcept*, cint64>& definitionIndexHash, QVector< QList< QPair<cint64, bool> > >& edgeVec, QSet< QPair<CConcept*, bool> >& visitedSet);
+					const CClassDefinitionBuildDecision& getClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
+					CClassDefinitionBuildDecision createClassDefinitionBuildDecision(CClassTermExpression* namedClassExp);
+					CClassTermExpression* getDefinitionBody(CClassTermExpression* namedClassExp, CClassAxiomExpression* classAxiom);
+					CClassTermExpression* getDefinedNamedClass(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom);
+					bool isEntailedByDefinitionBodies(CClassTermExpression* superClassExp, const QList<CClassTermExpression*>& bodyList);
 					bool buildConceptSubClassInclusion(CClassTermExpression* subClassExp, CClassTermExpression* inclusionClassExp, bool negate = false);
 					bool buildConceptEquivalentClass(CClassTermExpression* classExp1, CClassTermExpression* classExp2);
 					bool buildPermutableConceptEquivalentClass(CClassTermExpression* classExp1, CClassTermExpression* classExp2);
@@ -134,6 +146,7 @@ namespace Konclude {
 
 					
 					bool buildIndividualIndi(CIndividualTermExpression* indiTermExp);
+					void updateIndividualAssertionAxiom(CIndividualTermExpression* indiTermExp, CAssertionAxiomExpression* assAxiomExp, bool tellAxiom);
 
 					CRoleChain* buildRoleChainForSubObjectPropertyOfExpression(CSubObjectPropertyOfExpression* subObPropExp);
 					CRoleChain* buildRoleChainForTransetiveObjectPropertyExpression(CTransetiveObjectPropertyExpression* objPropAxiomExp);
@@ -145,6 +158,7 @@ namespace Konclude {
 					
 					CConcept* getConceptForDataRangeTerm(CDataRangeTermExpression* dataRangeExp, bool forceLocalisation = false);
 					CDatatype* getDatatypeForDatatypeExpression(CDatatypeExpression* datatypeExp, bool forceLocalisation = false);
+					CConcept* getExistingNominalConceptForClassTerm(CClassTermExpression* classTermExp);
 					CDataLiteral* getDataLiteralForLiteralExpression(CDataLiteralExpression* dataLiteralExp, bool forceLocalisation = false);
 
 					bool updateName(CNamedItem* item, const QString& name);
@@ -328,6 +342,14 @@ namespace Konclude {
 
 					QList<CIndividualTermExpression*> mLateIndiNominalConceptCreationList;
 					bool mNominalConceptCreationRequired;
+
+					// switches of the definition building (Konclude.Calculation.Preprocessing.DefinitionBuilding.*)
+					bool mIgnoreTopSubClassAxioms;
+					bool mIgnoreDefinitionRepeatingSubClassAxioms;
+					bool mKeepFirstOfSeveralDefinitionsLazy;
+					bool mDemoteNegativeDefinitionCycles;
+					// decisions for the named classes with definitions of this build, made before their axioms are built
+					QHash<CClassTermExpression*, CClassDefinitionBuildDecision> mClassDefinitionBuildDecisionHash;
 
 
 					COntologyTriplesAssertionsAccessor* mIndexedTriplesAssertionAccessor;

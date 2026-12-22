@@ -1,0 +1,18 @@
+Prefix(:=<http://konclude.test/fsa/comments#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<http://konclude.test/fsa/comments>
+Declaration(Class(:A))
+Declaration(Class(:B))
+Declaration(Class(:C))
+Declaration(NamedIndividual(:a))
+AnnotationAssertion # a comment between the keyword and the bracket )
+	(rdfs:label :A "A")
+ClassAssertion(:A :a)
+AnnotationAssertion(rdfs:comment # a comment ( inside the annotation
+	:A "A, see the comment")
+SubClassOf(:A :B)
+AnnotationAssertion(rdfs:comment :B "B") # ) a comment after the annotation
+SubClassOf(:B :C)
+DisjointClasses(:A :C)
+)

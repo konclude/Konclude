@@ -57,7 +57,13 @@ namespace Konclude {
 				template <typename Functor>
 				static void run(Functor functor) {
 					if (QThreadPool::globalInstance()->maxThreadCount() > 1) {
-						QtConcurrent::run(functor);
+						// The task is counted until it is finished, so that the process can wait
+						// for it before the reasoner's data and the logger are destroyed.
+						addRunningTask();
+						QtConcurrent::run([functor]() mutable {
+							functor();
+							removeRunningTask();
+						});
 					} else {
 						// Without a second thread in the default thread pool the task is processed
 						// by the calling thread. It must not be handed over to the pool, because
@@ -66,6 +72,11 @@ namespace Konclude {
 						functor();
 					}
 				}
+
+				//! Waits until all tasks started with run() are finished. Other tasks of the
+				//! default thread pool (for instance the placeholder tasks that block pool
+				//! threads until the reasoner is closed) are not awaited.
+				static void waitForRunningTasks();
 
 
 			// protected methods
@@ -76,9 +87,14 @@ namespace Konclude {
 
 			// private methods
 			private:
+				static void addRunningTask();
+				static void removeRunningTask();
 
 			// private variables
 			private:
+				static QMutex mRunningTaskMutex;
+				static QWaitCondition mRunningTaskFinishedCondition;
+				static qint64 mRunningTaskCount;
 		};
 
 

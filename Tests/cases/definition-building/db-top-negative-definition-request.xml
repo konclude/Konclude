@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-top-negative-definition. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/top-negative-definition"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/top-negative-definition"><OntologyIRI IRI="file:db-top-negative-definition.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/top-negative-definition"/>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#D"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:ObjectComplementOf></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#E"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/top-negative-definition"><owl:ClassAssertion><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:NamedIndividual IRI="http://konclude.test/definition-building#a"/></owl:ClassAssertion></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/top-negative-definition"><owl:ObjectIntersectionOf><owl:Class IRI="http://konclude.test/definition-building#N"/><owl:Class IRI="http://konclude.test/definition-building#D"/></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <ReleaseKB kb="http://konclude.test/definition-building/top-negative-definition"/>
+</RequestMessage>

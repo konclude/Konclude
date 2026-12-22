@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResponseMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+ <!-- Expected response for rule-owllink-tell-same-individual-body-request.xml (HermiT 1.4.5 answers the told ontology consistent). --><KB kb="http://konclude.test/rules/rule-owllink-tell-same-individual-body"/>
+ <OK/>
+ <BooleanResponse result="true"/>
+ <OK/>
+</ResponseMessage>

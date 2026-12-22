@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- s(c,c) is told, retracted and told again. The last change counts. Expected, in response order: true, true, true, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:Declaration><owl:Class IRI="http://t.konclude.test/version#C"/></owl:Declaration><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ObjectPropertyAssertion></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Retract kb="http://konclude.test/kb/version"><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ObjectPropertyAssertion></Retract>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ObjectPropertyAssertion></Tell>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:Class IRI="http://t.konclude.test/version#C"/></owl:ObjectAllValuesFrom><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ClassAssertion></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:Class IRI="http://t.konclude.test/version#C"/></IsInstanceOf>
+</RequestMessage>

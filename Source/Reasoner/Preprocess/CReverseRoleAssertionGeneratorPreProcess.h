@@ -71,7 +71,6 @@ namespace Konclude {
 
 				// private methods
 				private:
-					bool isAssertionChanged(CIndividual* indi, CIndividual* prevIndi, CRoleAssertionLinker* roleAssLinker, CPreProcessContext* context);
 
 				// private variables
 				private:

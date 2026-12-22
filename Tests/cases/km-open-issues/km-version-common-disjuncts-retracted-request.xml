@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- With a = c, both alternatives of {a,c} contain {a} and {c}. The saturation stored this with the concept, it was still used after a = c was retracted. Expected, in response order: true, true. -->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/kb/version"/>
+  <Tell kb="http://konclude.test/kb/version"><owl:EquivalentClasses><owl:Class IRI="http://t.konclude.test/version#D"/><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ObjectOneOf></owl:EquivalentClasses><owl:SameIndividual><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:SameIndividual></Tell>
+  <IsInstanceOf kb="http://konclude.test/kb/version"><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:Class IRI="http://t.konclude.test/version#D"/></IsInstanceOf>
+  <Tell kb="http://konclude.test/kb/version"><owl:ObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:NamedIndividual IRI="http://t.konclude.test/version#b"/></owl:ObjectPropertyAssertion></Tell>
+  <Tell kb="http://konclude.test/kb/version"><owl:ClassAssertion><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:ObjectOneOf><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ObjectOneOf></owl:ObjectAllValuesFrom><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:ClassAssertion><owl:NegativeObjectPropertyAssertion><owl:ObjectProperty IRI="http://t.konclude.test/version#s"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/></owl:NegativeObjectPropertyAssertion></Tell>
+  <Retract kb="http://konclude.test/kb/version"><owl:SameIndividual><owl:NamedIndividual IRI="http://t.konclude.test/version#a"/><owl:NamedIndividual IRI="http://t.konclude.test/version#c"/></owl:SameIndividual></Retract>
+  <IsKBSatisfiable kb="http://konclude.test/kb/version"/>
+</RequestMessage>

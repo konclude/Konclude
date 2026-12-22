@@ -54,6 +54,8 @@ namespace Konclude {
 
 			CConcreteOntology* CNegationTransformationPreProcess::continuePreprocessing() {
 				if (mOntology) {
+					// the link of a complement to its operand is itself negated if the operand has been negated by the lexical
+					// normalisation of a previous ontology version (e.g. an existential restriction as negated universal restriction)
 					CTBox* tbox = mOntology->getDataBoxes()->getTBox();
 					CABox *abox = mOntology->getDataBoxes()->getABox();
 					CRBox *rbox = mOntology->getDataBoxes()->getRBox();
@@ -68,9 +70,9 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *operands = concept->getOperandList();
 							while (operands) {
 								while (operands->getData()->getDefinitionOperatorTag() == CCNOT) {
-									CConcept *compConcept = operands->getData()->getOperandList()->getData();
-									operands->setData(compConcept);
-									operands->setNegated(!operands->isNegated());
+									CSortedNegLinker<CConcept *> *complementLinker = operands->getData()->getOperandList();
+									operands->setData(complementLinker->getData());
+									operands->setNegated(!(operands->isNegated() ^ complementLinker->isNegated()));
 								}
 								operands = operands->getNext();
 							}
@@ -89,9 +91,9 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *operandsDomIt = role->getDomainConceptList();
 							while (operandsDomIt) {
 								while (operandsDomIt->getData()->getDefinitionOperatorTag() == CCNOT) {
-									CConcept *compConcept = operandsDomIt->getData()->getOperandList()->getData();
-									operandsDomIt->setData(compConcept);
-									operandsDomIt->setNegated(!operandsDomIt->isNegated());
+									CSortedNegLinker<CConcept *> *complementLinker = operandsDomIt->getData()->getOperandList();
+									operandsDomIt->setData(complementLinker->getData());
+									operandsDomIt->setNegated(!(operandsDomIt->isNegated() ^ complementLinker->isNegated()));
 								}
 								operandsDomIt = operandsDomIt->getNext();
 							}
@@ -99,9 +101,9 @@ namespace Konclude {
 							CSortedNegLinker<CConcept *> *operandsRanIt = role->getRangeConceptList();
 							while (operandsRanIt) {
 								while (operandsRanIt->getData()->getDefinitionOperatorTag() == CCNOT) {
-									CConcept *compConcept = operandsRanIt->getData()->getOperandList()->getData();
-									operandsRanIt->setData(compConcept);
-									operandsRanIt->setNegated(!operandsRanIt->isNegated());
+									CSortedNegLinker<CConcept *> *complementLinker = operandsRanIt->getData()->getOperandList();
+									operandsRanIt->setData(complementLinker->getData());
+									operandsRanIt->setNegated(!(operandsRanIt->isNegated() ^ complementLinker->isNegated()));
 								}
 								operandsRanIt = operandsRanIt->getNext();
 							}
@@ -118,8 +120,9 @@ namespace Konclude {
 							for (CConceptAssertionLinker* conAssLinkerIt = indi->getAssertionConceptLinker(); conAssLinkerIt; conAssLinkerIt = conAssLinkerIt->getNext()) {
 								CConcept *compConcept = conAssLinkerIt->getData();
 								if (compConcept->getDefinitionOperatorTag() == CCNOT) {
-									conAssLinkerIt->setData(compConcept->getOperandList()->getData());
-									conAssLinkerIt->setNegation(!conAssLinkerIt->getNegation());
+									CSortedNegLinker<CConcept *> *complementLinker = compConcept->getOperandList();
+									conAssLinkerIt->setData(complementLinker->getData());
+									conAssLinkerIt->setNegation(!(conAssLinkerIt->getNegation() ^ complementLinker->isNegated()));
 								}
 							}
 						}

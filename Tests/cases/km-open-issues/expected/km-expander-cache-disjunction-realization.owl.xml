@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization, HermiT 1.4.5. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/45427#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/45427#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/45427#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/45427#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/45427#R0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/45427#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/45427#R2"/><NamedIndividual IRI="http://konclude.test/dlfuzz/45427#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/45427#x1"/></ClassAssertion>
+</Ontology>

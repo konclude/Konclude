@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected realization, HermiT 1.4.5. -->
+<Ontology xmlns="http://www.w3.org/2002/07/owl#">
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#a3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x0"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x1"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C3"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x2"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C0"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://konclude.test/dlfuzz/48353#C1"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x3"/></ClassAssertion>
+  <ClassAssertion><Class IRI="http://www.w3.org/2002/07/owl#Thing"/><NamedIndividual IRI="http://konclude.test/dlfuzz/48353#x4"/></ClassAssertion>
+</Ontology>

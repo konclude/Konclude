@@ -67,7 +67,7 @@ namespace Konclude {
 					case TYPE::SATISFIABILITY: return QString("kt:SatisfiabilityTest");
 					case TYPE::CLASS_CLASSIFICATION: return QString("kt:ClassClassificationTest");
 					case TYPE::CLASS_REALIZATION: return QString("kt:ClassRealizationTest");
-					case TYPE::OWLLINK: return QString();
+					case TYPE::OWLLINK: return QString("kt:OWLlinkTest");
 					case TYPE::SPARQL: return QString("kt:SparqlTest");
 				}
 				return QString();
@@ -101,6 +101,11 @@ namespace Konclude {
 					case TYPE::SPARQL: return positive ? QString("true") : QString("false");
 				}
 				return QString();
+			}
+
+
+			bool CConformanceTask::typeIsRequestKind(TYPE type) {
+				return type == TYPE::OWLLINK || type == TYPE::SPARQL;
 			}
 
 

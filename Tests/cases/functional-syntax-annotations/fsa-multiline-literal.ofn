@@ -1,0 +1,22 @@
+Prefix(:=<http://konclude.test/fsa/multiline-literal#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<http://konclude.test/fsa/multiline-literal>
+Declaration(Class(:A))
+Declaration(Class(:B))
+Declaration(Class(:C))
+Declaration(NamedIndividual(:a))
+AnnotationAssertion(rdfs:comment :A "a literal over several lines
+)
+ClassAssertion(:A :a))
+AnnotationAssertion(rdfs:label :A \"not an axiom\")
+# not a comment
+")
+ClassAssertion(:A :a)
+SubClassOf(:A :B)
+AnnotationAssertion(rdfs:comment :B "
+DisjointClasses(:A :C)
+")
+SubClassOf(:B :C)
+DisjointClasses(:A :C)
+)

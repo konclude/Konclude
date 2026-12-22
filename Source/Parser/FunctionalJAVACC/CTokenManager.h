@@ -30,6 +30,10 @@
 #include "FunctionalJAVACCSettings.h"
 
 
+#include "CTokenBase.h"
+#include "CharStream.h"
+
+
 // Other includes
 
 
@@ -47,12 +51,19 @@ namespace Konclude {
 		namespace FunctionalJAVACC {
 
 
-			/*! 
+			/*!
 			 *
 			 *		\class		CTokenManager
 			 *		\author		Andreas Steigmiller
 			 *		\version	0.1
-			 *		\brief		TODO
+			 *		\brief		Konclude specific part of the generated token manager
+			 *
+			 *		Annotations are never used for reasoning. If annotation skipping is activated, the lexical
+			 *		actions of the annotation keywords consume the parenthesised content of the annotation
+			 *		directly from the character stream (balanced parentheses outside of IRIs, quoted strings and
+			 *		comments), such that no tokens, strings or expressions are created for it. The scan calls
+			 *		CharStream::readChar non-virtually (the character stream is never subclassed), such that the
+			 *		call per character can be inlined.
 			 *
 			 */
 			class CTokenManager {
@@ -61,14 +72,27 @@ namespace Konclude {
 					//! Constructor
 					CTokenManager();
 
+					CTokenManager* setAnnotationSkipping(bool skipping);
+					bool isAnnotationSkipping() const;
+
+					//! Returns the number of annotations and annotation axioms whose content was skipped
+					cint64 getSkippedAnnotationCount() const;
+
 				// protected methods
 				protected:
+					//! Consumes the parenthesised content that follows an annotation keyword token if annotation skipping is activated
+					bool skipAnnotationContent(CharStream* stream, CTokenBase* token);
 
 				// protected variables
 				protected:
+					bool mAnnotationSkipping;
+					cint64 mSkippedAnnotationCount;
 
 				// private methods
 				private:
+					bool skipBlanksAndCommentsToOpenBracket(CharStream* stream);
+					bool skipToMatchingCloseBracket(CharStream* stream);
+					bool skipToCharacter(CharStream* stream, JAVACC_CHAR_TYPE endCharacter, bool escaping);
 
 				// private variables
 				private:

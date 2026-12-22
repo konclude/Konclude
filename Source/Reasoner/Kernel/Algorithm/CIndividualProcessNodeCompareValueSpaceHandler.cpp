@@ -643,6 +643,25 @@ namespace Konclude {
 
 
 
+									// the bounds are not moved by excluded values: if exactly one value between them is not excluded, the node has this value
+									// and the triggers for exactly this value have to be fired as well (e.g., for xsd:boolean without true)
+									if (!minValue->isEqualTo(maxValue) && remainingRequiredValuesCount == 1 && !valueCounter.hasValueAchieved(remainingRequiredValuesCount) && triggerIt.hasNext()) {
+										CDatatypeValueSpaceValuesCounter possibleValueCounter;
+										if (compareValueSpaceMap->countIntervalValues(minValue,minValueInclusive,maxValue,maxValueInclusive,&possibleValueCounter) && !possibleValueCounter.isInfinite() && possibleValueCounter.getValueCount() == 1) {
+											CDatatypeValueSpaceTriggeringIterator singleValueTriggerIt = triggerIt;
+											bool singleValueFound = false;
+											while (!singleValueFound && singleValueTriggerIt.hasNext()) {
+												CDatatypeValueSpaceTriggeringData* triggeringData = singleValueTriggerIt.next();
+												CDataLiteralCompareValue* currentValue = triggeringData->getValue();
+												CDatatypeValueSpaceConceptTriggeringData* directValueTriggeringConceptData = triggeringData->getDirectValueTriggeringData();
+												if (directValueTriggeringConceptData->hasCompleteConceptTriggers() && !compareValueSpaceMap->isValueExcluded(currentValue)) {
+													singleValueFound = true;
+													compareValueSpaceMap->addIntervalExclusionDependencies(minValue,minValueInclusive,maxValue,maxValueInclusive,depCollection);
+													conceptTriggerLinker = addConceptLinkerCollectionDependency(indiProcNode,conceptTriggerLinker,directValueTriggeringConceptData->getCompleteConceptTriggerLinker(),depCollection,calcAlgContext);
+												}
+											}
+										}
+									}
 									if (minValue->isEqualTo(maxValue) && remainingRequiredValuesCount == 1 && !valueCounter.hasValueAchieved(remainingRequiredValuesCount) && triggerIt.hasNext()) {
 
 										CDatatypeValueSpaceTriggeringIterator valueDirectionTriggerIt = triggerIt;

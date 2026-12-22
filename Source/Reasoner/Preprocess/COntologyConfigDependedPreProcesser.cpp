@@ -192,6 +192,13 @@ namespace Konclude {
 						reportLog("Stopped ontology revision assignment preprocessing.");
 						delete ontAssignNorm;
 					}
+					// before the mapping update and the processing data extender, which handle the individuals of this ontology version
+					COntologyPreProcess *indiLocalization = new CIndividualLocalizationPreProcess();
+					reportLog("Starting individual localization preprocessing.");
+					indiLocalization->preprocess(ontology,&preprocessingContext);
+					reportLog("Stopped individual localization preprocessing.");
+					delete indiLocalization;
+
 					if (CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.OntologyMappingUpdate",true)) {
 						COntologyPreProcess *onPreProc = new CMappingUpdaterPreProcess();
 						reportLog("Starting ontology mapping update preprocessing.");

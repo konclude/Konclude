@@ -62,6 +62,10 @@ namespace Konclude {
 					virtual ~COntologyStringMapping();
 
 					COntologyStringMapping* referenceStringMapping(COntologyStringMapping* stringMapping);
+					//! References the mappings from names to concepts, roles and individuals, which are filled by the preprocessing.
+					COntologyStringMapping* referenceNameMapping(COntologyStringMapping* stringMapping);
+					//! References the prefixes, which are filled by the loading.
+					COntologyStringMapping* referencePrefixMapping(COntologyStringMapping* stringMapping);
 
 					CMAPPINGHASH<CStringRefStringHasher,CConcept*>* getClassNameConceptMappingHash(bool create = true);
 					CMAPPINGHASH<CStringRefStringHasher,CRole*>* getPropertyNameRoleMappingHash(bool create = true);

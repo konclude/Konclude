@@ -37,6 +37,7 @@
 
 // Other includes
 #include "Parser/Expressions/CRuleDifferentIndividualsAtomTermExpression.h"
+#include "Parser/Expressions/CRuleSameIndividualAtomTermExpression.h"
 #include "Parser/Expressions/CRulePropertyAtomTermExpression.h"
 #include "Parser/Expressions/CRuleClassAtomTermExpression.h"
 #include "Parser/Expressions/CRuleAtomListBodyExpression.h"
@@ -285,7 +286,14 @@ namespace Konclude {
 				CRuleAtomListBodyExpression* parseRuleAtomBodyNode(CStreamParseStackObject* parseStackObj);
 				CRuleAtomListHeadExpression* parseRuleAtomHeadNode(CStreamParseStackObject* parseStackObj);
 
-				CRuleDifferentIndividualsAtomTermExpression* parseRuleDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj);
+				CRuleAtomTermExpression* parseRuleSameIndividualAtomNode(CStreamParseStackObject* parseStackObj);
+				//! Class atom {a}(?x) or (not {a})(?x) for a same or different individuals atom with the individual a and the variable ?x, nullptr otherwise
+				CRuleAtomTermExpression* parseRuleIndividualRelationAtomWithIndividualNode(CStreamParseStackObject* parseStackObj, bool same);
+				//! Whether the first individual argument of the atom comes before its first variable argument
+				bool isRuleAtomIndividualArgumentFirst(CStreamParseStackObject* parseStackObj);
+				CRuleAtomTermExpression* parseRuleDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj);
+				//! Records that an atom of the rule being parsed cannot be translated, so that the rule is skipped
+				CBuildExpression* skipUnsupportedRuleAtom(CBuildExpression* atomExpression);
 
 
 				void parseRuleNode(CStreamParseStackObject* parseStackObj);
@@ -309,7 +317,9 @@ namespace Konclude {
 				void jumpFunctionParseRuleObjectPropertyAtomNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseRuleDataPropertyAtomNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseRuleClassAtomNode(CStreamParseStackObject* parseStackObj);
+				void jumpFunctionParseSameIndividualAtomNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseDifferentIndividualsAtomNode(CStreamParseStackObject* parseStackObj);
+				void jumpFunctionUnsupportedRuleAtomNode(CStreamParseStackObject* parseStackObj);
 			
 				void jumpFunctionParseRuleAtomBodyNode(CStreamParseStackObject* parseStackObj);
 				void jumpFunctionParseRuleAtomHeadNode(CStreamParseStackObject* parseStackObj);
@@ -514,6 +524,8 @@ namespace Konclude {
 
 				cint64 mDataTypeReportErrorCount;
 				cint64 mSkippedHasKeyAxiomCount;
+				cint64 mUnsupportedRuleAtomCount;
+				cint64 mSkippedDLSafeRuleCount;
 				cint64 mAnnotationReportErrorCount;
 
 				bool mUnsupportedImportError;

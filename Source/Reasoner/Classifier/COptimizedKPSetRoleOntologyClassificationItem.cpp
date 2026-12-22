@@ -129,7 +129,7 @@ namespace Konclude {
 				COptimizedKPSetRoleTestingItem* item = nullptr;
 				item = mRoleSatItemHash.value(satTestRole);
 				if (!item && create) {
-					item = new COptimizedKPSetRoleTestingItem();
+					item = new COptimizedKPSetRoleTestingItem(getOntology());
 					item->initSatisfiableTestingItem(satTestRole);
 					mRoleSatItemHash.insert(satTestRole,item);
 					mSatTestItemContainer.append(item);

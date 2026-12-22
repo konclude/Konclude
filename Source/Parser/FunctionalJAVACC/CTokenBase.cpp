@@ -28,6 +28,17 @@ namespace Konclude {
 		namespace FunctionalJAVACC {
 
 			CTokenBase::CTokenBase() {
+				mContentSkipped = false;
+			}
+
+
+			bool CTokenBase::isContentSkipped() const {
+				return mContentSkipped;
+			}
+
+			CTokenBase* CTokenBase::setContentSkipped(bool skipped) {
+				mContentSkipped = skipped;
+				return this;
 			}
 
 		}; // end namespace FunctionalJAVACC

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The functional-syntax parser parses annotations completely instead of skipping
+  their content by scanning to the matching close bracket.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink-xml#">
+	<Set key='Konclude.Parser.OFN.AnnotationSkipping'>
+		<Literal>false</Literal>
+	</Set>
+</RequestMessage>

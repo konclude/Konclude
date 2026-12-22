@@ -1,0 +1,16 @@
+Prefix(:=<http://konclude.test/fsa/axiom-annotations#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(<http://konclude.test/fsa/axiom-annotations>
+Annotation(rdfs:comment "an ontology annotation ) with a bracket")
+Annotation(Annotation(rdfs:label "nested (") rdfs:seeAlso <http://konclude.test/page(1)>)
+Declaration(Annotation(rdfs:label "declared") Class(:A))
+Declaration(Class(:B))
+Declaration(Class(:C))
+Declaration(NamedIndividual(:a))
+ClassAssertion(Annotation(rdfs:comment "asserted (") :A :a)
+SubClassOf(Annotation(rdfs:comment ")") Annotation(Annotation(rdfs:comment "((") rdfs:seeAlso _:x) :A :B)
+SubClassOf(Annotation(rdfs:comment "typed"^^xsd:string) Annotation(rdfs:label "tagged"@en) :B :C)
+DisjointClasses(Annotation(rdfs:comment "\"(\\") :A :C)
+)

@@ -1365,6 +1365,7 @@ namespace Konclude {
 
 											CConcreteOntologyUpdateCollectorBuilder *builder = new CConcreteOntologyUpdateCollectorBuilder(ont);
 											COWL2FunctionalJAVACCOntologyStreamParser *owl2Parser = new COWL2FunctionalJAVACCOntologyStreamParser(builder);
+											owl2Parser->setAnnotationSkipping(CConfigDataReader::readConfigBoolean(ontConfig,"Konclude.Parser.OFN.AnnotationSkipping"));
 											builder->initializeBuilding();
 											LOG(INFO,getLogDomain(),logTr("Starting stream-based OWL2/Functional ontology parsing for '%1'.").arg(iriString),this);
 											if (owl2Parser->parseOntology(iriString)) {

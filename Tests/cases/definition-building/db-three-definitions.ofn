@@ -1,0 +1,8 @@
+Prefix(:=<http://konclude.test/definition-building#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Ontology(<http://konclude.test/definition-building/three-definitions>
+Declaration(Class(:N)) Declaration(Class(:M)) Declaration(Class(:B)) Declaration(Class(:C)) Declaration(Class(:D)) Declaration(Class(:E))
+Declaration(ObjectProperty(:r)) Declaration(ObjectProperty(:s)) Declaration(ObjectProperty(:t))
+Declaration(NamedIndividual(:a)) Declaration(NamedIndividual(:b))
+EquivalentClasses(:N ObjectSomeValuesFrom(:r :B)) EquivalentClasses(:N ObjectSomeValuesFrom(:s :B)) EquivalentClasses(:N ObjectAllValuesFrom(:t :E)) SubClassOf(:C ObjectAllValuesFrom(:t :E))
+)

@@ -1,0 +1,16 @@
+Prefix(:=<http://konclude.test/rules#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(swrlb:=<http://www.w3.org/2003/11/swrlb#>)
+
+Ontology(<http://konclude.test/rules/rule-same-individual-body>
+
+Declaration(Class(:D)) Declaration(Class(:P)) Declaration(ObjectProperty(:part)) Declaration(ObjectProperty(:member))
+Declaration(NamedIndividual(:d)) Declaration(NamedIndividual(:g1)) Declaration(NamedIndividual(:g2)) Declaration(NamedIndividual(:m1)) Declaration(NamedIndividual(:m2))
+ClassAssertion(:D :d) ClassAssertion(:P :d)
+ObjectPropertyAssertion(:part :d :g1) ObjectPropertyAssertion(:part :d :g2)
+ObjectPropertyAssertion(:member :g1 :m1) ObjectPropertyAssertion(:member :g2 :m2)
+DifferentIndividuals(:g1 :g2) DifferentIndividuals(:m1 :m2)
+DLSafeRule(Body(ClassAtom(:D Variable(:d)) ObjectPropertyAtom(:part Variable(:d) Variable(:g1)) ObjectPropertyAtom(:part Variable(:d) Variable(:g2)) ObjectPropertyAtom(:member Variable(:g1) Variable(:m1)) ObjectPropertyAtom(:member Variable(:g2) Variable(:m2)) SameIndividualAtom(Variable(:m1) Variable(:m2)) DifferentIndividualsAtom(Variable(:g1) Variable(:g2))) Head(ClassAtom(ObjectComplementOf(:P) Variable(:d))))
+)

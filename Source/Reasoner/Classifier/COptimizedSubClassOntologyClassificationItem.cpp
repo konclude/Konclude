@@ -80,7 +80,7 @@ namespace Konclude {
 				COptimizedSubClassSatisfiableTestingItem* item = nullptr;
 				item = mConceptSatItemHash.value(satTestConcept);
 				if (!item && create) {
-					item = new COptimizedSubClassSatisfiableTestingItem();
+					item = new COptimizedSubClassSatisfiableTestingItem(getOntology());
 					item->initSatisfiableTestingItem(satTestConcept);
 					mConceptSatItemHash.insert(satTestConcept,item);
 					mSatTestItemContainer.append(item);

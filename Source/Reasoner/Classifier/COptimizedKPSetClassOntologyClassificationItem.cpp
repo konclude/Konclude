@@ -111,7 +111,7 @@ namespace Konclude {
 				}
 				item = mConceptSatItemHash.value(satTestConcept);
 				if (!item && create) {
-					item = new COptimizedKPSetClassTestingItem();
+					item = new COptimizedKPSetClassTestingItem(getOntology());
 					item->initSatisfiableTestingItem(satTestConcept,&mConceptRefLinkData);
 					mConceptSatItemHash.insert(satTestConcept,item);
 					mSatTestItemContainer.append(item);

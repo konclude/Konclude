@@ -254,6 +254,7 @@ HEADERS += \
    ./Source/Control/Loader/CConformanceLoader.h \
    ./Source/Test/Conformance/CConformanceRunner.h \
    ./Source/Test/Conformance/CConformanceKnownIssue.h \
+   ./Source/Test/Conformance/CConformanceRunInfo.h \
    ./Source/Test/Conformance/CClassificationResultComparator.h \
     ./Source/Test/Conformance/CRealizationResultComparator.h \
    ./Source/Test/Conformance/CConformanceReporter.h \
@@ -484,6 +485,7 @@ HEADERS += \
    ./Source/Parser/Expressions/CSameIndividualExpression.h \
    ./Source/Parser/Expressions/CRulePropertyAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleDifferentIndividualsAtomTermExpression.h \
+   ./Source/Parser/Expressions/CRuleSameIndividualAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleClassAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleAtomTermExpression.h \
    ./Source/Parser/Expressions/CRuleAtomListHeadExpression.h \
@@ -1056,6 +1058,8 @@ HEADERS += \
    ./Source/Reasoner/Generator/CConcreteOntologyBasementBuilder.h \
    ./Source/Reasoner/Generator/CApproximatedSaturationCalculationJobGenerator.h \
    ./Source/Reasoner/Generator/CActiveEntitySubExpressionVisitorUpdater.h \
+   ./Source/Reasoner/Generator/CClassDefinitionBuildDecision.h \
+   ./Source/Reasoner/Generator/CClassTermOccurrenceSubExpressionVisitor.h \
    ./Source/Reasoner/Generator/CConcreteOntologyExtendibleQueryExtendedBuilder.h \
    ./Source/Reasoner/Generator/CConcreteOntologyRedlandTriplesDataQueryingExpressionMapper.h \
    ./Source/Reasoner/Kernel/KernelSettings.h \
@@ -1816,6 +1820,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/COntologyContext.h \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.h \
    ./Source/Reasoner/Ontology/COntologyBuildData.h \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.h \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.h \
    ./Source/Reasoner/Ontology/COntology.h \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.h \
@@ -1909,6 +1914,7 @@ HEADERS += \
    ./Source/Reasoner/Ontology/CConceptProcessData.h \
    ./Source/Reasoner/Ontology/CConceptOperator.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.h \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.h \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.h \
    ./Source/Reasoner/Ontology/CConceptNegationPair.h \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.h \
@@ -1941,6 +1947,7 @@ HEADERS += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.h \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.h \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.h \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.h \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.h \
    ./Source/Reasoner/Preprocess/CPreprocessor.h \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.h \
@@ -3173,6 +3180,7 @@ SOURCES += \
    ./Source/Parser/Expressions/CSameIndividualExpression.cpp \
    ./Source/Parser/Expressions/CRulePropertyAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleDifferentIndividualsAtomTermExpression.cpp \
+   ./Source/Parser/Expressions/CRuleSameIndividualAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleClassAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleAtomTermExpression.cpp \
    ./Source/Parser/Expressions/CRuleAtomListHeadExpression.cpp \
@@ -3731,6 +3739,8 @@ SOURCES += \
    ./Source/Reasoner/Generator/CConcreteOntologyBasementBuilder.cpp \
    ./Source/Reasoner/Generator/CApproximatedSaturationCalculationJobGenerator.cpp \
    ./Source/Reasoner/Generator/CActiveEntitySubExpressionVisitorUpdater.cpp \
+   ./Source/Reasoner/Generator/CClassDefinitionBuildDecision.cpp \
+   ./Source/Reasoner/Generator/CClassTermOccurrenceSubExpressionVisitor.cpp \
    ./Source/Reasoner/Generator/CConcreteOntologyExtendibleQueryExtendedBuilder.cpp \
    ./Source/Reasoner/Generator/CConcreteOntologyRedlandTriplesDataQueryingExpressionMapper.cpp \
    ./Source/Reasoner/Kernel/Algorithm/CUnsatisfiableCacheHandler.cpp \
@@ -4484,6 +4494,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/COntologyContext.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildExpressionCounter.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildData.cpp \
+   ./Source/Reasoner/Ontology/COntologyPreprocessedData.cpp \
    ./Source/Reasoner/Ontology/COntologyBuildConstructFlags.cpp \
    ./Source/Reasoner/Ontology/COntology.cpp \
    ./Source/Reasoner/Ontology/CNominalSchemaTemplateVector.cpp \
@@ -4575,6 +4586,7 @@ SOURCES += \
    ./Source/Reasoner/Ontology/CConceptProcessData.cpp \
    ./Source/Reasoner/Ontology/CConceptOperator.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationTriggeringData.cpp \
+   ./Source/Reasoner/Ontology/CConceptVersionReferenceLinkingTable.cpp \
    ./Source/Reasoner/Ontology/CConceptOfInterestActivationLinker.cpp \
    ./Source/Reasoner/Ontology/CConceptNegationPair.cpp \
    ./Source/Reasoner/Ontology/CConceptDependenceVector.cpp \
@@ -4604,6 +4616,7 @@ SOURCES += \
    ./Source/Reasoner/Preprocess/CTriggeredImplicationBinaryAbsorberPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CSubroleTransformationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRoleChainAutomataTransformationPreProcess.cpp \
+   ./Source/Reasoner/Preprocess/CIndividualLocalizationPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CReverseRoleAssertionGeneratorPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CDataLiteralNormalizerPreProcess.cpp \
    ./Source/Reasoner/Preprocess/CRequirementConfigPreprocessingThread.cpp \

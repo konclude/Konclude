@@ -29,16 +29,16 @@ namespace Konclude {
 
 
 			CPreprocessing::CPreprocessing() {
-				mPreprocessed = false;
+				mPreprocessed.storeRelease(0);
 			}
 
 			bool CPreprocessing::isPreprocessed() {
-				return mPreprocessed;
+				return mPreprocessed.loadAcquire() != 0;
 			}
 
 
 			CPreprocessing* CPreprocessing::setPreprocessed(bool preprocessed) {
-				mPreprocessed = preprocessed;
+				mPreprocessed.storeRelease(preprocessed ? 1 : 0);
 				return this;
 			}
 

@@ -92,6 +92,11 @@ namespace Konclude {
 					//! class is not a task marker.
 					static bool typeFromTestClassName(const QString& className, TYPE& type);
 
+					//! True for the task kinds that say how the question is asked (an OWLlink or
+					//! SPARQL request) rather than which question; when a test has several task
+					//! classes (kt:OWLlinkTest and kt:SatisfiabilityTest), such a kind wins.
+					static bool typeIsRequestKind(TYPE type);
+
 					//! Renders a verdict in the vocabulary of the task ("consistent",
 					//! "satisfiable", "true", "match", ...). Returns an empty string for UNSET.
 					static QString verdictToString(TYPE type, VERDICT verdict);

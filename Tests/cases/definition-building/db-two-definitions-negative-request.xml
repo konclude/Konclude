@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-two-definitions-negative. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/two-definitions-negative"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/two-definitions-negative"><OntologyIRI IRI="file:db-two-definitions-negative.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/two-definitions-negative"/>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-negative"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-negative"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectComplementOf></owl:ObjectAllValuesFrom></owl:SubClassOf></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/two-definitions-negative"><owl:ObjectIntersectionOf><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectSomeValuesFrom><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectAllValuesFrom></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-negative"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-negative"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#D"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:ObjectComplementOf></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/two-definitions-negative"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#D"/><owl:ObjectSomeValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#s"/><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectComplementOf></owl:ObjectSomeValuesFrom></owl:SubClassOf></IsEntailed>
+  <ReleaseKB kb="http://konclude.test/definition-building/two-definitions-negative"/>
+</RequestMessage>

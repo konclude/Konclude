@@ -68,6 +68,10 @@ namespace Konclude {
 					bool parseOntology(const QString& fileString);
 					bool parseOntology(QIODevice* ioDevice);
 
+					//! Activates that the token manager skips the content of annotations without creating tokens for it (annotations are not used for reasoning)
+					COWL2FunctionalJAVACCOntologyStreamParser* setAnnotationSkipping(bool skipping);
+					bool isAnnotationSkipping() const;
+
 					QString getParsingErrorString();
 					bool hasParsingError();
 
@@ -92,6 +96,7 @@ namespace Konclude {
 					QString mParsingErrorString;
 					bool mParsingError;
 					bool mError;
+					bool mAnnotationSkipping;
 
 				// private methods
 				private:

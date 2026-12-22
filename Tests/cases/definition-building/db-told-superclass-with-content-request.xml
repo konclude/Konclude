@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Definition building: db-told-superclass-with-content. The ontology is loaded from the file next to this request.
+-->
+<RequestMessage xmlns="http://www.owllink.org/owllink#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <CreateKB kb="http://konclude.test/definition-building/told-superclass-with-content"/>
+  <LoadOntologies kb="http://konclude.test/definition-building/told-superclass-with-content"><OntologyIRI IRI="file:db-told-superclass-with-content.ofn"/></LoadOntologies>
+  <IsKBSatisfiable kb="http://konclude.test/definition-building/told-superclass-with-content"/>
+  <IsEntailed kb="http://konclude.test/definition-building/told-superclass-with-content"><owl:SubClassOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectAllValuesFrom><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/told-superclass-with-content"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/told-superclass-with-content"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#C"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsEntailed kb="http://konclude.test/definition-building/told-superclass-with-content"><owl:SubClassOf><owl:Class IRI="http://konclude.test/definition-building#E"/><owl:Class IRI="http://konclude.test/definition-building#N"/></owl:SubClassOf></IsEntailed>
+  <IsClassSatisfiable kb="http://konclude.test/definition-building/told-superclass-with-content"><owl:ObjectIntersectionOf><owl:ObjectAllValuesFrom><owl:ObjectProperty IRI="http://konclude.test/definition-building#r"/><owl:Class IRI="http://konclude.test/definition-building#B"/></owl:ObjectAllValuesFrom><owl:ObjectComplementOf><owl:Class IRI="http://konclude.test/definition-building#E"/></owl:ObjectComplementOf></owl:ObjectIntersectionOf></IsClassSatisfiable>
+  <ReleaseKB kb="http://konclude.test/definition-building/told-superclass-with-content"/>
+</RequestMessage>

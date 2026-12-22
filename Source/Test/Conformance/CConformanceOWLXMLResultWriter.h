@@ -36,11 +36,14 @@ namespace Konclude {
 
 			/*!
 			 *		\class		CConformanceOWLXMLResultWriter
-			 *		\brief		Writes the conformance results as an OWL/XML ontology: one
-			 *					kt:TestResult individual per executed test, linked to the test
-			 *					individual via kt:resultOf and annotated with the outcome,
-			 *					duration, expected/actual verdict, explanation and output log
-			 *					file.
+			 *		\brief		Writes the conformance results as an OWL 2 DL ontology in OWL/XML:
+			 *					one kt:ConformanceRun individual and one kt:TestResult individual
+			 *					per execution, typed with its outcome class (kt:PassedResult, ...)
+			 *					and linked to the test (kt:resultOf), the run, the suite, the
+			 *					configurations and the open issues. The ontology imports the
+			 *					vocabulary, the known issues and the control ontologies of the
+			 *					executed tests by their ontology IRIs instead of copying the
+			 *					descriptions of the tests, suites and issues.
 			 */
 			class CConformanceOWLXMLResultWriter : public CConformanceResultWriter {
 				// public methods
@@ -48,12 +51,20 @@ namespace Konclude {
 					CConformanceOWLXMLResultWriter();
 					virtual ~CConformanceOWLXMLResultWriter();
 
-					virtual bool writeResults(const QString& filePath, const QList<CConformanceTestResult>& results);
+					virtual bool writeResults(const QString& filePath, const CConformanceRunInfo& runInfo, const QList<CConformanceTestResult>& results);
 
 				// protected methods
 				protected:
-					//! Writes one kt:TestResult individual for result.
-					void writeResult(QTextStream& stream, const CConformanceTestResult& result, int resultIndex);
+					//! Writes the imports: the vocabulary, the known issues, the system
+					//! configurations (when used) and the control ontology of every executed
+					//! test, each by its ontology IRI.
+					void writeImports(QTextStream& stream, const QList<CConformanceTestResult>& results);
+
+					//! Writes the kt:ConformanceRun individual.
+					void writeRun(QTextStream& stream, const QString& runIRI, const CConformanceRunInfo& runInfo);
+
+					//! Writes one kt:TestResult individual for result, typed with its outcome class.
+					void writeResult(QTextStream& stream, const CConformanceTestResult& result, const QString& runIRI, int resultIndex);
 
 					//! Writes a NamedIndividual reference, choosing IRI or abbreviatedIRI
 					//! depending on the shape of the given identifier.
@@ -64,6 +75,9 @@ namespace Konclude {
 
 					//! Writes a DataPropertyAssertion with a plain literal value.
 					void writeLiteralAssertion(QTextStream& stream, const QString& dataPropertyIRI, const QString& subjectIRI, const QString& value);
+
+					//! Writes a DataPropertyAssertion with a literal of the given datatype (full IRI).
+					void writeTypedLiteralAssertion(QTextStream& stream, const QString& dataPropertyIRI, const QString& subjectIRI, const QString& value, const QString& datatypeIRI);
 			};
 
 		}; // end namespace Conformance

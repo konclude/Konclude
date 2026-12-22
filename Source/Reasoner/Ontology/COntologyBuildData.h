@@ -119,6 +119,7 @@ namespace Konclude {
 
 
 					CBUILDSET<CDeclarationAxiomExpression*>* getDeclarationAxiomSet();
+					COntologyBuildData* setDeclarationAxiomSet(const CBUILDSET<CDeclarationAxiomExpression*>& declarationAxiomSet);
 
 
 					CObjectPropertyTermExpression* getTopObjectPropertyExpression();

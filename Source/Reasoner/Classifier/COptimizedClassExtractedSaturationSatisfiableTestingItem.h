@@ -32,6 +32,7 @@
 
 // Other includes
 #include "Reasoner/Ontology/CConcept.h"
+#include "Reasoner/Ontology/CConcreteOntology.h"
 #include "Reasoner/Ontology/CConceptProcessData.h"
 #include "Reasoner/Ontology/CConceptReferenceLinking.h"
 #include "Reasoner/Ontology/CConceptSatisfiableReferenceLinkingData.h"
@@ -64,7 +65,7 @@ namespace Konclude {
 				// public methods
 				public:
 					//! Constructor
-					COptimizedClassExtractedSaturationSatisfiableTestingItem();
+					COptimizedClassExtractedSaturationSatisfiableTestingItem(CConcreteOntology* ontology);
 
 					COptimizedClassExtractedSaturationSatisfiableTestingItem* initSatisfiableTestingItem(CConcept* satTestConcept);
 					
@@ -105,6 +106,7 @@ namespace Konclude {
 
 				// protected variables
 				protected:
+					CConcreteOntology* mOntology;
 					CConcept* mTestConcept;
 					CHierarchyNode* mConSatHierNode;
 					QList<COptimizedClassExtractedSaturationSatisfiableTestingItem*> mSubsumingConceptItemList;

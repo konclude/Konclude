@@ -61,6 +61,19 @@ namespace Konclude {
 			}
 
 
+			QString CConformanceOutcome::typeToResultClassName(TYPE type) {
+				switch (type) {
+					case TYPE::PASS: return QString("kt:PassedResult");
+					case TYPE::KNOWN: return QString("kt:KnownFailureResult");
+					case TYPE::FAIL: return QString("kt:FailedResult");
+					case TYPE::FIXED: return QString("kt:FixedResult");
+					case TYPE::TIMEOUT: return QString("kt:TimeoutResult");
+					case TYPE::FLAKY: return QString("kt:FlakyResult");
+				}
+				return QString("kt:TestResult");
+			}
+
+
 			bool CConformanceOutcome::typeIsFailing(TYPE type) {
 				return type == TYPE::FAIL || type == TYPE::FIXED || type == TYPE::TIMEOUT || type == TYPE::FLAKY;
 			}

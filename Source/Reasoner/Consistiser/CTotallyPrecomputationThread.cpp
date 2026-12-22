@@ -997,6 +997,7 @@ namespace Konclude {
 					totallyPreCompItem->setConsistenceCheched(true);
 					return false;
 				} else {
+					consistence->setCompletionGraphComplete(fullCompletionGraphConstruction);
 					CConsistencePrecomputationTestingItem* consTestItem = new CConsistencePrecomputationTestingItem(totallyPreCompItem,totallyPreCompItem);
 					CCalculationConfigurationExtension* calcConfig = totallyPreCompItem->getCalculationConfiguration();
 					satCalcJob->setCalculationConfiguration(calcConfig);
@@ -1095,6 +1096,11 @@ namespace Konclude {
 							} else if (negated && opConOpCode == CCATMOST || !negated && opConOpCode == CCATLEAST) {
 								CRole* role = opConcept->getRole();
 								CConcept* existConcept = totallyPreCompItem->getOntology()->getTBox()->getTopConcept();
+								// the implicit filler of a data role is the top data range (the item is created for it)
+								CConcept* topDataRangeConcept = totallyPreCompItem->getOntology()->getTBox()->getTopDataRangeConcept();
+								if (role->isDataRole() && topDataRangeConcept) {
+									existConcept = topDataRangeConcept;
+								}
 								bool existConceptNegation = false;
 								if (opConcept->getOperandList()) {
 									existConcept = opConcept->getOperandList()->getData();
@@ -1238,10 +1244,10 @@ namespace Konclude {
 							CConcept* opCheckConcept = getDisjunctCheckingConcept(opConcept, opNegation, &opCheckingNegation);
 
 							CConceptProcessData* conProcData = (CConceptProcessData*)opCheckConcept->getConceptData();
-							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(opCheckConcept);
 							if (!conRefSatLinking) {
 								conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-								conProcData->setConceptReferenceLinking(conRefSatLinking);
+								totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(opCheckConcept,conRefSatLinking);
 								totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 							}
 							if (conRefSatLinking->getConceptSaturationReferenceLinkingData(opCheckingNegation) == nullptr) {
@@ -1256,10 +1262,10 @@ namespace Konclude {
 
 
 						CConceptProcessData* conProcData = (CConceptProcessData*)nextConcept->getConceptData();
-						CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(nextConcept);
 						if (!conRefSatLinking) {
 							conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-							conProcData->setConceptReferenceLinking(conRefSatLinking);
+							totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(nextConcept,conRefSatLinking);
 							totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 						}
 						if (conRefSatLinking->getConceptSaturationReferenceLinkingData(nextNegation) == nullptr) {
@@ -1278,10 +1284,10 @@ namespace Konclude {
 							bool saturateNegation = !nextNegation;
 
 							CConceptProcessData* conProcData = (CConceptProcessData*)nextConcept->getConceptData();
-							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+							CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(nextConcept);
 							if (!conRefSatLinking) {
 								conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-								conProcData->setConceptReferenceLinking(conRefSatLinking);
+								totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(nextConcept,conRefSatLinking);
 								totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 							}
 							if (conRefSatLinking->getConceptSaturationReferenceLinkingData(saturateNegation) == nullptr) {
@@ -1484,7 +1490,7 @@ namespace Konclude {
 									CConcept* assCon = conAssLinkIt->getData();
 									bool assConNeg = conAssLinkIt->isNegated();
 									if (assCon->getOperatorCode() == CCNOMINAL) {
-										if (assCon->getNominalIndividual() != indi || assConNeg && assCon->getNominalIndividual() == indi) {
+										if (assConNeg || assCon->getNominalIndividual()->getIndividualID() != indi->getIndividualID()) {
 											assConNegPairSet.insert(TConceptNegPair(assCon,assConNeg));
 										}
 									} else {
@@ -2082,7 +2088,15 @@ namespace Konclude {
 										opNegation = opLinker->isNegated()^negation;
 									}
 								} else {
-									opConcept = topConcept;
+									// The implicit filler of an unqualified restriction over a data role is the
+									// top data range, as in the saturation itself. With the top concept, the item of
+									// the class owl:Thing would be marked as data range below and the class would be
+									// saturated as a data value (e.g., without the universal connection).
+									if (role->isDataRole() && topDataRangeConcept) {
+										opConcept = topDataRangeConcept;
+									} else {
+										opConcept = topConcept;
+									}
 									if (opCode == CCATLEAST || opCode == CCATMOST) {
 										opNegation = false;
 									} else {
@@ -2101,10 +2115,10 @@ namespace Konclude {
 									}
 
 									CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-									CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+									CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 									if (!conRefSatLinking) {
 										conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-										conProcData->setConceptReferenceLinking(conRefSatLinking);
+										totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(concept,conRefSatLinking);
 										totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 									}
 									if (conRefSatLinking->getExistentialSuccessorConceptSaturationReferenceLinkingData() == nullptr) {
@@ -2122,10 +2136,10 @@ namespace Konclude {
 									}
 
 									CConceptProcessData* opConProcData = (CConceptProcessData*)opConcept->getConceptData();
-									CConceptSaturationReferenceLinkingData* opConRefSatLinking = (CConceptSaturationReferenceLinkingData*)opConProcData->getConceptReferenceLinking();
+									CConceptSaturationReferenceLinkingData* opConRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 									if (!opConRefSatLinking) {
 										opConRefSatLinking = new CConceptSaturationReferenceLinkingData();
-										opConProcData->setConceptReferenceLinking(opConRefSatLinking);
+										totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(opConcept,opConRefSatLinking);
 										totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(opConRefSatLinking);
 									}
 									if (opConRefSatLinking->getConceptSaturationReferenceLinkingData(opNegation) == nullptr) {
@@ -2138,10 +2152,10 @@ namespace Konclude {
 
 								++statClassCount;
 								CConceptProcessData* conProcData = (CConceptProcessData*)concept->getConceptData();
-								CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)conProcData->getConceptReferenceLinking();
+								CConceptSaturationReferenceLinkingData* conRefSatLinking = (CConceptSaturationReferenceLinkingData*)totallyPreCompItem->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 								if (!conRefSatLinking) {
 									conRefSatLinking = new CConceptSaturationReferenceLinkingData();
-									conProcData->setConceptReferenceLinking(conRefSatLinking);
+									totallyPreCompItem->getOntology()->getTBox()->setConceptReferenceLinking(concept,conRefSatLinking);
 									totallyPreCompItem->getOntology()->getOntologyContext()->addOwnedConceptReferenceLinking(conRefSatLinking);
 								}
 								if (conRefSatLinking->getConceptSaturationReferenceLinkingData(false) == nullptr) {
@@ -2600,8 +2614,9 @@ namespace Konclude {
 					} else {
 						CConsistence* consistence = totallyPreCompItem->getConsistence();
 						consistence->setConsistenceModelData(totallyPreCompItem->getConsistenceData());
-						consistence->setOntologyConsistent(pcce->getTestResultSatisfiable());
+						// before the result, which allows the next ontology version to use the consistency data
 						determineMinimumNextConceptID(consistence, ontPreCompItem);
+						consistence->setOntologyConsistent(pcce->getTestResultSatisfiable());
 
 						if (consistence->isOntologyConsistent()) {
 							CIndividualPrecomputationCoordinationHash* newRetrievalCoordHash = new CIndividualPrecomputationCoordinationHash();
@@ -2688,8 +2703,8 @@ namespace Konclude {
 						CConsistence* consistence = totallyPreCompItem->getConsistence();
 						if (consistence) {
 							consistence->setConsistenceModelData(totallyPreCompItem->getConsistenceData());
-							consistence->setOntologyConsistent(!totallyPreCompItem->hasIndividualPrecomputationClashed());
 							determineMinimumNextConceptID(consistence, ontPreCompItem);
+							consistence->setOntologyConsistent(!totallyPreCompItem->hasIndividualPrecomputationClashed());
 						}
 					}
 					return true;

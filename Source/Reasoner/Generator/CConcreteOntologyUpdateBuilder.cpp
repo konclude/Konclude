@@ -19,6 +19,7 @@
  */
 
 #include "CConcreteOntologyUpdateBuilder.h"
+#include "Config/CConfigDataReader.h"
 #include <algorithm>
 #include <vector>
 #include <utility>
@@ -99,6 +100,7 @@ namespace Konclude {
 
 				mNominalConceptCreationRequired = false;
 				mLateIndiNominalConceptCreationList.clear();
+				readDefinitionBuildingConfiguration();
 
 				mTellAxiomSet = mOntoBuild->getTellAxiomSet();
 				mRetractAxiomSet = mOntoBuild->getRetractAxiomSet();
@@ -285,9 +287,6 @@ namespace Konclude {
 				CONTOLOGYAXIOMSET<CAxiomExpression*> newTellUpdatedAxiomSet;
 				CONTOLOGYAXIOMSET<CAxiomExpression*> newRetractUpdatedAxiomSet;
 
-				if (!mRetractUpdatedAxiomSet->isEmpty()) {
-					mConstructFlags->setRetractionUsed();
-				}
 				//FOREACHIT (CAxiomExpression* axiomExp, *mRetractUpdatedAxiomSet) {
 				//	mConstructFlags->setRetractionUsed();
 				//	mChangeUpdatedAxiomList->append( QPair<CAxiomExpression*,bool>(axiomExp,false) );
@@ -320,10 +319,15 @@ namespace Konclude {
 						} else {
 							if (!mTellAxiomSet->contains(axiomExp)) {
 								newRetractUpdatedAxiomSet.insert(axiomExp);
+								// the axiom can be retracted in a previous version whose build is not continued by this version
+								mRetractUpdatedAxiomSet->insert(axiomExp);
 							}
 						}
 
 					}
+				}
+				if (!mRetractUpdatedAxiomSet->isEmpty()) {
+					mConstructFlags->setRetractionUsed();
 				}
 
 				if (mLastProcessedInverseProperty <= 0) {
@@ -338,7 +342,8 @@ namespace Konclude {
 				}
 				mInverseObjectPropertyHash = mLocInverseObjectPropertyHash;
 
-				if (mLastProcessedExpression <= 0) {
+				// expressions that a previous ontology version added while it was built must not be overwritten
+				if (mLastProcessedExpression <= 0 && mLocExpressionBuildHash->isEmpty()) {
 					*mLocExpressionBuildHash = *mExpressionBuildHash;
 					mLastProcessedExpression = mExpressionBuildContainerList->count();
 				} else {
@@ -350,7 +355,7 @@ namespace Konclude {
 				mExpressionBuildHash = mLocExpressionBuildHash;
 				mExpressionBuildContainerList = mLocExpressionBuildContainerList;
 
-				if (mLastProcessedBuildIndividual <= 0) {
+				if (mLastProcessedBuildIndividual <= 0 && mLocBuildIndividualList->isEmpty()) {
 					*mLocBuildIndividualSet = *mBuildIndividualSet;
 					*mLocBuildIndividualList = *mBuildIndividualList;
 					mLastProcessedBuildIndividual = mLocBuildIndividualList->count();
@@ -364,7 +369,7 @@ namespace Konclude {
 				mBuildIndividualSet = mLocBuildIndividualSet;
 				mBuildIndividualList = mLocBuildIndividualList;
 
-				if (mLastProcessedBuildConcept <= 0) {
+				if (mLastProcessedBuildConcept <= 0 && mLocBuildConceptList->isEmpty()) {
 					*mLocBuildConceptSet = *mBuildConceptSet;
 					*mLocBuildConceptList = *mBuildConceptList;
 					mLastProcessedBuildConcept = mLocBuildConceptList->count();
@@ -381,7 +386,7 @@ namespace Konclude {
 
 
 
-				if (mLastProcessedBuildObjectRole <= 0) {
+				if (mLastProcessedBuildObjectRole <= 0 && mLocBuildObjectRoleList->isEmpty()) {
 					*mLocBuildObjectRoleSet = *mBuildObjectRoleSet;
 					*mLocBuildObjectRoleList = *mBuildObjectRoleList;
 					mLastProcessedBuildObjectRole = mLocBuildObjectRoleList->count();
@@ -398,7 +403,7 @@ namespace Konclude {
 
 
 
-				if (mLastProcessedBuildDataRole <= 0) {
+				if (mLastProcessedBuildDataRole <= 0 && mLocBuildDataRoleList->isEmpty()) {
 					*mLocBuildDataRoleSet = *mBuildDataRoleSet;
 					*mLocBuildDataRoleList = *mBuildDataRoleList;
 					mLastProcessedBuildDataRole = mLocBuildDataRoleList->count();
@@ -416,7 +421,7 @@ namespace Konclude {
 
 
 
-				if (mLastProcessedBuildDataRange <= 0) {
+				if (mLastProcessedBuildDataRange <= 0 && mLocBuildDataRangeList->isEmpty()) {
 					*mLocBuildDataRangeSet = *mBuildDataRangeSet;
 					*mLocBuildDataRangeList = *mBuildDataRangeList;
 					mLastProcessedBuildDataRange = mLocBuildDataRangeList->count();
@@ -434,7 +439,7 @@ namespace Konclude {
 
 
 
-				if (mLastProcessedBuildDatatype <= 0) {
+				if (mLastProcessedBuildDatatype <= 0 && mLocBuildDatatypeList->isEmpty()) {
 					*mLocBuildDatatypeSet = *mBuildDatatypeSet;
 					*mLocBuildDatatypeList = *mBuildDatatypeList;
 					mLastProcessedBuildDatatype = mLocBuildDatatypeList->count();
@@ -500,77 +505,42 @@ namespace Konclude {
 						CClassAssertionExpression* classAssExp = (CClassAssertionExpression*)assAxiomExp;
 						CIndividualTermExpression* indiTermExp = classAssExp->getIndividualTermExpression();
 						mNewBuildIndividualSet.insert(indiTermExp);
-						if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-							mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-							if (tellAxiom) {
-								mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-							}
-						}
+						updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 					} else if (expType == CBuildExpression::BETOBJECTPROPERTYASSERTION) {
 						CObjectPropertyAssertionExpression* propAssExp = (CObjectPropertyAssertionExpression*)assAxiomExp;
 						CIndividualTermExpression* indiTermExp = propAssExp->getFirstIndividualTermExpression();
 						mNewBuildIndividualSet.insert(indiTermExp);
-						if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-							mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-							if (tellAxiom) {
-								mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-							}
-						}
+						updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 					} else if (expType == CBuildExpression::BETNEGATIVEOBJECTPROPERTYASSERTION) {
 						mConstructFlags->setNonELConstructUsed();
 						CNegativeObjectPropertyAssertionExpression* propAssExp = (CNegativeObjectPropertyAssertionExpression*)assAxiomExp;
 						CIndividualTermExpression* indiTermExp = propAssExp->getFirstIndividualTermExpression();
 						mNewBuildIndividualSet.insert(indiTermExp);
-						if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-							mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-							if (tellAxiom) {
-								mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-							}
-						}
+						updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 					} else if (expType == CBuildExpression::BETDATAPROPERTYASSERTION) {
 						CDataPropertyAssertionExpression* propAssExp = (CDataPropertyAssertionExpression*)assAxiomExp;
 						CIndividualTermExpression* indiTermExp = propAssExp->getIndividualTermExpression();
 						mNewBuildIndividualSet.insert(indiTermExp);
-						if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-							mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-							if (tellAxiom) {
-								mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-							}
-						}
+						updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 					} else if (expType == CBuildExpression::BETNEGATIVEDATAPROPERTYASSERTION) {
 						mConstructFlags->setNonELConstructUsed();
 						CNegativeDataPropertyAssertionExpression* propAssExp = (CNegativeDataPropertyAssertionExpression*)assAxiomExp;
 						CIndividualTermExpression* indiTermExp = propAssExp->getIndividualTermExpression();
 						mNewBuildIndividualSet.insert(indiTermExp);
-						if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-							mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-							if (tellAxiom) {
-								mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-							}
-						}
+						updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 					} else if (expType == CBuildExpression::BETSAMEINDIVIDUAL) {
 						mConstructFlags->setNonELConstructUsed();
 						CSameIndividualExpression* sameIndiAssExp = (CSameIndividualExpression*)assAxiomExp;
 						FOREACHIT (CIndividualTermExpression* indiTermExp, *sameIndiAssExp->getIndividualTermExpressionList()) {
 							mNewBuildIndividualSet.insert(indiTermExp);
-							if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-								mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-								if (tellAxiom) {
-									mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-								}
-							}
+							updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 						}
 					} else if (expType == CBuildExpression::BETDIFFERENTINDIVIDUAL) {
 						mConstructFlags->setNonELConstructUsed();
 						CDifferentIndividualsExpression* diffIndiAssExp = (CDifferentIndividualsExpression*)assAxiomExp;
 						FOREACHIT (CIndividualTermExpression* indiTermExp, *diffIndiAssExp->getIndividualTermExpressionList()) {
 							mNewBuildIndividualSet.insert(indiTermExp);
-							if (!mIndiTermAssertionAxiomSet->contains(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp))) {
-								mIndiTermAssertionAxiomSet->insert(QPair<CIndividualTermExpression*,CAssertionAxiomExpression*>(indiTermExp,assAxiomExp));
-								if (tellAxiom) {
-									mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
-								}
-							}
+							updateIndividualAssertionAxiom(indiTermExp,assAxiomExp,tellAxiom);
 						}
 					}
 				}
@@ -902,6 +872,9 @@ namespace Konclude {
 
 
 
+				// a definition that refers to itself under an odd number of negations is demoted after everything is built,
+				// which builds its other direction as a general concept inclusion, so the building loop runs again
+				do {
 				while (mLastBuildedConcept < mBuildConceptList->size() || mLastBuildedObjectRole < mBuildObjectRoleList->size() || mLastBuildedDataRole < mBuildDataRoleList->size() || mLastBuildedIndividual < mBuildIndividualList->size()
 						|| mLastBuildedDatatype < mBuildDatatypeList->size() || mLastBuildedDataRange < mBuildDataRangeList->size()
 						|| !mNewBuildConceptSet.isEmpty() || !mNewBuildObjectRoleSet.isEmpty() || !mNewBuildDataRoleSet.isEmpty() || !mNewBuildIndividualSet.isEmpty() || !mNewBuildDataRangeSet.isEmpty() || !mNewBuildDatatypeSet.isEmpty()) {
@@ -1405,6 +1378,7 @@ namespace Konclude {
 						}
 					}
 				}
+				} while (demoteNegativeDefinitionCycles());
 
 
 
@@ -1450,29 +1424,15 @@ namespace Konclude {
 				if (mClassTermClassAxiomHash->contains(classTermExp)) {
 					CBUILDLIST<CClassAxiomExpression*> classAccAxiomList(mClassTermClassAxiomHash->values(classTermExp));
 					if (!classAccAxiomList.isEmpty()) {
+						if (classTermExp->getType() == CBuildExpression::BETCLASS) {
+							// decided while all axioms of the class are still registered
+							getClassDefinitionBuildDecision(classTermExp);
+						}
 						mClassTermClassAxiomHash->remove(classTermExp);
 						FOREACHIT (CClassAxiomExpression* classAxiom, classAccAxiomList) {
 							if (!mRetractUpdatedAxiomSet->contains(classAxiom)) {
 								mClassTermClassAxiomHash->insertMulti(classTermExp,classAxiom);
-								CBuildExpression::ExpressionType expType = classAxiom->getType();
-								if (expType == CBuildExpression::BETESUBCLASSOF) {
-									CSubClassOfExpression* axiomExp = (CSubClassOfExpression*)classAxiom;
-									buildConceptSubClassInclusion(classTermExp,axiomExp->getSecondClassTermExpression());
-								} else if (expType == CBuildExpression::BETEQUIVALENTCLASSES) {
-									CEquivalentClassesExpression* axiomExp = (CEquivalentClassesExpression*)classAxiom;
-									buildPermutableConceptEquivalentClass(classTermExp,*axiomExp->getClassTermExpressionList());
-								} else if (expType == CBuildExpression::BETDISJOINTCLASSES) {
-									CDisjointClassesExpression* axiomExp = (CDisjointClassesExpression*)classAxiom;
-									buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
-								} else if (expType == CBuildExpression::BETDISJOINTUNION) {
-									CDisjointUnionExpression* axiomExp = (CDisjointUnionExpression*)classAxiom;
-									CClassTermExpression* unionClassExp = axiomExp->getClassExpression();
-									if (classTermExp == unionClassExp) {
-										buildDisjointUnionConceptClass(classTermExp,*axiomExp->getClassTermExpressionList());
-									} else {
-										buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
-									}
-								}
+								buildClassAxiom(classTermExp,classAxiom);
 							} else {
 								mClassTermClassAxiomSet->remove(QPair<CClassTermExpression*,CClassAxiomExpression*>(classTermExp,classAxiom));
 							}
@@ -1480,6 +1440,332 @@ namespace Konclude {
 					}
 				}
 				return true;
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::buildClassAxiom(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom) {
+				CBuildExpression::ExpressionType expType = classAxiom->getType();
+				if (expType == CBuildExpression::BETESUBCLASSOF) {
+					CSubClassOfExpression* axiomExp = (CSubClassOfExpression*)classAxiom;
+					if (classTermExp->getType() != CBuildExpression::BETCLASS || !getClassDefinitionBuildDecision(classTermExp).isAxiomSkipped(classAxiom)) {
+						buildConceptSubClassInclusion(classTermExp,axiomExp->getSecondClassTermExpression());
+					}
+				} else if (expType == CBuildExpression::BETEQUIVALENTCLASSES) {
+					CEquivalentClassesExpression* axiomExp = (CEquivalentClassesExpression*)classAxiom;
+					CClassTermExpression* definedClassExp = getDefinedNamedClass(classTermExp,classAxiom);
+					CClassTermExpression* lazyBodyExp = nullptr;
+					CClassTermExpression* redirectedBodyExp = nullptr;
+					if (definedClassExp) {
+						const CClassDefinitionBuildDecision& decision = getClassDefinitionBuildDecision(definedClassExp);
+						CClassTermExpression* bodyExp = getDefinitionBody(definedClassExp,classAxiom);
+						if (decision.isDefinitionBodyRedirected(bodyExp)) {
+							lazyBodyExp = decision.getLazyDefinitionBody();
+							redirectedBodyExp = bodyExp;
+						}
+					}
+					if (redirectedBodyExp) {
+						// a further definition A = C2 is built as C1 = C2 for the lazy definition A = C1 (same models, but A
+						// keeps a single definition); only built once, from the side of the defined class
+						if (classTermExp == definedClassExp) {
+							buildConceptSubClassInclusion(lazyBodyExp,redirectedBodyExp);
+							buildConceptSubClassInclusion(redirectedBodyExp,lazyBodyExp);
+						}
+					} else {
+						buildPermutableConceptEquivalentClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					}
+				} else if (expType == CBuildExpression::BETDISJOINTCLASSES) {
+					CDisjointClassesExpression* axiomExp = (CDisjointClassesExpression*)classAxiom;
+					buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
+				} else if (expType == CBuildExpression::BETDISJOINTUNION) {
+					CDisjointUnionExpression* axiomExp = (CDisjointUnionExpression*)classAxiom;
+					CClassTermExpression* unionClassExp = axiomExp->getClassExpression();
+					if (classTermExp == unionClassExp) {
+						buildDisjointUnionConceptClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					} else {
+						buildPermutableConceptDisjointClass(classTermExp,*axiomExp->getClassTermExpressionList());
+					}
+				}
+				return true;
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::readDefinitionBuildingConfiguration() {
+				CConfiguration* config = mOnto->getConfiguration();
+				mIgnoreTopSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreTopSubClassAxioms",true);
+				mIgnoreDefinitionRepeatingSubClassAxioms = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.IgnoreDefinitionRepeatingSubClassAxioms",false);
+				mKeepFirstOfSeveralDefinitionsLazy = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.KeepFirstOfSeveralDefinitionsLazy",false);
+				mDemoteNegativeDefinitionCycles = CConfigDataReader::readConfigBoolean(config,"Konclude.Calculation.Preprocessing.DefinitionBuilding.DemoteNegativeDefinitionCycles",true);
+				mClassDefinitionBuildDecisionHash.clear();
+				return true;
+			}
+
+
+
+			bool CConcreteOntologyUpdateBuilder::demoteNegativeDefinitionCycles() {
+				// A definition A = C is kept as a lazily unfolded concept (CCEQ): A in a label adds C, not A adds not C, and a node
+				// with neither A nor not A gets nothing. That is only sound if A can be interpreted by its definition, which fails
+				// if A occurs in C (directly or through other definitions) under an odd number of negations, e.g., C = not (C and B).
+				// Such definitions are demoted to A subClassOf C and C subClassOf A, as for a second equivalence of A.
+				if (!mDemoteNegativeDefinitionCycles) {
+					return false;
+				}
+				QHash<CConcept*, cint64> definitionIndexHash;
+				QVector<CConcept*> definitionVec;
+				for (CBUILDHASH<CConcept*, CClassTermExpression*>::const_iterator it = mConceptClassTermHash->constBegin(), itEnd = mConceptClassTermHash->constEnd(); it != itEnd; ++it) {
+					CConcept* concept = it.key();
+					if (concept->getOperatorCode() == CCEQ && concept->getOperandList() && it.value()->getType() == CBuildExpression::BETCLASS) {
+						definitionIndexHash.insert(concept, definitionVec.size());
+						definitionVec.append(concept);
+					}
+				}
+				cint64 definitionCount = definitionVec.size();
+				if (definitionCount <= 0) {
+					return false;
+				}
+
+				// edges from a definition to the definitions its body uses, with the polarity of the use
+				QVector< QList< QPair<cint64, bool> > > edgeVec(definitionCount);
+				for (cint64 i = 0; i < definitionCount; ++i) {
+					QSet< QPair<CConcept*, bool> > visitedSet;
+					for (CSortedNegLinker<CConcept*>* opLinkerIt = definitionVec[i]->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+						collectDefinitionCycleEdges(opLinkerIt->getData(), opLinkerIt->isNegated(), i, definitionIndexHash, edgeVec, visitedSet);
+					}
+				}
+
+				// strongly connected components (iterative Tarjan) of the graph with the nodes 2*i (definition i used positively) and
+				// 2*i+1 (used negatively); a use with negative polarity switches between them. The graph is symmetric under switching
+				// the polarity of all nodes, so definition i is on an odd cycle iff its two nodes are in the same component.
+				cint64 nodeCount = 2 * definitionCount;
+				QVector<cint64> indexVec(nodeCount, -1);
+				QVector<cint64> lowVec(nodeCount, 0);
+				QVector<cint64> componentVec(nodeCount, -1);
+				QVector<bool> onStackVec(nodeCount, false);
+				QVector<cint64> nodeStack;
+				QVector< QPair<cint64, cint64> > callStack;
+				cint64 nextIndex = 0;
+				cint64 nextComponent = 0;
+				for (cint64 startNode = 0; startNode < nodeCount; ++startNode) {
+					if (indexVec[startNode] >= 0) {
+						continue;
+					}
+					callStack.append(QPair<cint64, cint64>(startNode, 0));
+					indexVec[startNode] = lowVec[startNode] = nextIndex++;
+					nodeStack.append(startNode);
+					onStackVec[startNode] = true;
+					while (!callStack.isEmpty()) {
+						cint64 node = callStack.last().first;
+						cint64 edgePos = callStack.last().second;
+						const QList< QPair<cint64, bool> >& edgeList = edgeVec[node / 2];
+						if (edgePos < edgeList.size()) {
+							callStack.last().second = edgePos + 1;
+							const QPair<cint64, bool>& edge = edgeList.at(edgePos);
+							cint64 succNode = 2 * edge.first + (((node % 2) == 1) != edge.second ? 1 : 0);
+							if (indexVec[succNode] < 0) {
+								indexVec[succNode] = lowVec[succNode] = nextIndex++;
+								nodeStack.append(succNode);
+								onStackVec[succNode] = true;
+								callStack.append(QPair<cint64, cint64>(succNode, 0));
+							} else if (onStackVec[succNode]) {
+								lowVec[node] = qMin(lowVec[node], indexVec[succNode]);
+							}
+						} else {
+							callStack.removeLast();
+							if (!callStack.isEmpty()) {
+								cint64 parentNode = callStack.last().first;
+								lowVec[parentNode] = qMin(lowVec[parentNode], lowVec[node]);
+							}
+							if (lowVec[node] == indexVec[node]) {
+								cint64 componentNode = -1;
+								do {
+									componentNode = nodeStack.takeLast();
+									onStackVec[componentNode] = false;
+									componentVec[componentNode] = nextComponent;
+								} while (componentNode != node);
+								++nextComponent;
+							}
+						}
+					}
+				}
+
+				QSet<CClassTermExpression*> demoteClassExpSet;
+				for (cint64 i = 0; i < definitionCount; ++i) {
+					if (componentVec[2 * i] == componentVec[2 * i + 1]) {
+						demoteClassExpSet.insert(mConceptClassTermHash->value(definitionVec[i]));
+					}
+				}
+				bool demoted = false;
+				foreach (CClassTermExpression* defClassExp, orderedByBuild(demoteClassExpSet)) {
+					CConcept* concept = mClassTermConceptHash->value(defClassExp);
+					// an earlier demotion of this round may already have demoted it (A = B with B defined)
+					if (concept && concept->getOperatorCode() == CCEQ) {
+						CConcept* eqConcept = concept->getOperandList()->getData();
+						CClassTermExpression* eqClassExp = mConceptClassTermHash->value(eqConcept);
+						if (eqClassExp) {
+							concept->setOperatorCode(CCSUB);
+							// the other direction becomes a general concept inclusion (or a told subsumer of a named body)
+							buildConceptSubClassInclusion(eqClassExp, defClassExp);
+							// lets the building loop run once more, which builds the general concept inclusions into the top concept
+							mNewBuildConceptSet.insert(defClassExp);
+							demoted = true;
+						}
+					}
+				}
+				return demoted;
+			}
+
+
+			void CConcreteOntologyUpdateBuilder::collectDefinitionCycleEdges(CConcept* concept, bool negated, cint64 sourceIndex, QHash<CConcept*, cint64>& definitionIndexHash, QVector< QList< QPair<cint64, bool> > >& edgeVec, QSet< QPair<CConcept*, bool> >& visitedSet) {
+				QPair<CConcept*, bool> conceptPolarity(concept, negated);
+				if (visitedSet.contains(conceptPolarity)) {
+					return;
+				}
+				visitedSet.insert(conceptPolarity);
+				cint64 definitionIndex = definitionIndexHash.value(concept, -1);
+				if (definitionIndex >= 0) {
+					edgeVec[sourceIndex].append(QPair<cint64, bool>(definitionIndex, negated));
+					return;
+				}
+				if (concept->hasClassName()) {
+					// a primitive class is not defined by its told subsumers
+					return;
+				}
+				cint64 opCode = concept->getOperatorCode();
+				// the complement and the qualification of an at-most restriction use their operands negatively
+				bool operandsNegated = negated;
+				if (opCode == CCNOT || opCode == CCATMOST) {
+					operandsNegated = !negated;
+				}
+				for (CSortedNegLinker<CConcept*>* opLinkerIt = concept->getOperandList(); opLinkerIt; opLinkerIt = opLinkerIt->getNext()) {
+					collectDefinitionCycleEdges(opLinkerIt->getData(), opLinkerIt->isNegated() != operandsNegated, sourceIndex, definitionIndexHash, edgeVec, visitedSet);
+				}
+			}
+
+
+			const CClassDefinitionBuildDecision& CConcreteOntologyUpdateBuilder::getClassDefinitionBuildDecision(CClassTermExpression* namedClassExp) {
+				QHash<CClassTermExpression*, CClassDefinitionBuildDecision>::const_iterator it = mClassDefinitionBuildDecisionHash.constFind(namedClassExp);
+				if (it == mClassDefinitionBuildDecisionHash.constEnd()) {
+					it = mClassDefinitionBuildDecisionHash.insert(namedClassExp,createClassDefinitionBuildDecision(namedClassExp));
+				}
+				return it.value();
+			}
+
+
+			CClassDefinitionBuildDecision CConcreteOntologyUpdateBuilder::createClassDefinitionBuildDecision(CClassTermExpression* namedClassExp) {
+				CClassDefinitionBuildDecision decision;
+				if (!mIgnoreTopSubClassAxioms && !mIgnoreDefinitionRepeatingSubClassAxioms && !mKeepFirstOfSeveralDefinitionsLazy) {
+					return decision;
+				}
+				QList<CClassAxiomExpression*> axiomList;
+				QList<CClassTermExpression*> bodyList;
+				FOREACHIT (CClassAxiomExpression* classAxiom, mClassTermClassAxiomHash->values(namedClassExp)) {
+					if (!mRetractUpdatedAxiomSet->contains(classAxiom)) {
+						axiomList.append(classAxiom);
+						CClassTermExpression* bodyExp = getDefinitionBody(namedClassExp,classAxiom);
+						if (bodyExp && !bodyList.contains(bodyExp)) {
+							bodyList.append(bodyExp);
+						}
+					}
+				}
+				// definitions in which the class occurs itself (e.g. A = not(A)) keep the previous building: lazy unfolding is
+				// not complete for (negative) definition cycles, so they must not become lazy more often than before
+				CClassTermOccurrenceSubExpressionVisitor occurrenceVisitor((CClassExpression*)namedClassExp);
+				for (CClassTermExpression* bodyExp : bodyList) {
+					if (occurrenceVisitor.occursIn(bodyExp)) {
+						return decision;
+					}
+				}
+				bool onlyDefinitionAxioms = true;
+				for (CClassAxiomExpression* classAxiom : axiomList) {
+					if (classAxiom->getType() == CBuildExpression::BETESUBCLASSOF) {
+						CSubClassOfExpression* subClassOfExp = (CSubClassOfExpression*)classAxiom;
+						CClassTermExpression* superClassExp = subClassOfExp->getSecondClassTermExpression();
+						if (subClassOfExp->getFirstClassTermExpression() == namedClassExp) {
+							if ((mIgnoreTopSubClassAxioms && superClassExp == mTopClassExpression) || (mIgnoreDefinitionRepeatingSubClassAxioms && isEntailedByDefinitionBodies(superClassExp,bodyList))) {
+								decision.addSkippedAxiom(classAxiom);
+								continue;
+							}
+						}
+					}
+					if (!getDefinitionBody(namedClassExp,classAxiom)) {
+						onlyDefinitionAxioms = false;
+					}
+				}
+				if (mKeepFirstOfSeveralDefinitionsLazy && onlyDefinitionAxioms && bodyList.count() >= 2) {
+					decision.setLazyDefinitionBody(bodyList.first());
+					for (cint64 i = 1; i < bodyList.count(); ++i) {
+						decision.addRedirectedDefinitionBody(bodyList.at(i));
+					}
+				}
+				return decision;
+			}
+
+
+			CClassTermExpression* CConcreteOntologyUpdateBuilder::getDefinedNamedClass(CClassTermExpression* classTermExp, CClassAxiomExpression* classAxiom) {
+				// the named class of a definition EquivalentClasses(A C) with a complex class expression C
+				if (classAxiom->getType() != CBuildExpression::BETEQUIVALENTCLASSES) {
+					return nullptr;
+				}
+				CEXPRESSIONLIST<CClassTermExpression*>* classTermExpList = ((CEquivalentClassesExpression*)classAxiom)->getClassTermExpressionList();
+				if (classTermExpList->count() != 2) {
+					return nullptr;
+				}
+				CClassTermExpression* firstClassExp = classTermExpList->first();
+				CClassTermExpression* secondClassExp = classTermExpList->last();
+				bool firstNamed = firstClassExp->getType() == CBuildExpression::BETCLASS;
+				bool secondNamed = secondClassExp->getType() == CBuildExpression::BETCLASS;
+				CClassTermExpression* namedClassExp = nullptr;
+				if (firstNamed && !secondNamed) {
+					namedClassExp = firstClassExp;
+				} else if (secondNamed && !firstNamed) {
+					namedClassExp = secondClassExp;
+				}
+				if (namedClassExp == mTopClassExpression || namedClassExp == mBottomClassExpression) {
+					return nullptr;
+				}
+				if (namedClassExp && classTermExp != firstClassExp && classTermExp != secondClassExp) {
+					return nullptr;
+				}
+				return namedClassExp;
+			}
+
+
+			CClassTermExpression* CConcreteOntologyUpdateBuilder::getDefinitionBody(CClassTermExpression* namedClassExp, CClassAxiomExpression* classAxiom) {
+				if (getDefinedNamedClass(namedClassExp,classAxiom) != namedClassExp) {
+					return nullptr;
+				}
+				CEXPRESSIONLIST<CClassTermExpression*>* classTermExpList = ((CEquivalentClassesExpression*)classAxiom)->getClassTermExpressionList();
+				if (classTermExpList->first() == namedClassExp) {
+					return classTermExpList->last();
+				}
+				return classTermExpList->first();
+			}
+
+
+			bool CConcreteOntologyUpdateBuilder::isEntailedByDefinitionBodies(CClassTermExpression* superClassExp, const QList<CClassTermExpression*>& bodyList) {
+				for (CClassTermExpression* bodyExp : bodyList) {
+					if (bodyExp == superClassExp) {
+						return true;
+					}
+					if (bodyExp->getType() == CBuildExpression::BETOBJECTINTERSECTION) {
+						CEXPRESSIONLIST<CClassTermExpression*>* conjunctList = ((CObjectIntersectionOfExpression*)bodyExp)->getClassTermExpressionList();
+						if (conjunctList->contains(superClassExp)) {
+							return true;
+						}
+					}
+				}
+				return false;
+			}
+
+
+			void CConcreteOntologyUpdateBuilder::updateIndividualAssertionAxiom(CIndividualTermExpression* indiTermExp, CAssertionAxiomExpression* assAxiomExp, bool tellAxiom) {
+				QPair<CIndividualTermExpression*,CAssertionAxiomExpression*> indiAssAxiomPair(indiTermExp,assAxiomExp);
+				if (!tellAxiom) {
+					// the axiom can be told again in a later version; the build of the individual removes it from the hash
+					mIndiTermAssertionAxiomSet->remove(indiAssAxiomPair);
+				} else if (!mIndiTermAssertionAxiomSet->contains(indiAssAxiomPair)) {
+					mIndiTermAssertionAxiomSet->insert(indiAssAxiomPair);
+					mIndiTermAssertionAxiomHash->insertMulti(indiTermExp,assAxiomExp);
+				}
 			}
 
 
@@ -1818,7 +2104,11 @@ namespace Konclude {
 					if (!mRetractUpdatedAxiomSet->contains(objPropAxiom)) {
 						CBuildExpression::ExpressionType expType = objPropAxiom->getType();
 						if (expType == CBuildExpression::BETSUBOBJECTPROPERTYOF) {
-							if (objPropTermExp != mBottomObjPropExpression) {
+							// a sub property axiom of the bottom role as sub property is trivial and skipped, but a property chain
+							// below the bottom role must be attached to it (its empty domain then excludes the chain)
+							CSubObjectPropertyOfExpression* bottomCheckAxiomExp = (CSubObjectPropertyOfExpression*)objPropAxiom;
+							bool bottomSuperRoleChain = objPropTermExp == mBottomObjPropExpression && bottomCheckAxiomExp->getSuperObjectPropertyTermExpression() == mBottomObjPropExpression && bottomCheckAxiomExp->getSubObjectPropertyTermExpressionList()->count() > 1;
+							if (objPropTermExp != mBottomObjPropExpression || bottomSuperRoleChain) {
 								CSubObjectPropertyOfExpression* objPropAxiomExp = (CSubObjectPropertyOfExpression*)objPropAxiom;
 								CEXPRESSIONLIST<CObjectPropertyTermExpression*>* subObjectPropertyExpressionList = objPropAxiomExp->getSubObjectPropertyTermExpressionList();
 								// build only once
@@ -2208,6 +2498,9 @@ namespace Konclude {
 					forceLocalisation = true;
 				}
 				concept = mClassTermConceptHash->value(classTermExp);
+				if (!concept) {
+					concept = getExistingNominalConceptForClassTerm(classTermExp);
+				}
 				if (concept && concept->getTag() == -1) {
 					forceLocalisation = false;
 				}
@@ -2247,6 +2540,24 @@ namespace Konclude {
 				}
 				return concept;
 			}
+
+			CConcept* CConcreteOntologyUpdateBuilder::getExistingNominalConceptForClassTerm(CClassTermExpression* classTermExp) {
+				// the previous ontology version can have built the nominal of the individual for another expression object, an individual must not
+				// get several nominal concepts
+				if (classTermExp->getType() == CBuildExpression::BETOBJECTONEOF) {
+					CEXPRESSIONLIST<CIndividualTermExpression*>* indiExpList = ((CObjectOneOfExpression*)classTermExp)->getIndividualTermExpressionList();
+					if (indiExpList->count() == 1) {
+						CIndividual* individual = mIndividulTermIndiHash->value(indiExpList->first());
+						CConcept* nominalConcept = individual ? individual->getIndividualNominalConcept() : nullptr;
+						if (nominalConcept && nominalConcept->getOperatorCode() == CCNOMINAL) {
+							mClassTermConceptHash->insert(classTermExp,nominalConcept);
+							return nominalConcept;
+						}
+					}
+				}
+				return nullptr;
+			}
+
 
 			CDataLiteral* CConcreteOntologyUpdateBuilder::getDataLiteralForLiteralExpression(CDataLiteralExpression* dataLiteralExp, bool forceLocalisation) {
 				CDatatypeExpression* datatypeExp = dataLiteralExp->getDatatypeExpression();
@@ -2367,6 +2678,9 @@ namespace Konclude {
 						useIndiTag = mIndexedTriplesAssertionAccessor->getIndividualId(indiName);
 					} 
 
+					if (prevIndi) {
+						indi->setIndividualNominalConcept(prevIndi->getIndividualNominalConcept());
+					}
 					if (useIndiTag >= 0) {
 						indi->initTag(useIndiTag);
 						mInstallIndividualList.append(indi);
@@ -2443,6 +2757,11 @@ namespace Konclude {
 				CRole* role = nullptr;
 				role = mObjPropTermRoleHash->value(objPropTermExp);
 				bool forceCreation = false;
+				if (objPropTermExp->getType() == CBuildExpression::BETINVERSEOBJECTPROPERTYOF) {
+					// an inverse property can let a universal restriction propagate into the direction in which successors
+					// are created, which the saturation of the EL fragment does not handle
+					mConstructFlags->setNonELConstructUsed();
+				}
 				if (mInitialBuild && objPropTermExp == mTopObjPropExpression) {
 					mConstructFlags->setTopObjectRoleUsed();
 					forceLocalisation = true;
@@ -2558,6 +2877,9 @@ namespace Konclude {
 			bool CConcreteOntologyUpdateBuilder::setIndividualAssertionConceptFromClassTerm(CIndividual* individual, CClassTermExpression* classTermExp, bool negate) {
 				CConcept* opConcept = getConceptForClassTerm((CClassTermExpression*)classTermExp);
 				CConceptAssertionLinker* opConLinker = CObjectAllocator< CConceptAssertionLinker >::allocateAndConstruct(mMemManager);
+				if (opConcept->hasMappingNegation()) {
+					negate = !negate;
+				}
 				opConLinker->initNegLinker(opConcept,negate);
 				individual->addAssertionConceptLinker(opConLinker);
 				return true;
@@ -2719,7 +3041,7 @@ namespace Konclude {
 					CIndividual* individual = *it1;
 					for (CRoleAssertionLinker* roleAssLinkIt = individual->getAssertionRoleLinker(); roleAssLinkIt; roleAssLinkIt = roleAssLinkIt->getNext()) {
 						CIndividual* otIndi = roleAssLinkIt->getIndividual();
-						if (otIndi->getIndividualID() <= 0) {
+						if (otIndi->getIndividualID() < 0) {
 							CIndividualTaggingDependingItem* taggingItem = (CIndividualTaggingDependingItem*)otIndi->getIndividualData();
 							if (taggingItem && !taggingItem->mDependent) {
 								taggingItem->mDependent = true;
@@ -2757,7 +3079,7 @@ namespace Konclude {
 
 						for (CRoleAssertionLinker* roleAssLinkIt = individual->getAssertionRoleLinker(); roleAssLinkIt; roleAssLinkIt = roleAssLinkIt->getNext()) {
 							CIndividual* otIndi = roleAssLinkIt->getIndividual();
-							if (otIndi->getIndividualID() <= 0) {
+							if (otIndi->getIndividualID() < 0) {
 								CIndividualTaggingDependingItem* taggingItem = (CIndividualTaggingDependingItem*)otIndi->getIndividualData();
 								if (taggingItem && taggingItem->mDependent) {
 									taggingItem->mDependent = false;

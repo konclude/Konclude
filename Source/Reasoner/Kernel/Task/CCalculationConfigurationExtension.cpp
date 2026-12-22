@@ -56,8 +56,10 @@ namespace Konclude {
 					mConfLearnedDisjunctionOrderingChecked = false;
 					mConfLearnedCachedModelPreferenceReliabilityChecked = false;
 					mConfLearnedQualificationOrderingChecked = false;
+					mConfCachedModelQualificationPreferenceChecked = false;
 					mConfBranchTriggeringChecked = false;
 					mConfStrictIndiNodeProcessingChecked = false;
+					mConfDepthOrientedIndiNodeProcessingChecked = false;
 					mConfIDIndiPriorizationChecked = false;
 					mConfPropagateNodeProcessedChecked = false;
 					mConfDirectRulePreprocessingChecked = false;
@@ -65,6 +67,13 @@ namespace Konclude {
 					mConfMultiplicityIndividualNodesChecked = false;
 					mConfMultiplicityIndividualNodesMinimumCardinalityChecked = false;
 					mConfMultiplicityShiftCheckChecked = false;
+					mConfQualificationExclusionCheckChecked = false;
+					mConfQualificationExclusionCheckLimitChecked = false;
+					mConfQualificationChoiceDeferringChecked = false;
+					mConfQualificationExclusionSaturationCheckChecked = false;
+					mConfQualificationExclusionNegationAdditionChecked = false;
+					mConfDisjunctSaturationExclusionCheckChecked = false;
+					mConfQualificationChoiceDeferringOrderingChecked = false;
 					mConfConsistenceRestrictedNonStictProcessingChecked = false;
 					mConfUniqueNameAssumptionChecked = false;
 
@@ -107,6 +116,7 @@ namespace Konclude {
 					mConfSaturationCriticalConceptTestingChecked = false;
 					mConfSaturationDirectCriticalToInsufficientChecked = false;
 					mConfSaturationSuccessorExtensionChecked = false;
+					mConfSaturationUndecidedIndividualQualificationCountingChecked = false;
 					mConfSaturationCachingWithNominalsByReactivationChecked = false;
 					mConfNominalSaturationChecked = false;
 					mEquivalentAlternativesSaturationMergingChecked = false;
@@ -370,6 +380,14 @@ namespace Konclude {
 					return mConfLearnedQualificationOrderingActivated;
 				}
 
+				bool CCalculationConfigurationExtension::isCachedModelQualificationPreferenceActivated() {
+					if (!mConfCachedModelQualificationPreferenceChecked) {
+						mConfCachedModelQualificationPreferenceActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.CachedModelQualificationPreference",true);
+						mConfCachedModelQualificationPreferenceChecked = true;
+					}
+					return mConfCachedModelQualificationPreferenceActivated;
+				}
+
 				bool CCalculationConfigurationExtension::isBranchTriggeringActivated() {
 					if (!mConfBranchTriggeringChecked) {
 						mConfBranchTriggeringActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.BranchTriggering",true);
@@ -384,6 +402,14 @@ namespace Konclude {
 						mConfStrictIndiNodeProcessingChecked = true;
 					}
 					return mConfStrictIndiNodeProcessingActivated;
+				}
+
+				bool CCalculationConfigurationExtension::isDepthOrientedIndiNodeProcessingActivated() {
+					if (!mConfDepthOrientedIndiNodeProcessingChecked) {
+						mConfDepthOrientedIndiNodeProcessingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.DepthOrientedIndividualNodeProcessing",true);
+						mConfDepthOrientedIndiNodeProcessingChecked = true;
+					}
+					return mConfDepthOrientedIndiNodeProcessingActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isIDIndiPriorizationActivated() {
@@ -446,6 +472,69 @@ namespace Konclude {
 						mConfMultiplicityShiftCheckChecked = true;
 					}
 					return mConfMultiplicityShiftCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionCheckActivated() {
+					if (!mConfQualificationExclusionCheckChecked) {
+						mConfQualificationExclusionCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionCheck",true);
+						mConfQualificationExclusionCheckChecked = true;
+					}
+					return mConfQualificationExclusionCheckActivated;
+				}
+
+
+				cint64 CCalculationConfigurationExtension::getQualificationExclusionCheckLimit() {
+					if (!mConfQualificationExclusionCheckLimitChecked) {
+						mConfQualificationExclusionCheckLimit = CConfigDataReader::readConfigInteger(this,"Konclude.Calculation.Optimization.QualificationExclusionCheckLimit",256);
+						mConfQualificationExclusionCheckLimitChecked = true;
+					}
+					return mConfQualificationExclusionCheckLimit;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationChoiceDeferringActivated() {
+					if (!mConfQualificationChoiceDeferringChecked) {
+						mConfQualificationChoiceDeferringActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationChoiceDeferring",true);
+						mConfQualificationChoiceDeferringChecked = true;
+					}
+					return mConfQualificationChoiceDeferringActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionSaturationCheckActivated() {
+					if (!mConfQualificationExclusionSaturationCheckChecked) {
+						mConfQualificationExclusionSaturationCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionSaturationCheck",true);
+						mConfQualificationExclusionSaturationCheckChecked = true;
+					}
+					return mConfQualificationExclusionSaturationCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationExclusionNegationAdditionActivated() {
+					if (!mConfQualificationExclusionNegationAdditionChecked) {
+						mConfQualificationExclusionNegationAdditionActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationExclusionNegationAddition",true);
+						mConfQualificationExclusionNegationAdditionChecked = true;
+					}
+					return mConfQualificationExclusionNegationAdditionActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isDisjunctSaturationExclusionCheckActivated() {
+					if (!mConfDisjunctSaturationExclusionCheckChecked) {
+						mConfDisjunctSaturationExclusionCheckActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.DisjunctSaturationExclusionCheck",true);
+						mConfDisjunctSaturationExclusionCheckChecked = true;
+					}
+					return mConfDisjunctSaturationExclusionCheckActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isQualificationChoiceDeferringOrderingActivated() {
+					if (!mConfQualificationChoiceDeferringOrderingChecked) {
+						mConfQualificationChoiceDeferringOrderingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.QualificationChoiceDeferringOrdering",true);
+						mConfQualificationChoiceDeferringOrderingChecked = true;
+					}
+					return mConfQualificationChoiceDeferringOrderingActivated;
 				}
 
 				bool CCalculationConfigurationExtension::isConsistenceRestrictedNonStictProcessingActivated() {
@@ -799,6 +888,15 @@ namespace Konclude {
 						mConfSaturationDirectCriticalToInsufficientChecked = true;
 					}
 					return mConfSaturationDirectCriticalToInsufficientActivated;
+				}
+
+
+				bool CCalculationConfigurationExtension::isSaturationUndecidedIndividualQualificationCountingActivated() {
+					if (!mConfSaturationUndecidedIndividualQualificationCountingChecked) {
+						mConfSaturationUndecidedIndividualQualificationCountingActivated = CConfigDataReader::readConfigBoolean(this,"Konclude.Calculation.Optimization.SaturationUndecidedIndividualQualificationCounting",true);
+						mConfSaturationUndecidedIndividualQualificationCountingChecked = true;
+					}
+					return mConfSaturationUndecidedIndividualQualificationCountingActivated;
 				}
 
 

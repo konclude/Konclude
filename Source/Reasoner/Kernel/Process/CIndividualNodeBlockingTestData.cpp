@@ -32,6 +32,7 @@ namespace Konclude {
 
 				CIndividualNodeBlockingTestData::CIndividualNodeBlockingTestData() {
 					mBlockingIndiNode = nullptr;
+					mAncestorDependentCandidateRefused = false;
 					//mFirstEntailedAncestorDepth = 0;
 					//mConceptDes = 0;
 				}
@@ -46,11 +47,13 @@ namespace Konclude {
 						mLastAddedCoreConDes = prevBlockData->mLastAddedCoreConDes;
 						mLastCoreBlockCandConDes = prevBlockData->mLastCoreBlockCandConDes;
 						mLastCoreBlockCandNodeDiff = prevBlockData->mLastCoreBlockCandNodeDiff;
+						mAncestorDependentCandidateRefused = prevBlockData->mAncestorDependentCandidateRefused;
 					} else {
 						mBlockingIndiNode = nullptr;
 						mLastAddedCoreConDes = nullptr;
 						mLastCoreBlockCandConDes = nullptr;
 						mLastCoreBlockCandNodeDiff = 0;
+						mAncestorDependentCandidateRefused = false;
 					}
 					return this;
 				}
@@ -97,6 +100,15 @@ namespace Konclude {
 
 				CIndividualNodeBlockingTestData* CIndividualNodeBlockingTestData::setLastAddedCoreConceptDescriptor(CCoreConceptDescriptor* lastCoreConDes) {
 					mLastAddedCoreConDes = lastCoreConDes;
+					return this;
+				}
+
+				bool CIndividualNodeBlockingTestData::isAncestorDependentCandidateRefused() {
+					return mAncestorDependentCandidateRefused;
+				}
+
+				CIndividualNodeBlockingTestData* CIndividualNodeBlockingTestData::setAncestorDependentCandidateRefused(bool refused) {
+					mAncestorDependentCandidateRefused = refused;
 					return this;
 				}
 

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" ontologyIRI="http://x">
+<EquivalentClasses><Class IRI="http://x#N1"/><ObjectOneOf><NamedIndividual IRI="http://x#c"/><NamedIndividual IRI="http://x#d"/></ObjectOneOf></EquivalentClasses>
+<EquivalentClasses><Class IRI="http://x#N2"/><ObjectOneOf><NamedIndividual IRI="http://x#c"/><NamedIndividual IRI="http://x#d"/><NamedIndividual IRI="http://x#b"/></ObjectOneOf></EquivalentClasses>
+<ClassAssertion><Class IRI="http://x#A"/><NamedIndividual IRI="http://x#c"/></ClassAssertion>
+<SubClassOf><Class IRI="http://x#T7"/><ObjectIntersectionOf><ObjectMinCardinality cardinality="4"><ObjectProperty IRI="http://x#s"/><ObjectComplementOf><Class IRI="http://x#B"/></ObjectComplementOf></ObjectMinCardinality><ObjectMaxCardinality cardinality="5"><ObjectProperty IRI="http://x#t"/><Class IRI="http://x#N2"/></ObjectMaxCardinality><ObjectMinCardinality cardinality="2"><ObjectProperty IRI="http://x#t"/><ObjectIntersectionOf><Class IRI="http://x#A"/><ObjectComplementOf><Class IRI="http://x#B"/></ObjectComplementOf></ObjectIntersectionOf></ObjectMinCardinality><ObjectMaxCardinality cardinality="4"><ObjectProperty IRI="http://x#t"/><ObjectUnionOf><ObjectComplementOf><Class IRI="http://x#B"/></ObjectComplementOf><Class IRI="http://x#A"/></ObjectUnionOf></ObjectMaxCardinality><ObjectMinCardinality cardinality="3"><ObjectProperty IRI="http://x#t"/><Class IRI="http://x#N1"/></ObjectMinCardinality></ObjectIntersectionOf></SubClassOf>
+</Ontology>

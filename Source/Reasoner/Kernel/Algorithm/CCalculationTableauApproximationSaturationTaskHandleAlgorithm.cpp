@@ -143,6 +143,24 @@ namespace Konclude {
 						return false;
 					}
 
+
+					cint64 getCreationRoleSuccessorCardinality(CLinkedRoleSaturationSuccessorHash* linkedSuccHash, CRole* creationRole, CSaturationSuccessorData* superRoleLinkData) {
+						// the link of a super role is shared by the successors of all its sub-roles and keeps the largest count of them
+						// (e.g. 3 for '>= 3 r1' and '>= 1 r2' with r1, r2 sub-roles of r), so the number of successors that a single
+						// creation role stands for has to be read from the link of the creation role itself
+						CLinkedRoleSaturationSuccessorData* creationRoleSuccData = nullptr;
+						if (linkedSuccHash) {
+							creationRoleSuccData = linkedSuccHash->getLinkedRoleSuccessorHash()->value(creationRole, nullptr);
+						}
+						if (creationRoleSuccData) {
+							CSaturationSuccessorData** creationRoleLinkData = nullptr;
+							if (creationRoleSuccData->mSuccNodeDataMap.tryGetValuePointer(superRoleLinkData->mSuccIndiNode->getIndividualID(), creationRoleLinkData) && creationRoleLinkData && *creationRoleLinkData) {
+								return qMin((*creationRoleLinkData)->mSuccCount, superRoleLinkData->mSuccCount);
+							}
+						}
+						return superRoleLinkData->mSuccCount;
+					}
+
 				}
 
 
@@ -275,6 +293,7 @@ namespace Konclude {
 					mConfFUNCTIONALConceptsExtensionProcessing = false;
 					mConfConceptsExtensionProcessing = false;
 
+					mConfUndecidedIndividualQualificationCounting = true;
 					mConfResolveOperandConceptSize = 100;
 					mConfReferredNodeManyConceptCount = 500;
 					mConfManyConceptReferredNodeCountProcessLimit = 2;
@@ -340,6 +359,7 @@ namespace Konclude {
 							mConfAddCriticalConceptsToQueues = config->isSaturationCriticalConceptTestingActivated();
 							mConfCheckCriticalConcepts = config->isSaturationCriticalConceptTestingActivated();
 							mConfConceptsExtensionProcessing = config->isSaturationSuccessorExtensionActivated();
+							mConfUndecidedIndividualQualificationCounting = config->isSaturationUndecidedIndividualQualificationCountingActivated();
 							mConfNominalProcessing = config->isNominalSaturationActivated();
 
 							mConfReferredNodeManyConceptCount = config->getSaturationReferredNodeManyConceptCount();
@@ -1133,7 +1153,7 @@ namespace Konclude {
 										
 										bool conceptsForSuccIndiNodeModified = false;
 
-										conceptsForSuccIndiNodeModified |= allConSuccExtData->addRequiredSuccessorCardinality(linkLinkerIt->mSuccCount);
+										conceptsForSuccIndiNodeModified |= allConSuccExtData->addRequiredSuccessorCardinality(getCreationRoleSuccessorCardinality(indiProcSatNode->getLinkedRoleSuccessorHash(false), creationRole, linkLinkerIt));
 
 										bool continueIterateALLReapConDes = true;
 										for (CBackwardSaturationPropagationReapplyDescriptor* backReapplyIt = backwardPropData.mReapplyLinker; backReapplyIt && continueIterateALLReapConDes; ) {
@@ -1436,7 +1456,9 @@ namespace Konclude {
 										for (CSortedNegLinker<CRole*>* invCreationSuperRoleIt = invCreationRole->getIndirectSuperRoleList(); invCreationSuperRoleIt; invCreationSuperRoleIt = invCreationSuperRoleIt->getNext()) {
 											CRole* creationSuperRole = invCreationSuperRoleIt->getData();
 											if (!invCreationSuperRoleIt->isNegated()) {
-												ancLinkedSuccHash->addExtensionSuccessor(creationSuperRole,indiProcSatNode,invCreationRole,1);
+												// every individual that the node stands for as a successor of the ancestor has its own link to the merged successor,
+												// i.e., the ancestor has as many inverse links as the link to the node counts
+												ancLinkedSuccHash->addExtensionSuccessor(creationSuperRole,indiProcSatNode,invCreationRole,qMax(ancSuccLinkData->mSuccCount,(cint64)1));
 												//ancLinkedSuccHash->setSuccessorMergedCreation(creationSuperRole,indiProcSatNode);
 												addNewLinkedExtensionProcessingRole(creationSuperRole,ancSatNode,true,true,calcAlgContext);
 											} else {
@@ -2302,7 +2324,7 @@ namespace Konclude {
 							}
 						} else {
 							if (concept->getOperatorCode() == CCNOMINAL) {
-								if (concept->getNominalIndividual() == nominalIndi) {
+								if (concept->getNominalIndividual()->getIndividualID() == nominalIndi->getIndividualID()) {
 									if (negated) {
 										resolveData = getResolvedIndividualNodeExtension(resolveData,topConcept,true,copyIndiProcSatNode,calcAlgContext);
 									}
@@ -2346,7 +2368,7 @@ namespace Konclude {
 								}
 							} else {
 								if (concept->getOperatorCode() == CCNOMINAL) {
-									if (concept->getNominalIndividual() == nominalIndi) {
+									if (concept->getNominalIndividual()->getIndividualID() == nominalIndi->getIndividualID()) {
 										if (negated) {
 											addConceptFilteredToIndividual(topConcept,true,resolvedNode,calcAlgContext);
 										}
@@ -2400,7 +2422,7 @@ namespace Konclude {
 							}
 						} else {
 							if (concept->getOperatorCode() == CCNOMINAL) {
-								if (concept->getNominalIndividual() == nominalIndi) {
+								if (concept->getNominalIndividual()->getIndividualID() == nominalIndi->getIndividualID()) {
 									if (negated) {
 										resolveData = getResolvedIndividualNodeExtension(resolveData,topConcept,true,copyIndiProcSatNode,calcAlgContext);
 									}
@@ -2433,7 +2455,7 @@ namespace Konclude {
 								}
 							} else {
 								if (concept->getOperatorCode() == CCNOMINAL) {
-									if (concept->getNominalIndividual() == nominalIndi) {
+									if (concept->getNominalIndividual()->getIndividualID() == nominalIndi->getIndividualID()) {
 										if (negated) {
 											addConceptFilteredToIndividual(topConcept,true,resolvedNode,calcAlgContext);
 										}
@@ -2611,7 +2633,9 @@ namespace Konclude {
 							if (!conExtMap) {
 								conExtMap = CObjectParameterizingAllocator< CPROCESSINGHASH<cint64,CConceptNegationPair>,CContext* >::allocateAndConstructAndParameterize(calcAlgContext->getUsedTemporaryMemoryAllocationManager(),calcAlgContext->getTaskProcessorContext());
 							}
-							conExtMap->insert(conIt->getConceptTag(),CConceptNegationPair(conIt->getConcept(),conIt->isNegated()));
+							// several successors are collected into one map, so a concept and its complement (from two different
+							// successors) must both be kept: the merged node has to see the clash
+							conExtMap->insert(conIt->getConceptTag() * 2 + (conIt->isNegated() ? 1 : 0),CConceptNegationPair(conIt->getConcept(),conIt->isNegated()));
 						}
 					}
 					return extensionRequired;
@@ -3166,8 +3190,8 @@ namespace Konclude {
 														if (succRoleData) {
 															if (succRoleData->mActiveCount <= 0) {
 																ancestorInsufficient = false;
-															} else {
-
+															} else if (functionallyRestrictedSuccessorNode) {
+																// without a successor node (e.g., the successor is a nominal of a has-value restriction) the ancestor stays insufficient
 
 																bool funcSuccAllRolePredMerged = false;
 																CSaturationIndividualNodeSuccessorExtensionData* succExtData = functionallyRestrictedSuccessorNode->getSuccessorExtensionData(false);
@@ -3584,7 +3608,7 @@ namespace Konclude {
 						CConceptData* conceptData = concept->getConceptData();
 						if (conceptData) {
 							CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-							CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+							CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 							if (conRefLinking) {
 								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 								CSaturationConceptReferenceLinking* extSatCalcRefLinkData = confSatRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
@@ -3617,7 +3641,7 @@ namespace Konclude {
 								CConceptData* opConceptData = opConcept->getConceptData();
 								if (opConceptData) {
 									CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-									CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+									CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 									if (conRefLinking) {
 										CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 										CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(opConNegation);
@@ -3655,7 +3679,7 @@ namespace Konclude {
 							CConceptData* opConceptData = opConcept->getConceptData();
 							if (opConceptData) {
 								CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-								CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+								CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 								if (conRefLinking) {
 									CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 									CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(opConNegation);
@@ -4168,11 +4192,15 @@ namespace Konclude {
 														operantsContainedPositive = false;
 													}
 												} else {
-													if (trivialQualification) {
+													if (mConfUndecidedIndividualQualificationCounting) {
+														// an individual neighbour whose label has neither the qualification nor its negation is undecided (e.g., it still has
+														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient
+														operantsContained = false;
+													} else if (trivialQualification) {
 														operantsContainedPositive = false;
 													} else {
 														bool isChooseTriggered = false;
-														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
+														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; !isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
 															if (chooseTriggerIt->isConceptTrigger()) {
 																if (reapplyConSet->containsConcept(chooseTriggerIt->getTriggerConcept(),&containedNegation)) {
 																	if (chooseTriggerIt->getTriggerNegation() == containedNegation) {
@@ -4232,11 +4260,17 @@ namespace Konclude {
 														operantsContainedPositive = false;
 													}
 												} else {
-													if (trivialQualification) {
+													if (mConfUndecidedIndividualQualificationCounting && (succNode->getNominalIndividual() || succNode->isABoxIndividualRepresentationNode())) {
+														// an individual neighbour whose label has neither the qualification nor its negation is undecided (e.g., it still has
+														// to choose a disjunct), it can become qualified and has to be counted, otherwise the node is wrongly sufficient; this
+														// also holds for the node that represents an individual of another saturation round (its label only has the asserted
+														// concepts)
+														operantsContained = false;
+													} else if (trivialQualification) {
 														operantsContainedPositive = false;
 													} else {
 														bool isChooseTriggered = false;
-														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
+														for (CConceptRoleBranchingTrigger* chooseTriggerIt = chooseTriggerLinker; !isChooseTriggered && chooseTriggerIt; chooseTriggerIt = chooseTriggerIt->getNext()) {
 															if (chooseTriggerIt->isConceptTrigger()) {
 																if (succConSet->containsConcept(chooseTriggerIt->getTriggerConcept(),&containedNegation)) {
 																	if (chooseTriggerIt->getTriggerNegation() == containedNegation) {
@@ -5258,11 +5292,57 @@ namespace Konclude {
 							}
 							return false;
 						} else {
+							// the nominal is only in the representative cache
+							bool insufficient = false;
+							CReapplyConceptSaturationLabelSet* satIndiNodeConSet = indiProcSatNode->getReapplyConceptSaturationLabelSet(false);
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssCaceHandler->getIndividualAssociationData(nominal,calcAlgContext);
+							if (indiAssData) {
+								mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* nominalConcept, bool nominalConceptNegation, bool deterministic)->bool {
+									insufficient = !satIndiNodeConSet->containsConcept(nominalConcept,nominalConceptNegation);
+									return !insufficient;
+								}, false, true, calcAlgContext);
+							}
+							return insufficient;
+						}
+					} else {
+						return true;
+					}
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::hasNonDeterministicCachedConcept(CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData, CCalculationAlgorithmContextBase* calcAlgContext) {
+					bool nonDeterministic = false;
+					mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* concept, bool conceptNegation, bool deterministic)->bool {
+						nonDeterministic = true;
+						return false;
+					}, false, true, calcAlgContext);
+					return nonDeterministic;
+				}
+
+
+				bool CCalculationTableauApproximationSaturationTaskHandleAlgorithm::isNominalRestrictionPropagatingNewConcept(CConcept* reapplyConcept, bool reapplyConceptNegation, CRole* role, CIndividualSaturationProcessNode*& satIndiNode, CCalculationAlgorithmContextBase* calcAlgContext) {
+					// Does the restriction of a nominal add something to the label of the new neighbour that is connected over the role?
+					CReapplyConceptSaturationLabelSet* satConSet = satIndiNode->getReapplyConceptSaturationLabelSet(false);
+					cint64 reapplyConceptCode = reapplyConcept->getOperatorCode();
+					CConceptOperator* reapplyConceptOperator = reapplyConcept->getConceptOperator();
+					if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_PROPAGATION_ALL_TYPE)) {
+						return true;
+					} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE) || reapplyConceptNegation && reapplyConceptCode == CCSOME) {
+						for (CSortedNegLinker<CConcept*>* reapplyConceptOpLinkerIt = reapplyConcept->getOperandList(); reapplyConceptOpLinkerIt; reapplyConceptOpLinkerIt = reapplyConceptOpLinkerIt->getNext()) {
+							CConcept* reapplyOperandConcept = reapplyConceptOpLinkerIt->getData();
+							bool reapplyOperandConceptNegation = reapplyConceptOpLinkerIt->isNegated()^reapplyConceptNegation;
+							if (!satConSet->containsConcept(reapplyOperandConcept,reapplyOperandConceptNegation)) {
+								return true;
+							}
+						}
+					} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_AQAND_TYPE)) {
+						if (testAutomateTransitionOperandsAddable(satIndiNode,reapplyConcept,role,calcAlgContext)) {
 							return true;
 						}
 					} else {
 						return true;
 					}
+					return false;
 				}
 
 
@@ -5277,16 +5357,14 @@ namespace Konclude {
 						CIndividualProcessNode* detNominalProcessNode = getCorrectedNode(nominalID,mDetCachedCGIndiVector,mCalcAlgContext);
 						if (detNominalProcessNode) {
 							CIndividualProcessNode* nonDetNominalProcessNode = getCorrectedNode(nominalID,mNonDetCachedCGIndiVector,mCalcAlgContext);
-							CReapplyConceptLabelSet* detNominalReapplyConSet = detNominalProcessNode->getReapplyConceptLabelSet(false);
 							CReapplyRoleSuccessorHash* nonDetNominalReapplyRoleSuccHash = nonDetNominalProcessNode->getReapplyRoleSuccessorHash(false);
-
-							CReapplyConceptSaturationLabelSet* satIndiNodeConSet = indiProcSatNode->getReapplyConceptSaturationLabelSet(false);
 
 							if (nonDetNominalReapplyRoleSuccHash) {
 								for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt; superRoleIt = superRoleIt->getNext()) {
 									CRole* superRole = superRoleIt->getData();
 									bool inversedSuperRole = superRoleIt->isNegated();
-									if (!inversedSuperRole) {
+									// the nominal sees the new neighbour over the inverse of the role (see the VALUE rule)
+									if (inversedSuperRole) {
 										// the cached completion graph is shared, so its dynamic reapply entries must not be consumed
 										CReapplyQueueIterator reapplyRoleIt(nonDetNominalReapplyRoleSuccHash->getRoleReapplyIterator(superRole, false));
 										while (reapplyRoleIt.hasNext()) {
@@ -5294,31 +5372,30 @@ namespace Konclude {
 											CConceptDescriptor* reapplyConDes = reapplyDes->getConceptDescriptor();
 											CConcept* reapplyConcept = reapplyConDes->getConcept();
 											bool reapplyConceptNegation = reapplyConDes->isNegated();
-											if (!reapplyConceptNegation && detNominalReapplyConSet->containsConcept(reapplyConcept,reapplyConceptNegation)) {
-
-												cint64 reapplyConceptCode = reapplyConcept->getOperatorCode();
-												CConceptOperator* reapplyConceptOperator = reapplyConcept->getConceptOperator();
-												if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_PROPAGATION_ALL_TYPE)) {
-													return true;
-												} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_ALL_AQALL_TYPE) || reapplyConceptNegation && reapplyConceptCode == CCSOME) {
-													for (CSortedNegLinker<CConcept*>* reapplyConceptOpLinkerIt = reapplyConcept->getOperandList(); reapplyConceptOpLinkerIt; reapplyConceptOpLinkerIt = reapplyConceptOpLinkerIt->getNext()) {
-														CConcept* reapplyOperandConcept = reapplyConceptOpLinkerIt->getData();
-														bool reapplyOperandConceptNegation = reapplyConceptOpLinkerIt->isNegated()^reapplyConceptNegation;
-														if (!satIndiNodeConSet->containsConcept(reapplyOperandConcept,reapplyOperandConceptNegation)) {
-															return true;
-														}
-													}
-												} else if (!reapplyConceptNegation && reapplyConceptOperator->hasPartialOperatorCodeFlag(CConceptOperator::CCFS_AQAND_TYPE)) {
-													testAutomateTransitionOperandsAddable(indiProcSatNode,reapplyConcept,role,mCalcAlgContext);
-												} else {
-													return true;
-												}
-												return false;
+											if (isNominalRestrictionPropagatingNewConcept(reapplyConcept,reapplyConceptNegation,role,indiProcSatNode,calcAlgContext)) {
+												return true;
 											}
 										}
 									}
 								}
 							}
+						} else {
+							// the nominal is only in the representative cache
+							bool insufficient = false;
+							CBackendRepresentativeMemoryCacheIndividualAssociationData* indiAssData = mBackendAssCaceHandler->getIndividualAssociationData(nominal,calcAlgContext);
+							if (indiAssData) {
+								mBackendAssCaceHandler->visitConceptsOfAssociatedFullConceptSetLabel(indiAssData, indiAssData->getLabelCacheEntry(CBackendRepresentativeMemoryLabelCacheItem::FULL_CONCEPT_SET_LABEL), [&](CConcept* nominalConcept, bool nominalConceptNegation, bool deterministic)->bool {
+									if (nominalConcept->getRole() && !isNeighbourIndependentConcept(nominalConcept,nominalConceptNegation)) {
+										for (CSortedNegLinker<CRole*>* superRoleIt = role->getIndirectSuperRoleList(); superRoleIt && !insufficient; superRoleIt = superRoleIt->getNext()) {
+											if (superRoleIt->isNegated() && superRoleIt->getData() == nominalConcept->getRole()) {
+												insufficient = isNominalRestrictionPropagatingNewConcept(nominalConcept,nominalConceptNegation,role,indiProcSatNode,calcAlgContext);
+											}
+										}
+									}
+									return !insufficient;
+								}, false, true, calcAlgContext);
+							}
+							return insufficient;
 						}
 						return false;
 					} else {
@@ -5379,7 +5456,7 @@ namespace Konclude {
 						CConcept* disjunctHandling = getDisjunctCheckingConcept(disjunctConcept, disjunctNegation, &checkingNegation, calcAlgContext);
 
 						CConceptProcessData* conProData = (CConceptProcessData*)disjunctHandling->getConceptData();
-						CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conProData->getConceptReferenceLinking();
+						CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(disjunctHandling);
 						CSaturationConceptReferenceLinking* disjunctConceptRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(checkingNegation);
 						CIndividualSaturationProcessNode* disConIndiNode = (CIndividualSaturationProcessNode*)disjunctConceptRefLinkData->getIndividualProcessNodeForConcept();
 						addUninitializedIndividualToProcessingQueue(disConIndiNode,calcAlgContext);
@@ -5714,7 +5791,7 @@ namespace Konclude {
 					CConceptData* conceptData = concept->getConceptData();
 					if (conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(negated);
@@ -6005,7 +6082,7 @@ namespace Konclude {
 						CConceptData* topConceptData = topConcept->getConceptData();
 						if (topConceptData) {
 							CConceptProcessData* conProcData = (CConceptProcessData*)topConceptData;
-							CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+							CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(topConcept);
 							if (conRefLinking) {
 								CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 								CSaturationConceptReferenceLinking* satCalcRefLinkData = confSatRefLinkingData->getConceptSaturationReferenceLinkingData(false);
@@ -6654,7 +6731,7 @@ namespace Konclude {
 							} else {
 								if (indiConcept) {
 									CConceptProcessData* disjunctionConProData = (CConceptProcessData*)concept->getConceptData();
-									CConceptSaturationReferenceLinkingData* disjConRefLinking = (CConceptSaturationReferenceLinkingData*)disjunctionConProData->getConceptReferenceLinking();
+									CConceptSaturationReferenceLinkingData* disjConRefLinking = (CConceptSaturationReferenceLinkingData*)calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 									if (disjConRefLinking) {
 										CSaturationConceptDataItem* disjConceptSatItem = (CSaturationConceptDataItem*)disjConRefLinking->getConceptSaturationReferenceLinkingData(conNegation);
 										if (disjConceptSatItem) {
@@ -7450,6 +7527,9 @@ namespace Konclude {
 									setInsufficientNodeOccured(mCalcAlgContext);
 								}
 
+								if (indiAssData && hasNonDeterministicCachedConcept(indiAssData,mCalcAlgContext)) {
+									addCriticalConceptDescriptor(conDes,CCriticalSaturationConceptTypeQueues::CCT_VALUE,processIndi,mCalcAlgContext);
+								}
 								addNominalDependentIndividualNode(nominalID,processIndi,CSaturationNominalDependentNodeData::VALUECONNECTION,mCalcAlgContext);
 							}
 
@@ -7622,7 +7702,7 @@ namespace Konclude {
 											CConcept* satConcept = satConDesIt->getConcept();
 											bool satConceptNegation = satConDesIt->isNegated();
 
-											if (satConceptNegation || satConcept->getOperatorCode() != CCNOMINAL || satConcept->getNominalIndividual() != nominalIndividual) {
+											if (satConceptNegation || satConcept->getOperatorCode() != CCNOMINAL || satConcept->getNominalIndividual()->getIndividualID() != nominalIndividual->getIndividualID()) {
 
 												if (!mBackendAssCaceHandler->hasConceptInAssociatedFullConceptSetLabel(indiAssData, labelCacheItem, satConcept, satConceptNegation, mCalcAlgContext)) {
 													nominalInfluenced = true;
@@ -7643,6 +7723,9 @@ namespace Konclude {
 											return true;
 										}, true, false, mCalcAlgContext);
 
+										if (hasNonDeterministicCachedConcept(indiAssData,mCalcAlgContext)) {
+											addCriticalConceptDescriptor(conDes,CCriticalSaturationConceptTypeQueues::CCT_NOMINAL,processIndi,mCalcAlgContext);
+										}
 									}
 								}
 							}
@@ -7828,7 +7911,7 @@ namespace Konclude {
 					CConceptData* conceptData = concept->getConceptData();
 					if (!existIndiNode && conceptData) {
 						CConceptProcessData* conProcData = (CConceptProcessData*)conceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(concept);
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
 							CSaturationConceptReferenceLinking* extSatCalcRefLinkData = confSatRefLinkingData->getExistentialSuccessorConceptSaturationReferenceLinkingData();
@@ -7848,7 +7931,7 @@ namespace Konclude {
 							KONCLUDE_ASSERT_X(opConceptData,"SOME saturation rule","concept data missing");
 							if (opConceptData) {
 								CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-								CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+								CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 								KONCLUDE_ASSERT_X(conRefLinking,"SOME saturation rule","concept reference linking data missing");
 								if (conRefLinking) {
 									CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;
@@ -7873,7 +7956,7 @@ namespace Konclude {
 						bool opConNegation = false;
 						CConceptData* opConceptData = opConcept->getConceptData();
 						CConceptProcessData* conProcData = (CConceptProcessData*)opConceptData;
-						CConceptReferenceLinking* conRefLinking = conProcData->getConceptReferenceLinking();
+						CConceptReferenceLinking* conRefLinking = calcAlgContext->getUsedProcessingDataBox()->getOntology()->getTBox()->getConceptReferenceLinking(opConcept);
 						KONCLUDE_ASSERT_X(conRefLinking,"SOME saturation rule","concept reference linking data missing");
 						if (conRefLinking) {
 							CConceptSaturationReferenceLinkingData* confSatRefLinkingData = (CConceptSaturationReferenceLinkingData*)conRefLinking;

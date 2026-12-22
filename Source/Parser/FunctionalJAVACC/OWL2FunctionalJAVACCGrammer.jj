@@ -22,11 +22,27 @@ options
 
 PARSER_BEGIN(OWL2FunctionalStyleParser)
 
-	public: 
+	public:
 		inline COntologyBuilder* getBuilder() {
 			return mBuilder;
 		}
-		
+
+		// The generated parser keeps the consumed tokens in a list that starts at head, which would hold
+		// every token of the document until the parser is destroyed. After an axiom, no production
+		// refers to an earlier token, so the consumed tokens before the current one are released.
+		inline void releaseConsumedTokens() {
+			if (token == head) {
+				return;
+			}
+			Token* releaseToken = head->next;
+			while (releaseToken && releaseToken != token) {
+				Token* nextToken = releaseToken->next;
+				delete releaseToken;
+				releaseToken = nextToken;
+			}
+			head->next = token;
+		}
+
 	protected:
 		COntologyBuilder* mBuilder;
 	
@@ -65,6 +81,8 @@ TOKEN :
 | < OBJECT_PROPERTY_ATOM: "ObjectPropertyAtom" >
 | < DATA_PROPERTY_ATOM: "DataPropertyAtom" >
 | < DIFFERENT_INDIVIDUALS_ATOM: "DifferentIndividualsAtom" >
+| < SAME_INDIVIDUAL_ATOM: "SameIndividualAtom" >
+| < DATA_RANGE_ATOM: "DataRangeAtom" >
 | < BUILT_IN_ATOM: "BuiltInAtom" >
 | < RULE_VARIABLE: "Variable" >
 
@@ -153,9 +171,9 @@ TOKEN :
 | < DATA_PROPERTY_ASSERTION: "DataPropertyAssertion" >
 | < NEGATIVE_DATA_PROPERTY_ASSERTION: "NegativeDataPropertyAssertion" >
 
-/* Annotations */
-| < ANNOTATION: "Annotation" >
-| < ANNOTATION_ASSERTION: "AnnotationAssertion" >
+/* Annotations (with annotation skipping, the token manager consumes the parenthesised content) */
+| < ANNOTATION: "Annotation" > { skipAnnotationContent(input_stream, matchedToken); }
+| < ANNOTATION_ASSERTION: "AnnotationAssertion" > { skipAnnotationContent(input_stream, matchedToken); }
 | < SUB_ANNOTATION_PROPERTY_OF: "SubAnnotationPropertyOf" >
 | < ANNOTATION_PROPERTY_DOMAIN: "AnnotationPropertyDomain" >
 | < ANNOTATION_PROPERTY_RANGE: "AnnotationPropertyRange" >
@@ -401,7 +419,7 @@ void axioms() :
 {
 	CBuildExpressionPtr x;
 }{
-	( x = axiom() { getBuilder()->tellOntologyAxiom(x); } )*
+	( x = axiom() { getBuilder()->tellOntologyAxiom(x); releaseConsumedTokens(); } )*
 }
 
 
@@ -1061,7 +1079,7 @@ void dLSafeRule():
 	QList<CParseRuleAtom*> headAtomList;
 	bool allAtomsSupported = true;
 }{
-	<DL_SAFE_RULE> <OPEN_BRACKET>
+	<DL_SAFE_RULE> <OPEN_BRACKET> axiomAnnotations()
 		<RULE_BODY> <OPEN_BRACKET>
 			( atom = ruleAtom() { if (atom) { bodyAtomList.append(atom); } else { allAtomsSupported = false; } } )*
 		<CLOSE_BRACKET>
@@ -1076,6 +1094,8 @@ void dLSafeRule():
 			foreach (CBuildExpression* ruleAxiom, ruleAxioms) {
 				getBuilder()->tellOntologyAxiom(ruleAxiom);
 			}
+		} else {
+			skipUnsupportedAxiom(UAT_DLSAFERULE);
 		}
 	}
 }
@@ -1092,36 +1112,42 @@ QString ruleVariable():
 CParseRuleAtomPtr ruleAtom():
 {
 	CBuildExpressionPtr expression;
+	CBuildExpressionPtr individual1 = nullptr;
+	CBuildExpressionPtr individual2 = nullptr;
 	QString variableName1;
 	QString variableName2;
+	CParseRuleAtom* atom = nullptr;
 }{
 	(
-	  <CLASS_ATOM> <OPEN_BRACKET> expression = classExpression() variableName1 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mAtomExpression = expression;
-			return atom;
+	  <CLASS_ATOM> <OPEN_BRACKET> expression = classExpression() ( variableName1 = ruleVariable() | individual1 = individual() ) <CLOSE_BRACKET> {
+			if (!individual1) {
+				atom = new CParseRuleAtom(CParseRuleAtom::CLASSATOM);
+				atom->mVariableName1 = variableName1;
+				atom->mAtomExpression = expression;
+			}
 		}
-	| <OBJECT_PROPERTY_ATOM> <OPEN_BRACKET> expression = objectPropertyExpression() variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::PROPERTYATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mVariableName2 = variableName2;
-			atom->mAtomExpression = expression;
-			return atom;
+	| <OBJECT_PROPERTY_ATOM> <OPEN_BRACKET> expression = objectPropertyExpression()
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createObjectPropertyRuleAtom(getBuilder(), expression, variableName1, individual1, variableName2, individual2);
 		}
-	| <DIFFERENT_INDIVIDUALS_ATOM> <OPEN_BRACKET> variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			CParseRuleAtom* atom = new CParseRuleAtom(CParseRuleAtom::DIFFERENTINDIVIDUALSATOM);
-			atom->mVariableName1 = variableName1;
-			atom->mVariableName2 = variableName2;
-			return atom;
+	| <SAME_INDIVIDUAL_ATOM> <OPEN_BRACKET>
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createIndividualRelationRuleAtom(getBuilder(), true, variableName1, individual1, variableName2, individual2);
 		}
-	| <DATA_PROPERTY_ATOM> <OPEN_BRACKET> expression = dataPropertyExpression() variableName1 = ruleVariable() variableName2 = ruleVariable() <CLOSE_BRACKET> {
-			return nullptr;
+	| <DIFFERENT_INDIVIDUALS_ATOM> <OPEN_BRACKET>
+			( variableName1 = ruleVariable() | individual1 = individual() )
+			( variableName2 = ruleVariable() | individual2 = individual() ) <CLOSE_BRACKET> {
+			atom = createIndividualRelationRuleAtom(getBuilder(), false, variableName1, individual1, variableName2, individual2);
 		}
-	| <BUILT_IN_ATOM> <OPEN_BRACKET> expression = classExpression() ( ruleTerm() )* <CLOSE_BRACKET> {
-			return nullptr;
-		}
-	)
+	| <DATA_RANGE_ATOM> <OPEN_BRACKET> expression = dataRange() ruleTerm() <CLOSE_BRACKET>
+	| <DATA_PROPERTY_ATOM> <OPEN_BRACKET> expression = dataPropertyExpression() variableName1 = ruleVariable() ruleTerm() <CLOSE_BRACKET>
+	| <BUILT_IN_ATOM> <OPEN_BRACKET> expression = classExpression() ( ruleTerm() )* <CLOSE_BRACKET>
+	) {
+		// nullptr: the atom cannot be encoded as a nominal schema, the rule is skipped
+		return atom;
+	}
 }
 
 void ruleTerm():
@@ -1132,6 +1158,7 @@ void ruleTerm():
 	(
 	  variableName = ruleVariable()
 	| x = literal(false)
+	| x = individual()
 	)
 }
 
@@ -1719,14 +1746,16 @@ CBuildExpressionPtr negativeDataPropertyAssertion():
 /* 10 Annotations */
 
 /* 10.1 Annotations of Ontologies, Axioms, and other Annotations */
-CBuildExpressionPtr annotation(): 
+CBuildExpressionPtr annotation():
 {
+	Token* t;
 }{
-	<ANNOTATION> <OPEN_BRACKET>
+	t = <ANNOTATION>
+	( LOOKAHEAD({ !t->isContentSkipped() }) <OPEN_BRACKET>
 		annotationAnnotations()
 		annotationProperty()
 		annotationValue()
-	<CLOSE_BRACKET> {
+	<CLOSE_BRACKET> )? {
 		return nullptr;
 	}
 }
@@ -1763,13 +1792,15 @@ CBuildExpressionPtr annotationAxiom():
 /* 10.2.1 Annotation Assertion */
 CBuildExpressionPtr annotationAssertion():
 {
+	Token* t;
 }{
-	<ANNOTATION_ASSERTION> <OPEN_BRACKET>
+	t = <ANNOTATION_ASSERTION>
+	( LOOKAHEAD({ !t->isContentSkipped() }) <OPEN_BRACKET>
 		axiomAnnotations()
 		annotationProperty()
 		annotationSubject()
 		annotationValue()
-	<CLOSE_BRACKET> {
+	<CLOSE_BRACKET> )? {
 		return nullptr;
 	}
 }
