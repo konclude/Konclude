@@ -2757,6 +2757,7 @@
     <ClCompile Include="Source\Reasoner\Ontology\CTerminology.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\CUnsatisfiableCachingTags.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\CVariable.cpp" />
+    <ClCompile Include="Source\Reasoner\Ontology\CConceptVersionReferenceLinkingTable.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextCollectionMemoryManager.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextCollectionMemoryManagerSingletonProvider.cpp" />
     <ClCompile Include="Source\Reasoner\Ontology\Memory\COntologyContextMemoryManager.cpp" />
@@ -3508,6 +3509,7 @@
     <ClCompile Include="Source\Reasoner\Kernel\Process\CTriggeredNominalImplicationProcessingRestrictionSpecification.cpp" />
     <ClCompile Include="Source\Reasoner\Kernel\Task\CSatisfiableTaskAnswererQueryingPropagationAdapter.cpp" />
     <ClCompile Include="Source\Reasoner\Preprocess\CTriggeredImplicationGCIAbsorberPreProcess.cpp" />
+    <ClCompile Include="Source\Reasoner\Preprocess\CIndividualLocalizationPreProcess.cpp" />
     <ClCompile Include="Source\Reasoner\Taxonomy\CPCPrSuIpIsDiHierarchyNode.cpp" />
     <ClCompile Include="Source\Utilities\Memory\CMemoryPoolRecycler.cpp" />
     <ClCompile Include="Source\Utilities\Memory\CSystemAllocatorTuning.cpp" />
@@ -5668,6 +5670,7 @@
     <ClInclude Include="Source\Reasoner\Ontology\Memory\COntologyContextSingleMemoryManagerSingletonProvider.h" />
     <ClInclude Include="Source\Reasoner\Ontology\Memory\MemorySettings.h" />
     <ClInclude Include="Source\Reasoner\Ontology\OntologySettings.h" />
+    <ClInclude Include="Source\Reasoner\Ontology\CConceptVersionReferenceLinkingTable.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CBranchStatisticsExtenderPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CBranchTriggerPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CCommonDisjunctConceptExtractionPreProcess.h" />
@@ -6814,6 +6817,7 @@
     <ClInclude Include="Source\Reasoner\Kernel\Process\Marker\MarkerSettings.h" />
     <ClInclude Include="Source\Reasoner\Kernel\Task\CSatisfiableTaskAnswererQueryingPropagationAdapter.h" />
     <ClInclude Include="Source\Reasoner\Preprocess\CTriggeredImplicationGCIAbsorberPreProcess.h" />
+    <ClInclude Include="Source\Reasoner\Preprocess\CIndividualLocalizationPreProcess.h" />
     <ClInclude Include="Source\Reasoner\Taxonomy\CPCPrSuIpIsDiHierarchyNode.h" />
     <ClInclude Include="Source\Utilities\Memory\CMemoryPoolRecycler.h" />
     <ClInclude Include="Source\Utilities\Memory\CSystemAllocatorTuning.h" />
